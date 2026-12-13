@@ -17,24 +17,42 @@ type Translate = (key: string, named?: Record<string, unknown>, plural?: number)
 
 const K = 'app.editing.progress'
 
-/** The count beside a step's name; none while there is nothing to count yet. */
+/**
+ * The count beside a step's name (R.X.15: creators of the wave, except for Strategy, which counts its parts); none while there is
+ * nothing to count yet, and none for a Strategy the wave has moved past: its grey line says it (R.X.16).
+ */
 export function stepCount(t: Translate, s: ProgressStep): string | null {
-  if (s.total === 0) return null
-  const n = { done: s.done, total: s.total }
-  switch (s.key) {
-    case 'strategy':
-      return t(`${K}.count.parts`, n)
-    case 'filming':
-      return t(`${K}.count.uploaded`, n)
-    case 'editing':
-      return s.done === s.total
-        ? t('app.editing.client.count.ads', { count: s.total }, s.total)
-        : t(`${K}.count.made`, n)
-    case 'approved':
-      return t(`${K}.count.library`, n)
-    default:
-      return t(`${K}.count.approved`, n)
-  }
+  if (s.total === 0 || s.lines.some((l) => l.code === 'parts_unmarked')) return null
+  return t(`${K}.count.${s.key}`, { done: s.done, total: s.total }, s.total)
+}
+
+/** "Ana and Lola" in the reader's language. The project's TypeScript lib is older than `Intl.ListFormat`, so its shape is named here. */
+type ListFormatClass = new (
+  locale: string,
+  options: { type: 'conjunction' },
+) => { format(list: string[]): string }
+
+function nameList(locale: string, names: string[]): string {
+  const { ListFormat } = Intl as unknown as { ListFormat?: ListFormatClass }
+  return ListFormat === undefined
+    ? names.join(', ')
+    : new ListFormat(locale, { type: 'conjunction' }).format(names)
+}
+
+/** R.X.15: who is held at the step and why: one or two creators by name, more as a number. */
+export function heldWords(
+  t: Translate,
+  locale: string,
+  s: ProgressStep,
+): Array<{ code: string; text: string }> {
+  return (s.held ?? []).map((h) => {
+    const names = h.names.map((n) => n ?? t('app.editing.creatorGone'))
+    const who =
+      names.length > 0
+        ? nameList(locale, names)
+        : t('app.editing.deliverables.creatorCount', { count: h.n }, h.n)
+    return { code: h.code, text: t(`${K}.held.${h.code}`, { who }, h.n) }
+  })
 }
 
 /** The state in words, so colour is never the only sign. */

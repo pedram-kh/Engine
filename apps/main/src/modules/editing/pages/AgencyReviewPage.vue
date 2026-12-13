@@ -402,15 +402,19 @@ onMounted(async () => {
       <p v-if="review.ready_for_client" class="review-page__ready" data-test="review-ready">
         <v-icon icon="mdi-check-circle-outline" size="16" />
         {{ t('app.editing.review.allApproved') }}
-        <router-link
+        <!-- R.X.3: a small button in the app's style, not a link in the browser's blue. -->
+        <v-btn
           v-for="b in review.client_batch ? [review.client_batch] : []"
           :key="b.id"
+          size="small"
+          variant="flat"
+          class="text-none editing-btn-quiet review-page__batch"
           :to="{
             name: 'waves.client-batch',
             params: { ulid: brandUlid, waveUlid, batchUlid: b.id },
           }"
           data-test="review-client-batch"
-          >{{ t('app.editing.client.inBatch', { batch: b.name }) }}</router-link
+          >{{ t('app.editing.client.openBatch', { batch: b.name }) }}</v-btn
         >
       </p>
 
@@ -640,6 +644,10 @@ onMounted(async () => {
   border-radius: 8px;
   font-size: 13px;
   background: rgba(var(--v-theme-success), 0.12);
+}
+.review-page__batch.v-btn {
+  height: 28px;
+  margin-inline-start: 6px;
 }
 .review-page__ads {
   display: flex;

@@ -421,6 +421,18 @@ onMounted(load)
         </div>
       </header>
 
+      <!-- R.X.1: a round is open. -->
+      <p
+        v-if="job.state === 'changes_requested' && !isPoolPreview"
+        class="job__alert job__alert--warn"
+        role="status"
+        data-test="editor-job-round-open"
+      >
+        <v-icon icon="mdi-movie-edit-outline" size="18" class="mr-1" />
+        <router-link :to="{ name: 'editor.job.revisions', params: { jobUlid: job.id } }">{{
+          t('app.editing.job.roundOpen', { n: job.round })
+        }}</router-link>
+      </p>
       <p
         v-if="actionError"
         class="job__alert job__alert--error"

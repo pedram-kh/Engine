@@ -3375,7 +3375,8 @@
         "uploadAds": "Lataa valmiit mainokset",
         "adsUploaded": "Ladatut mainokset: {uploaded}/{total}",
         "giveBackGone": "Valmis mainos on ladattu, joten tätä työtä ei voi enää palauttaa. Kysy esihenkilöltä, pitäisikö se siirtää jollekulle toiselle.",
-        "openRound": "Avaa korjauskierros"
+        "openRound": "Avaa korjauskierros",
+        "roundOpen": "Muutoksia pyydetty: avaa kierros {n}"
       },
       "spec": {
         "title": "Mitä toimitetaan",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Hyväksytty. Tämä mainos on lukittu: ei uutta versiota.",
         "noteFrom": "Huomautus: {name}",
         "replyClosed": "Vastaukset sulkeutuvat, kun uusi versio on ladattu.",
-        "roundResubmitted": "Kierros {n} · lähetetty uudelleen"
+        "roundResubmitted": "Kierros {n} · lähetetty uudelleen",
+        "jobPage": "Tehtävänanto ja tiedostot"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Uusi versio tarkistettavana",
           "send_again": "Valmis lähetettäväksi uudelleen",
           "approved": "Asiakkaan hyväksymä",
-          "withdrawn": "Peruttu"
+          "withdrawn": "Peruttu",
+          "with_client_sending": "Odottaa asiakasta · lähetys {n}"
         },
         "decision": {
           "approved": "Hyväksytty",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Perutaanko tämä erä?",
           "withdrawBody": "Brändi ei enää näe näitä mainoksia. Voit lähettää ne uudelleen uudessa erässä.",
           "staffLine": "Vain admin tai manager voi muuttaa tätä erää.",
-          "openAd": "Avaa soittimessa"
+          "openAd": "Avaa soittimessa",
+          "sentAgainLine": "Lähetetty uudelleen {when}, lähettäjä {who}"
         },
         "feedback": {
           "title": "Brändin palaute",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Lataa kaikki ({n})"
         },
         "editor": {
-          "title": "Asiakkaalta"
+          "title": "Asiakkaalta",
+          "hint": "Merkitse kommentti, kun se on tehty. Kysymys menee vain toimistolle. Asiakas ei näe kumpaakaan.",
+          "tick": "Merkitse asiakkaan kommentti kohdassa {time} tehdyksi",
+          "tickNoTime": "Merkitse tämä asiakkaan kommentti tehdyksi",
+          "ask": "Kysy toimistolta",
+          "askLabel": "Kysymyksesi toimistolle (asiakas ei näe sitä)"
         },
         "errors": {
           "empty": "Valitse vähintään yksi tekijä.",
@@ -3869,16 +3878,17 @@
           "editor": "Editoija",
           "review": "Toimiston tarkistus",
           "again": "Lähetä uudelleen",
-          "approved": "Hyväksytty"
+          "approved": "Hyväksytty",
+          "sentSending": "Lähetetty · lähetys {n}"
         },
-        "inBatch": "Lähetetty asiakkaalle erässä {batch}",
         "fromClient": "Asiakas pyysi muutoksia versioon V{v}, editoijalle lähetti {name}",
         "preview": {
           "banner": "Tämän asiakas näkee ennen päätöstään. Täällä mitään ei lähetetä eikä tallenneta.",
           "decision": "Päätöksesi tästä mainoksesta",
           "approve": "Hyväksy",
           "changes": "Pyydä muutoksia",
-          "downloadsOff": "Näiden mainosten lataaminen on pois käytöstä. Pyydä tiedostot toimistoltasi."
+          "downloadsOff": "Näiden mainosten lataaminen on pois käytöstä. Pyydä tiedostot toimistoltasi.",
+          "noName": "(ei vielä nimeä)"
         },
         "ad": {
           "back": "Takaisin erään",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Kirjoita editoijalle tähän. Hän saa sen, kun joku painaa ”Lähetä editoijalle”.",
           "internalClosed": "Voit kirjoittaa editoijalle tähän, kun asiakkaan muutokset odottavat lähettämistä.",
           "openReview": "Avaa toimiston tarkistus"
-        }
+        },
+        "openBatch": "Avaa erä {batch}"
       },
       "progress": {
         "title": "Edistyminen",
@@ -3908,11 +3919,14 @@
           "approved": "Hyväksytty"
         },
         "count": {
-          "parts": "{done}/{total} osaa valmiina",
-          "approved": "{done}/{total} hyväksytty",
-          "uploaded": "{done}/{total} tekijää on ladannut materiaalin",
-          "made": "{done}/{total} mainosta tehty",
-          "library": "{done}/{total} mainosta kirjastossa"
+          "strategy": "{done}/{total} osaa valmiina",
+          "scripts": "Tekijät, joiden käsikirjoitus on hyväksytty: {done}/{total} | Tekijät, joiden käsikirjoitus on hyväksytty: {done}/{total}",
+          "filming": "Tekijät, jotka ovat ladanneet materiaalin: {done}/{total} | Tekijät, jotka ovat ladanneet materiaalin: {done}/{total}",
+          "footage": "Tekijät, joiden materiaali on hyväksytty: {done}/{total} | Tekijät, joiden materiaali on hyväksytty: {done}/{total}",
+          "editing": "Tekijät, joiden mainokset ovat valmiit: {done}/{total} | Tekijät, joiden mainokset ovat valmiit: {done}/{total}",
+          "agency_review": "Tekijät, joiden kaikki mainokset toimisto on hyväksynyt: {done}/{total} | Tekijät, joiden kaikki mainokset toimisto on hyväksynyt: {done}/{total}",
+          "client_review": "Tekijät, joiden kaikki mainokset asiakas on hyväksynyt: {done}/{total} | Tekijät, joiden kaikki mainokset asiakas on hyväksynyt: {done}/{total}",
+          "approved": "Tekijät, joiden kaikki mainokset ovat kirjastossa: {done}/{total} | Tekijät, joiden kaikki mainokset ovat kirjastossa: {done}/{total}"
         },
         "state": {
           "done": "valmis",
@@ -3922,16 +3936,11 @@
         },
         "curves": "sisemmät kaaret: toimisto palautti mainoksia · ulommat kaaret: asiakas pyysi muutoksia",
         "line": {
-          "creators_without_script": "{count} tekijällä ei ole vielä käsikirjoitusta | {count} tekijällä ei ole vielä käsikirjoitusta",
-          "refilming": "{count} tekijä kuvaa uudelleen | {count} tekijää kuvaa uudelleen",
-          "footage_again": "{count} tekijän klipit on tarkistettava uudelleen: käsikirjoitus muuttui | {count} tekijän klipit on tarkistettava uudelleen: käsikirjoitus muuttui",
           "ads_back": "{count} mainos on palannut tähän | {count} mainosta on palannut tähän",
           "ads_to_make": "{count} uusi mainos tehtävänä: käsikirjoitus muuttui | {count} uutta mainosta tehtävänä: käsikirjoitus muuttui",
-          "creators_without_ads": "{count} tekijällä ei ole vielä mainoksia | {count} tekijällä ei ole vielä mainoksia",
           "hook_words": "{count} mainos takaisin tarkistuksessa: koukun teksti muuttui | {count} mainosta takaisin tarkistuksessa: koukun teksti muuttui",
           "with_client": "{count} mainos on asiakkaalla | {count} mainosta on asiakkaalla",
-          "parts_unmarked": "{count} osa merkitsemättä valmiiksi | {count} osaa merkitsemättä valmiiksi",
-          "still_here": "{count} tekijä on vielä tässä | {count} tekijää on vielä tässä"
+          "parts_unmarked": "{count} osa merkitsemättä valmiiksi | {count} osaa merkitsemättä valmiiksi"
         },
         "round": {
           "count": "{count} kierros | {count} kierrosta",
@@ -4000,6 +4009,21 @@
           "creators": "Avaa tekijät",
           "scripts": "Avaa käsikirjoitukset",
           "strategy": "Avaa strategia"
+        },
+        "held": {
+          "not_agreed": "{who} – ei vielä sovittu | {who} – ei vielä sovittu",
+          "no_script": "{who} – ei vielä käsikirjoitusta | {who} – ei vielä käsikirjoitusta",
+          "script_open": "{who} – käsikirjoitusta ei ole vielä hyväksytty | {who} – käsikirjoitusta ei ole vielä hyväksytty",
+          "no_brief": "{who} – ei vielä briefiä | {who} – ei vielä briefiä",
+          "filming": "{who} – kuvaa vielä | {who} – kuvaa vielä",
+          "refilming": "{who} – kuvaa uudelleen | {who} – kuvaa uudelleen",
+          "footage_review": "{who} – materiaali odottaa tarkistusta | {who} – materiaali odottaa tarkistusta",
+          "footage_again": "{who} – klipit tarkistettava uudelleen, koska käsikirjoitus muuttui | {who} – klipit tarkistettava uudelleen, koska käsikirjoitus muuttui",
+          "no_ads": "{who} – ei vielä mainoksia | {who} – ei vielä mainoksia",
+          "ads_open": "{who} – mainokset työn alla | {who} – mainokset työn alla",
+          "ads_unpassed": "{who} – mainoksia ei ole vielä hyväksytty | {who} – mainoksia ei ole vielä hyväksytty",
+          "not_sent": "{who} – mainoksia ei ole vielä lähetetty asiakkaalle | {who} – mainoksia ei ole vielä lähetetty asiakkaalle",
+          "client_open": "{who} – mainokset, joita asiakas ei ole vielä hyväksynyt | {who} – mainokset, joita asiakas ei ole vielä hyväksynyt"
         }
       }
     }

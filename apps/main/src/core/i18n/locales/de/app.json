@@ -3375,7 +3375,8 @@
         "uploadAds": "Finale Anzeigen hochladen",
         "adsUploaded": "Hochgeladene Ads: {uploaded} von {total}",
         "giveBackGone": "Eine finale Anzeige wurde hochgeladen, daher kann dieser Auftrag nicht mehr zurückgegeben werden. Frag eine Führungskraft, ob er an jemand anderen gehen soll.",
-        "openRound": "Überarbeitungsrunde öffnen"
+        "openRound": "Überarbeitungsrunde öffnen",
+        "roundOpen": "Änderungen angefragt: Runde {n} öffnen"
       },
       "spec": {
         "title": "Was zu liefern ist",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Freigegeben. Diese Ad ist gesperrt: keine neue Version.",
         "noteFrom": "Notiz von {name}",
         "replyClosed": "Antworten schließen, sobald eine neue Version hochgeladen ist.",
-        "roundResubmitted": "Runde {n} · erneut eingereicht"
+        "roundResubmitted": "Runde {n} · erneut eingereicht",
+        "jobPage": "Briefing und Dateien"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Neue Version zu prüfen",
           "send_again": "Bereit zum erneuten Senden",
           "approved": "Vom Kunden freigegeben",
-          "withdrawn": "Zurückgezogen"
+          "withdrawn": "Zurückgezogen",
+          "with_client_sending": "Wartet auf den Kunden · Sendung {n}"
         },
         "decision": {
           "approved": "Freigegeben",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Dieses Paket zurückziehen?",
           "withdrawBody": "Die Marke sieht diese Ads dann nicht mehr. Du kannst sie in einem neuen Paket erneut senden.",
           "staffLine": "Nur ein Admin oder Manager kann dieses Paket ändern.",
-          "openAd": "Im Player öffnen"
+          "openAd": "Im Player öffnen",
+          "sentAgainLine": "Erneut gesendet {when} von {who}"
         },
         "feedback": {
           "title": "Feedback der Marke",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Alle herunterladen ({n})"
         },
         "editor": {
-          "title": "Vom Kunden"
+          "title": "Vom Kunden",
+          "hint": "Hake einen Kommentar ab, wenn er erledigt ist. Eine Frage geht nur an die Agentur. Der Kunde sieht beides nicht.",
+          "tick": "Kommentar des Kunden bei {time} als erledigt markieren",
+          "tickNoTime": "Diesen Kommentar des Kunden als erledigt markieren",
+          "ask": "Die Agentur fragen",
+          "askLabel": "Deine Frage an die Agentur (der Kunde sieht sie nicht)"
         },
         "errors": {
           "empty": "Wähle mindestens einen Creator.",
@@ -3869,16 +3878,17 @@
           "editor": "Editor",
           "review": "Prüfung der Agentur",
           "again": "Erneut senden",
-          "approved": "Freigegeben"
+          "approved": "Freigegeben",
+          "sentSending": "Gesendet · Sendung {n}"
         },
-        "inBatch": "An den Kunden gesendet in {batch}",
         "fromClient": "Änderungen zu V{v} vom Kunden gewünscht, an den Cutter gesendet von {name}",
         "preview": {
           "banner": "Das sieht der Kunde vor seiner Entscheidung. Hier wird nichts gesendet oder gespeichert.",
           "decision": "Deine Entscheidung zu dieser Anzeige",
           "approve": "Freigeben",
           "changes": "Änderungen anfragen",
-          "downloadsOff": "Downloads sind für diese Anzeigen ausgeschaltet. Bitte deine Agentur um die Dateien."
+          "downloadsOff": "Downloads sind für diese Anzeigen ausgeschaltet. Bitte deine Agentur um die Dateien.",
+          "noName": "(noch kein Name)"
         },
         "ad": {
           "back": "Zurück zum Paket",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Schreib hier an den Cutter. Er bekommt es, sobald jemand auf „An Cutter senden“ klickt.",
           "internalClosed": "Hier kannst du dem Cutter schreiben, solange die Änderungen des Kunden auf das Senden warten.",
           "openReview": "Prüfung der Agentur öffnen"
-        }
+        },
+        "openBatch": "Paket {batch} öffnen"
       },
       "progress": {
         "title": "Fortschritt",
@@ -3908,11 +3919,14 @@
           "approved": "Freigegeben"
         },
         "count": {
-          "parts": "{done} von {total} Teilen fertig",
-          "approved": "{done} von {total} freigegeben",
-          "uploaded": "{done} von {total} Creatorn haben hochgeladen",
-          "made": "{done} von {total} Ads erstellt",
-          "library": "{done} von {total} Ads in der Bibliothek"
+          "strategy": "{done} von {total} Teilen fertig",
+          "scripts": "Creator mit freigegebenem Skript: {done} von {total} | Creator mit freigegebenem Skript: {done} von {total}",
+          "filming": "Creator, die ihr Material hochgeladen haben: {done} von {total} | Creator, die ihr Material hochgeladen haben: {done} von {total}",
+          "footage": "Creator mit freigegebenem Material: {done} von {total} | Creator mit freigegebenem Material: {done} von {total}",
+          "editing": "Creator mit fertigen Ads: {done} von {total} | Creator mit fertigen Ads: {done} von {total}",
+          "agency_review": "Creator, deren Ads die Agentur alle freigegeben hat: {done} von {total} | Creator, deren Ads die Agentur alle freigegeben hat: {done} von {total}",
+          "client_review": "Creator, deren Ads der Kunde alle freigegeben hat: {done} von {total} | Creator, deren Ads der Kunde alle freigegeben hat: {done} von {total}",
+          "approved": "Creator mit allen Ads in der Bibliothek: {done} von {total} | Creator mit allen Ads in der Bibliothek: {done} von {total}"
         },
         "state": {
           "done": "erledigt",
@@ -3922,16 +3936,11 @@
         },
         "curves": "innere Bögen: die Agentur hat Ads zurückgeschickt · äußere Bögen: der Kunde wollte Änderungen",
         "line": {
-          "creators_without_script": "{count} Creator hat noch kein Skript | {count} Creator haben noch kein Skript",
-          "refilming": "{count} Creator dreht noch einmal | {count} Creator drehen noch einmal",
-          "footage_again": "Die Clips von {count} Creator müssen noch einmal geprüft werden: Das Skript wurde geändert | Die Clips von {count} Creatorn müssen noch einmal geprüft werden: Das Skript wurde geändert",
           "ads_back": "{count} Ad ist wieder hier | {count} Ads sind wieder hier",
           "ads_to_make": "{count} neue Ad zu erstellen: Das Skript wurde geändert | {count} neue Ads zu erstellen: Das Skript wurde geändert",
-          "creators_without_ads": "{count} Creator hat noch keine Ads | {count} Creator haben noch keine Ads",
           "hook_words": "{count} Ad wieder in Prüfung: Die Hook-Texte wurden geändert | {count} Ads wieder in Prüfung: Die Hook-Texte wurden geändert",
           "with_client": "{count} Ad ist beim Kunden | {count} Ads sind beim Kunden",
-          "parts_unmarked": "{count} Teil nicht als fertig markiert | {count} Teile nicht als fertig markiert",
-          "still_here": "{count} Creator noch hier | {count} Creator noch hier"
+          "parts_unmarked": "{count} Teil nicht als fertig markiert | {count} Teile nicht als fertig markiert"
         },
         "round": {
           "count": "{count} Runde | {count} Runden",
@@ -4000,6 +4009,21 @@
           "creators": "Creator öffnen",
           "scripts": "Skripte öffnen",
           "strategy": "Strategie öffnen"
+        },
+        "held": {
+          "not_agreed": "{who} – noch nicht zugesagt | {who} – noch nicht zugesagt",
+          "no_script": "{who} – noch kein Skript | {who} – noch kein Skript",
+          "script_open": "{who} – Skript noch nicht freigegeben | {who} – Skript noch nicht freigegeben",
+          "no_brief": "{who} – noch kein Briefing | {who} – noch kein Briefing",
+          "filming": "{who} – dreht noch | {who} – dreht noch",
+          "refilming": "{who} – dreht noch einmal | {who} – dreht noch einmal",
+          "footage_review": "{who} – Material wartet auf die Prüfung | {who} – Material wartet auf die Prüfung",
+          "footage_again": "{who} – Clips noch einmal prüfen, weil das Skript geändert wurde | {who} – Clips noch einmal prüfen, weil das Skript geändert wurde",
+          "no_ads": "{who} – noch keine Ads | {who} – noch keine Ads",
+          "ads_open": "{who} – Ads noch in Arbeit | {who} – Ads noch in Arbeit",
+          "ads_unpassed": "{who} – Ads noch nicht freigegeben | {who} – Ads noch nicht freigegeben",
+          "not_sent": "{who} – Ads noch nicht an den Kunden gesendet | {who} – Ads noch nicht an den Kunden gesendet",
+          "client_open": "{who} – Ads, die der Kunde noch nicht freigegeben hat | {who} – Ads, die der Kunde noch nicht freigegeben hat"
         }
       }
     }

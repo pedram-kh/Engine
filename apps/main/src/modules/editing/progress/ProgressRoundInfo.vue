@@ -2,22 +2,29 @@
 /**
  * PL-8X — an "i" on a curve (or the "+ earlier rounds" button) and its pop-up. It opens on pointing, on focus and on click or tap; a
  * click pins it. A second click, a click elsewhere or Escape closes it, and the focus stays where it was. The pop-up may be pointed at,
- * so its text can be read; it stands above the "i", so the row of its own step is never covered. The rail holds which one is open: one
- * at a time.
+ * so its text can be read. The rail holds which one is open: one at a time.
+ *
+ * PL-8X walk ruling R.X.13 (F): it stands in the free column to the right of the steps, joined to its "i" by a thin line that runs in the
+ * strip between two steps, so it covers no step and no step's words.
  */
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 import type { ProgressRound } from '@/modules/editing/api/progress.api'
+import { joinPath, POP_WIDTH } from './progressCurves'
 import ProgressRoundStory from './ProgressRoundStory.vue'
 
 const props = defineProps<{
   id: string
   rounds: ProgressRound[]
   label: string
-  /** The middle of the button, in px inside the picture; `width` is the picture's own. */
+  /** The middle of the button, in px inside the picture; `width` and `height` are the picture's own, `rail` the x of the dots. */
   x: number
   y: number
   width: number
+  height: number
+  rail: number
+  /** The height of the strip the line to the pop-up runs in. */
+  join: number
   open: string | null
   pinned: boolean
   /** Words instead of an "i" ("+ 2 earlier rounds"). */
@@ -25,14 +32,37 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ 'update:open': [string | null]; 'update:pinned': [boolean] }>()
 
-const POP = 288
 const popId = computed(() => `progress-pop-${props.id}`)
 const shown = computed(() => props.open === props.id)
 const amber = computed(() => props.rounds.some((r) => r.state === 'open'))
 const pop = ref<HTMLElement | null>(null)
-const left = computed(() => Math.max(0, Math.min(props.x - 40, props.width - POP)))
+const left = computed(() => Math.max(0, props.width - POP_WIDTH))
+/** The "earlier rounds" button starts at the picture's edge, so its line starts under the button. */
+const line = computed(() =>
+  joinPath(
+    { x: props.wide === true ? props.x + 8 : props.x, y: props.y },
+    props.join,
+    props.rail,
+    left.value,
+  ),
+)
+/** The card's own height, measured once it is there: it stands around its line and inside the picture. */
+const tall = ref(0)
+const top = computed(() =>
+  Math.max(0, Math.min(props.join - tall.value / 2, props.height - tall.value)),
+)
+watch(
+  [shown, () => props.rounds, () => props.height],
+  async () => {
+    if (!shown.value) return
+    await nextTick()
+    tall.value = pop.value?.offsetHeight ?? 0
+  },
+  { immediate: true },
+)
 
-/** Leaving the "i" for its pop-up crosses a small gap: wait a moment before closing. */
+/** The way from the "i" to its pop-up leads across the steps: time enough to make it before it closes. */
+const TRAVEL_MS = 600
 let timer: ReturnType<typeof setTimeout> | undefined
 function stay(): void {
   clearTimeout(timer)
@@ -46,7 +76,7 @@ function leave(): void {
   stay()
   timer = setTimeout(() => {
     if (shown.value && !props.pinned) emit('update:open', null)
-  }, 160)
+  }, TRAVEL_MS)
 }
 onBeforeUnmount(stay)
 
@@ -55,6 +85,9 @@ function press(): void {
   const close = shown.value && props.pinned
   emit('update:pinned', !close)
   emit('update:open', close ? null : props.id)
+  // On a window so narrow that the picture scrolls sideways, a press brings the pop-up into view (pointing never moves the page).
+  if (!close)
+    void nextTick(() => pop.value?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }))
 }
 /** Focus by keyboard opens; the focus that a press brings is followed by its own click. */
 function focus(): void {
@@ -90,10 +123,20 @@ function scroll(e: KeyboardEvent, by: number): void {
   >
     <slot>i</slot>
   </button>
+  <svg
+    v-if="shown"
+    class="join"
+    :width="width"
+    :height="height"
+    aria-hidden="true"
+    data-test="progress-join"
+  >
+    <path :d="line" :class="['join__line', { 'join__line--amber': amber }]" />
+  </svg>
   <div
     v-if="shown"
     :class="['pop', { 'pop--amber': amber }]"
-    :style="{ left: `${left}px`, top: `${y - 12}px`, width: `${POP}px` }"
+    :style="{ left: `${left}px`, top: `${top}px`, width: `${POP_WIDTH}px` }"
     @mouseenter="stay"
     @mouseleave="leave"
     @click.stop
@@ -103,7 +146,7 @@ function scroll(e: KeyboardEvent, by: number): void {
       ref="pop"
       class="pop__card"
       role="tooltip"
-      :style="{ maxHeight: `${Math.max(120, y - 24)}px` }"
+      :style="{ maxHeight: `${Math.max(120, height)}px` }"
       :data-test="`progress-pop-${id}`"
     >
       <ProgressRoundStory v-for="r in rounds" :key="`${r.loop}-${r.number}`" :round="r" />
@@ -171,12 +214,22 @@ function scroll(e: KeyboardEvent, by: number): void {
   outline-offset: -3px;
   outline-color: rgb(var(--v-theme-surface));
 }
-/* The card ends 6 px above the "i"; the empty strip below it keeps the pointer inside on its way up, and ends where the "i" (12 px from
-   its middle) begins: the whole "i" stays clickable. */
+.join {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.join__line {
+  fill: none;
+  stroke: rgb(var(--v-theme-primary));
+  stroke-width: 1;
+}
+.join__line--amber {
+  stroke: rgb(var(--v-theme-warning));
+}
 .pop {
   position: absolute;
-  transform: translateY(-100%);
-  padding-bottom: 6px;
   z-index: 5;
 }
 .pop__card {

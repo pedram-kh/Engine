@@ -3375,7 +3375,8 @@
         "uploadAds": "Încarcă reclamele finale",
         "adsUploaded": "Reclame încărcate: {uploaded} din {total}",
         "giveBackGone": "O reclamă finală a fost încărcată, deci această lucrare nu mai poate fi returnată. Cere unui manager să o mute la altcineva.",
-        "openRound": "Deschide runda de revizii"
+        "openRound": "Deschide runda de revizii",
+        "roundOpen": "Modificări cerute: deschide runda {n}"
       },
       "spec": {
         "title": "Ce trebuie livrat",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Aprobată. Această reclamă este blocată: fără versiune nouă.",
         "noteFrom": "Notă de la {name}",
         "replyClosed": "Răspunsurile se închid după ce se încarcă o versiune nouă.",
-        "roundResubmitted": "Runda {n} · retrimisă"
+        "roundResubmitted": "Runda {n} · retrimisă",
+        "jobPage": "Brief și fișiere"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Versiune nouă de verificat",
           "send_again": "Gata de retrimis",
           "approved": "Aprobat de client",
-          "withdrawn": "Retras"
+          "withdrawn": "Retras",
+          "with_client_sending": "Se așteaptă clientul · trimiterea {n}"
         },
         "decision": {
           "approved": "Aprobată",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Retragi acest lot?",
           "withdrawBody": "Brandul nu va mai vedea aceste reclame. Le poți trimite din nou într-un lot nou.",
           "staffLine": "Doar un admin sau un manager poate modifica acest lot.",
-          "openAd": "Deschide în player"
+          "openAd": "Deschide în player",
+          "sentAgainLine": "Trimis din nou {when} de {who}"
         },
         "feedback": {
           "title": "Feedbackul brandului",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Descarcă tot ({n})"
         },
         "editor": {
-          "title": "De la client"
+          "title": "De la client",
+          "hint": "Bifează un comentariu când este rezolvat. O întrebare ajunge doar la agenție. Clientul nu vede niciuna dintre ele.",
+          "tick": "Marchează comentariul clientului de la {time} ca rezolvat",
+          "tickNoTime": "Marchează acest comentariu al clientului ca rezolvat",
+          "ask": "Întreabă agenția",
+          "askLabel": "Întrebarea ta către agenție (clientul nu o vede)"
         },
         "errors": {
           "empty": "Alege cel puțin un creator.",
@@ -3869,16 +3878,17 @@
           "editor": "Editor",
           "review": "Verificarea agenției",
           "again": "Trimite din nou",
-          "approved": "Aprobată"
+          "approved": "Aprobată",
+          "sentSending": "Trimis · trimiterea {n}"
         },
-        "inBatch": "Trimis clientului în {batch}",
         "fromClient": "Modificări cerute de client la V{v}, trimise editorului de {name}",
         "preview": {
           "banner": "Ce vede clientul înainte să decidă. Aici nu se trimite și nu se salvează nimic.",
           "decision": "Decizia ta despre această reclamă",
           "approve": "Aprobă",
           "changes": "Cere modificări",
-          "downloadsOff": "Descărcările sunt dezactivate pentru aceste reclame. Cereți fișierele agenției."
+          "downloadsOff": "Descărcările sunt dezactivate pentru aceste reclame. Cereți fișierele agenției.",
+          "noName": "(încă fără nume)"
         },
         "ad": {
           "back": "Înapoi la lot",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Scrieți editorului aici. Primește mesajul când cineva apasă „Trimite editorului”.",
           "internalClosed": "Puteți scrie editorului aici cât timp modificările clientului așteaptă să fie trimise.",
           "openReview": "Deschide verificarea agenției"
-        }
+        },
+        "openBatch": "Deschide lotul {batch}"
       },
       "progress": {
         "title": "Progres",
@@ -3908,11 +3919,14 @@
           "approved": "Aprobat"
         },
         "count": {
-          "parts": "Părți finalizate: {done} din {total}",
-          "approved": "Aprobate: {done} din {total}",
-          "uploaded": "Creatori care au încărcat: {done} din {total}",
-          "made": "Reclame făcute: {done} din {total}",
-          "library": "Reclame în bibliotecă: {done} din {total}"
+          "strategy": "Părți finalizate: {done} din {total}",
+          "scripts": "Creatori cu script aprobat: {done} din {total} | Creatori cu script aprobat: {done} din {total}",
+          "filming": "Creatori care au încărcat materialul: {done} din {total} | Creatori care au încărcat materialul: {done} din {total}",
+          "footage": "Creatori cu material aprobat: {done} din {total} | Creatori cu material aprobat: {done} din {total}",
+          "editing": "Creatori cu reclamele gata: {done} din {total} | Creatori cu reclamele gata: {done} din {total}",
+          "agency_review": "Creatori cu toate reclamele aprobate de agenție: {done} din {total} | Creatori cu toate reclamele aprobate de agenție: {done} din {total}",
+          "client_review": "Creatori cu toate reclamele aprobate de client: {done} din {total} | Creatori cu toate reclamele aprobate de client: {done} din {total}",
+          "approved": "Creatori cu toate reclamele în bibliotecă: {done} din {total} | Creatori cu toate reclamele în bibliotecă: {done} din {total}"
         },
         "state": {
           "done": "gata",
@@ -3922,16 +3936,11 @@
         },
         "curves": "curbe interioare: agenția a trimis reclame înapoi · curbe exterioare: clientul a cerut modificări",
         "line": {
-          "creators_without_script": "Creatori încă fără script: {count} | Creatori încă fără script: {count}",
-          "refilming": "Creatori care filmează din nou: {count} | Creatori care filmează din nou: {count}",
-          "footage_again": "Clipuri de verificat din nou, pentru că s-a schimbat scriptul (creatori): {count} | Clipuri de verificat din nou, pentru că s-a schimbat scriptul (creatori): {count}",
           "ads_back": "Reclame întoarse aici: {count} | Reclame întoarse aici: {count}",
           "ads_to_make": "Reclame noi de făcut, pentru că s-a schimbat scriptul: {count} | Reclame noi de făcut, pentru că s-a schimbat scriptul: {count}",
-          "creators_without_ads": "Creatori încă fără reclame: {count} | Creatori încă fără reclame: {count}",
           "hook_words": "Reclame din nou la verificare, pentru că s-a schimbat textul hookului: {count} | Reclame din nou la verificare, pentru că s-a schimbat textul hookului: {count}",
           "with_client": "Reclame la client: {count} | Reclame la client: {count}",
-          "parts_unmarked": "Părți nemarcate ca finalizate: {count} | Părți nemarcate ca finalizate: {count}",
-          "still_here": "Creatori încă aici: {count} | Creatori încă aici: {count}"
+          "parts_unmarked": "Părți nemarcate ca finalizate: {count} | Părți nemarcate ca finalizate: {count}"
         },
         "round": {
           "count": "Runde: {count} | Runde: {count}",
@@ -4000,6 +4009,21 @@
           "creators": "Deschide creatorii",
           "scripts": "Deschide scripturile",
           "strategy": "Deschide strategia"
+        },
+        "held": {
+          "not_agreed": "{who} – încă neconfirmat | {who} – încă neconfirmat",
+          "no_script": "{who} – încă fără script | {who} – încă fără script",
+          "script_open": "{who} – script încă neaprobat | {who} – script încă neaprobat",
+          "no_brief": "{who} – încă fără brief | {who} – încă fără brief",
+          "filming": "{who} – încă filmează | {who} – încă filmează",
+          "refilming": "{who} – filmează din nou | {who} – filmează din nou",
+          "footage_review": "{who} – material care așteaptă verificarea | {who} – material care așteaptă verificarea",
+          "footage_again": "{who} – clipuri de verificat din nou, pentru că s-a schimbat scriptul | {who} – clipuri de verificat din nou, pentru că s-a schimbat scriptul",
+          "no_ads": "{who} – încă fără reclame | {who} – încă fără reclame",
+          "ads_open": "{who} – reclame în lucru | {who} – reclame în lucru",
+          "ads_unpassed": "{who} – reclame încă neaprobate | {who} – reclame încă neaprobate",
+          "not_sent": "{who} – reclame încă netrimise clientului | {who} – reclame încă netrimise clientului",
+          "client_open": "{who} – reclame pe care clientul nu le-a aprobat încă | {who} – reclame pe care clientul nu le-a aprobat încă"
         }
       }
     }

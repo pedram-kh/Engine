@@ -479,6 +479,81 @@ describe('EditorRevisionPage', () => {
     expect(given?.author?.name).toBe('Client')
   })
 
+  describe('PL-8X walk: the client’s comments on the round page', () => {
+    const clientRow = (over: Record<string, unknown> = {}) => ({
+      id: 'CC1',
+      at_ms: 3200,
+      body: 'The logo is too small',
+      drawing: null,
+      author: { label: 'Client' as const },
+      version: { id: 'V1', number: 1 },
+      done: false,
+      can: { tick: true, reply: true },
+      replies: [],
+      ...over,
+    })
+    const withClient = (over: Record<string, unknown> = {}) =>
+      vi
+        .mocked(editingApi.revisions)
+        .mockResolvedValue(revisions({ ads: [revisionAd({ client_comments: [clientRow(over)] })] }))
+
+    it('R.X.1: "Job brief and files" opens the job page', async () => {
+      const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+      const b = wrapper.find('[data-test="editor-revision-job"]')
+      expect(b.text()).toBe('Job brief and files')
+      expect(b.attributes('href')).toBe(`/editor/jobs/${JOB}`)
+    })
+
+    it('R.X.9: the same box as for the agency’s comments: the tick is sent and the comment shows done', async () => {
+      withClient()
+      vi.mocked(editingApi.tick).mockResolvedValue(reviewComment({ id: 'CC1', done: true }))
+      const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+      const box = () =>
+        wrapper.find<HTMLInputElement>('[data-test="editor-revision-client-tick-CC1"] input')
+      expect(box().element.checked).toBe(false)
+      expect(box().attributes('aria-label')).toContain('0:03')
+      await box().setValue(true)
+      await flushPromises()
+      expect(editingApi.tick).toHaveBeenCalledWith('AGENCY', 'CC1', true)
+      expect(box().element.checked).toBe(true)
+      // The text of the comment is still the client's.
+      expect(wrapper.find('[data-test="editor-revision-client-CC1"]').text()).toContain(
+        'The logo is too small',
+      )
+    })
+
+    it('R.X.10: "Ask the agency" sends a reply under the client’s comment; the box says the client does not see it', async () => {
+      withClient()
+      vi.mocked(editingApi.addReply).mockResolvedValue({
+        ...reviewReply({ id: 'Q1', body: 'Which logo?', mine: true }),
+        created: true,
+      })
+      const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+      const open = wrapper.find('[data-test="review-reply-open-CC1"]')
+      expect(open.text()).toBe('Ask the agency')
+      await open.trigger('click')
+      const field = wrapper.find('[data-test="review-reply-input-CC1"]')
+      expect(field.html()).toContain('the client does not see it')
+      await wrapper.find('[data-test="review-reply-input-CC1"] textarea').setValue('Which logo?')
+      await wrapper.find('[data-test="review-reply-send-CC1"]').trigger('click')
+      await flushPromises()
+      expect(editingApi.addReply).toHaveBeenCalledWith(
+        'AGENCY',
+        'CC1',
+        expect.objectContaining({ body: 'Which logo?' }),
+      )
+      expect(wrapper.find('[data-test="review-reply-Q1"]').text()).toContain('Which logo?')
+    })
+
+    it('where the server closed both: no box and no "Ask the agency" (control)', async () => {
+      withClient({ can: { tick: false, reply: false } })
+      const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+      expect(wrapper.find('[data-test="editor-revision-client-CC1"]').exists()).toBe(true)
+      expect(wrapper.find('[data-test="editor-revision-client-tick-CC1"]').exists()).toBe(false)
+      expect(wrapper.find('[data-test="review-reply-open-CC1"]').exists()).toBe(false)
+    })
+  })
+
   it('R.6.17: a round from client feedback says so; a plain round keeps its own line (control)', async () => {
     const base = revisions()
     vi.mocked(editingApi.revisions).mockResolvedValue(

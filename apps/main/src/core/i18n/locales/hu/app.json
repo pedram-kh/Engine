@@ -3375,7 +3375,8 @@
         "uploadAds": "Végleges hirdetések feltöltése",
         "adsUploaded": "Feltöltött hirdetések: {uploaded}/{total}",
         "giveBackGone": "Már van feltöltött végleges hirdetés, ezért ez a munka nem adható vissza. Kérdezd meg egy vezetőt, hogy átkerüljön-e valaki máshoz.",
-        "openRound": "Javítási kör megnyitása"
+        "openRound": "Javítási kör megnyitása",
+        "roundOpen": "Módosítás kérve: {n}. kör megnyitása"
       },
       "spec": {
         "title": "Mit kell leszállítani",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Jóváhagyva. Ez a hirdetés zárolva: nincs új verzió.",
         "noteFrom": "Megjegyzés tőle: {name}",
         "replyClosed": "A válaszok lezárulnak, amint új verzió kerül feltöltésre.",
-        "roundResubmitted": "{n}. kör · újra beküldve"
+        "roundResubmitted": "{n}. kör · újra beküldve",
+        "jobPage": "Feladat és fájlok"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Új verzió ellenőrzésre",
           "send_again": "Újraküldésre kész",
           "approved": "Az ügyfél jóváhagyta",
-          "withdrawn": "Visszavonva"
+          "withdrawn": "Visszavonva",
+          "with_client_sending": "Várakozás az ügyfélre · {n}. küldés"
         },
         "decision": {
           "approved": "Jóváhagyva",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Visszavonod ezt a csomagot?",
           "withdrawBody": "A márka többé nem látja ezeket a hirdetéseket. Új csomagban újra elküldheted őket.",
           "staffLine": "Ezt a csomagot csak admin vagy menedzser módosíthatja.",
-          "openAd": "Megnyitás a lejátszóban"
+          "openAd": "Megnyitás a lejátszóban",
+          "sentAgainLine": "Újraküldve: {when}, küldte: {who}"
         },
         "feedback": {
           "title": "A márka visszajelzése",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Összes letöltése ({n})"
         },
         "editor": {
-          "title": "Az ügyféltől"
+          "title": "Az ügyféltől",
+          "hint": "Pipáld ki a megjegyzést, ha kész. A kérdés csak az ügynökséghez megy. Az ügyfél egyiket sem látja.",
+          "tick": "Az ügyfél {time} időpontnál tett megjegyzésének megjelölése késznek",
+          "tickNoTime": "Az ügyfél megjegyzésének megjelölése késznek",
+          "ask": "Kérdés az ügynökségtől",
+          "askLabel": "Kérdésed az ügynökséghez (az ügyfél nem látja)"
         },
         "errors": {
           "empty": "Válassz legalább egy alkotót.",
@@ -3869,16 +3878,17 @@
           "editor": "Vágó",
           "review": "Ügynökségi ellenőrzés",
           "again": "Újraküldés",
-          "approved": "Jóváhagyva"
+          "approved": "Jóváhagyva",
+          "sentSending": "Elküldve · {n}. küldés"
         },
-        "inBatch": "Elküldve az ügyfélnek ebben: {batch}",
         "fromClient": "Az ügyfél módosítást kért a V{v} verzióhoz, a vágónak elküldte: {name}",
         "preview": {
           "banner": "Ezt látja az ügyfél a döntés előtt. Itt semmi nem kerül elküldésre vagy mentésre.",
           "decision": "A döntésed erről a hirdetésről",
           "approve": "Jóváhagyás",
           "changes": "Módosítás kérése",
-          "downloadsOff": "Ezeknél a hirdetéseknél a letöltés ki van kapcsolva. Kérje a fájlokat az ügynökségétől."
+          "downloadsOff": "Ezeknél a hirdetéseknél a letöltés ki van kapcsolva. Kérje a fájlokat az ügynökségétől.",
+          "noName": "(még nincs neve)"
         },
         "ad": {
           "back": "Vissza a csomaghoz",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Itt írhat a vágónak. Akkor kapja meg, amikor valaki megnyomja: „Küldés a vágónak”.",
           "internalClosed": "Itt írhat a vágónak, amíg az ügyfél módosításai küldésre várnak.",
           "openReview": "Ügynökségi ellenőrzés megnyitása"
-        }
+        },
+        "openBatch": "Csomag megnyitása: {batch}"
       },
       "progress": {
         "title": "Haladás",
@@ -3908,11 +3919,14 @@
           "approved": "Jóváhagyva"
         },
         "count": {
-          "parts": "{done}/{total} rész kész",
-          "approved": "{done}/{total} jóváhagyva",
-          "uploaded": "{done}/{total} alkotó feltöltött",
-          "made": "{done}/{total} hirdetés elkészült",
-          "library": "{done}/{total} hirdetés a tárban"
+          "strategy": "{done}/{total} rész kész",
+          "scripts": "Alkotók jóváhagyott forgatókönyvvel: {done}/{total} | Alkotók jóváhagyott forgatókönyvvel: {done}/{total}",
+          "filming": "Alkotók, akik feltöltötték a felvételt: {done}/{total} | Alkotók, akik feltöltötték a felvételt: {done}/{total}",
+          "footage": "Alkotók jóváhagyott felvétellel: {done}/{total} | Alkotók jóváhagyott felvétellel: {done}/{total}",
+          "editing": "Alkotók, akiknek elkészültek a hirdetései: {done}/{total} | Alkotók, akiknek elkészültek a hirdetései: {done}/{total}",
+          "agency_review": "Alkotók, akiknek minden hirdetését jóváhagyta az ügynökség: {done}/{total} | Alkotók, akiknek minden hirdetését jóváhagyta az ügynökség: {done}/{total}",
+          "client_review": "Alkotók, akiknek minden hirdetését jóváhagyta az ügyfél: {done}/{total} | Alkotók, akiknek minden hirdetését jóváhagyta az ügyfél: {done}/{total}",
+          "approved": "Alkotók, akiknek minden hirdetése a könyvtárban van: {done}/{total} | Alkotók, akiknek minden hirdetése a könyvtárban van: {done}/{total}"
         },
         "state": {
           "done": "kész",
@@ -3922,16 +3936,11 @@
         },
         "curves": "belső ívek: az ügynökség visszaküldött hirdetéseket · külső ívek: az ügyfél módosítást kért",
         "line": {
-          "creators_without_script": "{count} alkotónak még nincs forgatókönyve | {count} alkotónak még nincs forgatókönyve",
-          "refilming": "{count} alkotó újra forgat | {count} alkotó újra forgat",
-          "footage_again": "{count} alkotó klipjeit újra meg kell nézni: a forgatókönyv megváltozott | {count} alkotó klipjeit újra meg kell nézni: a forgatókönyv megváltozott",
           "ads_back": "{count} hirdetés visszakerült ide | {count} hirdetés visszakerült ide",
           "ads_to_make": "{count} új hirdetést kell készíteni: a forgatókönyv megváltozott | {count} új hirdetést kell készíteni: a forgatókönyv megváltozott",
-          "creators_without_ads": "{count} alkotónak még nincs hirdetése | {count} alkotónak még nincs hirdetése",
           "hook_words": "{count} hirdetés ismét ellenőrzés alatt: a hook szövege megváltozott | {count} hirdetés ismét ellenőrzés alatt: a hook szövege megváltozott",
           "with_client": "{count} hirdetés az ügyfélnél van | {count} hirdetés az ügyfélnél van",
-          "parts_unmarked": "{count} rész nincs késznek jelölve | {count} rész nincs késznek jelölve",
-          "still_here": "{count} alkotó még itt tart | {count} alkotó még itt tart"
+          "parts_unmarked": "{count} rész nincs késznek jelölve | {count} rész nincs késznek jelölve"
         },
         "round": {
           "count": "{count} kör | {count} kör",
@@ -4000,6 +4009,21 @@
           "creators": "Alkotók megnyitása",
           "scripts": "Forgatókönyvek megnyitása",
           "strategy": "Stratégia megnyitása"
+        },
+        "held": {
+          "not_agreed": "{who} – még nincs megállapodás | {who} – még nincs megállapodás",
+          "no_script": "{who} – még nincs forgatókönyv | {who} – még nincs forgatókönyv",
+          "script_open": "{who} – a forgatókönyv még nincs jóváhagyva | {who} – a forgatókönyv még nincs jóváhagyva",
+          "no_brief": "{who} – még nincs brief | {who} – még nincs brief",
+          "filming": "{who} – még forgat | {who} – még forgat",
+          "refilming": "{who} – újra forgat | {who} – újra forgat",
+          "footage_review": "{who} – a felvétel ellenőrzésre vár | {who} – a felvétel ellenőrzésre vár",
+          "footage_again": "{who} – a klipeket újra meg kell nézni, mert a forgatókönyv megváltozott | {who} – a klipeket újra meg kell nézni, mert a forgatókönyv megváltozott",
+          "no_ads": "{who} – még nincs hirdetés | {who} – még nincs hirdetés",
+          "ads_open": "{who} – a hirdetések készülnek | {who} – a hirdetések készülnek",
+          "ads_unpassed": "{who} – a hirdetések még nincsenek jóváhagyva | {who} – a hirdetések még nincsenek jóváhagyva",
+          "not_sent": "{who} – a hirdetések még nem mentek el az ügyfélnek | {who} – a hirdetések még nem mentek el az ügyfélnek",
+          "client_open": "{who} – az ügyfél még nem hagyta jóvá a hirdetéseket | {who} – az ügyfél még nem hagyta jóvá a hirdetéseket"
         }
       }
     }

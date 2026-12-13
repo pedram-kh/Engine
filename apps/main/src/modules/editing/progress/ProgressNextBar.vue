@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * PL-8X — the Next bar at the top of the wave Progress view: what comes next and whose turn it is (the server's words), one button that
- * opens the page where the action is taken (ruling R6: it does not act), and up to two more lines as plain links.
+ * opens the page where the action is taken (ruling R6: it does not act). Ruling R.X.17: it leads with the action at the amber step; all
+ * the rest stands under "Also waiting" as plain links, the newest work last.
  */
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'

@@ -441,6 +441,12 @@ function closePlayer(): void {
   gap: 24px;
   align-items: start;
 }
+/* R.X.4: "This wave" and the page's own card ("Client batches") with the page's gap between them. */
+.dlv__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 .dlv__groups {
   display: flex;
   flex-direction: column;

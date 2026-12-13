@@ -37,6 +37,7 @@ import {
   CommentList,
   EarlierComments,
   formatTimecode,
+  ReplyThread,
   ReviewPlayer,
   type CommentFilter,
 } from '@catalyst/client-view/player'
@@ -142,13 +143,36 @@ const clientComments = computed<EditingComment[]>(() =>
       author_kind: 'client',
       author: { id: '', name: t('app.editing.client.feedback.client'), is_editor: false },
       mine: false,
-      done: false,
+      done: c.done === true,
       round: 0,
       edited_at: null,
       created_at: '',
       can: { edit: false, remove: false, tick: false, reply: false },
       replies: [],
     })),
+)
+/** R.X.9 and R.X.10: the client's comments in the list, each with its tick and the editor's questions to the agency under it. */
+const clientRows = computed(() =>
+  (ad.value?.client_comments ?? []).map((c) => ({
+    c,
+    time: c.at_ms === null ? null : formatTimecode(c.at_ms),
+    thread: {
+      id: c.id,
+      at_ms: c.at_ms ?? 0,
+      body: c.body,
+      drawing: null,
+      removed: false,
+      author_kind: 'client',
+      author: null,
+      mine: false,
+      done: c.done === true,
+      round: 0,
+      edited_at: null,
+      created_at: '',
+      can: { edit: false, remove: false, tick: false, reply: c.can?.reply === true },
+      replies: c.replies ?? [],
+    } satisfies EditingComment,
+  })),
 )
 const playerComments = computed(() =>
   [...shownComments.value, ...clientComments.value].sort((a, b) => a.at_ms - b.at_ms),
@@ -360,6 +384,27 @@ async function tick(c: EditingComment, done: boolean): Promise<void> {
   }
 }
 
+/** A client comment changed here (its tick, or the questions under it). Nothing of it goes back to the client. */
+function patchClient(commentId: string, change: Partial<EditingRevisionClientComment>): void {
+  const a = ad.value
+  if (a === null || a.client_comments === undefined) return
+  a.client_comments = a.client_comments.map((x) => (x.id === commentId ? { ...x, ...change } : x))
+}
+
+async function tickClient(c: EditingRevisionClientComment, done: boolean): Promise<void> {
+  const id = agencyId.value
+  if (id === null) return
+  busyId.value = c.id
+  opError.value = null
+  try {
+    patchClient(c.id, { done: (await editingApi.tick(id, c.id, done)).done })
+  } catch (e) {
+    opError.value = t(editingErrorKey(e))
+  } finally {
+    busyId.value = null
+  }
+}
+
 async function edit(c: EditingComment, body: string): Promise<void> {
   const id = agencyId.value
   if (id === null) return
@@ -484,6 +529,17 @@ onMounted(() => void playerStrings.then(() => load()))
               · {{ t('app.editing.revisions.due', { day: formatDay(job.due_on, locale) }) }}</span
             >
           </p>
+          <!-- R.X.1: the way to the script, the clips, the brand kit, the extra files and Questions. -->
+          <v-btn
+            size="small"
+            variant="flat"
+            class="text-none editing-btn-quiet rv__brief"
+            prepend-icon="mdi-file-document-outline"
+            :to="{ name: 'editor.job', params: { jobUlid: rev.job.id } }"
+            data-test="editor-revision-job"
+          >
+            {{ t('app.editing.revisions.jobPage') }}
+          </v-btn>
         </div>
         <div class="rv__resubmit">
           <v-btn
@@ -657,28 +713,76 @@ onMounted(() => void playerStrings.then(() => load()))
             data-test="editor-revision-client"
           >
             <p class="rv__notewho">{{ t('app.editing.client.editor.title') }}</p>
-            <button
-              v-for="c in list"
-              :key="c.id"
-              type="button"
-              class="rv__client-row"
-              :class="{ 'rv__client-row--on': activeId === c.id }"
-              :data-test="`editor-revision-client-${c.id}`"
-              @click="jumpClient(c)"
+            <p
+              v-if="list.some((c) => c.can?.tick || c.can?.reply)"
+              class="rv__hint editing-text-tertiary"
+              data-test="editor-revision-client-hint"
             >
-              <span class="rv__client-badge">{{ t('app.editing.client.feedback.client') }}</span>
-              <span v-if="c.at_ms !== null" class="rv__client-time">{{
-                formatTimecode(c.at_ms)
-              }}</span>
-              <span
-                v-if="c.drawing !== null"
-                class="rv__client-time"
-                :data-test="`editor-revision-client-drawing-${c.id}`"
-                ><v-icon icon="mdi-draw" size="13" />
-                {{ t('app.editing.review.earlier.ghost', { v: c.version.number ?? '—' }) }}</span
-              >
-              <span class="rv__client-body">{{ c.body }}</span>
-            </button>
+              {{ t('app.editing.client.editor.hint') }}
+            </p>
+            <!-- R.X.9: the tick stands beside the comment (a checkbox cannot stand inside a button). R.X.10: the question goes to the
+                 agency only, said above the list and on the thread itself. -->
+            <div
+              v-for="{ c, time, thread } in clientRows"
+              :key="c.id"
+              class="rv__client-item"
+              :class="{ 'rv__client-item--done': c.done }"
+              :data-done="c.done ? 'yes' : 'no'"
+            >
+              <div class="rv__client-line">
+                <v-checkbox-btn
+                  v-if="c.can?.tick"
+                  class="rv__client-tick"
+                  :model-value="c.done === true"
+                  density="compact"
+                  color="primary"
+                  :disabled="busyId === c.id"
+                  :aria-label="
+                    time === null
+                      ? t('app.editing.client.editor.tickNoTime')
+                      : t('app.editing.client.editor.tick', { time })
+                  "
+                  :data-test="`editor-revision-client-tick-${c.id}`"
+                  @update:model-value="(v: boolean | null) => tickClient(c, v === true)"
+                />
+                <v-icon
+                  v-else-if="c.done"
+                  icon="mdi-check"
+                  size="16"
+                  :data-test="`editor-revision-client-done-${c.id}`"
+                />
+                <button
+                  type="button"
+                  class="rv__client-row"
+                  :class="{ 'rv__client-row--on': activeId === c.id }"
+                  :data-test="`editor-revision-client-${c.id}`"
+                  @click="jumpClient(c)"
+                >
+                  <span class="rv__client-badge">{{
+                    t('app.editing.client.feedback.client')
+                  }}</span>
+                  <span v-if="time !== null" class="rv__client-time">{{ time }}</span>
+                  <span
+                    v-if="c.drawing !== null"
+                    class="rv__client-time"
+                    :data-test="`editor-revision-client-drawing-${c.id}`"
+                    ><v-icon icon="mdi-draw" size="13" />
+                    {{
+                      t('app.editing.review.earlier.ghost', { v: c.version.number ?? '—' })
+                    }}</span
+                  >
+                  <span class="rv__client-body">{{ c.body }}</span>
+                </button>
+              </div>
+              <ReplyThread
+                :api="playerApi"
+                :comment="thread"
+                :start-label="t('app.editing.client.editor.ask')"
+                :field-label="t('app.editing.client.editor.askLabel')"
+                @update="(x: EditingComment) => patchClient(c.id, { replies: x.replies ?? [] })"
+                @error="(key: string) => (opError = t(key))"
+              />
+            </div>
           </div>
           <!-- C1: the editor answers under each comment (Reply); no separate comment of their own here. -->
           <p
@@ -758,6 +862,9 @@ onMounted(() => void playerStrings.then(() => load()))
 .rv__sub {
   font-size: 13px;
   margin: 4px 0 0;
+}
+.rv__brief {
+  margin-top: 10px;
 }
 .rv__resubmit {
   display: flex;
@@ -891,7 +998,30 @@ onMounted(() => void playerStrings.then(() => load()))
   border: 1px solid rgba(var(--v-theme-info), 0.4);
   background: rgba(var(--v-theme-info), 0.08);
 }
+.rv__client-item {
+  display: grid;
+  gap: 6px;
+}
+.rv__client-item + .rv__client-item {
+  padding-top: 8px;
+  border-top: 1px solid rgba(var(--v-theme-info), 0.25);
+}
+.rv__client-item--done .rv__client-body {
+  text-decoration: line-through;
+  color: rgb(var(--v-theme-text-tertiary));
+}
+.rv__client-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.rv__client-tick {
+  flex: none;
+  margin-top: -4px;
+}
 .rv__client-row {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;

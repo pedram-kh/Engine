@@ -250,6 +250,8 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
         @update="(next: EditingComment) => emit('update', next)"
         @error="(key: string) => emit('error', key)"
       />
+      <!-- Something of the page's own under one comment (the agency's client conversation puts the editor's questions here, R.X.10). -->
+      <slot name="after" :comment="c" />
     </article>
   </div>
 </template>

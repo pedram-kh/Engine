@@ -51,7 +51,7 @@ export function toClientComment(c: ClientComment, formerClient: string): Editing
     author_kind: c.author.kind,
     author: author(c, formerClient),
     mine: false,
-    done: false,
+    done: c.done === true, // R.X.9: the editor's tick, shown as a read-only check
     round: 0,
     edited_at: null,
     created_at: c.created_at,

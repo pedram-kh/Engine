@@ -388,7 +388,9 @@ describe('R.6.4: the review page names the batch', () => {
     expect(wrapper.text()).toContain('Every ad of this job is approved.')
     expect(wrapper.text()).not.toContain('later update')
     const link = wrapper.find('[data-test="review-client-batch"]')
-    expect(link.text()).toBe('Sent to the client in October batch')
+    // PL-8X R.X.3: a button in the app's own style, not a link in the browser's blue.
+    expect(link.text()).toBe('Open batch October batch')
+    expect(link.classes()).toContain('v-btn')
     expect(link.attributes('href')).toBe(BATCH_PATH)
     wrapper.unmount()
     vi.mocked(editingApi.review).mockResolvedValue({ ...done, client_batch: undefined })
@@ -424,8 +426,42 @@ describe('R.6.9: Preview as client', () => {
     await flushPromises()
     expect(q('[data-test="client-ad-preview-hook"]')?.textContent).toContain('Stop scrolling')
     expect(editingApi.play).toHaveBeenCalledWith('AGENCY', 'VA1')
+    // PL-8X R.X.7: the picture carries a play mark, so pressing it plays.
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1)
     q('[data-test="client-ad-preview-video"]')?.dispatchEvent(new Event('loadstart'))
     expect(document.body.innerHTML).not.toContain('X-Amz-Signature')
+  })
+
+  it('R.X.7: with one creator the page opens on that creator, the message under the name; a batch with no name says so', async () => {
+    const open = async (data: ClientPreview): Promise<void> => {
+      document.body.innerHTML = ''
+      vi.mocked(clientReviewApi.preview).mockResolvedValue(data)
+      const { wrapper } = await mountEditing(ClientBatchPage, {
+        role: 'agency_staff',
+        path: BATCH_PATH,
+        features: ON,
+      })
+      await wrapper.find('[data-test="client-batch-preview"]').trigger('click')
+      await flushPromises()
+    }
+    const one = PREVIEW.preview
+    const nameless = { ...PREVIEW, preview: { ...one, batch: { ...one.batch, name: ' ' } } }
+    await open(nameless)
+    expect(q('[data-test="client-ad-preview-creator-name"]')?.textContent?.trim()).toBe(
+      'Lucia Horváthová',
+    )
+    expect(q('[data-test="client-ad-preview-name"]')?.textContent).toBe('(no name yet)')
+    const text = q('[data-test="client-ad-preview"]')?.textContent ?? ''
+    expect(text.indexOf('Hooks first')).toBeGreaterThan(text.indexOf('Lucia Horváthová'))
+    expect(text.indexOf('Hooks first')).toBeLessThan(text.indexOf('V1'))
+    expect(text).not.toContain('Batch name')
+    expect(text).toContain('0:15')
+
+    // Control: two creators, and the batch's own name leads.
+    const second = { ...one.creators[0]!, id: 'SLOT2', name: 'Martin' }
+    await open({ ...PREVIEW, preview: { ...one, creators: [...one.creators, second] } })
+    expect(q('[data-test="client-ad-preview-creator-name"]')).toBeNull()
+    expect(q('[data-test="client-ad-preview-name"]')?.textContent?.trim()).toBe('October batch')
   })
 
   it('the Send dialog: disabled until a job is ticked, then asks for the ticked jobs and sends nothing', async () => {
@@ -540,5 +576,108 @@ describe('R.6.16: the Ad library', () => {
     const staff = await mount(false)
     expect(staff.wrapper.find('[data-test="brand-ad-library-item-L1"]').exists()).toBe(true)
     expect(staff.wrapper.find('[data-test^="brand-ad-library-all-"]').exists()).toBe(false)
+  })
+
+  it('R.X.8: the newest wave is open, the other closed with its count; a press opens it and leaves the first as it is; one creator, one "Download all"', async () => {
+    vi.mocked(clientReviewApi.library).mockResolvedValue({
+      brand: { id: BRAND, name: 'Bolt' },
+      items: ITEMS,
+    })
+    const { wrapper } = await mount()
+    const fold = (id: string) => wrapper.find(`[data-test="brand-ad-library-fold-${id}"]`)
+    const l4 = '[data-test="brand-ad-library-item-L4"]'
+    expect(fold(WAVE).attributes('aria-expanded')).toBe('true')
+    expect(fold('W8').attributes('aria-expanded')).toBe('false')
+    expect(fold('W8').text()).toContain('Wave 8')
+    expect(fold('W8').text()).toContain('1')
+    expect(wrapper.find(l4).exists()).toBe(false)
+    await fold('W8').trigger('click')
+    expect(wrapper.find(l4).exists()).toBe(true)
+    expect(wrapper.find('[data-test="brand-ad-library-item-L1"]').exists()).toBe(true)
+    // Wave 8 has one creator: the wave's button only. Wave 7 has two, so each has a button (control).
+    expect(wrapper.find('[data-test="brand-ad-library-all-wave-W8"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="brand-ad-library-all-creator-S3"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="brand-ad-library-all-creator-S2"]').exists()).toBe(true)
+    await fold(WAVE).trigger('click')
+    expect(wrapper.find('[data-test="brand-ad-library-item-L1"]').exists()).toBe(false)
+    expect(wrapper.find(l4).exists()).toBe(true)
+  })
+})
+
+describe('PL-8X walk: the batch page', () => {
+  const page = () =>
+    mountEditing(ClientBatchPage, { role: 'agency_manager', path: BATCH_PATH, features: ON })
+  const text = (w: Awaited<ReturnType<typeof page>>['wrapper'], test: string): string =>
+    w.find(`[data-test="${test}"]`).text()
+
+  it('R.X.5 and R.X.6: a second sending says its own date and number; a first one says neither', async () => {
+    vi.mocked(clientReviewApi.batch).mockResolvedValue(
+      batch({
+        send_count: 2,
+        last_sent_at: '2026-11-05T09:00:00Z',
+        last_sent_by: { id: 'U2', name: 'Omar Reed' },
+      }),
+    )
+    const second = await page()
+    const again = second.wrapper.text()
+    expect(again).toMatch(/Sent again .*Nov.* by Omar Reed/)
+    expect(again).not.toContain('Jess Taylor')
+    expect(text(second.wrapper, 'client-batch-status')).toBe('Waiting for the client · sending 2')
+    expect(text(second.wrapper, 'client-batch-step-sent')).toContain('Sent · sending 2')
+    second.wrapper.unmount()
+
+    vi.mocked(clientReviewApi.batch).mockResolvedValue(batch())
+    const first = await page()
+    expect(first.wrapper.text()).toMatch(/Sent .*Oct.* by Jess Taylor/)
+    expect(first.wrapper.text()).not.toContain('Sent again')
+    expect(text(first.wrapper, 'client-batch-status')).toBe('Waiting for the client')
+    expect(text(first.wrapper, 'client-batch-step-sent')).not.toContain('sending')
+  })
+})
+
+describe('PL-8X walk R.X.9 and R.X.10: the client’s comment, agency side', () => {
+  it('the editor’s tick shows, and the editor’s question stands in a frame marked internal; without them neither is there', async () => {
+    const mount = () =>
+      mountEditing(ClientBatchAdPage, {
+        role: 'agency_manager',
+        path: `${BATCH_PATH}/ads/IA`,
+        features: ON,
+      })
+    vi.mocked(clientReviewApi.clientComments).mockResolvedValue({
+      comments: [
+        clientComment({
+          done: true,
+          internal_replies: [
+            {
+              id: 'Q1',
+              body: 'Which logo do they mean?',
+              removed: false,
+              author: { kind: 'agency', id: 'E1', name: 'Edna Editor' },
+              created_at: '2026-10-22T08:00:00Z',
+            },
+          ],
+        }),
+      ],
+    })
+    const asked = await mount()
+    const frame = asked.wrapper.find(
+      '[data-test="client-ad-client"] [data-test="client-ad-internal-replies-CC1"]',
+    )
+    expect(frame.text()).toContain('Internal (the client never sees this)')
+    expect(frame.text()).toContain('Edna Editor')
+    expect(frame.text()).toContain('Which logo do they mean?')
+    // Not inside the thread the client reads.
+    expect(
+      asked.wrapper
+        .findAll('[data-test="client-talk-replies-CC1"], [data-test="review-replies-CC1"]')
+        .some((x) => x.text().includes('Which logo')),
+    ).toBe(false)
+    expect(asked.wrapper.find('[data-done="yes"]').exists()).toBe(true)
+    asked.wrapper.unmount()
+
+    vi.mocked(clientReviewApi.clientComments).mockResolvedValue({ comments: [clientComment()] })
+    const plain = await mount()
+    expect(plain.wrapper.find('[data-test^="client-ad-internal-replies-"]').exists()).toBe(false)
+    expect(plain.wrapper.find('[data-done="yes"]').exists()).toBe(false)
   })
 })

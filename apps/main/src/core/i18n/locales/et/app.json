@@ -3375,7 +3375,8 @@
         "uploadAds": "Laadi üles valmis reklaamid",
         "adsUploaded": "Üles laaditud reklaamid: {uploaded}/{total}",
         "giveBackGone": "Valmis reklaam on üles laaditud, seega seda tööd ei saa enam tagastada. Küsi juhilt, kas see tuleks anda kellelegi teisele.",
-        "openRound": "Ava parandusvoor"
+        "openRound": "Ava parandusvoor",
+        "roundOpen": "Muudatusi palutud: ava voor {n}"
       },
       "spec": {
         "title": "Mida tarnida",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Kinnitatud. See reklaam on lukus: uut versiooni ei saa.",
         "noteFrom": "Märkus: {name}",
         "replyClosed": "Vastused suletakse, kui uus versioon on üles laaditud.",
-        "roundResubmitted": "Ring {n} · uuesti esitatud"
+        "roundResubmitted": "Ring {n} · uuesti esitatud",
+        "jobPage": "Ülesanne ja failid"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Uus versioon ülevaatamiseks",
           "send_again": "Valmis uuesti saatmiseks",
           "approved": "Kliendi poolt heaks kiidetud",
-          "withdrawn": "Tagasi võetud"
+          "withdrawn": "Tagasi võetud",
+          "with_client_sending": "Ootab klienti · saatmine {n}"
         },
         "decision": {
           "approved": "Heaks kiidetud",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Kas võtta see partii tagasi?",
           "withdrawBody": "Bränd ei näe neid reklaame enam. Saad need uues partiis uuesti saata.",
           "staffLine": "Ainult admin või manager saab seda partiid muuta.",
-          "openAd": "Ava mängijas"
+          "openAd": "Ava mängijas",
+          "sentAgainLine": "Uuesti saadetud {when}, saatja {who}"
         },
         "feedback": {
           "title": "Brändi tagasiside",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Laadi kõik alla ({n})"
         },
         "editor": {
-          "title": "Kliendilt"
+          "title": "Kliendilt",
+          "hint": "Märgi kommentaar tehtuks, kui see on valmis. Küsimus läheb ainult agentuurile. Klient ei näe kumbagi.",
+          "tick": "Märgi kliendi kommentaar kohal {time} tehtuks",
+          "tickNoTime": "Märgi see kliendi kommentaar tehtuks",
+          "ask": "Küsi agentuurilt",
+          "askLabel": "Sinu küsimus agentuurile (klient seda ei näe)"
         },
         "errors": {
           "empty": "Vali vähemalt üks looja.",
@@ -3869,16 +3878,17 @@
           "editor": "Monteerija",
           "review": "Agentuuri ülevaatus",
           "again": "Saada uuesti",
-          "approved": "Heaks kiidetud"
+          "approved": "Heaks kiidetud",
+          "sentSending": "Saadetud · saatmine {n}"
         },
-        "inBatch": "Saadetud kliendile partiis {batch}",
         "fromClient": "Klient küsis muudatusi V{v} kohta, monteerijale saatis {name}",
         "preview": {
           "banner": "Seda näeb klient enne otsustamist. Siin ei saadeta ega salvestata midagi.",
           "decision": "Sinu otsus selle reklaami kohta",
           "approve": "Kinnita",
           "changes": "Palu muudatusi",
-          "downloadsOff": "Nende reklaamide allalaadimine on välja lülitatud. Küsige faile oma agentuurilt."
+          "downloadsOff": "Nende reklaamide allalaadimine on välja lülitatud. Küsige faile oma agentuurilt.",
+          "noName": "(nimi puudub veel)"
         },
         "ad": {
           "back": "Tagasi paki juurde",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Kirjutage siia monteerijale. Ta saab selle, kui keegi vajutab „Saada monteerijale“.",
           "internalClosed": "Siia saate monteerijale kirjutada, kuni kliendi muudatused ootavad saatmist.",
           "openReview": "Ava agentuuri ülevaatus"
-        }
+        },
+        "openBatch": "Ava partii {batch}"
       },
       "progress": {
         "title": "Edenemine",
@@ -3908,11 +3919,14 @@
           "approved": "Kinnitatud"
         },
         "count": {
-          "parts": "{done} osa {total}-st valmis",
-          "approved": "{done} / {total} kinnitatud",
-          "uploaded": "{done} / {total} sisuloojat on üles laadinud",
-          "made": "{done} / {total} reklaami tehtud",
-          "library": "{done} / {total} reklaami kogus"
+          "strategy": "{done} osa {total}-st valmis",
+          "scripts": "Kinnitatud skriptiga sisuloojad: {done} / {total} | Kinnitatud skriptiga sisuloojad: {done} / {total}",
+          "filming": "Materjali üles laadinud sisuloojad: {done} / {total} | Materjali üles laadinud sisuloojad: {done} / {total}",
+          "footage": "Kinnitatud materjaliga sisuloojad: {done} / {total} | Kinnitatud materjaliga sisuloojad: {done} / {total}",
+          "editing": "Valmis reklaamidega sisuloojad: {done} / {total} | Valmis reklaamidega sisuloojad: {done} / {total}",
+          "agency_review": "Sisuloojad, kelle kõik reklaamid on agentuur kinnitanud: {done} / {total} | Sisuloojad, kelle kõik reklaamid on agentuur kinnitanud: {done} / {total}",
+          "client_review": "Sisuloojad, kelle kõik reklaamid on klient kinnitanud: {done} / {total} | Sisuloojad, kelle kõik reklaamid on klient kinnitanud: {done} / {total}",
+          "approved": "Sisuloojad, kelle kõik reklaamid on kogus: {done} / {total} | Sisuloojad, kelle kõik reklaamid on kogus: {done} / {total}"
         },
         "state": {
           "done": "tehtud",
@@ -3922,16 +3936,11 @@
         },
         "curves": "sisemised kaared: agentuur saatis reklaame tagasi · välimised kaared: klient palus muudatusi",
         "line": {
-          "creators_without_script": "{count} sisuloojal pole veel skripti | {count} sisuloojal pole veel skripti",
-          "refilming": "{count} sisulooja filmib uuesti | {count} sisuloojat filmivad uuesti",
-          "footage_again": "{count} sisulooja klipid vajavad uut ülevaatust: skript muutus | {count} sisulooja klipid vajavad uut ülevaatust: skript muutus",
           "ads_back": "{count} reklaam on siin tagasi | {count} reklaami on siin tagasi",
           "ads_to_make": "{count} uus reklaam teha: skript muutus | {count} uut reklaami teha: skript muutus",
-          "creators_without_ads": "{count} sisuloojal pole veel reklaame | {count} sisuloojal pole veel reklaame",
           "hook_words": "{count} reklaam taas ülevaatusel: haakelause tekst muutus | {count} reklaami taas ülevaatusel: haakelause tekst muutus",
           "with_client": "{count} reklaam on kliendi käes | {count} reklaami on kliendi käes",
-          "parts_unmarked": "{count} osa pole valmiks märgitud | {count} osa pole valmiks märgitud",
-          "still_here": "{count} sisulooja on veel siin | {count} sisuloojat on veel siin"
+          "parts_unmarked": "{count} osa pole valmiks märgitud | {count} osa pole valmiks märgitud"
         },
         "round": {
           "count": "{count} ring | {count} ringi",
@@ -4000,6 +4009,21 @@
           "creators": "Ava sisuloojad",
           "scripts": "Ava skriptid",
           "strategy": "Ava strateegia"
+        },
+        "held": {
+          "not_agreed": "{who} – pole veel kokku lepitud | {who} – pole veel kokku lepitud",
+          "no_script": "{who} – skripti veel pole | {who} – skripti veel pole",
+          "script_open": "{who} – skript pole veel kinnitatud | {who} – skript pole veel kinnitatud",
+          "no_brief": "{who} – lähteülesannet veel pole | {who} – lähteülesannet veel pole",
+          "filming": "{who} – filmib veel | {who} – filmib veel",
+          "refilming": "{who} – filmib uuesti | {who} – filmib uuesti",
+          "footage_review": "{who} – materjal ootab ülevaatust | {who} – materjal ootab ülevaatust",
+          "footage_again": "{who} – klipid vajavad uut ülevaatust, sest skript muutus | {who} – klipid vajavad uut ülevaatust, sest skript muutus",
+          "no_ads": "{who} – reklaame veel pole | {who} – reklaame veel pole",
+          "ads_open": "{who} – reklaamid on tegemisel | {who} – reklaamid on tegemisel",
+          "ads_unpassed": "{who} – reklaamid pole veel kinnitatud | {who} – reklaamid pole veel kinnitatud",
+          "not_sent": "{who} – reklaamid pole veel kliendile saadetud | {who} – reklaamid pole veel kliendile saadetud",
+          "client_open": "{who} – reklaamid, mida klient pole veel kinnitanud | {who} – reklaamid, mida klient pole veel kinnitanud"
         }
       }
     }

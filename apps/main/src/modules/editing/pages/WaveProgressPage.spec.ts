@@ -29,6 +29,7 @@ const step = (key: ProgressStep['key'], over: Partial<ProgressStep> = {}): Progr
   current: false,
   done: 6,
   total: 6,
+  held: [],
   lines: [],
   ...over,
 })
@@ -64,6 +65,7 @@ const round = (
 })
 const item = (code: string, over: Partial<ProgressItem> = {}): ProgressItem => ({
   code,
+  step: 'client_review',
   n: 1,
   creator: null,
   batch: null,
@@ -82,10 +84,15 @@ function sketch(over: Partial<WaveProgressPicture> = {}): WaveProgressPicture {
       step('scripts'),
       step('filming'),
       step('footage'),
-      step('editing', { done: 18, total: 18, lines: [{ code: 'ads_back', n: 1 }] }),
-      step('agency_review', { done: 18, total: 18 }),
-      step('client_review', { state: 'in_progress', current: true, done: 17, total: 18 }),
-      step('approved', { state: 'in_progress', done: 17, total: 18 }),
+      step('editing', { lines: [{ code: 'ads_back', n: 1 }] }),
+      step('agency_review'),
+      step('client_review', {
+        state: 'in_progress',
+        current: true,
+        done: 5,
+        held: [{ code: 'client_open', n: 1, names: ['Ana'] }],
+      }),
+      step('approved', { state: 'in_progress', done: 5 }),
     ],
     rounds: [
       round('agency', 1),
@@ -168,10 +175,16 @@ describe('WaveProgressPage', () => {
     const count = (k: string): string => el(`progress-count-${k}`).text()
     expect(count('strategy')).toBe('5 of 5 parts complete') // R11: never "approved by the client"
     expect(el('progress-step-strategy').text()).not.toContain('client')
-    expect(count('scripts')).toBe('6 of 6 approved')
-    expect(count('filming')).toBe('6 of 6 creators uploaded')
-    expect(count('editing')).toBe('18 ads')
-    expect(count('approved')).toBe('17 of 18 ads in the library')
+    // R.X.15: every step after Strategy counts the creators of the wave.
+    expect(count('scripts')).toBe('6 of 6 creators have an approved script')
+    expect(count('filming')).toBe('6 of 6 creators have uploaded the footage')
+    expect(count('footage')).toBe('6 of 6 creators have approved footage')
+    expect(count('editing')).toBe('6 of 6 creators have all their ads made')
+    expect(count('agency_review')).toBe('6 of 6 creators have every ad approved by the agency')
+    expect(count('client_review')).toBe(
+      '5 of 6 creators have every ad approved by the client · Ana has ads the client has not approved yet',
+    )
+    expect(count('approved')).toBe('5 of 6 creators have every ad in the library')
     expect(steps.filter((s) => s.attributes('aria-current') === 'step')).toHaveLength(1)
     expect(steps[6]!.attributes('aria-current')).toBe('step')
     expect(steps[6]!.text()).toContain('(where you are now)')
@@ -215,14 +228,16 @@ describe('WaveProgressPage', () => {
     const late = step('scripts', {
       state: 'in_progress',
       current: true,
-      lines: [{ code: 'still_here', n: 1 }],
+      lines: [{ code: 'ads_back', n: 1 }],
     })
     await open(sketch({ steps: [unmarked(2), late], rounds: [] }))
     const note = el('progress-step-strategy').find('[data-line="parts_unmarked"]')
     expect(note.text()).toBe('2 parts not marked complete')
     expect(note.classes()).toEqual(['step__note'])
     expect(el('progress-step-strategy').attributes('data-state')).toBe('done')
-    expect(el('progress-count-strategy').text()).toBe('3 of 5 parts complete')
+    // R.X.16: the grey note says it once; the count beside it is gone (control: the count of a Strategy with no note, in the sketch).
+    expect(el('progress-count-strategy').exists()).toBe(false)
+    expect(el('progress-step-strategy').text()).not.toContain('of 5')
     // Control: a line that asks for work is amber.
     expect(el('progress-step-scripts').find('[data-line]').classes()).toEqual(['step__amber'])
     wrapper.unmount()
@@ -232,21 +247,77 @@ describe('WaveProgressPage', () => {
     )
   })
 
-  it('a step that is not started shows no count of nothing; several lines stand under one step', async () => {
+  it("R.X.15: one line: one creator by name, two by name, three as a number, a name that is gone; several reasons follow each other; the walk's own case word for word", async () => {
+    await open(
+      sketch({
+        steps: [
+          step('scripts', {
+            state: 'in_progress',
+            current: true,
+            done: 5,
+            held: [{ code: 'no_script', n: 1, names: ['Lola'] }],
+          }),
+          step('filming', {
+            state: 'in_progress',
+            done: 3,
+            held: [{ code: 'filming', n: 2, names: ['Ana', 'Ben'] }],
+          }),
+          step('footage', {
+            state: 'in_progress',
+            done: 1,
+            held: [
+              { code: 'footage_review', n: 3, names: [] },
+              { code: 'footage_again', n: 1, names: [null] },
+            ],
+          }),
+        ],
+        rounds: [],
+      }),
+    )
+    const line = (k: string): string => el(`progress-count-${k}`).text()
+    expect(line('scripts')).toBe('5 of 6 creators have an approved script · Lola has no script yet')
+    expect(line('filming')).toBe(
+      '3 of 6 creators have uploaded the footage · Ana and Ben are still filming',
+    )
+    expect(line('footage')).toMatch(
+      /^1 of 6 creators have approved footage · 3 creators have footage waiting for the review · .+ has clips that need a second look: the script changed$/,
+    )
+    expect(line('footage')).not.toContain('null')
+    // The words the walk found: none of the old second lines.
+    expect(wrapper.text()).not.toContain('still here')
+    expect(wrapper.findAll('[data-line]')).toHaveLength(0)
+  })
+
+  it('R.X.14: a step with work past the amber one reads "in progress", the legend names that state', async () => {
+    await open()
+    const approved = el('progress-step-approved')
+    expect(approved.attributes('data-state')).toBe('in_progress')
+    expect(approved.classes()).toContain('step--in_progress')
+    expect(approved.classes()).not.toContain('step--now')
+    expect(el('progress-step-client_review').classes()).toContain('step--now')
+    expect(el('wave-progress-legend-going').text()).toBe('in progress')
+  })
+
+  it('R.X.13: the pop-up stands in its own column right of the steps, joined by one line; closed, neither is there', async () => {
+    await open()
+    expect(el('progress-join').exists()).toBe(false)
+    const right = /padding-right: (\d+)px/.exec(el('progress-rail').find('ol').attributes('style')!)
+    expect(Number(right![1])).toBeGreaterThanOrEqual(288)
+    await el('progress-info-client-1').trigger('click')
+    expect(wrapper.findAll('[data-test="progress-join"]')).toHaveLength(1)
+    expect(el('progress-join').attributes('aria-hidden')).toBe('true')
+    wrapper.unmount()
+    // A wave with no round keeps the room for its words.
+    await open(sketch({ rounds: [] }))
+    expect(el('progress-rail').find('ol').attributes('style')).toMatch(/padding-right: 0px/)
+  })
+
+  it('a step that is not started shows no count of nothing', async () => {
     await open(
       sketch({
         steps: [
           step('strategy', { state: 'in_progress', current: true, done: 1, total: 5 }),
           step('scripts', { state: 'not_started', done: 0, total: 0 }),
-          step('footage', {
-            state: 'in_progress',
-            done: 1,
-            total: 3,
-            lines: [
-              { code: 'footage_again', n: 1 },
-              { code: 'still_here', n: 2 },
-            ],
-          }),
           step('editing', { state: 'in_progress', done: 1, total: 4 }),
           step('agency_review', {
             state: 'in_progress',
@@ -260,12 +331,8 @@ describe('WaveProgressPage', () => {
     )
     expect(el('progress-count-scripts').exists()).toBe(false)
     expect(el('progress-step-scripts').text()).toContain('(not reached yet)')
-    expect(el('progress-count-editing').text()).toBe('1 of 4 ads made')
-    expect(
-      el('progress-step-footage')
-        .findAll('[data-line]')
-        .map((l) => l.text()),
-    ).toEqual(["1 creator's clips need a second look: the script changed", '2 creators still here'])
+    expect(el('progress-count-editing').text()).toBe('1 of 4 creators have all their ads made')
+    expect(el('progress-count-strategy').text()).toBe('1 of 5 parts complete')
     // R8, word for word.
     expect(el('progress-step-agency_review').find('[data-line]').text()).toBe(
       '1 ad back in review: the hook words changed',
@@ -307,7 +374,11 @@ describe('WaveProgressPage', () => {
     await flushPromises()
     expect(pops()).toEqual(['progress-pop-agency-1'])
     el('progress-pop-agency-1').element.parentElement!.dispatchEvent(new Event('mouseleave'))
-    vi.advanceTimersByTime(500)
+    // R.X.13: the way across the steps takes a moment, so it waits a little before it closes.
+    vi.advanceTimersByTime(400)
+    await flushPromises()
+    expect(pops()).toEqual(['progress-pop-agency-1'])
+    vi.advanceTimersByTime(400)
     await flushPromises()
     expect(pops()).toEqual([])
   })
@@ -319,7 +390,7 @@ describe('WaveProgressPage', () => {
     const b = el('progress-info-client-1')
     await a.trigger('click')
     await a.trigger('mouseleave')
-    vi.advanceTimersByTime(500)
+    vi.advanceTimersByTime(1000)
     await b.trigger('mouseenter')
     expect(pops()).toEqual(['progress-pop-agency-1'])
     await b.trigger('click') // one at a time
@@ -463,7 +534,21 @@ describe('WaveProgressPage', () => {
       expect(el('progress-next-staff').exists()).toBe(false)
     })
 
-    it('up to two more lines stand below as links; none, no such row', async () => {
+    it("R.X.17: everything else stands below in the server's order, however much it is", async () => {
+      const codes = ['review_ads', 'open_strategy', 'send_again', 'review_ads']
+      await open(
+        sketch({
+          next: {
+            main: item('send_to_editor'),
+            also: codes.map((c, i) => item(c, { n: i + 1 })),
+          },
+        }),
+      )
+      expect(el('progress-next-also').findAll('a')).toHaveLength(4)
+      expect(el('progress-next-also').findAll('a')[3]!.text()).toContain('4 ads')
+    })
+
+    it('other work stands below as links; none, no such row', async () => {
       await open(
         sketch({
           next: {

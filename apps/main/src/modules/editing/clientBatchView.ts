@@ -97,6 +97,23 @@ export function canSendAgain(batch: ClientBatch): boolean {
 
 type Translate = (key: string, named: Record<string, unknown>, plural?: number) => string
 
+/** R.X.6: the status in words; while the client has a second or later sending, it says which one. */
+export function batchStatusLabel(
+  t: Translate,
+  batch: Pick<ClientBatch, 'status' | 'send_count'>,
+): string {
+  return batch.status === 'with_client' && batch.send_count > 1
+    ? t('app.editing.client.status.with_client_sending', { n: batch.send_count })
+    : t(`app.editing.client.status.${batch.status}`, {})
+}
+
+/** R.X.6: the step in words: "Sent · sending 2" once the batch was sent again. */
+export function batchStepLabel(t: Translate, key: ClientBatchStep, sendCount: number): string {
+  return key === 'sent' && sendCount > 1
+    ? t('app.editing.client.steps.sentSending', { n: sendCount })
+    : t(`app.editing.client.steps.${key}`, {})
+}
+
 /**
  * The named values of the batch count lines (`app.editing.client.rail.counts`, `…feedback.counts`): the raw numbers, which the
  * label-style locales use ("Reklamy: 3"), and each count as its own plural phrase, which English and the number-first locales use

@@ -3375,7 +3375,8 @@
         "uploadAds": "Definitieve ads uploaden",
         "adsUploaded": "Geüploade ads: {uploaded} van {total}",
         "giveBackGone": "Er is een definitieve ad geüpload, dus deze opdracht kan niet meer worden teruggegeven. Vraag een manager of hij naar iemand anders moet.",
-        "openRound": "Revisieronde openen"
+        "openRound": "Revisieronde openen",
+        "roundOpen": "Wijzigingen gevraagd: ronde {n} openen"
       },
       "spec": {
         "title": "Wat je levert",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Goedgekeurd. Deze ad is vergrendeld: geen nieuwe versie.",
         "noteFrom": "Notitie van {name}",
         "replyClosed": "Antwoorden sluiten zodra een nieuwe versie is geüpload.",
-        "roundResubmitted": "Ronde {n} · opnieuw ingediend"
+        "roundResubmitted": "Ronde {n} · opnieuw ingediend",
+        "jobPage": "Opdracht en bestanden"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Nieuwe versie om te beoordelen",
           "send_again": "Klaar om opnieuw te versturen",
           "approved": "Goedgekeurd door de klant",
-          "withdrawn": "Ingetrokken"
+          "withdrawn": "Ingetrokken",
+          "with_client_sending": "Wacht op de klant · zending {n}"
         },
         "decision": {
           "approved": "Goedgekeurd",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Deze batch intrekken?",
           "withdrawBody": "Het merk ziet deze ads dan niet meer. Je kunt ze opnieuw versturen in een nieuwe batch.",
           "staffLine": "Alleen een admin of manager kan deze batch wijzigen.",
-          "openAd": "Openen in de speler"
+          "openAd": "Openen in de speler",
+          "sentAgainLine": "Opnieuw verstuurd {when} door {who}"
         },
         "feedback": {
           "title": "Feedback van het merk",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Alles downloaden ({n})"
         },
         "editor": {
-          "title": "Van de klant"
+          "title": "Van de klant",
+          "hint": "Vink een opmerking af als die klaar is. Een vraag gaat alleen naar het bureau. De klant ziet geen van beide.",
+          "tick": "Opmerking van de klant bij {time} als klaar markeren",
+          "tickNoTime": "Deze opmerking van de klant als klaar markeren",
+          "ask": "Vraag het bureau",
+          "askLabel": "Je vraag aan het bureau (de klant ziet die niet)"
         },
         "errors": {
           "empty": "Kies minstens één creator.",
@@ -3869,16 +3878,17 @@
           "editor": "Editor",
           "review": "Beoordeling door het bureau",
           "again": "Opnieuw versturen",
-          "approved": "Goedgekeurd"
+          "approved": "Goedgekeurd",
+          "sentSending": "Verstuurd · zending {n}"
         },
-        "inBatch": "Naar de klant gestuurd in {batch}",
         "fromClient": "Wijzigingen op V{v} gevraagd door de klant, naar de editor gestuurd door {name}",
         "preview": {
           "banner": "Dit ziet de klant voordat die beslist. Hier wordt niets verstuurd of opgeslagen.",
           "decision": "Jouw besluit over deze advertentie",
           "approve": "Goedkeuren",
           "changes": "Wijzigingen vragen",
-          "downloadsOff": "Downloads staan uit voor deze ads. Vraag je bureau om de bestanden."
+          "downloadsOff": "Downloads staan uit voor deze ads. Vraag je bureau om de bestanden.",
+          "noName": "(nog geen naam)"
         },
         "ad": {
           "back": "Terug naar de batch",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Schrijf hier aan de editor. Die krijgt het zodra iemand op \"Naar editor sturen\" klikt.",
           "internalClosed": "Je kunt hier aan de editor schrijven zolang de wijzigingen van de klant wachten op versturen.",
           "openReview": "Open de beoordeling van het bureau"
-        }
+        },
+        "openBatch": "Batch {batch} openen"
       },
       "progress": {
         "title": "Voortgang",
@@ -3908,11 +3919,14 @@
           "approved": "Goedgekeurd"
         },
         "count": {
-          "parts": "{done} van {total} onderdelen klaar",
-          "approved": "{done} van {total} goedgekeurd",
-          "uploaded": "{done} van {total} creators hebben geüpload",
-          "made": "{done} van {total} ads gemaakt",
-          "library": "{done} van {total} ads in de bibliotheek"
+          "strategy": "{done} van {total} onderdelen klaar",
+          "scripts": "Creators met een goedgekeurd script: {done} van {total} | Creators met een goedgekeurd script: {done} van {total}",
+          "filming": "Creators die hun beelden hebben geüpload: {done} van {total} | Creators die hun beelden hebben geüpload: {done} van {total}",
+          "footage": "Creators met goedgekeurde beelden: {done} van {total} | Creators met goedgekeurde beelden: {done} van {total}",
+          "editing": "Creators van wie de ads klaar zijn: {done} van {total} | Creators van wie de ads klaar zijn: {done} van {total}",
+          "agency_review": "Creators van wie het bureau alle ads heeft goedgekeurd: {done} van {total} | Creators van wie het bureau alle ads heeft goedgekeurd: {done} van {total}",
+          "client_review": "Creators van wie de klant alle ads heeft goedgekeurd: {done} van {total} | Creators van wie de klant alle ads heeft goedgekeurd: {done} van {total}",
+          "approved": "Creators van wie alle ads in de bibliotheek staan: {done} van {total} | Creators van wie alle ads in de bibliotheek staan: {done} van {total}"
         },
         "state": {
           "done": "klaar",
@@ -3922,16 +3936,11 @@
         },
         "curves": "binnenste bogen: het bureau stuurde ads terug · buitenste bogen: de klant vroeg om wijzigingen",
         "line": {
-          "creators_without_script": "{count} creator heeft nog geen script | {count} creators hebben nog geen script",
-          "refilming": "{count} creator filmt opnieuw | {count} creators filmen opnieuw",
-          "footage_again": "De clips van {count} creator moeten opnieuw bekeken worden: het script is gewijzigd | De clips van {count} creators moeten opnieuw bekeken worden: het script is gewijzigd",
           "ads_back": "{count} ad is hier terug | {count} ads zijn hier terug",
           "ads_to_make": "{count} nieuwe ad te maken: het script is gewijzigd | {count} nieuwe ads te maken: het script is gewijzigd",
-          "creators_without_ads": "{count} creator heeft nog geen ads | {count} creators hebben nog geen ads",
           "hook_words": "{count} ad terug in beoordeling: de hooktekst is gewijzigd | {count} ads terug in beoordeling: de hooktekst is gewijzigd",
           "with_client": "{count} ad is bij de klant | {count} ads zijn bij de klant",
-          "parts_unmarked": "{count} onderdeel niet als klaar gemarkeerd | {count} onderdelen niet als klaar gemarkeerd",
-          "still_here": "{count} creator nog hier | {count} creators nog hier"
+          "parts_unmarked": "{count} onderdeel niet als klaar gemarkeerd | {count} onderdelen niet als klaar gemarkeerd"
         },
         "round": {
           "count": "{count} ronde | {count} rondes",
@@ -4000,6 +4009,21 @@
           "creators": "Creators openen",
           "scripts": "Scripts openen",
           "strategy": "Strategie openen"
+        },
+        "held": {
+          "not_agreed": "{who} – nog niet akkoord | {who} – nog niet akkoord",
+          "no_script": "{who} – nog geen script | {who} – nog geen script",
+          "script_open": "{who} – script nog niet goedgekeurd | {who} – script nog niet goedgekeurd",
+          "no_brief": "{who} – nog geen briefing | {who} – nog geen briefing",
+          "filming": "{who} – filmt nog | {who} – filmt nog",
+          "refilming": "{who} – filmt opnieuw | {who} – filmt opnieuw",
+          "footage_review": "{who} – beelden wachten op beoordeling | {who} – beelden wachten op beoordeling",
+          "footage_again": "{who} – clips opnieuw bekijken omdat het script is gewijzigd | {who} – clips opnieuw bekijken omdat het script is gewijzigd",
+          "no_ads": "{who} – nog geen ads | {who} – nog geen ads",
+          "ads_open": "{who} – ads nog in de maak | {who} – ads nog in de maak",
+          "ads_unpassed": "{who} – ads nog niet goedgekeurd | {who} – ads nog niet goedgekeurd",
+          "not_sent": "{who} – ads nog niet naar de klant gestuurd | {who} – ads nog niet naar de klant gestuurd",
+          "client_open": "{who} – ads die de klant nog niet heeft goedgekeurd | {who} – ads die de klant nog niet heeft goedgekeurd"
         }
       }
     }

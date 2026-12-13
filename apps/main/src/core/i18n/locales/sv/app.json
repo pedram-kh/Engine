@@ -3375,7 +3375,8 @@
         "uploadAds": "Ladda upp slutliga annonser",
         "adsUploaded": "Uppladdade annonser: {uploaded} av {total}",
         "giveBackGone": "En slutlig annons är uppladdad, så det här uppdraget kan inte längre lämnas tillbaka. Be en chef flytta det till någon annan om det behövs.",
-        "openRound": "Öppna revideringsrundan"
+        "openRound": "Öppna revideringsrundan",
+        "roundOpen": "Ändringar begärda: öppna runda {n}"
       },
       "spec": {
         "title": "Vad som ska levereras",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Godkänd. Den här annonsen är låst: ingen ny version.",
         "noteFrom": "Anteckning från {name}",
         "replyClosed": "Svar stängs när en ny version har laddats upp.",
-        "roundResubmitted": "Runda {n} · inskickad igen"
+        "roundResubmitted": "Runda {n} · inskickad igen",
+        "jobPage": "Uppdrag och filer"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Ny version att granska",
           "send_again": "Redo att skickas igen",
           "approved": "Godkänd av kunden",
-          "withdrawn": "Återkallad"
+          "withdrawn": "Återkallad",
+          "with_client_sending": "Väntar på kunden · utskick {n}"
         },
         "decision": {
           "approved": "Godkänd",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Återkalla det här paketet?",
           "withdrawBody": "Varumärket ser inte längre annonserna. Du kan skicka dem igen i ett nytt paket.",
           "staffLine": "Bara en admin eller manager kan ändra det här paketet.",
-          "openAd": "Öppna i spelaren"
+          "openAd": "Öppna i spelaren",
+          "sentAgainLine": "Skickat igen {when} av {who}"
         },
         "feedback": {
           "title": "Varumärkets feedback",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Ladda ner alla ({n})"
         },
         "editor": {
-          "title": "Från kunden"
+          "title": "Från kunden",
+          "hint": "Bocka av en kommentar när den är klar. En fråga går bara till byrån. Kunden ser ingetdera.",
+          "tick": "Markera kundens kommentar vid {time} som klar",
+          "tickNoTime": "Markera den här kommentaren från kunden som klar",
+          "ask": "Fråga byrån",
+          "askLabel": "Din fråga till byrån (kunden ser den inte)"
         },
         "errors": {
           "empty": "Välj minst en kreatör.",
@@ -3869,16 +3878,17 @@
           "editor": "Redigerare",
           "review": "Byråns granskning",
           "again": "Skicka igen",
-          "approved": "Godkänd"
+          "approved": "Godkänd",
+          "sentSending": "Skickat · utskick {n}"
         },
-        "inBatch": "Skickat till kunden i {batch}",
         "fromClient": "Ändringar på V{v} begärda av kunden, skickade till klipparen av {name}",
         "preview": {
           "banner": "Det här ser kunden innan de bestämmer sig. Inget skickas eller sparas här.",
           "decision": "Ditt beslut om den här annonsen",
           "approve": "Godkänn",
           "changes": "Begär ändringar",
-          "downloadsOff": "Nedladdning är avstängd för de här annonserna. Be din byrå om filerna."
+          "downloadsOff": "Nedladdning är avstängd för de här annonserna. Be din byrå om filerna.",
+          "noName": "(inget namn än)"
         },
         "ad": {
           "back": "Tillbaka till paketet",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Skriv till klipparen här. Det skickas när någon trycker på ”Skicka till redigeraren”.",
           "internalClosed": "Ni kan skriva till klipparen här medan kundens ändringar väntar på att skickas.",
           "openReview": "Öppna byråns granskning"
-        }
+        },
+        "openBatch": "Öppna paketet {batch}"
       },
       "progress": {
         "title": "Förlopp",
@@ -3908,11 +3919,14 @@
           "approved": "Godkänt"
         },
         "count": {
-          "parts": "{done} av {total} delar klara",
-          "approved": "{done} av {total} godkända",
-          "uploaded": "{done} av {total} creators har laddat upp",
-          "made": "{done} av {total} annonser gjorda",
-          "library": "{done} av {total} annonser i biblioteket"
+          "strategy": "{done} av {total} delar klara",
+          "scripts": "Creators med godkänt manus: {done} av {total} | Creators med godkänt manus: {done} av {total}",
+          "filming": "Creators som har laddat upp materialet: {done} av {total} | Creators som har laddat upp materialet: {done} av {total}",
+          "footage": "Creators med godkänt material: {done} av {total} | Creators med godkänt material: {done} av {total}",
+          "editing": "Creators med färdiga annonser: {done} av {total} | Creators med färdiga annonser: {done} av {total}",
+          "agency_review": "Creators med alla annonser godkända av byrån: {done} av {total} | Creators med alla annonser godkända av byrån: {done} av {total}",
+          "client_review": "Creators med alla annonser godkända av kunden: {done} av {total} | Creators med alla annonser godkända av kunden: {done} av {total}",
+          "approved": "Creators med alla annonser i biblioteket: {done} av {total} | Creators med alla annonser i biblioteket: {done} av {total}"
         },
         "state": {
           "done": "klart",
@@ -3922,16 +3936,11 @@
         },
         "curves": "inre bågar: byrån skickade tillbaka annonser · yttre bågar: kunden bad om ändringar",
         "line": {
-          "creators_without_script": "{count} creator har inget manus än | {count} creators har inget manus än",
-          "refilming": "{count} creator filmar igen | {count} creators filmar igen",
-          "footage_again": "Klippen från {count} creator behöver ses igen: manuset ändrades | Klippen från {count} creators behöver ses igen: manuset ändrades",
           "ads_back": "{count} annons är tillbaka här | {count} annonser är tillbaka här",
           "ads_to_make": "{count} ny annons att göra: manuset ändrades | {count} nya annonser att göra: manuset ändrades",
-          "creators_without_ads": "{count} creator har inga annonser än | {count} creators har inga annonser än",
           "hook_words": "{count} annons tillbaka i granskning: hookens text ändrades | {count} annonser tillbaka i granskning: hookens text ändrades",
           "with_client": "{count} annons är hos kunden | {count} annonser är hos kunden",
-          "parts_unmarked": "{count} del är inte markerad som klar | {count} delar är inte markerade som klara",
-          "still_here": "{count} creator är kvar här | {count} creators är kvar här"
+          "parts_unmarked": "{count} del är inte markerad som klar | {count} delar är inte markerade som klara"
         },
         "round": {
           "count": "{count} runda | {count} rundor",
@@ -4000,6 +4009,21 @@
           "creators": "Öppna creators",
           "scripts": "Öppna manusen",
           "strategy": "Öppna strategin"
+        },
+        "held": {
+          "not_agreed": "{who} – inte överenskommet än | {who} – inte överenskommet än",
+          "no_script": "{who} – inget manus än | {who} – inget manus än",
+          "script_open": "{who} – manus inte godkänt än | {who} – manus inte godkänt än",
+          "no_brief": "{who} – ingen brief än | {who} – ingen brief än",
+          "filming": "{who} – filmar fortfarande | {who} – filmar fortfarande",
+          "refilming": "{who} – filmar igen | {who} – filmar igen",
+          "footage_review": "{who} – material väntar på granskning | {who} – material väntar på granskning",
+          "footage_again": "{who} – klipp behöver ses igen eftersom manuset ändrades | {who} – klipp behöver ses igen eftersom manuset ändrades",
+          "no_ads": "{who} – inga annonser än | {who} – inga annonser än",
+          "ads_open": "{who} – annonser på gång | {who} – annonser på gång",
+          "ads_unpassed": "{who} – annonser inte godkända än | {who} – annonser inte godkända än",
+          "not_sent": "{who} – annonser inte skickade till kunden än | {who} – annonser inte skickade till kunden än",
+          "client_open": "{who} – annonser som kunden inte har godkänt än | {who} – annonser som kunden inte har godkänt än"
         }
       }
     }

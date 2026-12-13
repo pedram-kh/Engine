@@ -20,8 +20,11 @@ export interface ProgressStep {
   state: 'not_started' | 'in_progress' | 'done'
   /** The one amber step: the earliest that is not done. */
   current: boolean
+  /** Strategy counts its parts; every other step the creators who are through it, of the creators in the wave (R.X.15). */
   done: number
   total: number
+  /** The creators who are at this step, by reason. `names` only while one or two are held here (`null`: the name is gone). */
+  held: Array<{ code: string; n: number; names: Array<string | null> }>
   lines: Array<{ code: string; n: number }>
 }
 
@@ -72,6 +75,8 @@ export interface ProgressTarget {
 
 export interface ProgressItem {
   code: string
+  /** The step this work belongs to; the bar leads with the amber step's (R.X.17). */
+  step: ProgressStepKey | null
   n: number
   creator: string | null
   batch: string | null

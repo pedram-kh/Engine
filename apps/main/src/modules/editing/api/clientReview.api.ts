@@ -53,6 +53,9 @@ export interface ClientBatchRow {
   revision: number
   sent_at: string
   sent_by: ClientPerson | null
+  /** R.X.5: the newest "Send again"; null while only the first sending exists (and for one made before 2026-12-13). */
+  last_sent_at?: string | null
+  last_sent_by?: ClientPerson | null
   withdrawn_at: string | null
   withdrawn_by: ClientPerson | null
   item_count: number
@@ -143,6 +146,10 @@ export interface ClientComment extends ClientCommentReply {
   drawing: unknown
   forwarded: boolean
   replies: ClientCommentReply[]
+  /** R.X.9: the editor marked it as done. The client never receives this. */
+  done?: boolean
+  /** R.X.10: the editor's questions to the agency under this comment. Internal: the client never receives them. */
+  internal_replies?: ClientCommentReply[]
 }
 
 export interface ClientLibraryItem {

@@ -121,6 +121,43 @@ export function layCurves<T extends Foldable>(
   return { curves, width: widest === 0 ? 0 : widest + INFO_SIZE / 2 }
 }
 
+/** PL-8X walk ruling R.X.13 (F): the pop-up stands in a column of its own, right of the steps: its width and the gap before it. */
+export const POP_WIDTH = 288
+export const POP_GAP = 24
+/** The line turns level this far left of the dots' middle, so it passes between two dots. */
+export const JOIN_TURN = 18
+
+export interface Point {
+  x: number
+  y: number
+}
+
+/** The distance from a point to a straight piece of line. */
+function toSegment(p: Point, a: Point, b: Point): number {
+  const dx = b.x - a.x
+  const dy = b.y - a.y
+  const len = dx * dx + dy * dy
+  const t = len === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len))
+  return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy))
+}
+
+/**
+ * The height at which the line from an "i" runs to its pop-up: one of the free strips BETWEEN two steps (`gaps`), so it crosses no
+ * step's words. The nearest strip whose slanted piece also stays clear of every other "i"; if none does, the nearest.
+ */
+export function joinHeight(info: Point, others: Point[], gaps: number[], rail: number): number {
+  const near = [...gaps].sort((a, b) => Math.abs(a - info.y) - Math.abs(b - info.y))
+  const free = near.find((g) =>
+    others.every((o) => toSegment(o, info, { x: rail - JOIN_TURN, y: g }) >= CURVE_GAP),
+  )
+  return free ?? near[0] ?? info.y
+}
+
+/** The thin line itself: from the "i", slanted to the strip, then level to the pop-up's left edge. */
+export function joinPath(info: Point, height: number, rail: number, popLeft: number): string {
+  return `M${info.x},${info.y} L${rail - JOIN_TURN},${height} H${popLeft}`
+}
+
 /** The SVG path of a curve; `rail` is the x of the dots' middle. A cubic reaches three quarters of the way to its handles. */
 export function curvePath(c: Curve<unknown>, rail: number): string {
   const x = rail - DOT_GAP

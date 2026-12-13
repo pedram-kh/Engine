@@ -3375,7 +3375,8 @@
         "uploadAds": "Učitaj konačne oglase",
         "adsUploaded": "Učitani oglasi: {uploaded} od {total}",
         "giveBackGone": "Konačni oglas je učitan pa se ovaj posao više ne može vratiti. Pitaj voditelja treba li ga prebaciti na nekoga drugog.",
-        "openRound": "Otvori krug ispravaka"
+        "openRound": "Otvori krug ispravaka",
+        "roundOpen": "Zatražene izmjene: otvori krug {n}"
       },
       "spec": {
         "title": "Što isporučiti",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Odobreno. Ovaj oglas je zaključan: nema nove verzije.",
         "noteFrom": "Bilješka od {name}",
         "replyClosed": "Odgovori se zatvaraju kad se učita nova verzija.",
-        "roundResubmitted": "Krug {n} · ponovno predano"
+        "roundResubmitted": "Krug {n} · ponovno predano",
+        "jobPage": "Upute i datoteke"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Nova verzija za pregled",
           "send_again": "Spremno za ponovno slanje",
           "approved": "Klijent odobrio",
-          "withdrawn": "Povučeno"
+          "withdrawn": "Povučeno",
+          "with_client_sending": "Čeka se klijent · slanje {n}"
         },
         "decision": {
           "approved": "Odobreno",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Povući ovaj paket?",
           "withdrawBody": "Brend više neće vidjeti ove oglase. Možete ih ponovno poslati u novom paketu.",
           "staffLine": "Ovaj paket može promijeniti samo administrator ili menadžer.",
-          "openAd": "Otvori u playeru"
+          "openAd": "Otvori u playeru",
+          "sentAgainLine": "Ponovno poslano {when}, poslao/la {who}"
         },
         "feedback": {
           "title": "Povratne informacije brenda",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Preuzmi sve ({n})"
         },
         "editor": {
-          "title": "Od klijenta"
+          "title": "Od klijenta",
+          "hint": "Označi komentar kad je gotov. Pitanje ide samo agenciji. Klijent ne vidi ni jedno ni drugo.",
+          "tick": "Označi klijentov komentar na {time} kao gotov",
+          "tickNoTime": "Označi ovaj klijentov komentar kao gotov",
+          "ask": "Pitaj agenciju",
+          "askLabel": "Tvoje pitanje agenciji (klijent ga ne vidi)"
         },
         "errors": {
           "empty": "Odaberite barem jednog kreatora.",
@@ -3869,16 +3878,17 @@
           "editor": "Montažer",
           "review": "Pregled agencije",
           "again": "Pošalji ponovno",
-          "approved": "Odobreno"
+          "approved": "Odobreno",
+          "sentSending": "Poslano · slanje {n}"
         },
-        "inBatch": "Poslano klijentu u paketu {batch}",
         "fromClient": "Izmjene za V{v} zatražio klijent, montažeru poslao/la {name}",
         "preview": {
           "banner": "Ovo klijent vidi prije odluke. Ovdje se ništa ne šalje niti sprema.",
           "decision": "Vaša odluka o ovom oglasu",
           "approve": "Odobri",
           "changes": "Zatraži izmjene",
-          "downloadsOff": "Preuzimanje je isključeno za ove oglase. Zatražite datoteke od svoje agencije."
+          "downloadsOff": "Preuzimanje je isključeno za ove oglase. Zatražite datoteke od svoje agencije.",
+          "noName": "(još bez naziva)"
         },
         "ad": {
           "back": "Natrag na paket",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Ovdje pišite montažeru. Dobit će to kad netko pritisne „Pošalji montažeru”.",
           "internalClosed": "Ovdje možete pisati montažeru dok izmjene klijenta čekaju slanje.",
           "openReview": "Otvori pregled agencije"
-        }
+        },
+        "openBatch": "Otvori paket {batch}"
       },
       "progress": {
         "title": "Napredak",
@@ -3908,11 +3919,14 @@
           "approved": "Odobreno"
         },
         "count": {
-          "parts": "Gotovi dijelovi: {done} od {total}",
-          "approved": "Odobreno: {done} od {total}",
-          "uploaded": "Kreatori koji su prenijeli: {done} od {total}",
-          "made": "Napravljeni oglasi: {done} od {total}",
-          "library": "Oglasi u knjižnici: {done} od {total}"
+          "strategy": "Gotovi dijelovi: {done} od {total}",
+          "scripts": "Kreatori s odobrenom skriptom: {done} od {total} | Kreatori s odobrenom skriptom: {done} od {total}",
+          "filming": "Kreatori koji su učitali snimke: {done} od {total} | Kreatori koji su učitali snimke: {done} od {total}",
+          "footage": "Kreatori s odobrenim snimkama: {done} od {total} | Kreatori s odobrenim snimkama: {done} od {total}",
+          "editing": "Kreatori s gotovim oglasima: {done} od {total} | Kreatori s gotovim oglasima: {done} od {total}",
+          "agency_review": "Kreatori kojima je agencija odobrila sve oglase: {done} od {total} | Kreatori kojima je agencija odobrila sve oglase: {done} od {total}",
+          "client_review": "Kreatori kojima je klijent odobrio sve oglase: {done} od {total} | Kreatori kojima je klijent odobrio sve oglase: {done} od {total}",
+          "approved": "Kreatori kojima su svi oglasi u biblioteci: {done} od {total} | Kreatori kojima su svi oglasi u biblioteci: {done} od {total}"
         },
         "state": {
           "done": "gotovo",
@@ -3922,16 +3936,11 @@
         },
         "curves": "unutarnji lukovi: agencija je vratila oglase · vanjski lukovi: klijent je tražio izmjene",
         "line": {
-          "creators_without_script": "Kreatori još bez skripte: {count} | Kreatori još bez skripte: {count}",
-          "refilming": "Kreatori koji ponovno snimaju: {count} | Kreatori koji ponovno snimaju: {count}",
-          "footage_again": "Isječci za ponovni pregled jer se skripta promijenila (kreatori): {count} | Isječci za ponovni pregled jer se skripta promijenila (kreatori): {count}",
           "ads_back": "Oglasi koji su se vratili ovamo: {count} | Oglasi koji su se vratili ovamo: {count}",
           "ads_to_make": "Novi oglasi za izradu jer se skripta promijenila: {count} | Novi oglasi za izradu jer se skripta promijenila: {count}",
-          "creators_without_ads": "Kreatori još bez oglasa: {count} | Kreatori još bez oglasa: {count}",
           "hook_words": "Oglasi ponovno na pregledu jer se promijenio tekst hooka: {count} | Oglasi ponovno na pregledu jer se promijenio tekst hooka: {count}",
           "with_client": "Oglasi kod klijenta: {count} | Oglasi kod klijenta: {count}",
-          "parts_unmarked": "Dijelovi koji nisu označeni kao gotovi: {count} | Dijelovi koji nisu označeni kao gotovi: {count}",
-          "still_here": "Kreatori koji su još ovdje: {count} | Kreatori koji su još ovdje: {count}"
+          "parts_unmarked": "Dijelovi koji nisu označeni kao gotovi: {count} | Dijelovi koji nisu označeni kao gotovi: {count}"
         },
         "round": {
           "count": "Krugovi: {count} | Krugovi: {count}",
@@ -4000,6 +4009,21 @@
           "creators": "Otvori kreatore",
           "scripts": "Otvori skripte",
           "strategy": "Otvori strategiju"
+        },
+        "held": {
+          "not_agreed": "{who} – još nije dogovoreno | {who} – još nije dogovoreno",
+          "no_script": "{who} – još bez skripte | {who} – još bez skripte",
+          "script_open": "{who} – skripta još nije odobrena | {who} – skripta još nije odobrena",
+          "no_brief": "{who} – još bez briefa | {who} – još bez briefa",
+          "filming": "{who} – još snima | {who} – još snima",
+          "refilming": "{who} – ponovno snima | {who} – ponovno snima",
+          "footage_review": "{who} – snimke čekaju pregled | {who} – snimke čekaju pregled",
+          "footage_again": "{who} – isječci za ponovni pregled jer se skripta promijenila | {who} – isječci za ponovni pregled jer se skripta promijenila",
+          "no_ads": "{who} – još bez oglasa | {who} – još bez oglasa",
+          "ads_open": "{who} – oglasi u izradi | {who} – oglasi u izradi",
+          "ads_unpassed": "{who} – oglasi još nisu odobreni | {who} – oglasi još nisu odobreni",
+          "not_sent": "{who} – oglasi još nisu poslani klijentu | {who} – oglasi još nisu poslani klijentu",
+          "client_open": "{who} – oglasi koje klijent još nije odobrio | {who} – oglasi koje klijent još nije odobrio"
         }
       }
     }

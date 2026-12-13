@@ -3375,7 +3375,8 @@
         "uploadAds": "Importer les publicités finales",
         "adsUploaded": "Pubs envoyées : {uploaded} sur {total}",
         "giveBackGone": "Une publicité finale a été importée, cette mission ne peut donc plus être rendue. Demandez à un responsable si elle doit être confiée à quelqu'un d'autre.",
-        "openRound": "Ouvrir le tour de révision"
+        "openRound": "Ouvrir le tour de révision",
+        "roundOpen": "Modifications demandées : ouvrir le tour {n}"
       },
       "spec": {
         "title": "À livrer",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Approuvée. Cette pub est verrouillée : pas de nouvelle version.",
         "noteFrom": "Note de {name}",
         "replyClosed": "Les réponses se ferment dès qu’une nouvelle version est envoyée.",
-        "roundResubmitted": "Cycle {n} · renvoyé"
+        "roundResubmitted": "Cycle {n} · renvoyé",
+        "jobPage": "Brief et fichiers"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Nouvelle version à vérifier",
           "send_again": "Prêt à renvoyer",
           "approved": "Approuvé par le client",
-          "withdrawn": "Retiré"
+          "withdrawn": "Retiré",
+          "with_client_sending": "En attente du client · envoi {n}"
         },
         "decision": {
           "approved": "Approuvée",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Retirer ce lot ?",
           "withdrawBody": "La marque ne verra plus ces pubs. Vous pourrez les renvoyer dans un nouveau lot.",
           "staffLine": "Seul un admin ou un manager peut modifier ce lot.",
-          "openAd": "Ouvrir dans le lecteur"
+          "openAd": "Ouvrir dans le lecteur",
+          "sentAgainLine": "Renvoyé {when} par {who}"
         },
         "feedback": {
           "title": "Retour de la marque",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Tout télécharger ({n})"
         },
         "editor": {
-          "title": "Du client"
+          "title": "Du client",
+          "hint": "Cochez un commentaire quand il est traité. Une question va uniquement à l’agence. Le client ne voit ni l’un ni l’autre.",
+          "tick": "Marquer comme traité le commentaire du client à {time}",
+          "tickNoTime": "Marquer comme traité ce commentaire du client",
+          "ask": "Demander à l’agence",
+          "askLabel": "Votre question à l’agence (le client ne la voit pas)"
         },
         "errors": {
           "empty": "Choisissez au moins un créateur.",
@@ -3869,16 +3878,17 @@
           "editor": "Monteur",
           "review": "Vérification de l’agence",
           "again": "Envoyer à nouveau",
-          "approved": "Approuvée"
+          "approved": "Approuvée",
+          "sentSending": "Envoyé · envoi {n}"
         },
-        "inBatch": "Envoyé au client dans {batch}",
         "fromClient": "Modifications demandées par le client sur V{v}, envoyées au monteur par {name}",
         "preview": {
           "banner": "Ce que le client voit avant de décider. Rien n’est envoyé ni enregistré ici.",
           "decision": "Votre décision sur cette publicité",
           "approve": "Approuver",
           "changes": "Demander des modifications",
-          "downloadsOff": "Les téléchargements sont désactivés pour ces pubs. Demandez les fichiers à votre agence."
+          "downloadsOff": "Les téléchargements sont désactivés pour ces pubs. Demandez les fichiers à votre agence.",
+          "noName": "(pas encore de nom)"
         },
         "ad": {
           "back": "Retour au lot",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Écrivez au monteur ici. Il le reçoit quand quelqu’un clique sur « Envoyer au monteur ».",
           "internalClosed": "Vous pouvez écrire au monteur ici tant que les modifications du client attendent d’être envoyées.",
           "openReview": "Ouvrir la vérification de l’agence"
-        }
+        },
+        "openBatch": "Ouvrir le lot {batch}"
       },
       "progress": {
         "title": "Avancement",
@@ -3908,11 +3919,14 @@
           "approved": "Approuvé"
         },
         "count": {
-          "parts": "{done} parties terminées sur {total}",
-          "approved": "{done} approuvés sur {total}",
-          "uploaded": "{done} créateurs sur {total} ont envoyé leurs rushes",
-          "made": "{done} pubs faites sur {total}",
-          "library": "{done} pubs sur {total} dans la bibliothèque"
+          "strategy": "{done} parties terminées sur {total}",
+          "scripts": "Créateurs avec un script approuvé: {done} sur {total} | Créateurs avec un script approuvé: {done} sur {total}",
+          "filming": "Créateurs ayant envoyé leurs rushes: {done} sur {total} | Créateurs ayant envoyé leurs rushes: {done} sur {total}",
+          "footage": "Créateurs avec des rushes approuvés: {done} sur {total} | Créateurs avec des rushes approuvés: {done} sur {total}",
+          "editing": "Créateurs dont les pubs sont prêtes: {done} sur {total} | Créateurs dont les pubs sont prêtes: {done} sur {total}",
+          "agency_review": "Créateurs dont toutes les pubs sont approuvées par l’agence: {done} sur {total} | Créateurs dont toutes les pubs sont approuvées par l’agence: {done} sur {total}",
+          "client_review": "Créateurs dont toutes les pubs sont approuvées par le client: {done} sur {total} | Créateurs dont toutes les pubs sont approuvées par le client: {done} sur {total}",
+          "approved": "Créateurs dont toutes les pubs sont dans la bibliothèque: {done} sur {total} | Créateurs dont toutes les pubs sont dans la bibliothèque: {done} sur {total}"
         },
         "state": {
           "done": "fait",
@@ -3922,16 +3936,11 @@
         },
         "curves": "courbes intérieures : l’agence a renvoyé des pubs · courbes extérieures : le client a demandé des modifications",
         "line": {
-          "creators_without_script": "{count} créateur n’a pas encore de script | {count} créateurs n’ont pas encore de script",
-          "refilming": "{count} créateur filme à nouveau | {count} créateurs filment à nouveau",
-          "footage_again": "Les clips de {count} créateur sont à revoir : le script a changé | Les clips de {count} créateurs sont à revoir : le script a changé",
           "ads_back": "{count} pub est revenue ici | {count} pubs sont revenues ici",
           "ads_to_make": "{count} nouvelle pub à faire : le script a changé | {count} nouvelles pubs à faire : le script a changé",
-          "creators_without_ads": "{count} créateur n’a pas encore de pubs | {count} créateurs n’ont pas encore de pubs",
           "hook_words": "{count} pub de retour en vérification : le texte du hook a changé | {count} pubs de retour en vérification : le texte du hook a changé",
           "with_client": "{count} pub est chez le client | {count} pubs sont chez le client",
-          "parts_unmarked": "{count} partie non marquée comme terminée | {count} parties non marquées comme terminées",
-          "still_here": "{count} créateur encore ici | {count} créateurs encore ici"
+          "parts_unmarked": "{count} partie non marquée comme terminée | {count} parties non marquées comme terminées"
         },
         "round": {
           "count": "{count} tour | {count} tours",
@@ -4000,6 +4009,21 @@
           "creators": "Ouvrir les créateurs",
           "scripts": "Ouvrir les scripts",
           "strategy": "Ouvrir la stratégie"
+        },
+        "held": {
+          "not_agreed": "{who} – pas encore confirmé | {who} – pas encore confirmé",
+          "no_script": "{who} – pas encore de script | {who} – pas encore de script",
+          "script_open": "{who} – script pas encore approuvé | {who} – script pas encore approuvé",
+          "no_brief": "{who} – pas encore de brief | {who} – pas encore de brief",
+          "filming": "{who} – tournage en cours | {who} – tournage en cours",
+          "refilming": "{who} – filme à nouveau | {who} – filme à nouveau",
+          "footage_review": "{who} – rushes en attente de vérification | {who} – rushes en attente de vérification",
+          "footage_again": "{who} – clips à revoir, car le script a changé | {who} – clips à revoir, car le script a changé",
+          "no_ads": "{who} – pas encore de pubs | {who} – pas encore de pubs",
+          "ads_open": "{who} – pubs en préparation | {who} – pubs en préparation",
+          "ads_unpassed": "{who} – pubs pas encore approuvées | {who} – pubs pas encore approuvées",
+          "not_sent": "{who} – pubs pas encore envoyées au client | {who} – pubs pas encore envoyées au client",
+          "client_open": "{who} – pubs que le client n’a pas encore approuvées | {who} – pubs que le client n’a pas encore approuvées"
         }
       }
     }

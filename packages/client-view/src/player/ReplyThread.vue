@@ -21,6 +21,9 @@ const props = defineProps<{
   api: ReviewPlayerApi | null
   comment: EditingComment
   readonly?: boolean
+  /** Other words on the button that opens the box and on the box (the editor's question to the agency, R.X.10). Translated by the page. */
+  startLabel?: string
+  fieldLabel?: string
 }>()
 const emit = defineEmits<{
   update: [comment: EditingComment]
@@ -248,8 +251,8 @@ function author(r: EditingReply): string {
           autofocus
           :counter="EDITING_COMMENT_LIMITS.length"
           :maxlength="EDITING_COMMENT_LIMITS.length"
-          :label="t('cv.player.replies.label')"
-          :placeholder="t('cv.player.replies.placeholder')"
+          :label="fieldLabel ?? t('cv.player.replies.label')"
+          :placeholder="fieldLabel === undefined ? t('cv.player.replies.placeholder') : undefined"
           :data-test="`review-reply-input-${comment.id}`"
         />
         <div class="reply-thread__actions">
@@ -282,7 +285,8 @@ function author(r: EditingReply): string {
         :data-test="`review-reply-open-${comment.id}`"
         @click="writing = true"
       >
-        <v-icon icon="mdi-reply-outline" size="14" /> {{ t('cv.player.replies.reply') }}
+        <v-icon icon="mdi-reply-outline" size="14" />
+        {{ startLabel ?? t('cv.player.replies.reply') }}
       </button>
     </template>
   </div>

@@ -3375,7 +3375,8 @@
         "uploadAds": "Carica gli annunci finali",
         "adsUploaded": "Annunci caricati: {uploaded} su {total}",
         "giveBackGone": "È stato caricato un annuncio finale, quindi questo lavoro non può più essere restituito. Chiedi a un manager se deve passare a qualcun altro.",
-        "openRound": "Apri il giro di revisione"
+        "openRound": "Apri il giro di revisione",
+        "roundOpen": "Modifiche richieste: apri il giro {n}"
       },
       "spec": {
         "title": "Cosa consegnare",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Approvato. Questo annuncio è bloccato: nessuna nuova versione.",
         "noteFrom": "Nota di {name}",
         "replyClosed": "Le risposte si chiudono quando viene caricata una nuova versione.",
-        "roundResubmitted": "Round {n} · reinviato"
+        "roundResubmitted": "Round {n} · reinviato",
+        "jobPage": "Brief e file"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Nuova versione da rivedere",
           "send_again": "Pronto per essere inviato di nuovo",
           "approved": "Approvato dal cliente",
-          "withdrawn": "Ritirato"
+          "withdrawn": "Ritirato",
+          "with_client_sending": "In attesa del cliente · invio {n}"
         },
         "decision": {
           "approved": "Approvato",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Ritirare questo lotto?",
           "withdrawBody": "Il brand non vedrà più questi annunci. Puoi inviarli di nuovo in un nuovo lotto.",
           "staffLine": "Solo un admin o un manager può modificare questo lotto.",
-          "openAd": "Apri nel player"
+          "openAd": "Apri nel player",
+          "sentAgainLine": "Inviato di nuovo {when} da {who}"
         },
         "feedback": {
           "title": "Feedback del brand",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Scarica tutto ({n})"
         },
         "editor": {
-          "title": "Dal cliente"
+          "title": "Dal cliente",
+          "hint": "Spunta un commento quando è fatto. Una domanda va solo all’agenzia. Il cliente non vede né l’una né l’altra cosa.",
+          "tick": "Segna come fatto il commento del cliente a {time}",
+          "tickNoTime": "Segna come fatto questo commento del cliente",
+          "ask": "Chiedi all’agenzia",
+          "askLabel": "La tua domanda all’agenzia (il cliente non la vede)"
         },
         "errors": {
           "empty": "Scegli almeno un creator.",
@@ -3869,16 +3878,17 @@
           "editor": "Editor",
           "review": "Revisione dell'agenzia",
           "again": "Invia di nuovo",
-          "approved": "Approvato"
+          "approved": "Approvato",
+          "sentSending": "Inviato · invio {n}"
         },
-        "inBatch": "Inviato al cliente in {batch}",
         "fromClient": "Modifiche chieste dal cliente su V{v}, inviate al montatore da {name}",
         "preview": {
           "banner": "Ciò che il cliente vede prima di decidere. Qui non viene inviato né salvato nulla.",
           "decision": "La tua decisione su questo annuncio",
           "approve": "Approva",
           "changes": "Chiedi modifiche",
-          "downloadsOff": "I download sono disattivati per questi annunci. Chiedi i file alla tua agenzia."
+          "downloadsOff": "I download sono disattivati per questi annunci. Chiedi i file alla tua agenzia.",
+          "noName": "(ancora senza nome)"
         },
         "ad": {
           "back": "Torna al lotto",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Scrivi qui al montatore. Lo riceverà quando qualcuno premerà \"Invia all’editor\".",
           "internalClosed": "Puoi scrivere qui al montatore mentre le modifiche del cliente aspettano di essere inviate.",
           "openReview": "Apri la revisione dell'agenzia"
-        }
+        },
+        "openBatch": "Apri il lotto {batch}"
       },
       "progress": {
         "title": "Avanzamento",
@@ -3908,11 +3919,14 @@
           "approved": "Approvato"
         },
         "count": {
-          "parts": "{done} parti complete su {total}",
-          "approved": "{done} approvati su {total}",
-          "uploaded": "{done} creator su {total} hanno caricato",
-          "made": "{done} annunci fatti su {total}",
-          "library": "{done} annunci su {total} nella libreria"
+          "strategy": "{done} parti complete su {total}",
+          "scripts": "Creator con uno script approvato: {done} su {total} | Creator con uno script approvato: {done} su {total}",
+          "filming": "Creator che hanno caricato il girato: {done} su {total} | Creator che hanno caricato il girato: {done} su {total}",
+          "footage": "Creator con il girato approvato: {done} su {total} | Creator con il girato approvato: {done} su {total}",
+          "editing": "Creator con gli annunci pronti: {done} su {total} | Creator con gli annunci pronti: {done} su {total}",
+          "agency_review": "Creator con tutti gli annunci approvati dall’agenzia: {done} su {total} | Creator con tutti gli annunci approvati dall’agenzia: {done} su {total}",
+          "client_review": "Creator con tutti gli annunci approvati dal cliente: {done} su {total} | Creator con tutti gli annunci approvati dal cliente: {done} su {total}",
+          "approved": "Creator con tutti gli annunci nella libreria: {done} su {total} | Creator con tutti gli annunci nella libreria: {done} su {total}"
         },
         "state": {
           "done": "fatto",
@@ -3922,16 +3936,11 @@
         },
         "curves": "curve interne: l’agenzia ha rimandato indietro annunci · curve esterne: il cliente ha chiesto modifiche",
         "line": {
-          "creators_without_script": "{count} creator non ha ancora uno script | {count} creator non hanno ancora uno script",
-          "refilming": "{count} creator sta girando di nuovo | {count} creator stanno girando di nuovo",
-          "footage_again": "Le clip di {count} creator vanno riviste: lo script è cambiato | Le clip di {count} creator vanno riviste: lo script è cambiato",
           "ads_back": "{count} annuncio è tornato qui | {count} annunci sono tornati qui",
           "ads_to_make": "{count} nuovo annuncio da fare: lo script è cambiato | {count} nuovi annunci da fare: lo script è cambiato",
-          "creators_without_ads": "{count} creator non ha ancora annunci | {count} creator non hanno ancora annunci",
           "hook_words": "{count} annuncio di nuovo in revisione: il testo dell’hook è cambiato | {count} annunci di nuovo in revisione: il testo dell’hook è cambiato",
           "with_client": "{count} annuncio è dal cliente | {count} annunci sono dal cliente",
-          "parts_unmarked": "{count} parte non segnata come completa | {count} parti non segnate come complete",
-          "still_here": "{count} creator ancora qui | {count} creator ancora qui"
+          "parts_unmarked": "{count} parte non segnata come completa | {count} parti non segnate come complete"
         },
         "round": {
           "count": "{count} giro | {count} giri",
@@ -4000,6 +4009,21 @@
           "creators": "Apri i creator",
           "scripts": "Apri gli script",
           "strategy": "Apri la strategia"
+        },
+        "held": {
+          "not_agreed": "{who} – non ancora confermato | {who} – non ancora confermato",
+          "no_script": "{who} – ancora senza script | {who} – ancora senza script",
+          "script_open": "{who} – script non ancora approvato | {who} – script non ancora approvato",
+          "no_brief": "{who} – ancora senza brief | {who} – ancora senza brief",
+          "filming": "{who} – sta ancora girando | {who} – sta ancora girando",
+          "refilming": "{who} – sta girando di nuovo | {who} – sta girando di nuovo",
+          "footage_review": "{who} – girato in attesa di revisione | {who} – girato in attesa di revisione",
+          "footage_again": "{who} – clip da rivedere perché lo script è cambiato | {who} – clip da rivedere perché lo script è cambiato",
+          "no_ads": "{who} – ancora senza annunci | {who} – ancora senza annunci",
+          "ads_open": "{who} – annunci in lavorazione | {who} – annunci in lavorazione",
+          "ads_unpassed": "{who} – annunci non ancora approvati | {who} – annunci non ancora approvati",
+          "not_sent": "{who} – annunci non ancora inviati al cliente | {who} – annunci non ancora inviati al cliente",
+          "client_open": "{who} – annunci che il cliente non ha ancora approvato | {who} – annunci che il cliente non ha ancora approvato"
         }
       }
     }

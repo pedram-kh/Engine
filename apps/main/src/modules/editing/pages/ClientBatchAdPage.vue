@@ -40,6 +40,7 @@ import {
   clientReviewApi,
   type ClientAdVersion,
   type ClientBatch,
+  type ClientCommentReply,
   type ClientDecision,
   type ClientFeedback,
 } from '@/modules/editing/api/clientReview.api'
@@ -78,6 +79,8 @@ const feedback = ref<ClientFeedback | null>(null)
 const state = ref<'loading' | 'ready' | 'error'>('loading')
 const clientComments = ref<EditingComment[]>([])
 const internalComments = ref<EditingComment[]>([])
+/** R.X.10: the editor's questions, by the client comment they stand under. Shown marked "Internal"; the client never receives them. */
+const questions = ref<Record<string, ClientCommentReply[]>>({})
 const commentsState = ref<'loading' | 'ready' | 'error'>('loading')
 const opError = ref<string | null>(null)
 const busyId = ref<string | null>(null)
@@ -155,6 +158,7 @@ async function loadComments(): Promise<void> {
   const s = shown.value
   clientComments.value = []
   internalComments.value = []
+  questions.value = {}
   opError.value = null
   activeId.value = null
   drawMode.value = false
@@ -172,6 +176,7 @@ async function loadComments(): Promise<void> {
     const former = t('app.editing.client.formerClient')
     clientComments.value = c.comments.map((x) => toClientComment(x, former))
     internalComments.value = i.comments
+    questions.value = Object.fromEntries(c.comments.map((x) => [x.id, x.internal_replies ?? []]))
     commentsState.value = 'ready'
   } catch {
     commentsState.value = 'error'
@@ -426,7 +431,31 @@ onMounted(async () => {
               @jump="jump"
               @update="replaceClient"
               @error="(key: string) => (opError = t(key))"
-            />
+            >
+              <!-- R.X.10: below the client's thread and its reply box, in a frame of its own, so it is never taken for part of it. -->
+              <template #after="{ comment }">
+                <div
+                  v-if="(questions[comment.id] ?? []).length > 0"
+                  class="cad__ask"
+                  :data-test="`client-ad-internal-replies-${comment.id}`"
+                >
+                  <p class="cad__asktag">
+                    <v-icon icon="mdi-lock-outline" size="13" />
+                    {{ t('app.editing.client.ad.internalTitle') }}
+                  </p>
+                  <div
+                    v-for="q in questions[comment.id] ?? []"
+                    :key="q.id"
+                    :data-test="`client-ad-internal-reply-${q.id}`"
+                  >
+                    <p class="cad__askwho">{{ q.author.name ?? t('app.editing.thread.former') }}</p>
+                    <p class="cad__askbody" :class="{ 'cad__askbody--removed': q.removed }">
+                      {{ q.removed ? t('app.editing.thread.removed') : q.body }}
+                    </p>
+                  </div>
+                </div>
+              </template>
+            </CommentList>
           </section>
 
           <section
@@ -580,6 +609,38 @@ onMounted(async () => {
   margin: 0 0 2px;
   font-size: 12px;
   font-weight: 600;
+}
+.cad__ask {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px dashed rgba(var(--v-theme-info), 0.7);
+  background: rgba(var(--v-theme-info), 0.08);
+}
+.cad__asktag {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.cad__askwho {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+.cad__askbody {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 19px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cad__askbody--removed {
+  font-style: italic;
+  color: rgb(var(--v-theme-text-tertiary));
 }
 @media (max-width: 959px) {
   .cad {

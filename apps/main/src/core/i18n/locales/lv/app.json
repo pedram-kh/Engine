@@ -3375,7 +3375,8 @@
         "uploadAds": "Augšupielādēt gala reklāmas",
         "adsUploaded": "Augšupielādētās reklāmas: {uploaded} no {total}",
         "giveBackGone": "Gala reklāma ir augšupielādēta, tāpēc šo darbu vairs nevar atdot atpakaļ. Pajautājiet vadītājam, vai tas jānodod kādam citam.",
-        "openRound": "Atvērt labojumu kārtu"
+        "openRound": "Atvērt labojumu kārtu",
+        "roundOpen": "Pieprasītas izmaiņas: atvērt {n}. kārtu"
       },
       "spec": {
         "title": "Ko piegādāt",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Apstiprināta. Šī reklāma ir bloķēta: jaunas versijas nav.",
         "noteFrom": "Piezīme no {name}",
         "replyClosed": "Atbildes tiek slēgtas, kad augšupielādēta jauna versija.",
-        "roundResubmitted": "Kārta {n} · iesniegts atkārtoti"
+        "roundResubmitted": "Kārta {n} · iesniegts atkārtoti",
+        "jobPage": "Uzdevums un faili"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Jauna versija pārskatīšanai",
           "send_again": "Gatavs sūtīt vēlreiz",
           "approved": "Klients apstiprināja",
-          "withdrawn": "Atsaukts"
+          "withdrawn": "Atsaukts",
+          "with_client_sending": "Gaida klientu · sūtījums {n}"
         },
         "decision": {
           "approved": "Apstiprināts",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Atsaukt šo partiju?",
           "withdrawBody": "Zīmols šīs reklāmas vairs neredzēs. Tās var nosūtīt vēlreiz jaunā partijā.",
           "staffLine": "Tikai administrators vai menedžeris var mainīt šo partiju.",
-          "openAd": "Atvērt atskaņotājā"
+          "openAd": "Atvērt atskaņotājā",
+          "sentAgainLine": "Nosūtīts vēlreiz {when}, sūtītājs {who}"
         },
         "feedback": {
           "title": "Zīmola atsauksmes",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Lejupielādēt visu ({n})"
         },
         "editor": {
-          "title": "No klienta"
+          "title": "No klienta",
+          "hint": "Atzīmē komentāru, kad tas ir izpildīts. Jautājums tiek nosūtīts tikai aģentūrai. Klients neredz ne vienu, ne otru.",
+          "tick": "Atzīmēt klienta komentāru pie {time} kā izpildītu",
+          "tickNoTime": "Atzīmēt šo klienta komentāru kā izpildītu",
+          "ask": "Jautāt aģentūrai",
+          "askLabel": "Tavs jautājums aģentūrai (klients to neredz)"
         },
         "errors": {
           "empty": "Izvēlies vismaz vienu veidotāju.",
@@ -3869,16 +3878,17 @@
           "editor": "Montētājs",
           "review": "Aģentūras pārskatīšana",
           "again": "Sūtīt vēlreiz",
-          "approved": "Apstiprināts"
+          "approved": "Apstiprināts",
+          "sentSending": "Nosūtīts · sūtījums {n}"
         },
-        "inBatch": "Nosūtīts klientam partijā {batch}",
         "fromClient": "Izmaiņas V{v} pieprasīja klients, montētājam nosūtīja {name}",
         "preview": {
           "banner": "To klients redz pirms lēmuma. Šeit nekas netiek nosūtīts vai saglabāts.",
           "decision": "Tavs lēmums par šo reklāmu",
           "approve": "Apstiprināt",
           "changes": "Lūgt izmaiņas",
-          "downloadsOff": "Šīm reklāmām lejupielāde ir izslēgta. Palūdziet failus savai aģentūrai."
+          "downloadsOff": "Šīm reklāmām lejupielāde ir izslēgta. Palūdziet failus savai aģentūrai.",
+          "noName": "(vēl bez nosaukuma)"
         },
         "ad": {
           "back": "Atpakaļ uz paku",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Rakstiet montētājam šeit. Viņš to saņems, kad kāds nospiedīs “Sūtīt montētājam”.",
           "internalClosed": "Šeit varat rakstīt montētājam, kamēr klienta izmaiņas gaida nosūtīšanu.",
           "openReview": "Atvērt aģentūras pārskatīšanu"
-        }
+        },
+        "openBatch": "Atvērt partiju {batch}"
       },
       "progress": {
         "title": "Gaita",
@@ -3908,11 +3919,14 @@
           "approved": "Apstiprināts"
         },
         "count": {
-          "parts": "Pabeigtās daļas: {done} no {total}",
-          "approved": "Apstiprināts: {done} no {total}",
-          "uploaded": "Augšupielādējuši veidotāji: {done} no {total}",
-          "made": "Izveidotās reklāmas: {done} no {total}",
-          "library": "Reklāmas bibliotēkā: {done} no {total}"
+          "strategy": "Pabeigtās daļas: {done} no {total}",
+          "scripts": "Veidotāji ar apstiprinātu scenāriju: {done} no {total} | Veidotāji ar apstiprinātu scenāriju: {done} no {total}",
+          "filming": "Veidotāji, kas augšupielādējuši materiālu: {done} no {total} | Veidotāji, kas augšupielādējuši materiālu: {done} no {total}",
+          "footage": "Veidotāji ar apstiprinātu materiālu: {done} no {total} | Veidotāji ar apstiprinātu materiālu: {done} no {total}",
+          "editing": "Veidotāji ar gatavām reklāmām: {done} no {total} | Veidotāji ar gatavām reklāmām: {done} no {total}",
+          "agency_review": "Veidotāji, kuru visas reklāmas apstiprinājusi aģentūra: {done} no {total} | Veidotāji, kuru visas reklāmas apstiprinājusi aģentūra: {done} no {total}",
+          "client_review": "Veidotāji, kuru visas reklāmas apstiprinājis klients: {done} no {total} | Veidotāji, kuru visas reklāmas apstiprinājis klients: {done} no {total}",
+          "approved": "Veidotāji, kuru visas reklāmas ir bibliotēkā: {done} no {total} | Veidotāji, kuru visas reklāmas ir bibliotēkā: {done} no {total}"
         },
         "state": {
           "done": "izdarīts",
@@ -3922,16 +3936,11 @@
         },
         "curves": "iekšējie loki: aģentūra atsūtīja reklāmas atpakaļ · ārējie loki: klients lūdza izmaiņas",
         "line": {
-          "creators_without_script": "Veidotāji vēl bez scenārija: {count} | Veidotāji vēl bez scenārija: {count}",
-          "refilming": "Veidotāji, kas filmē vēlreiz: {count} | Veidotāji, kas filmē vēlreiz: {count}",
-          "footage_again": "Klipi jāpārskata vēlreiz, jo mainījās scenārijs (veidotāji): {count} | Klipi jāpārskata vēlreiz, jo mainījās scenārijs (veidotāji): {count}",
           "ads_back": "Reklāmas, kas atgriezušās šeit: {count} | Reklāmas, kas atgriezušās šeit: {count}",
           "ads_to_make": "Jaunas reklāmas, kas jāizveido, jo mainījās scenārijs: {count} | Jaunas reklāmas, kas jāizveido, jo mainījās scenārijs: {count}",
-          "creators_without_ads": "Veidotāji vēl bez reklāmām: {count} | Veidotāji vēl bez reklāmām: {count}",
           "hook_words": "Reklāmas atkal pārskatīšanā, jo mainījās hook teksts: {count} | Reklāmas atkal pārskatīšanā, jo mainījās hook teksts: {count}",
           "with_client": "Reklāmas pie klienta: {count} | Reklāmas pie klienta: {count}",
-          "parts_unmarked": "Daļas, kas nav atzīmētas kā pabeigtas: {count} | Daļas, kas nav atzīmētas kā pabeigtas: {count}",
-          "still_here": "Veidotāji, kas vēl ir šeit: {count} | Veidotāji, kas vēl ir šeit: {count}"
+          "parts_unmarked": "Daļas, kas nav atzīmētas kā pabeigtas: {count} | Daļas, kas nav atzīmētas kā pabeigtas: {count}"
         },
         "round": {
           "count": "Kārtas: {count} | Kārtas: {count}",
@@ -4000,6 +4009,21 @@
           "creators": "Atvērt veidotājus",
           "scripts": "Atvērt scenārijus",
           "strategy": "Atvērt stratēģiju"
+        },
+        "held": {
+          "not_agreed": "{who} – vēl nav saskaņots | {who} – vēl nav saskaņots",
+          "no_script": "{who} – vēl bez scenārija | {who} – vēl bez scenārija",
+          "script_open": "{who} – scenārijs vēl nav apstiprināts | {who} – scenārijs vēl nav apstiprināts",
+          "no_brief": "{who} – vēl bez uzdevuma | {who} – vēl bez uzdevuma",
+          "filming": "{who} – vēl filmē | {who} – vēl filmē",
+          "refilming": "{who} – filmē vēlreiz | {who} – filmē vēlreiz",
+          "footage_review": "{who} – materiāls gaida pārskatīšanu | {who} – materiāls gaida pārskatīšanu",
+          "footage_again": "{who} – klipi jāpārskata vēlreiz, jo mainījās scenārijs | {who} – klipi jāpārskata vēlreiz, jo mainījās scenārijs",
+          "no_ads": "{who} – vēl bez reklāmām | {who} – vēl bez reklāmām",
+          "ads_open": "{who} – reklāmas vēl top | {who} – reklāmas vēl top",
+          "ads_unpassed": "{who} – reklāmas vēl nav apstiprinātas | {who} – reklāmas vēl nav apstiprinātas",
+          "not_sent": "{who} – reklāmas vēl nav nosūtītas klientam | {who} – reklāmas vēl nav nosūtītas klientam",
+          "client_open": "{who} – reklāmas, ko klients vēl nav apstiprinājis | {who} – reklāmas, ko klients vēl nav apstiprinājis"
         }
       }
     }

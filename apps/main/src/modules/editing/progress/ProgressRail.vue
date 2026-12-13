@@ -10,11 +10,20 @@ import { useI18n } from 'vue-i18n'
 
 import type { ProgressRound, ProgressStep } from '@/modules/editing/api/progress.api'
 import ProgressRoundInfo from './ProgressRoundInfo.vue'
-import { curvePath, foldRounds, layCurves, roundKey } from './progressCurves'
-import { roundName, stepCount, stepState } from './progressView'
+import {
+  curvePath,
+  foldRounds,
+  joinHeight,
+  layCurves,
+  POP_GAP,
+  POP_WIDTH,
+  roundKey,
+  type Point,
+} from './progressCurves'
+import { heldWords, roundName, stepCount, stepState } from './progressView'
 
 const props = defineProps<{ steps: ProgressStep[]; rounds: ProgressRound[] }>()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 /** The middle of a step's dot below the top of its row, and the height of a row before it is measured. */
 const DOT = 20
@@ -51,6 +60,20 @@ const rail = computed(() => (layout.value.width === 0 ? 20 : Math.max(120, layou
 /** "+ earlier rounds" stands at the left edge, at the height of the row above Editing: no curve reaches it. */
 const earlierAt = computed(() => at('footage') ?? 0)
 
+/** R.X.13: the pop-ups have a column of their own right of the steps, kept free whenever there is a round to tell about. */
+const aside = computed(() => (props.rounds.length === 0 ? 0 : POP_WIDTH + POP_GAP))
+/** The middle of the free strip above each step but the first (a row ends with 14 px of room, the next starts with 8). */
+const gaps = computed(() => tops.value.slice(1).map((y) => y - DOT - 4))
+const infoAt = (key: string): Point => {
+  const c = layout.value.curves.find((x) => roundKey(x.round) === key)
+  return c === undefined ? { x: 8, y: earlierAt.value } : { x: rail.value - c.reach, y: c.y }
+}
+/** Where the line of one "i" runs: clear of every other "i". */
+function joinOf(key: string): number {
+  const others = layout.value.curves.map((c) => roundKey(c.round)).filter((k) => k !== key)
+  return joinHeight(infoAt(key), others.map(infoAt), gaps.value, rail.value)
+}
+
 function roundsOf(s: ProgressStep): ProgressRound[] {
   const loop = s.key === 'agency_review' ? 'agency' : s.key === 'client_review' ? 'client' : null
   return loop === null ? [] : props.rounds.filter((r) => r.loop === loop)
@@ -86,7 +109,10 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
 
 <template>
   <div class="rail" data-test="progress-rail">
-    <div class="rail__picture">
+    <div
+      class="rail__picture"
+      :style="aside === 0 ? {} : { minWidth: `${rail + 32 + 240 + aside}px`, maxWidth: '1080px' }"
+    >
       <svg
         v-if="layout.curves.length > 0"
         class="rail__curves"
@@ -108,7 +134,11 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
         </g>
       </svg>
 
-      <ol ref="list" class="rail__steps" :style="{ paddingLeft: `${rail + 32}px` }">
+      <ol
+        ref="list"
+        class="rail__steps"
+        :style="{ paddingLeft: `${rail + 32}px`, paddingRight: `${aside}px` }"
+      >
         <li
           v-for="(s, i) in steps"
           :key="s.key"
@@ -143,11 +173,17 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
                 )
               }}
             </span>
-            <span
-              v-if="stepCount(t, s)"
-              class="step__count"
-              :data-test="`progress-count-${s.key}`"
-              >{{ stepCount(t, s) }}</span
+            <!-- R.X.15: one line: how many creators are through, and who is held here and why. -->
+            <span v-if="stepCount(t, s)" class="step__count" :data-test="`progress-count-${s.key}`"
+              >{{ stepCount(t, s)
+              }}<span
+                v-for="h in heldWords(t, locale, s)"
+                :key="h.code"
+                class="step__held"
+                :data-held="h.code"
+              >
+                · {{ h.text }}</span
+              ></span
             >
             <span
               v-if="roundsOf(s).length > 0 && opened(s).length === 0"
@@ -198,6 +234,9 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
         :x="0"
         :y="earlierAt"
         :width="size.width"
+        :height="size.height"
+        :rail="rail"
+        :join="joinOf('earlier')"
       >
         {{
           t(
@@ -218,6 +257,9 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
         :x="rail - c.reach"
         :y="c.y"
         :width="size.width"
+        :height="size.height"
+        :rail="rail"
+        :join="joinOf(roundKey(c.round))"
       />
     </div>
   </div>
@@ -291,13 +333,15 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
   display: grid;
   place-items: center;
 }
-.step--in_progress .step__dot::after,
+/* R.X.14: work has begun here although the wave is not here yet: a green outline (grey stays "not reached yet"). */
+.step--in_progress .step__dot {
+  border-color: rgb(var(--v-theme-primary));
+}
 .step--now .step__dot::after {
   content: '';
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: rgba(var(--v-theme-on-surface), 0.4);
 }
 .step--done .step__dot {
   border-color: rgb(var(--v-theme-primary));
@@ -327,7 +371,14 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
 }
 .step__count {
   font-size: 13px;
-  opacity: 0.72;
+  color: rgba(var(--v-theme-on-surface), 0.72);
+}
+.step__held {
+  font-weight: 600;
+  color: rgb(var(--v-theme-on-surface));
+}
+.step--now .step__held {
+  color: rgb(var(--v-theme-warning));
 }
 .step__amber {
   color: rgb(var(--v-theme-warning));

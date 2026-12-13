@@ -70,6 +70,19 @@ describe('EditorJobPage', () => {
     expect(editingApi.messages).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A')
   })
 
+  it('PL-8X R.X.1: while a round is open the first line says so and opens it; otherwise there is no such line', async () => {
+    vi.mocked(editingApi.job).mockResolvedValue(jobPage({ state: 'changes_requested', round: 2 }))
+    const sent = await mountEditing(EditorJobPage, { path: PATH })
+    const line = sent.wrapper.find('[data-test="editor-job-round-open"]')
+    expect(line.text()).toBe('Changes requested: open round 2')
+    expect(line.find('a').attributes('href')).toBe(`${PATH}/revisions`)
+    sent.wrapper.unmount()
+    vi.mocked(editingApi.job).mockResolvedValue(jobPage({ state: 'in_review', round: 2 }))
+    const back = await mountEditing(EditorJobPage, { path: PATH })
+    expect(back.wrapper.find('[data-test="editor-job-title"]').exists()).toBe(true)
+    expect(back.wrapper.find('[data-test="editor-job-round-open"]').exists()).toBe(false)
+  })
+
   it(`shows the title, the spec and the strategist's notes`, async () => {
     const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
     expect(editingApi.job).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A')

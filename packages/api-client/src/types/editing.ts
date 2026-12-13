@@ -575,6 +575,11 @@ export interface EditingRevisionClientComment {
   drawing: EditingDrawing | null
   author: { label: 'Client' }
   version: { id: string | null; number: number | null }
+  /** PL-8X walk R.X.9: the editor's own tick. The editor and the agency see it; the client never receives it. */
+  done?: boolean
+  can?: { tick: boolean; reply: boolean }
+  /** PL-8X walk R.X.10: the editor's questions about this comment. They go to the agency only, never to the client. */
+  replies?: EditingReply[]
 }
 
 export interface EditingRevisions {

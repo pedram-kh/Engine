@@ -3375,7 +3375,8 @@
         "uploadAds": "Upload de endelige annoncer",
         "adsUploaded": "Uploadede annoncer: {uploaded} af {total}",
         "giveBackGone": "En endelig annonce er uploadet, så dette job kan ikke længere gives tilbage. Spørg en leder, om det skal flyttes til en anden.",
-        "openRound": "Åbn rettelsesrunden"
+        "openRound": "Åbn rettelsesrunden",
+        "roundOpen": "Ændringer ønsket: åbn runde {n}"
       },
       "spec": {
         "title": "Hvad der skal leveres",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Godkendt. Denne annonce er låst: ingen ny version.",
         "noteFrom": "Note fra {name}",
         "replyClosed": "Svar lukkes, når en ny version er uploadet.",
-        "roundResubmitted": "Runde {n} · indsendt igen"
+        "roundResubmitted": "Runde {n} · indsendt igen",
+        "jobPage": "Opgave og filer"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Ny version til gennemgang",
           "send_again": "Klar til at sende igen",
           "approved": "Godkendt af kunden",
-          "withdrawn": "Trukket tilbage"
+          "withdrawn": "Trukket tilbage",
+          "with_client_sending": "Venter på kunden · forsendelse {n}"
         },
         "decision": {
           "approved": "Godkendt",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Træk denne pakke tilbage?",
           "withdrawBody": "Brandet ser ikke længere disse annoncer. Du kan sende dem igen i en ny pakke.",
           "staffLine": "Kun en admin eller manager kan ændre denne pakke.",
-          "openAd": "Åbn i afspilleren"
+          "openAd": "Åbn i afspilleren",
+          "sentAgainLine": "Sendt igen {when} af {who}"
         },
         "feedback": {
           "title": "Brandets feedback",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Download alle ({n})"
         },
         "editor": {
-          "title": "Fra kunden"
+          "title": "Fra kunden",
+          "hint": "Sæt flueben ved en kommentar, når den er klaret. Et spørgsmål går kun til bureauet. Kunden ser ingen af delene.",
+          "tick": "Markér kundens kommentar ved {time} som klaret",
+          "tickNoTime": "Markér denne kommentar fra kunden som klaret",
+          "ask": "Spørg bureauet",
+          "askLabel": "Dit spørgsmål til bureauet (kunden ser det ikke)"
         },
         "errors": {
           "empty": "Vælg mindst én creator.",
@@ -3869,16 +3878,17 @@
           "editor": "Redigerer",
           "review": "Bureauets gennemgang",
           "again": "Send igen",
-          "approved": "Godkendt"
+          "approved": "Godkendt",
+          "sentSending": "Sendt · forsendelse {n}"
         },
-        "inBatch": "Sendt til kunden i {batch}",
         "fromClient": "Ændringer på V{v} ønsket af kunden, sendt til klipperen af {name}",
         "preview": {
           "banner": "Det ser kunden, før de beslutter sig. Intet sendes eller gemmes her.",
           "decision": "Din beslutning om denne annonce",
           "approve": "Godkend",
           "changes": "Bed om ændringer",
-          "downloadsOff": "Download er slået fra for disse annoncer. Bed jeres bureau om filerne."
+          "downloadsOff": "Download er slået fra for disse annoncer. Bed jeres bureau om filerne.",
+          "noName": "(intet navn endnu)"
         },
         "ad": {
           "back": "Tilbage til pakken",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Skriv til klipperen her. Det sendes, når nogen trykker på \"Send til klipper\".",
           "internalClosed": "I kan skrive til klipperen her, mens kundens ændringer venter på at blive sendt.",
           "openReview": "Åbn bureauets gennemgang"
-        }
+        },
+        "openBatch": "Åbn pakken {batch}"
       },
       "progress": {
         "title": "Fremskridt",
@@ -3908,11 +3919,14 @@
           "approved": "Godkendt"
         },
         "count": {
-          "parts": "{done} af {total} dele færdige",
-          "approved": "{done} af {total} godkendt",
-          "uploaded": "{done} af {total} creatorer har uploadet",
-          "made": "{done} af {total} annoncer lavet",
-          "library": "{done} af {total} annoncer i biblioteket"
+          "strategy": "{done} af {total} dele færdige",
+          "scripts": "Creatorer med godkendt script: {done} af {total} | Creatorer med godkendt script: {done} af {total}",
+          "filming": "Creatorer, der har uploadet optagelserne: {done} af {total} | Creatorer, der har uploadet optagelserne: {done} af {total}",
+          "footage": "Creatorer med godkendte optagelser: {done} af {total} | Creatorer med godkendte optagelser: {done} af {total}",
+          "editing": "Creatorer med færdige annoncer: {done} af {total} | Creatorer med færdige annoncer: {done} af {total}",
+          "agency_review": "Creatorer med alle annoncer godkendt af bureauet: {done} af {total} | Creatorer med alle annoncer godkendt af bureauet: {done} af {total}",
+          "client_review": "Creatorer med alle annoncer godkendt af kunden: {done} af {total} | Creatorer med alle annoncer godkendt af kunden: {done} af {total}",
+          "approved": "Creatorer med alle annoncer i biblioteket: {done} af {total} | Creatorer med alle annoncer i biblioteket: {done} af {total}"
         },
         "state": {
           "done": "færdig",
@@ -3922,16 +3936,11 @@
         },
         "curves": "inderste buer: bureauet sendte annoncer tilbage · yderste buer: kunden bad om ændringer",
         "line": {
-          "creators_without_script": "{count} creator har intet script endnu | {count} creatorer har intet script endnu",
-          "refilming": "{count} creator filmer igen | {count} creatorer filmer igen",
-          "footage_again": "Klip fra {count} creator skal ses igen: scriptet blev ændret | Klip fra {count} creatorer skal ses igen: scriptet blev ændret",
           "ads_back": "{count} annonce er tilbage her | {count} annoncer er tilbage her",
           "ads_to_make": "{count} ny annonce skal laves: scriptet blev ændret | {count} nye annoncer skal laves: scriptet blev ændret",
-          "creators_without_ads": "{count} creator har ingen annoncer endnu | {count} creatorer har ingen annoncer endnu",
           "hook_words": "{count} annonce tilbage til gennemgang: hookets tekst blev ændret | {count} annoncer tilbage til gennemgang: hookets tekst blev ændret",
           "with_client": "{count} annonce er hos kunden | {count} annoncer er hos kunden",
-          "parts_unmarked": "{count} del er ikke markeret som færdig | {count} dele er ikke markeret som færdige",
-          "still_here": "{count} creator er stadig her | {count} creatorer er stadig her"
+          "parts_unmarked": "{count} del er ikke markeret som færdig | {count} dele er ikke markeret som færdige"
         },
         "round": {
           "count": "{count} runde | {count} runder",
@@ -4000,6 +4009,21 @@
           "creators": "Åbn creatorerne",
           "scripts": "Åbn scripts",
           "strategy": "Åbn strategien"
+        },
+        "held": {
+          "not_agreed": "{who} – endnu ikke på plads | {who} – endnu ikke på plads",
+          "no_script": "{who} – intet script endnu | {who} – intet script endnu",
+          "script_open": "{who} – script endnu ikke godkendt | {who} – script endnu ikke godkendt",
+          "no_brief": "{who} – intet brief endnu | {who} – intet brief endnu",
+          "filming": "{who} – filmer stadig | {who} – filmer stadig",
+          "refilming": "{who} – filmer igen | {who} – filmer igen",
+          "footage_review": "{who} – optagelser venter på gennemgang | {who} – optagelser venter på gennemgang",
+          "footage_again": "{who} – klip skal ses igen, fordi scriptet blev ændret | {who} – klip skal ses igen, fordi scriptet blev ændret",
+          "no_ads": "{who} – ingen annoncer endnu | {who} – ingen annoncer endnu",
+          "ads_open": "{who} – annoncer under arbejde | {who} – annoncer under arbejde",
+          "ads_unpassed": "{who} – annoncer endnu ikke godkendt | {who} – annoncer endnu ikke godkendt",
+          "not_sent": "{who} – annoncer endnu ikke sendt til kunden | {who} – annoncer endnu ikke sendt til kunden",
+          "client_open": "{who} – annoncer, kunden endnu ikke har godkendt | {who} – annoncer, kunden endnu ikke har godkendt"
         }
       }
     }

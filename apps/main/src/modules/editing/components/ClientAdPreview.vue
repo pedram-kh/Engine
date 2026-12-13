@@ -7,6 +7,11 @@
  *
  * `read` makes the one request (a sent batch, or the creators ticked in the Send dialog); nothing is asked for until it opens. The
  * video's link goes on the element by script and is never in the markup.
+ *
+ * PL-8X walk ruling R.X.7 (A): the pictures look and work as the portal's own cards (a play mark, the version, the length; pressing one
+ * plays it), the message stands where the brand reads it (with one creator: under that creator's name, as the portal opens that page
+ * directly), and a batch with no name says "(no name yet)". The portal's pages themselves are not shared: this app never imports from
+ * the portal's app, and moving them is recorded in the review with its cost.
  */
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -32,6 +37,22 @@ const video = ref<HTMLVideoElement | null>(null)
 const batch = computed(() => data.value?.preview.batch ?? null)
 const creators = computed(() => data.value?.preview.creators ?? [])
 const adCount = computed(() => creators.value.reduce((n, c) => n + c.items.length, 0))
+/** The portal opens a batch with one creator on that creator's page (R.6.13), so the preview shows that page. */
+const alone = computed(() => (creators.value.length === 1 ? (creators.value[0] ?? null) : null))
+const batchName = computed(() => {
+  const name = batch.value?.name.trim() ?? ''
+  return name === '' ? t('app.editing.client.preview.noName') : name
+})
+/** The line under the batch's name: wave, ads, agency (the portal's overview). */
+const subLine = computed(() =>
+  [
+    batch.value?.wave.name,
+    t('app.editing.client.count.ads', { count: adCount.value }, adCount.value),
+    batch.value?.from.name,
+  ]
+    .filter(Boolean)
+    .join(' · '),
+)
 
 function words(texts: Record<string, string | null> | [] | undefined): string[] {
   if (texts === undefined || Array.isArray(texts)) return []
@@ -61,7 +82,11 @@ async function pick(card: ClientPreviewCard, creator: string | null): Promise<vo
   try {
     const link = await editingApi.play(props.agencyId, version)
     await nextTick()
-    if (picked.value?.id === card.id && video.value !== null) setMediaSrc(video.value, link.url)
+    const el = video.value
+    if (picked.value?.id !== card.id || el === null) return
+    setMediaSrc(el, link.url)
+    // The picture pressed carries a play mark, so it plays. A browser that refuses leaves the video paused with its own controls.
+    void Promise.resolve(el.play?.()).catch(() => undefined)
   } catch {
     cannotPlay.value = true
   }
@@ -175,19 +200,27 @@ watch(
 
         <!-- The batch, as the brand opens it. -->
         <template v-else-if="batch">
-          <h2 class="cap__h" data-test="client-ad-preview-name">
-            {{ batch.name || t('app.editing.client.send.name') }}
-          </h2>
-          <p class="cap__muted" data-test="client-ad-preview-counts">
-            {{
-              [batch.from.name, t('app.editing.client.count.ads', { count: adCount }, adCount)]
-                .filter(Boolean)
-                .join(' · ')
-            }}
-          </p>
-          <blockquote v-if="batch.note" class="cap__note" data-test="client-ad-preview-note">
-            {{ batch.note }}
-          </blockquote>
+          <template v-if="alone">
+            <h2 class="cap__h" data-test="client-ad-preview-creator-name">
+              {{ alone.name ?? t('app.editing.creatorGone') }}
+            </h2>
+            <p class="cap__muted">
+              <span data-test="client-ad-preview-name">{{ batchName }}</span>
+              <template v-if="alone.market"> · {{ alone.market.name }}</template>
+              ·
+              <span data-test="client-ad-preview-counts">{{
+                t('app.editing.client.count.ads', { count: adCount }, adCount)
+              }}</span>
+            </p>
+          </template>
+          <template v-else>
+            <h2 class="cap__h" data-test="client-ad-preview-name">{{ batchName }}</h2>
+            <p class="cap__muted" data-test="client-ad-preview-counts">{{ subLine }}</p>
+          </template>
+          <div v-if="batch.note" class="cap__note">
+            <v-icon icon="mdi-message-text-outline" size="18" aria-hidden="true" />
+            <span data-test="client-ad-preview-note">{{ batch.note }}</span>
+          </div>
           <p class="cap__muted" data-test="client-ad-preview-downloads">
             {{
               batch.downloads_enabled
@@ -201,7 +234,7 @@ watch(
             class="cap__creator"
             :data-test="`client-ad-preview-creator-${c.id}`"
           >
-            <h3 class="cap__h3">
+            <h3 v-if="!alone" class="cap__h3">
               {{ c.name ?? t('app.editing.creatorGone') }}
               <span v-if="c.market" class="cap__muted">{{ c.market.name }}</span>
             </h3>
@@ -215,13 +248,19 @@ watch(
                 :data-test="`client-ad-preview-card-${i.id}`"
                 @click="pick(i, c.name)"
               >
-                <SignedThumb :url="i.thumbnail_url" />
+                <span class="cap__pic">
+                  <span class="cap__thumb"><SignedThumb :url="i.thumbnail_url" /></span>
+                  <span class="cap__play" aria-hidden="true"
+                    ><v-icon icon="mdi-play" size="20"
+                  /></span>
+                  <span class="cap__mark cap__mark--v">V{{ i.version.number ?? 1 }}</span>
+                  <span
+                    v-if="formatLength(i.version.duration_ms)"
+                    class="cap__mark cap__mark--len"
+                    >{{ formatLength(i.version.duration_ms) }}</span
+                  >
+                </span>
                 <span class="cap__cardname">{{ i.label }}</span>
-                <span class="cap__muted">{{
-                  [`V${i.version.number ?? 1}`, formatLength(i.version.duration_ms)]
-                    .filter(Boolean)
-                    .join(' · ')
-                }}</span>
               </button>
             </div>
           </section>
@@ -270,31 +309,76 @@ watch(
   font-size: 13px;
   color: rgb(var(--v-theme-text-tertiary));
 }
+/* Drawn like the portal's own note and cards (its ads.css and AdFolderPage), so the agency sees the brand's page. */
 .cap__note {
-  margin: 12px 0 0;
-  padding: 12px 14px;
+  display: flex;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px solid rgb(var(--v-theme-border-color));
   border-radius: 10px;
-  white-space: pre-wrap;
+  background: rgb(var(--v-theme-surface));
+  font-size: 14px;
+  white-space: pre-line;
   overflow-wrap: anywhere;
-  background: rgba(var(--v-theme-info), 0.1);
 }
 .cap__cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 170px));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
 }
 .cap__card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 8px;
+  padding: 0;
+  overflow: hidden;
   text-align: start;
   cursor: pointer;
   color: inherit;
 }
-.cap__cardname {
-  font-size: 13px;
+.cap__pic {
+  position: relative;
+  display: block;
+  background: rgb(var(--v-theme-background));
+}
+.cap__thumb {
+  display: block;
+  width: 58%;
+  margin: 0 auto;
+}
+.cap__play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(var(--v-theme-background), 0.55);
+  color: rgb(var(--v-theme-on-surface));
+}
+.cap__mark {
+  position: absolute;
+  right: 8px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(var(--v-theme-background), 0.75);
+  color: rgb(var(--v-theme-on-surface));
+  font-size: 11px;
   font-weight: 600;
+}
+.cap__mark--v {
+  top: 8px;
+}
+.cap__mark--len {
+  bottom: 8px;
+}
+.cap__cardname {
+  padding: 10px 12px 12px;
+  font-size: 13px;
+  font-weight: 500;
 }
 .cap__back {
   display: inline-flex;

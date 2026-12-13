@@ -3375,7 +3375,8 @@
         "uploadAds": "Upload final ads",
         "adsUploaded": "Ads uploaded: {uploaded} of {total}",
         "giveBackGone": "A final ad is uploaded, so this job can no longer be given back. Ask a manager if it should move to someone else.",
-        "openRound": "Open the revision round"
+        "openRound": "Open the revision round",
+        "roundOpen": "Changes requested: open round {n}"
       },
       "spec": {
         "title": "What to deliver",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Approved. This ad is locked: no new version.",
         "noteFrom": "Note from {name}",
         "replyClosed": "Replies close once a new version is uploaded.",
-        "roundResubmitted": "Round {n} · resubmitted"
+        "roundResubmitted": "Round {n} · resubmitted",
+        "jobPage": "Job brief and files"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "New version to review",
           "send_again": "Ready to send again",
           "approved": "Approved by the client",
-          "withdrawn": "Withdrawn"
+          "withdrawn": "Withdrawn",
+          "with_client_sending": "Waiting for the client · sending {n}"
         },
         "decision": {
           "approved": "Approved",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Withdraw this batch?",
           "withdrawBody": "The brand will no longer see these ads. You can send them again in a new batch.",
           "staffLine": "Only an admin or a manager can change this batch.",
-          "openAd": "Open in the player"
+          "openAd": "Open in the player",
+          "sentAgainLine": "Sent again {when} by {who}"
         },
         "feedback": {
           "title": "The brand's feedback",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Download all ({n})"
         },
         "editor": {
-          "title": "From the client"
+          "title": "From the client",
+          "hint": "Tick a comment when it is done. A question goes to the agency only. The client sees neither.",
+          "tick": "Mark the client's comment at {time} as done",
+          "tickNoTime": "Mark this comment of the client as done",
+          "ask": "Ask the agency",
+          "askLabel": "Your question to the agency (the client does not see it)"
         },
         "errors": {
           "empty": "Pick at least one creator.",
@@ -3869,16 +3878,17 @@
           "editor": "Editor",
           "review": "Agency review",
           "again": "Send again",
-          "approved": "Approved"
+          "approved": "Approved",
+          "sentSending": "Sent · sending {n}"
         },
-        "inBatch": "Sent to the client in {batch}",
         "fromClient": "Changes asked by the client on V{v}, sent to the editor by {name}",
         "preview": {
           "banner": "What the client sees before they decide. Nothing is sent or saved here.",
           "decision": "Your decision on this ad",
           "approve": "Approve",
           "changes": "Request changes",
-          "downloadsOff": "Downloads are off for these ads. Ask your agency for the files."
+          "downloadsOff": "Downloads are off for these ads. Ask your agency for the files.",
+          "noName": "(no name yet)"
         },
         "ad": {
           "back": "Back to the batch",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Write to the editor here. It goes to them when someone presses \"Send to editor\".",
           "internalClosed": "You can write to the editor here while the client's changes wait to be sent.",
           "openReview": "Open the agency review"
-        }
+        },
+        "openBatch": "Open batch {batch}"
       },
       "progress": {
         "title": "Progress",
@@ -3908,11 +3919,14 @@
           "approved": "Approved"
         },
         "count": {
-          "parts": "{done} of {total} parts complete",
-          "approved": "{done} of {total} approved",
-          "uploaded": "{done} of {total} creators uploaded",
-          "made": "{done} of {total} ads made",
-          "library": "{done} of {total} ads in the library"
+          "strategy": "{done} of {total} parts complete",
+          "scripts": "{done} of {total} creator has an approved script | {done} of {total} creators have an approved script",
+          "filming": "{done} of {total} creator has uploaded the footage | {done} of {total} creators have uploaded the footage",
+          "footage": "{done} of {total} creator has approved footage | {done} of {total} creators have approved footage",
+          "editing": "{done} of {total} creator has all ads made | {done} of {total} creators have all their ads made",
+          "agency_review": "{done} of {total} creator has every ad approved by the agency | {done} of {total} creators have every ad approved by the agency",
+          "client_review": "{done} of {total} creator has every ad approved by the client | {done} of {total} creators have every ad approved by the client",
+          "approved": "{done} of {total} creator has every ad in the library | {done} of {total} creators have every ad in the library"
         },
         "state": {
           "done": "done",
@@ -3922,16 +3936,11 @@
         },
         "curves": "inner curves: the agency sent ads back · outer curves: the client asked for changes",
         "line": {
-          "creators_without_script": "{count} creator has no script yet | {count} creators have no script yet",
-          "refilming": "{count} creator is filming again | {count} creators are filming again",
-          "footage_again": "{count} creator's clips need a second look: the script changed | {count} creators' clips need a second look: the script changed",
           "ads_back": "{count} ad is back here | {count} ads are back here",
           "ads_to_make": "{count} new ad to make: the script changed | {count} new ads to make: the script changed",
-          "creators_without_ads": "{count} creator has no ads yet | {count} creators have no ads yet",
           "hook_words": "{count} ad back in review: the hook words changed | {count} ads back in review: the hook words changed",
           "with_client": "{count} ad is with the client | {count} ads are with the client",
-          "parts_unmarked": "{count} part not marked complete | {count} parts not marked complete",
-          "still_here": "{count} creator still here | {count} creators still here"
+          "parts_unmarked": "{count} part not marked complete | {count} parts not marked complete"
         },
         "round": {
           "count": "{count} round | {count} rounds",
@@ -4000,6 +4009,21 @@
           "creators": "Open the creators",
           "scripts": "Open the scripts",
           "strategy": "Open the strategy"
+        },
+        "held": {
+          "not_agreed": "{who} is not agreed yet | {who} are not agreed yet",
+          "no_script": "{who} has no script yet | {who} have no script yet",
+          "script_open": "{who} has a script that is not approved yet | {who} have scripts that are not approved yet",
+          "no_brief": "{who} has no brief yet | {who} have no brief yet",
+          "filming": "{who} is still filming | {who} are still filming",
+          "refilming": "{who} is filming again | {who} are filming again",
+          "footage_review": "{who} has footage waiting for the review | {who} have footage waiting for the review",
+          "footage_again": "{who} has clips that need a second look: the script changed | {who} have clips that need a second look: the script changed",
+          "no_ads": "{who} has no ads yet | {who} have no ads yet",
+          "ads_open": "{who} has ads still in the making | {who} have ads still in the making",
+          "ads_unpassed": "{who} has ads that are not approved yet | {who} have ads that are not approved yet",
+          "not_sent": "{who} has ads that have not gone to the client yet | {who} have ads that have not gone to the client yet",
+          "client_open": "{who} has ads the client has not approved yet | {who} have ads the client has not approved yet"
         }
       }
     }

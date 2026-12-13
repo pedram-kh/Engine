@@ -3375,7 +3375,8 @@
         "uploadAds": "Įkelti galutines reklamas",
         "adsUploaded": "Įkeltos reklamos: {uploaded} iš {total}",
         "giveBackGone": "Galutinė reklama įkelta, todėl šios užduoties nebegalima grąžinti. Paklauskite vadovo, ar ją reikia perduoti kitam žmogui.",
-        "openRound": "Atidaryti taisymų ratą"
+        "openRound": "Atidaryti taisymų ratą",
+        "roundOpen": "Paprašyta pakeitimų: atidaryti {n} ratą"
       },
       "spec": {
         "title": "Ką pateikti",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Patvirtinta. Ši reklama užrakinta: naujos versijos nebus.",
         "noteFrom": "Pastaba nuo {name}",
         "replyClosed": "Atsakymai uždaromi įkėlus naują versiją.",
-        "roundResubmitted": "Etapas {n} · pateikta iš naujo"
+        "roundResubmitted": "Etapas {n} · pateikta iš naujo",
+        "jobPage": "Užduotis ir failai"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Nauja versija peržiūrai",
           "send_again": "Paruošta siųsti dar kartą",
           "approved": "Klientas patvirtino",
-          "withdrawn": "Atšaukta"
+          "withdrawn": "Atšaukta",
+          "with_client_sending": "Laukiama kliento · siuntimas {n}"
         },
         "decision": {
           "approved": "Patvirtinta",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Atšaukti šį rinkinį?",
           "withdrawBody": "Prekės ženklas nebematys šių reklamų. Galite jas vėl išsiųsti naujame rinkinyje.",
           "staffLine": "Tik administratorius arba vadovas gali keisti šį rinkinį.",
-          "openAd": "Atidaryti leistuvėje"
+          "openAd": "Atidaryti leistuvėje",
+          "sentAgainLine": "Išsiųsta dar kartą {when}, siuntė {who}"
         },
         "feedback": {
           "title": "Prekės ženklo atsiliepimai",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Atsisiųsti viską ({n})"
         },
         "editor": {
-          "title": "Iš kliento"
+          "title": "Iš kliento",
+          "hint": "Pažymėkite komentarą, kai jis atliktas. Klausimas siunčiamas tik agentūrai. Klientas nemato nei vieno, nei kito.",
+          "tick": "Pažymėti kliento komentarą ties {time} kaip atliktą",
+          "tickNoTime": "Pažymėti šį kliento komentarą kaip atliktą",
+          "ask": "Klausti agentūros",
+          "askLabel": "Jūsų klausimas agentūrai (klientas jo nemato)"
         },
         "errors": {
           "empty": "Pasirinkite bent vieną kūrėją.",
@@ -3869,16 +3878,17 @@
           "editor": "Montuotojas",
           "review": "Agentūros peržiūra",
           "again": "Siųsti dar kartą",
-          "approved": "Patvirtinta"
+          "approved": "Patvirtinta",
+          "sentSending": "Išsiųsta · siuntimas {n}"
         },
-        "inBatch": "Išsiųsta klientui pakete {batch}",
         "fromClient": "Pakeitimų V{v} paprašė klientas, montuotojui išsiuntė {name}",
         "preview": {
           "banner": "Tai klientas mato prieš nuspręsdamas. Čia niekas nesiunčiama ir neišsaugoma.",
           "decision": "Jūsų sprendimas dėl šios reklamos",
           "approve": "Patvirtinti",
           "changes": "Prašyti pakeitimų",
-          "downloadsOff": "Šių reklamų atsisiuntimas išjungtas. Failų paprašykite savo agentūros."
+          "downloadsOff": "Šių reklamų atsisiuntimas išjungtas. Failų paprašykite savo agentūros.",
+          "noName": "(dar be pavadinimo)"
         },
         "ad": {
           "back": "Atgal į paketą",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Rašykite montuotojui čia. Jis gaus, kai kas nors paspaus „Siųsti montuotojui“.",
           "internalClosed": "Čia galite rašyti montuotojui, kol kliento pakeitimai laukia išsiuntimo.",
           "openReview": "Atidaryti agentūros peržiūrą"
-        }
+        },
+        "openBatch": "Atidaryti paketą {batch}"
       },
       "progress": {
         "title": "Eiga",
@@ -3908,11 +3919,14 @@
           "approved": "Patvirtinta"
         },
         "count": {
-          "parts": "Baigtos dalys: {done} iš {total}",
-          "approved": "Patvirtinta: {done} iš {total}",
-          "uploaded": "Įkėlę kūrėjai: {done} iš {total}",
-          "made": "Sukurtos reklamos: {done} iš {total}",
-          "library": "Reklamos bibliotekoje: {done} iš {total}"
+          "strategy": "Baigtos dalys: {done} iš {total}",
+          "scripts": "Kūrėjai su patvirtintu scenarijumi: {done} iš {total} | Kūrėjai su patvirtintu scenarijumi: {done} iš {total}",
+          "filming": "Kūrėjai, įkėlę filmuotą medžiagą: {done} iš {total} | Kūrėjai, įkėlę filmuotą medžiagą: {done} iš {total}",
+          "footage": "Kūrėjai su patvirtinta medžiaga: {done} iš {total} | Kūrėjai su patvirtinta medžiaga: {done} iš {total}",
+          "editing": "Kūrėjai su paruoštomis reklamomis: {done} iš {total} | Kūrėjai su paruoštomis reklamomis: {done} iš {total}",
+          "agency_review": "Kūrėjai, kurių visas reklamas patvirtino agentūra: {done} iš {total} | Kūrėjai, kurių visas reklamas patvirtino agentūra: {done} iš {total}",
+          "client_review": "Kūrėjai, kurių visas reklamas patvirtino klientas: {done} iš {total} | Kūrėjai, kurių visas reklamas patvirtino klientas: {done} iš {total}",
+          "approved": "Kūrėjai, kurių visos reklamos yra bibliotekoje: {done} iš {total} | Kūrėjai, kurių visos reklamos yra bibliotekoje: {done} iš {total}"
         },
         "state": {
           "done": "atlikta",
@@ -3922,16 +3936,11 @@
         },
         "curves": "vidiniai lankai: agentūra grąžino reklamas · išoriniai lankai: klientas paprašė pakeitimų",
         "line": {
-          "creators_without_script": "Kūrėjai dar be scenarijaus: {count} | Kūrėjai dar be scenarijaus: {count}",
-          "refilming": "Iš naujo filmuojantys kūrėjai: {count} | Iš naujo filmuojantys kūrėjai: {count}",
-          "footage_again": "Klipus reikia peržiūrėti dar kartą, nes pasikeitė scenarijus (kūrėjai): {count} | Klipus reikia peržiūrėti dar kartą, nes pasikeitė scenarijus (kūrėjai): {count}",
           "ads_back": "Čia grįžusios reklamos: {count} | Čia grįžusios reklamos: {count}",
           "ads_to_make": "Naujos kurtinos reklamos, nes pasikeitė scenarijus: {count} | Naujos kurtinos reklamos, nes pasikeitė scenarijus: {count}",
-          "creators_without_ads": "Kūrėjai dar be reklamų: {count} | Kūrėjai dar be reklamų: {count}",
           "hook_words": "Vėl peržiūrimos reklamos, nes pasikeitė hook tekstas: {count} | Vėl peržiūrimos reklamos, nes pasikeitė hook tekstas: {count}",
           "with_client": "Reklamos pas klientą: {count} | Reklamos pas klientą: {count}",
-          "parts_unmarked": "Dalys, nepažymėtos kaip baigtos: {count} | Dalys, nepažymėtos kaip baigtos: {count}",
-          "still_here": "Dar čia esantys kūrėjai: {count} | Dar čia esantys kūrėjai: {count}"
+          "parts_unmarked": "Dalys, nepažymėtos kaip baigtos: {count} | Dalys, nepažymėtos kaip baigtos: {count}"
         },
         "round": {
           "count": "Ratai: {count} | Ratai: {count}",
@@ -4000,6 +4009,21 @@
           "creators": "Atidaryti kūrėjus",
           "scripts": "Atidaryti scenarijus",
           "strategy": "Atidaryti strategiją"
+        },
+        "held": {
+          "not_agreed": "{who} – dar nesutarta | {who} – dar nesutarta",
+          "no_script": "{who} – dar be scenarijaus | {who} – dar be scenarijaus",
+          "script_open": "{who} – scenarijus dar nepatvirtintas | {who} – scenarijus dar nepatvirtintas",
+          "no_brief": "{who} – dar be užduoties | {who} – dar be užduoties",
+          "filming": "{who} – dar filmuoja | {who} – dar filmuoja",
+          "refilming": "{who} – filmuoja iš naujo | {who} – filmuoja iš naujo",
+          "footage_review": "{who} – medžiaga laukia peržiūros | {who} – medžiaga laukia peržiūros",
+          "footage_again": "{who} – klipus reikia peržiūrėti dar kartą, nes pasikeitė scenarijus | {who} – klipus reikia peržiūrėti dar kartą, nes pasikeitė scenarijus",
+          "no_ads": "{who} – dar be reklamų | {who} – dar be reklamų",
+          "ads_open": "{who} – reklamos dar kuriamos | {who} – reklamos dar kuriamos",
+          "ads_unpassed": "{who} – reklamos dar nepatvirtintos | {who} – reklamos dar nepatvirtintos",
+          "not_sent": "{who} – reklamos dar neišsiųstos klientui | {who} – reklamos dar neišsiųstos klientui",
+          "client_open": "{who} – reklamos, kurių klientas dar nepatvirtino | {who} – reklamos, kurių klientas dar nepatvirtino"
         }
       }
     }

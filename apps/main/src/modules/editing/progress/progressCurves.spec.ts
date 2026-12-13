@@ -12,6 +12,9 @@ import {
   curvePoints,
   foldRounds,
   isClear,
+  JOIN_TURN,
+  joinHeight,
+  joinPath,
   layCurves,
   roundKey,
   type Foldable,
@@ -102,6 +105,41 @@ describe('layCurves', () => {
     const [, startX, handle] = /^M([\d.]+),[\d.]+ C([\d.]+),/.exec(curvePath(c, 200))!.map(Number)
     expect(startX! - 0.75 * (startX! - handle!)).toBeCloseTo(200 - c.reach, 5)
     expect(Math.max(...curvePoints(c).map(([x]) => x))).toBeCloseTo(c.reach, 5)
+  })
+})
+
+describe('the line from an "i" to its pop-up (PL-8X walk R.X.13)', () => {
+  const rail = 220
+  /** Every strip between two steps, the top ones included (Strategy to Footage are 78 px apart here). */
+  const gaps = [62, 140, 218, 296, 336, 414, 492, 570]
+
+  it('runs in a strip between two steps, the nearest one', () => {
+    expect(joinHeight({ x: 180, y: 391 }, [], gaps, rail)).toBe(414)
+    expect(joinHeight({ x: 180, y: 350 }, [], gaps, rail)).toBe(336)
+    expect(joinPath({ x: 180, y: 391 }, 414, rail, 640)).toBe(
+      `M180,391 L${rail - JOIN_TURN},414 H640`,
+    )
+  })
+
+  it('takes the next strip when the nearest one leads over another "i" (control: without it, the nearest)', () => {
+    const me = { x: 100, y: 391 }
+    const inTheWay = { x: 150, y: 403 }
+    expect(joinHeight(me, [], gaps, rail)).toBe(414)
+    expect(joinHeight(me, [inTheWay], gaps, rail)).toBe(336)
+  })
+
+  it.each(Object.entries(ROWS))('%s: every mix of rounds finds a strip', (_, rows) => {
+    const strips = Object.values(rows).map((y) => y - 16)
+    for (let a = 0; a <= MAX_CURVES; a++) {
+      for (let c = 0; c <= MAX_CURVES - a; c++) {
+        const { curves, width } = layCurves(mix(a, c), rows)
+        const at = curves.map((x) => ({ x: width - x.reach, y: x.y }))
+        for (const p of at) {
+          const others = at.filter((o) => o !== p)
+          expect(strips, `${a}+${c}`).toContain(joinHeight(p, others, strips, width))
+        }
+      }
+    }
   })
 })
 

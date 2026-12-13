@@ -20,6 +20,7 @@ import {
   type ClientBatchRow,
 } from '@/modules/editing/api/clientReview.api'
 import {
+  batchStatusLabel,
   canSendAgain,
   CLIENT_BATCH_TONES,
   countingItems,
@@ -140,7 +141,7 @@ onMounted(load)
           <template v-for="d in details[b.id] ? [details[b.id]!] : []" :key="d.id">
             <AgencyStatusPill
               :tone="CLIENT_BATCH_TONES[d.status]"
-              :label="t(`app.editing.client.status.${d.status}`)"
+              :label="batchStatusLabel(t, d)"
               :data-test="`client-batch-status-${b.id}`"
             />
             <span

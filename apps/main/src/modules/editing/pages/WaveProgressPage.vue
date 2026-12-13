@@ -101,6 +101,9 @@ onMounted(async () => {
         <div class="legend" data-test="wave-progress-legend">
           <span><i class="key key--done" />{{ t('app.editing.progress.state.done') }}</span>
           <span><i class="key key--now" />{{ t('app.editing.progress.state.now') }}</span>
+          <span data-test="wave-progress-legend-going"
+            ><i class="key key--going" />{{ t('app.editing.progress.state.going') }}</span
+          >
           <span><i class="key" />{{ t('app.editing.progress.state.todo') }}</span>
           <span v-if="data.rounds.length > 0">{{ t('app.editing.progress.curves') }}</span>
         </div>
@@ -139,6 +142,10 @@ onMounted(async () => {
 }
 .key--done {
   background: rgb(var(--v-theme-primary));
+}
+.key--going {
+  background: none;
+  border: 2px solid rgb(var(--v-theme-primary));
 }
 .key--now {
   background: rgb(var(--v-theme-warning));

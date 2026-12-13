@@ -3375,7 +3375,8 @@
         "uploadAds": "Ittella' r-reklami finali",
         "adsUploaded": "Reklami imtella’: {uploaded} minn {total}",
         "giveBackGone": "Reklam finali ġie mtella', allura din ix-xogħol ma jistax jerġa' jingħata lura. Staqsi lil manager jekk għandux imur għand xi ħadd ieħor.",
-        "openRound": "Iftaħ ir-rawnd tar-reviżjoni"
+        "openRound": "Iftaħ ir-rawnd tar-reviżjoni",
+        "roundOpen": "Bidliet mitluba: iftaħ rawnd {n}"
       },
       "spec": {
         "title": "X'għandek twassal",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Approvat. Dan ir-reklam huwa msakkar: l-ebda verżjoni ġdida.",
         "noteFrom": "Nota minn {name}",
         "replyClosed": "It-tweġibiet jingħalqu ladarba titella’ verżjoni ġdida.",
-        "roundResubmitted": "Rawnd {n} · issottomettut mill-ġdid"
+        "roundResubmitted": "Rawnd {n} · issottomettut mill-ġdid",
+        "jobPage": "Struzzjonijiet u fajls"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Verżjoni ġdida biex tiġi riveduta",
           "send_again": "Lest biex jerġa' jintbagħat",
           "approved": "Approvat mill-klijent",
-          "withdrawn": "Irtirat"
+          "withdrawn": "Irtirat",
+          "with_client_sending": "Nistennew lill-klijent · bgħit {n}"
         },
         "decision": {
           "approved": "Approvat",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Tirtira dan il-lott?",
           "withdrawBody": "Il-marka ma tibqax tara dawn ir-reklami. Tista’ terġa’ tibgħathom f’lott ġdid.",
           "staffLine": "Admin jew manager biss jista’ jibdel dan il-lott.",
-          "openAd": "Iftaħ fil-plejer"
+          "openAd": "Iftaħ fil-plejer",
+          "sentAgainLine": "Reġa’ ntbagħat {when} minn {who}"
         },
         "feedback": {
           "title": "Il-feedback tal-marka",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Niżżel kollox ({n})"
         },
         "editor": {
-          "title": "Mill-klijent"
+          "title": "Mill-klijent",
+          "hint": "Immarka kumment meta jkun lest. Mistoqsija tmur għand l-aġenzija biss. Il-klijent ma jara l-ebda waħda mit-tnejn.",
+          "tick": "Immarka l-kumment tal-klijent f’{time} bħala lest",
+          "tickNoTime": "Immarka dan il-kumment tal-klijent bħala lest",
+          "ask": "Staqsi lill-aġenzija",
+          "askLabel": "Il-mistoqsija tiegħek lill-aġenzija (il-klijent ma jarahiex)"
         },
         "errors": {
           "empty": "Agħżel mill-inqas kreatur wieħed.",
@@ -3869,16 +3878,17 @@
           "editor": "Editur",
           "review": "Reviżjoni tal-aġenzija",
           "again": "Erġa’ ibgħat",
-          "approved": "Approvat"
+          "approved": "Approvat",
+          "sentSending": "Mibgħut · bgħit {n}"
         },
-        "inBatch": "Mibgħut lill-klijent f'{batch}",
         "fromClient": "Bidliet mitluba mill-klijent fuq V{v}, mibgħuta lill-editur minn {name}",
         "preview": {
           "banner": "Dak li jara l-klijent qabel jiddeċiedi. Hawn ma jintbagħat u ma jiġi ssejvjat xejn.",
           "decision": "Id-deċiżjoni tiegħek fuq dan ir-reklam",
           "approve": "Approva",
           "changes": "Itlob bidliet",
-          "downloadsOff": "It-tniżżil huwa mitfi għal dawn ir-reklami. Itlob il-fajls lill-aġenzija tiegħek."
+          "downloadsOff": "It-tniżżil huwa mitfi għal dawn ir-reklami. Itlob il-fajls lill-aġenzija tiegħek.",
+          "noName": "(għad m’hemmx isem)"
         },
         "ad": {
           "back": "Lura għall-lott",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Ikteb lill-editur hawn. Jirċevih meta xi ħadd jagħfas \"Ibgħat lill-editur\".",
           "internalClosed": "Tista' tikteb lill-editur hawn sakemm il-bidliet tal-klijent ikunu qed jistennew li jintbagħtu.",
           "openReview": "Iftaħ ir-reviżjoni tal-aġenzija"
-        }
+        },
+        "openBatch": "Iftaħ il-lott {batch}"
       },
       "progress": {
         "title": "Progress",
@@ -3908,11 +3919,14 @@
           "approved": "Approvat"
         },
         "count": {
-          "parts": "Partijiet lesti: {done} minn {total}",
-          "approved": "Approvati: {done} minn {total}",
-          "uploaded": "Kreaturi li tellgħu: {done} minn {total}",
-          "made": "Reklami magħmula: {done} minn {total}",
-          "library": "Reklami fil-librerija: {done} minn {total}"
+          "strategy": "Partijiet lesti: {done} minn {total}",
+          "scripts": "Kreaturi bi skript approvat: {done} minn {total} | Kreaturi bi skript approvat: {done} minn {total}",
+          "filming": "Kreaturi li tellgħu l-materjal: {done} minn {total} | Kreaturi li tellgħu l-materjal: {done} minn {total}",
+          "footage": "Kreaturi b’materjal approvat: {done} minn {total} | Kreaturi b’materjal approvat: {done} minn {total}",
+          "editing": "Kreaturi bir-reklami lesti: {done} minn {total} | Kreaturi bir-reklami lesti: {done} minn {total}",
+          "agency_review": "Kreaturi bir-reklami kollha approvati mill-aġenzija: {done} minn {total} | Kreaturi bir-reklami kollha approvati mill-aġenzija: {done} minn {total}",
+          "client_review": "Kreaturi bir-reklami kollha approvati mill-klijent: {done} minn {total} | Kreaturi bir-reklami kollha approvati mill-klijent: {done} minn {total}",
+          "approved": "Kreaturi bir-reklami kollha fil-librerija: {done} minn {total} | Kreaturi bir-reklami kollha fil-librerija: {done} minn {total}"
         },
         "state": {
           "done": "lest",
@@ -3922,16 +3936,11 @@
         },
         "curves": "kurvi ta’ ġewwa: l-aġenzija bagħtet reklami lura · kurvi ta’ barra: il-klijent talab bidliet",
         "line": {
-          "creators_without_script": "Kreaturi li għad m’għandhomx skript: {count} | Kreaturi li għad m’għandhomx skript: {count}",
-          "refilming": "Kreaturi li qed jerġgħu jiffilmjaw: {count} | Kreaturi li qed jerġgħu jiffilmjaw: {count}",
-          "footage_again": "Klipps li jridu jerġgħu jiġu ċċekkjati għax inbidel l-iskript (kreaturi): {count} | Klipps li jridu jerġgħu jiġu ċċekkjati għax inbidel l-iskript (kreaturi): {count}",
           "ads_back": "Reklami li reġgħu lura hawn: {count} | Reklami li reġgħu lura hawn: {count}",
           "ads_to_make": "Reklami ġodda li jridu jsiru għax inbidel l-iskript: {count} | Reklami ġodda li jridu jsiru għax inbidel l-iskript: {count}",
-          "creators_without_ads": "Kreaturi li għad m’għandhomx reklami: {count} | Kreaturi li għad m’għandhomx reklami: {count}",
           "hook_words": "Reklami lura għar-reviżjoni għax inbidel il-kliem tal-hook: {count} | Reklami lura għar-reviżjoni għax inbidel il-kliem tal-hook: {count}",
           "with_client": "Reklami għand il-klijent: {count} | Reklami għand il-klijent: {count}",
-          "parts_unmarked": "Partijiet mhux immarkati bħala lesti: {count} | Partijiet mhux immarkati bħala lesti: {count}",
-          "still_here": "Kreaturi li għadhom hawn: {count} | Kreaturi li għadhom hawn: {count}"
+          "parts_unmarked": "Partijiet mhux immarkati bħala lesti: {count} | Partijiet mhux immarkati bħala lesti: {count}"
         },
         "round": {
           "count": "Rawnds: {count} | Rawnds: {count}",
@@ -4000,6 +4009,21 @@
           "creators": "Iftaħ il-kreaturi",
           "scripts": "Iftaħ l-iskripts",
           "strategy": "Iftaħ l-istrateġija"
+        },
+        "held": {
+          "not_agreed": "{who} – għadu mhux miftiehem | {who} – għadu mhux miftiehem",
+          "no_script": "{who} – għad m’hemmx skript | {who} – għad m’hemmx skript",
+          "script_open": "{who} – skript għadu mhux approvat | {who} – skript għadu mhux approvat",
+          "no_brief": "{who} – għad m’hemmx brief | {who} – għad m’hemmx brief",
+          "filming": "{who} – għadu jiffilmja | {who} – għadu jiffilmja",
+          "refilming": "{who} – qed jerġa’ jiffilmja | {who} – qed jerġa’ jiffilmja",
+          "footage_review": "{who} – materjal jistenna r-reviżjoni | {who} – materjal jistenna r-reviżjoni",
+          "footage_again": "{who} – klipps li jridu jerġgħu jiġu ċċekkjati għax inbidel l-iskript | {who} – klipps li jridu jerġgħu jiġu ċċekkjati għax inbidel l-iskript",
+          "no_ads": "{who} – għad m’hemmx reklami | {who} – għad m’hemmx reklami",
+          "ads_open": "{who} – reklami qed isiru | {who} – reklami qed isiru",
+          "ads_unpassed": "{who} – reklami għadhom mhux approvati | {who} – reklami għadhom mhux approvati",
+          "not_sent": "{who} – reklami għadhom ma ntbagħtux lill-klijent | {who} – reklami għadhom ma ntbagħtux lill-klijent",
+          "client_open": "{who} – reklami li l-klijent għadu ma approvahomx | {who} – reklami li l-klijent għadu ma approvahomx"
         }
       }
     }

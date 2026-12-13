@@ -14,7 +14,7 @@
  * Walk rulings of 2026-12-12: the steps row on top with the next action lit (R.6.5); both conversations of an ad open on the ad's own
  * page, in the player on the version the brand judged (R.6.2, `ClientBatchAdPage`); "Preview as client" (R.6.9).
  */
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, nextTick, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { formatDateTime } from '@catalyst/api-client'
@@ -33,6 +33,8 @@ import {
   type ClientPreview,
 } from '@/modules/editing/api/clientReview.api'
 import {
+  batchStatusLabel,
+  batchStepLabel,
   batchSteps,
   canSendAgain,
   countWords,
@@ -180,6 +182,22 @@ function readPreview(): Promise<ClientPreview> {
   return clientReviewApi.preview(agencyId() ?? '', batchUlid)
 }
 
+/** R.X.2: the note boxes open inside the ads' cards, far above the button: go to the first one and put the cursor in it. */
+async function openForward(s: ClientFeedbackSubmission): Promise<void> {
+  forwardOpen.value = s.id
+  await nextTick()
+  const first = feedbackGroups(s)
+    .flatMap((g) => g.items)
+    .find((i) => i.decision === 'changes_requested')
+  if (first === undefined) return
+  const box = document.querySelector<HTMLTextAreaElement>(
+    `[data-test="client-forward-note-${first.item}"] textarea:not([aria-hidden="true"])`,
+  )
+  if (box === null) return
+  box.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
+  box.focus({ preventScroll: true })
+}
+
 async function sendToEditor(s: ClientFeedbackSubmission): Promise<void> {
   const a = agencyId()
   if (a === null) return
@@ -265,7 +283,7 @@ onMounted(async () => {
           <v-icon v-if="s.done" icon="mdi-check" size="14" />
           <template v-else>{{ n + 1 }}</template>
         </span>
-        {{ t(`app.editing.client.steps.${s.key}`) }}
+        {{ batchStepLabel(t, s.key, batch?.send_count ?? 1) }}
       </li>
     </ol>
 
@@ -275,7 +293,7 @@ onMounted(async () => {
           <div class="cb__row">
             <AgencyStatusPill
               :tone="CLIENT_BATCH_TONES[status]"
-              :label="t(`app.editing.client.status.${status}`)"
+              :label="batchStatusLabel(t, batch)"
               data-test="client-batch-status"
             />
             <span class="text-body-2 editing-text-secondary" data-test="client-batch-counts">{{
@@ -290,11 +308,17 @@ onMounted(async () => {
             }}</span>
           </div>
           <p class="text-caption editing-text-secondary mb-0 mt-2" data-test="client-batch-sent">
+            <!-- R.X.5: the date of the sending the client has now. -->
             {{
-              t('app.editing.client.batch.sentLine', {
-                when: when(batch.sent_at),
-                who: batch.sent_by?.name ?? t('app.editing.formerMember'),
-              })
+              batch.last_sent_at
+                ? t('app.editing.client.batch.sentAgainLine', {
+                    when: when(batch.last_sent_at),
+                    who: batch.last_sent_by?.name ?? t('app.editing.formerMember'),
+                  })
+                : t('app.editing.client.batch.sentLine', {
+                    when: when(batch.sent_at),
+                    who: batch.sent_by?.name ?? t('app.editing.formerMember'),
+                  })
             }}
           </p>
           <p
@@ -550,7 +574,7 @@ onMounted(async () => {
               class="text-none"
               prepend-icon="mdi-send-outline"
               :data-test="`client-forward-open-${s.id}`"
-              @click="forwardOpen = s.id"
+              @click="openForward(s)"
             >
               {{ t('app.editing.client.feedback.forward') }}
             </v-btn>

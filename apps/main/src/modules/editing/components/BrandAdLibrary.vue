@@ -9,6 +9,9 @@
  * Walk ruling R.6.16 (F16, 2026-12-12): grouped wave, then creator, then hooks A, B, C (the server's order); one creator's ads fit in a
  * row at 1600; a card says "Hook A · V1" only; the count and the two filters on top; "Download all" per creator and per wave, one file
  * after another with a progress line.
+ *
+ * PL-8X walk ruling R.X.8 (B): a wave is a section that folds (the newest open, the others closed with their count), its creators stand
+ * side by side, and a wave with one creator has one "Download all".
  */
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -88,6 +91,15 @@ const grouped = computed<WaveGroup[]>(() => {
   }
   return out
 })
+
+/** R.X.8: each wave folds. The newest (the server's first) starts open, the others closed; a press changes one and only that one. */
+const folded = ref<Record<string, boolean>>({})
+function isOpen(id: string): boolean {
+  return folded.value[id] === undefined ? grouped.value[0]?.id === id : !folded.value[id]
+}
+function toggle(id: string): void {
+  folded.value = { ...folded.value, [id]: isOpen(id) }
+}
 
 /** One file after another; each link is asked for just before its own download. */
 async function downloadAll(key: string, items: ClientLibraryItem[]): Promise<void> {
@@ -240,7 +252,22 @@ onMounted(load)
         :data-test="`brand-ad-library-wave-${w.id}`"
       >
         <div class="adlib__grouphead">
-          <h3 class="adlib__h3">{{ w.name }}</h3>
+          <h3 class="adlib__h3">
+            <button
+              type="button"
+              class="adlib__fold"
+              :aria-expanded="isOpen(w.id)"
+              :aria-controls="`adlib-wave-${w.id}`"
+              :data-test="`brand-ad-library-fold-${w.id}`"
+              @click="toggle(w.id)"
+            >
+              <v-icon :icon="isOpen(w.id) ? 'mdi-chevron-down' : 'mdi-chevron-right'" size="18" />
+              {{ w.name }}
+              <span class="adlib__n">{{
+                t('app.editing.client.library.count', { count: w.items.length }, w.items.length)
+              }}</span>
+            </button>
+          </h3>
           <v-btn
             v-if="canDownload"
             size="small"
@@ -263,69 +290,74 @@ onMounted(load)
         >
           {{ queueLine(queue) }}
         </p>
-        <div v-for="c in w.creators" :key="c.id" class="adlib__creator">
-          <div class="adlib__grouphead">
-            <p class="adlib__who">{{ c.name }}</p>
-            <v-btn
-              v-if="canDownload"
-              size="small"
-              variant="text"
-              class="text-none"
-              prepend-icon="mdi-download"
-              :loading="busy === `creator-${c.id}`"
-              :disabled="busy !== null"
-              :aria-label="`${t('app.editing.client.library.downloadAll', { n: c.items.length })}: ${c.name}`"
-              :data-test="`brand-ad-library-all-creator-${c.id}`"
-              @click="downloadAll(`creator-${c.id}`, c.items)"
-              >{{ t('app.editing.client.library.downloadAll', { n: c.items.length }) }}</v-btn
-            >
-          </div>
-          <p
-            v-if="queue?.key === `creator-${c.id}`"
-            class="adlib__queue"
-            role="status"
-            data-test="brand-ad-library-queue"
-          >
-            {{ queueLine(queue) }}
-          </p>
-          <div class="adlib__grid">
-            <article
-              v-for="i in c.items"
-              :key="i.id"
-              class="adlib__card editing-surface"
-              :data-test="`brand-ad-library-item-${i.id}`"
-            >
-              <button
-                type="button"
-                class="adlib__thumb"
-                :aria-label="t('app.editing.client.library.play', { ad: i.label })"
+        <div v-if="isOpen(w.id)" :id="`adlib-wave-${w.id}`" class="adlib__creators">
+          <div v-for="c in w.creators" :key="c.id" class="adlib__creator">
+            <div class="adlib__grouphead">
+              <p class="adlib__who">{{ c.name }}</p>
+              <!-- With one creator the wave's own button says the same (R.X.8). -->
+              <v-btn
+                v-if="canDownload && w.creators.length > 1"
+                size="small"
+                variant="text"
+                class="text-none"
+                prepend-icon="mdi-download"
+                :loading="busy === `creator-${c.id}`"
                 :disabled="busy !== null"
-                :data-test="`brand-ad-library-play-${i.id}`"
-                @click="play(i)"
+                :aria-label="`${t('app.editing.client.library.downloadAll', { n: c.items.length })}: ${c.name}`"
+                :data-test="`brand-ad-library-all-creator-${c.id}`"
+                @click="downloadAll(`creator-${c.id}`, c.items)"
+                >{{ t('app.editing.client.library.downloadAll', { n: c.items.length }) }}</v-btn
               >
-                <SignedThumb :url="i.thumbnail_url" />
-                <span class="adlib__playicon"><v-icon icon="mdi-play" size="18" /></span>
-                <span v-if="duration(i.version.duration_ms)" class="adlib__dur">{{
-                  duration(i.version.duration_ms)
-                }}</span>
-              </button>
-              <div class="adlib__foot">
-                <p class="adlib__label">
-                  {{ t('app.editing.client.library.label', { ad: i.label, n: i.version.number }) }}
-                </p>
-                <v-btn
-                  v-if="canDownload"
-                  size="x-small"
-                  variant="text"
-                  icon="mdi-download"
-                  :aria-label="t('app.editing.client.library.download', { ad: i.label })"
-                  :loading="busy === `dl-${i.id}`"
+            </div>
+            <p
+              v-if="queue?.key === `creator-${c.id}`"
+              class="adlib__queue"
+              role="status"
+              data-test="brand-ad-library-queue"
+            >
+              {{ queueLine(queue) }}
+            </p>
+            <div class="adlib__grid">
+              <article
+                v-for="i in c.items"
+                :key="i.id"
+                class="adlib__card editing-surface"
+                :data-test="`brand-ad-library-item-${i.id}`"
+              >
+                <button
+                  type="button"
+                  class="adlib__thumb"
+                  :aria-label="t('app.editing.client.library.play', { ad: i.label })"
                   :disabled="busy !== null"
-                  :data-test="`brand-ad-library-download-${i.id}`"
-                  @click="download(i)"
-                />
-              </div>
-            </article>
+                  :data-test="`brand-ad-library-play-${i.id}`"
+                  @click="play(i)"
+                >
+                  <SignedThumb :url="i.thumbnail_url" />
+                  <span class="adlib__playicon"><v-icon icon="mdi-play" size="18" /></span>
+                  <span v-if="duration(i.version.duration_ms)" class="adlib__dur">{{
+                    duration(i.version.duration_ms)
+                  }}</span>
+                </button>
+                <div class="adlib__foot">
+                  <p class="adlib__label">
+                    {{
+                      t('app.editing.client.library.label', { ad: i.label, n: i.version.number })
+                    }}
+                  </p>
+                  <v-btn
+                    v-if="canDownload"
+                    size="x-small"
+                    variant="text"
+                    icon="mdi-download"
+                    :aria-label="t('app.editing.client.library.download', { ad: i.label })"
+                    :loading="busy === `dl-${i.id}`"
+                    :disabled="busy !== null"
+                    :data-test="`brand-ad-library-download-${i.id}`"
+                    @click="download(i)"
+                  />
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -402,8 +434,31 @@ onMounted(load)
   font-size: 12px;
   color: rgb(var(--v-theme-text-tertiary));
 }
-.adlib__creator {
+.adlib__fold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.adlib__n {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgb(var(--v-theme-text-tertiary));
+}
+/* R.X.8: the creators of a wave side by side, each as wide as its own ads. */
+.adlib__creators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
   margin-top: 8px;
+}
+.adlib__creator {
+  max-width: 100%;
 }
 .adlib__who {
   font-size: 13px;
@@ -411,18 +466,23 @@ onMounted(load)
   margin: 0;
 }
 .adlib__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 124px));
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 6px;
 }
-@media (max-width: 600px) {
-  .adlib__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 .adlib__card {
+  flex: none;
+  width: 124px;
   padding: 8px;
+}
+@media (max-width: 600px) {
+  .adlib__creator {
+    width: 100%;
+  }
+  .adlib__card {
+    width: calc(50% - 5px);
+  }
 }
 .adlib__thumb {
   position: relative;

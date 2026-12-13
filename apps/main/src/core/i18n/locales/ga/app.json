@@ -3375,7 +3375,8 @@
         "uploadAds": "Uaslódáil na fógraí deiridh",
         "adsUploaded": "Fógraí uaslódáilte: {uploaded} as {total}",
         "giveBackGone": "Tá fógra deiridh uaslódáilte, mar sin ní féidir an tasc seo a thabhairt ar ais a thuilleadh. Fiafraigh de bhainisteoir ar chóir é a aistriú chuig duine eile.",
-        "openRound": "Oscail an babhta athbhreithnithe"
+        "openRound": "Oscail an babhta athbhreithnithe",
+        "roundOpen": "Athruithe iarrtha: oscail babhta {n}"
       },
       "spec": {
         "title": "Cad le seachadadh",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Ceadaithe. Tá an fógra seo faoi ghlas: gan leagan nua.",
         "noteFrom": "Nóta ó {name}",
         "replyClosed": "Dúntar freagraí nuair a uaslódáiltear leagan nua.",
-        "roundResubmitted": "Babhta {n} · athsheolta"
+        "roundResubmitted": "Babhta {n} · athsheolta",
+        "jobPage": "Treoir agus comhaid"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Leagan nua le hathbhreithniú",
           "send_again": "Réidh le seoladh arís",
           "approved": "Faofa ag an gcliant",
-          "withdrawn": "Tarraingthe siar"
+          "withdrawn": "Tarraingthe siar",
+          "with_client_sending": "Ag fanacht leis an gcliant · seoladh {n}"
         },
         "decision": {
           "approved": "Faofa",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "An bhfuil tú chun an bhaisc seo a tharraingt siar?",
           "withdrawBody": "Ní fheicfidh an branda na fógraí seo a thuilleadh. Is féidir iad a sheoladh arís i mbaisc nua.",
           "staffLine": "Ní féidir ach le riarthóir nó bainisteoir an bhaisc seo a athrú.",
-          "openAd": "Oscail sa seinnteoir"
+          "openAd": "Oscail sa seinnteoir",
+          "sentAgainLine": "Seolta arís {when} ag {who}"
         },
         "feedback": {
           "title": "Aiseolas an bhranda",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Íoslódáil gach ceann ({n})"
         },
         "editor": {
-          "title": "Ón gcliant"
+          "title": "Ón gcliant",
+          "hint": "Cuir tic le nóta tráchta nuair atá sé déanta. Téann ceist chuig an ngníomhaireacht amháin. Ní fheiceann an cliant ceachtar acu.",
+          "tick": "Marcáil nóta tráchta an chliaint ag {time} mar dhéanta",
+          "tickNoTime": "Marcáil an nóta tráchta seo ón gcliant mar dhéanta",
+          "ask": "Cuir ceist ar an ngníomhaireacht",
+          "askLabel": "Do cheist don ghníomhaireacht (ní fheiceann an cliant í)"
         },
         "errors": {
           "empty": "Roghnaigh cruthaitheoir amháin ar a laghad.",
@@ -3869,16 +3878,17 @@
           "editor": "Eagarthóir",
           "review": "Athbhreithniú na gníomhaireachta",
           "again": "Seol arís",
-          "approved": "Faofa"
+          "approved": "Faofa",
+          "sentSending": "Seolta · seoladh {n}"
         },
-        "inBatch": "Seolta chuig an gcliant in {batch}",
         "fromClient": "Athruithe iarrtha ag an gcliant ar V{v}, seolta chuig an eagarthóir ag {name}",
         "preview": {
           "banner": "An méid a fheiceann an cliant sula gcinneann siad. Ní sheoltar ná ní shábháiltear aon rud anseo.",
           "decision": "Do chinneadh ar an bhfógra seo",
           "approve": "Ceadaigh",
           "changes": "Iarr athruithe",
-          "downloadsOff": "Tá íoslódálacha múchta do na fógraí seo. Iarr na comhaid ar do ghníomhaireacht."
+          "downloadsOff": "Tá íoslódálacha múchta do na fógraí seo. Iarr na comhaid ar do ghníomhaireacht.",
+          "noName": "(gan ainm fós)"
         },
         "ad": {
           "back": "Ar ais chuig an mbaisc",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Scríobh chuig an eagarthóir anseo. Gheobhaidh siad é nuair a bhrúfaidh duine \"Seol chuig an eagarthóir\".",
           "internalClosed": "Is féidir leat scríobh chuig an eagarthóir anseo fad is atá athruithe an chliaint ag fanacht le seoladh.",
           "openReview": "Oscail athbhreithniú na gníomhaireachta"
-        }
+        },
+        "openBatch": "Oscail an bhaisc {batch}"
       },
       "progress": {
         "title": "Dul chun cinn",
@@ -3908,11 +3919,14 @@
           "approved": "Faofa"
         },
         "count": {
-          "parts": "Codanna críochnaithe: {done} as {total}",
-          "approved": "Faofa: {done} as {total}",
-          "uploaded": "Cruthaitheoirí a d’uaslódáil: {done} as {total}",
-          "made": "Fógraí déanta: {done} as {total}",
-          "library": "Fógraí sa leabharlann: {done} as {total}"
+          "strategy": "Codanna críochnaithe: {done} as {total}",
+          "scripts": "Cruthaitheoirí a bhfuil script fhaofa acu: {done} as {total} | Cruthaitheoirí a bhfuil script fhaofa acu: {done} as {total}",
+          "filming": "Cruthaitheoirí a d’uaslódáil an t-ábhar: {done} as {total} | Cruthaitheoirí a d’uaslódáil an t-ábhar: {done} as {total}",
+          "footage": "Cruthaitheoirí a bhfuil ábhar faofa acu: {done} as {total} | Cruthaitheoirí a bhfuil ábhar faofa acu: {done} as {total}",
+          "editing": "Cruthaitheoirí a bhfuil a gcuid fógraí déanta: {done} as {total} | Cruthaitheoirí a bhfuil a gcuid fógraí déanta: {done} as {total}",
+          "agency_review": "Cruthaitheoirí a bhfuil gach fógra faofa ag an ngníomhaireacht: {done} as {total} | Cruthaitheoirí a bhfuil gach fógra faofa ag an ngníomhaireacht: {done} as {total}",
+          "client_review": "Cruthaitheoirí a bhfuil gach fógra faofa ag an gcliant: {done} as {total} | Cruthaitheoirí a bhfuil gach fógra faofa ag an gcliant: {done} as {total}",
+          "approved": "Cruthaitheoirí a bhfuil gach fógra sa leabharlann: {done} as {total} | Cruthaitheoirí a bhfuil gach fógra sa leabharlann: {done} as {total}"
         },
         "state": {
           "done": "déanta",
@@ -3922,16 +3936,11 @@
         },
         "curves": "cuair istigh: chuir an ghníomhaireacht fógraí ar ais · cuair amuigh: d’iarr an cliant athruithe",
         "line": {
-          "creators_without_script": "Cruthaitheoirí gan script fós: {count} | Cruthaitheoirí gan script fós: {count}",
-          "refilming": "Cruthaitheoirí atá ag scannánú arís: {count} | Cruthaitheoirí atá ag scannánú arís: {count}",
-          "footage_again": "Gearrthóga le seiceáil arís mar gur athraíodh an script (cruthaitheoirí): {count} | Gearrthóga le seiceáil arís mar gur athraíodh an script (cruthaitheoirí): {count}",
           "ads_back": "Fógraí atá ar ais anseo: {count} | Fógraí atá ar ais anseo: {count}",
           "ads_to_make": "Fógraí nua le déanamh mar gur athraíodh an script: {count} | Fógraí nua le déanamh mar gur athraíodh an script: {count}",
-          "creators_without_ads": "Cruthaitheoirí gan fógraí fós: {count} | Cruthaitheoirí gan fógraí fós: {count}",
           "hook_words": "Fógraí ar ais le hathbhreithniú mar gur athraigh focail an duáin: {count} | Fógraí ar ais le hathbhreithniú mar gur athraigh focail an duáin: {count}",
           "with_client": "Fógraí ag an gcliant: {count} | Fógraí ag an gcliant: {count}",
-          "parts_unmarked": "Codanna nár marcáladh mar chríochnaithe: {count} | Codanna nár marcáladh mar chríochnaithe: {count}",
-          "still_here": "Cruthaitheoirí atá fós anseo: {count} | Cruthaitheoirí atá fós anseo: {count}"
+          "parts_unmarked": "Codanna nár marcáladh mar chríochnaithe: {count} | Codanna nár marcáladh mar chríochnaithe: {count}"
         },
         "round": {
           "count": "Babhtaí: {count} | Babhtaí: {count}",
@@ -4000,6 +4009,21 @@
           "creators": "Oscail na cruthaitheoirí",
           "scripts": "Oscail na scripteanna",
           "strategy": "Oscail an straitéis"
+        },
+        "held": {
+          "not_agreed": "{who} – gan aontú fós | {who} – gan aontú fós",
+          "no_script": "{who} – gan script fós | {who} – gan script fós",
+          "script_open": "{who} – script nach bhfuil faofa fós | {who} – script nach bhfuil faofa fós",
+          "no_brief": "{who} – gan treoir fós | {who} – gan treoir fós",
+          "filming": "{who} – ag scannánú fós | {who} – ag scannánú fós",
+          "refilming": "{who} – ag scannánú arís | {who} – ag scannánú arís",
+          "footage_review": "{who} – ábhar ag fanacht le seiceáil | {who} – ábhar ag fanacht le seiceáil",
+          "footage_again": "{who} – gearrthóga le seiceáil arís mar gur athraíodh an script | {who} – gearrthóga le seiceáil arís mar gur athraíodh an script",
+          "no_ads": "{who} – gan fógraí fós | {who} – gan fógraí fós",
+          "ads_open": "{who} – fógraí á ndéanamh | {who} – fógraí á ndéanamh",
+          "ads_unpassed": "{who} – fógraí nach bhfuil faofa fós | {who} – fógraí nach bhfuil faofa fós",
+          "not_sent": "{who} – fógraí nár seoladh chuig an gcliant fós | {who} – fógraí nár seoladh chuig an gcliant fós",
+          "client_open": "{who} – fógraí nár fhaomh an cliant fós | {who} – fógraí nár fhaomh an cliant fós"
         }
       }
     }

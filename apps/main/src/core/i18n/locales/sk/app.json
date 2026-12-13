@@ -3375,7 +3375,8 @@
         "uploadAds": "Nahrať finálne reklamy",
         "adsUploaded": "Nahrané reklamy: {uploaded} z {total}",
         "giveBackGone": "Finálna reklama je nahraná, preto sa táto úloha už nedá vrátiť. Požiadajte manažéra, ak ju treba presunúť na niekoho iného.",
-        "openRound": "Otvoriť kolo revízií"
+        "openRound": "Otvoriť kolo revízií",
+        "roundOpen": "Požadované zmeny: otvoriť kolo {n}"
       },
       "spec": {
         "title": "Čo dodať",
@@ -3730,7 +3731,8 @@
         "approvedLocked": "Schválené. Táto reklama je uzamknutá: žiadna nová verzia.",
         "noteFrom": "Poznámka od {name}",
         "replyClosed": "Odpovede sa uzavrú po nahraní novej verzie.",
-        "roundResubmitted": "Kolo {n} · znova odoslané"
+        "roundResubmitted": "Kolo {n} · znova odoslané",
+        "jobPage": "Zadanie a súbory"
       },
       "board": {
         "chip": {
@@ -3777,7 +3779,8 @@
           "new_version": "Nová verzia na kontrolu",
           "send_again": "Pripravené na opätovné odoslanie",
           "approved": "Schválené klientom",
-          "withdrawn": "Stiahnuté"
+          "withdrawn": "Stiahnuté",
+          "with_client_sending": "Čaká sa na klienta · odoslanie {n}"
         },
         "decision": {
           "approved": "Schválená",
@@ -3802,7 +3805,8 @@
           "withdrawTitle": "Stiahnuť túto dávku?",
           "withdrawBody": "Značka tieto reklamy už neuvidí. Môžete ich znova odoslať v novej dávke.",
           "staffLine": "Túto dávku môže zmeniť len admin alebo manažér.",
-          "openAd": "Otvoriť v prehrávači"
+          "openAd": "Otvoriť v prehrávači",
+          "sentAgainLine": "Znova odoslané {when}, odoslal(a) {who}"
         },
         "feedback": {
           "title": "Spätná väzba značky",
@@ -3838,7 +3842,12 @@
           "downloadAll": "Stiahnuť všetko ({n})"
         },
         "editor": {
-          "title": "Od klienta"
+          "title": "Od klienta",
+          "hint": "Zaškrtnite komentár, keď bude hotový. Otázka ide len agentúre. Klient nevidí ani jedno.",
+          "tick": "Označiť komentár klienta v {time} ako hotový",
+          "tickNoTime": "Označiť tento komentár klienta ako hotový",
+          "ask": "Opýtať sa agentúry",
+          "askLabel": "Vaša otázka agentúre (klient ju nevidí)"
         },
         "errors": {
           "empty": "Vyberte aspoň jedného tvorcu.",
@@ -3869,16 +3878,17 @@
           "editor": "Editor",
           "review": "Kontrola agentúrou",
           "again": "Odoslať znova",
-          "approved": "Schválená"
+          "approved": "Schválená",
+          "sentSending": "Odoslané · odoslanie {n}"
         },
-        "inBatch": "Odoslané klientovi v dávke {batch}",
         "fromClient": "Zmeny k V{v} vyžiadal klient, strihačovi odoslal(a) {name}",
         "preview": {
           "banner": "Toto vidí klient, kým sa rozhodne. Nič sa tu neodosiela ani neukladá.",
           "decision": "Vaše rozhodnutie o tejto reklame",
           "approve": "Schváliť",
           "changes": "Požiadať o zmeny",
-          "downloadsOff": "Sťahovanie týchto reklám je vypnuté. O súbory požiadajte svoju agentúru."
+          "downloadsOff": "Sťahovanie týchto reklám je vypnuté. O súbory požiadajte svoju agentúru.",
+          "noName": "(zatiaľ bez názvu)"
         },
         "ad": {
           "back": "Späť na dávku",
@@ -3888,7 +3898,8 @@
           "internalOpen": "Napíšte sem strihačovi. Dostane to, keď niekto stlačí „Odoslať strihačovi“.",
           "internalClosed": "Strihačovi sem môžete písať, kým zmeny klienta čakajú na odoslanie.",
           "openReview": "Otvoriť kontrolu agentúry"
-        }
+        },
+        "openBatch": "Otvoriť dávku {batch}"
       },
       "progress": {
         "title": "Priebeh",
@@ -3908,11 +3919,14 @@
           "approved": "Schválené"
         },
         "count": {
-          "parts": "Hotové časti: {done} z {total}",
-          "approved": "Schválené: {done} z {total}",
-          "uploaded": "Nahrali tvorcovia: {done} z {total}",
-          "made": "Vytvorené reklamy: {done} z {total}",
-          "library": "Reklamy v knižnici: {done} z {total}"
+          "strategy": "Hotové časti: {done} z {total}",
+          "scripts": "Tvorcovia so schváleným skriptom: {done} z {total} | Tvorcovia so schváleným skriptom: {done} z {total}",
+          "filming": "Tvorcovia, ktorí nahrali zábery: {done} z {total} | Tvorcovia, ktorí nahrali zábery: {done} z {total}",
+          "footage": "Tvorcovia so schválenými zábermi: {done} z {total} | Tvorcovia so schválenými zábermi: {done} z {total}",
+          "editing": "Tvorcovia s hotovými reklamami: {done} z {total} | Tvorcovia s hotovými reklamami: {done} z {total}",
+          "agency_review": "Tvorcovia, ktorým agentúra schválila všetky reklamy: {done} z {total} | Tvorcovia, ktorým agentúra schválila všetky reklamy: {done} z {total}",
+          "client_review": "Tvorcovia, ktorým klient schválil všetky reklamy: {done} z {total} | Tvorcovia, ktorým klient schválil všetky reklamy: {done} z {total}",
+          "approved": "Tvorcovia, ktorí majú všetky reklamy v knižnici: {done} z {total} | Tvorcovia, ktorí majú všetky reklamy v knižnici: {done} z {total}"
         },
         "state": {
           "done": "hotovo",
@@ -3922,16 +3936,11 @@
         },
         "curves": "vnútorné oblúky: agentúra vrátila reklamy · vonkajšie oblúky: klient požiadal o zmeny",
         "line": {
-          "creators_without_script": "Tvorcovia zatiaľ bez skriptu: {count} | Tvorcovia zatiaľ bez skriptu: {count}",
-          "refilming": "Tvorcovia, ktorí natáčajú znova: {count} | Tvorcovia, ktorí natáčajú znova: {count}",
-          "footage_again": "Klipy na novú kontrolu, lebo sa zmenil skript (tvorcovia): {count} | Klipy na novú kontrolu, lebo sa zmenil skript (tvorcovia): {count}",
           "ads_back": "Reklamy vrátené sem: {count} | Reklamy vrátené sem: {count}",
           "ads_to_make": "Nové reklamy na vytvorenie, lebo sa zmenil skript: {count} | Nové reklamy na vytvorenie, lebo sa zmenil skript: {count}",
-          "creators_without_ads": "Tvorcovia zatiaľ bez reklám: {count} | Tvorcovia zatiaľ bez reklám: {count}",
           "hook_words": "Reklamy znova v kontrole, lebo sa zmenil text hooku: {count} | Reklamy znova v kontrole, lebo sa zmenil text hooku: {count}",
           "with_client": "Reklamy u klienta: {count} | Reklamy u klienta: {count}",
-          "parts_unmarked": "Časti neoznačené ako hotové: {count} | Časti neoznačené ako hotové: {count}",
-          "still_here": "Tvorcovia, ktorí sú ešte tu: {count} | Tvorcovia, ktorí sú ešte tu: {count}"
+          "parts_unmarked": "Časti neoznačené ako hotové: {count} | Časti neoznačené ako hotové: {count}"
         },
         "round": {
           "count": "Kolá: {count} | Kolá: {count}",
@@ -4000,6 +4009,21 @@
           "creators": "Otvoriť tvorcov",
           "scripts": "Otvoriť skripty",
           "strategy": "Otvoriť stratégiu"
+        },
+        "held": {
+          "not_agreed": "{who} – zatiaľ nepotvrdené | {who} – zatiaľ nepotvrdené",
+          "no_script": "{who} – zatiaľ bez skriptu | {who} – zatiaľ bez skriptu",
+          "script_open": "{who} – skript zatiaľ neschválený | {who} – skript zatiaľ neschválený",
+          "no_brief": "{who} – zatiaľ bez zadania | {who} – zatiaľ bez zadania",
+          "filming": "{who} – ešte natáča | {who} – ešte natáča",
+          "refilming": "{who} – natáča znova | {who} – natáča znova",
+          "footage_review": "{who} – zábery čakajú na kontrolu | {who} – zábery čakajú na kontrolu",
+          "footage_again": "{who} – klipy na novú kontrolu, lebo sa zmenil skript | {who} – klipy na novú kontrolu, lebo sa zmenil skript",
+          "no_ads": "{who} – zatiaľ bez reklám | {who} – zatiaľ bez reklám",
+          "ads_open": "{who} – reklamy sa ešte pripravujú | {who} – reklamy sa ešte pripravujú",
+          "ads_unpassed": "{who} – reklamy zatiaľ neschválené | {who} – reklamy zatiaľ neschválené",
+          "not_sent": "{who} – reklamy zatiaľ neodoslané klientovi | {who} – reklamy zatiaľ neodoslané klientovi",
+          "client_open": "{who} – reklamy, ktoré klient zatiaľ neschválil | {who} – reklamy, ktoré klient zatiaľ neschválil"
         }
       }
     }
