@@ -1,11 +1,38 @@
 # PL-9 plan: AI help in the production line
 
-**Date:** 2026-12-13. **Branch:** `pl`, tip `e1f57f00`. **Status:** DRAFT, no question ruled yet. No code was written, no provider was called.
+**Date:** 2026-12-13. **Branch:** `pl`, tip `e1f57f00`. **Status:** RULED by Pedram on 2026-12-13, all sixteen questions (§0). When the plan was
+written, no code existed and no provider had been called.
 **Inputs:** the reviewer's brief of 2026-12-13, `pl-9-inventory.md` (citations live there).
-**PROD-DATA RISK: LOW.** No existing row is written or changed. Three new tables, empty at deploy. Three existing PL tables get a wider rule on one
-column (`origin` may also be `ai`); they exist on staging, not on production. Migrations are schema only, `lock_timeout` first, rehearsed up, down,
-up on PostgreSQL 16, 17 and 18. No data command.
+**PROD-DATA RISK, PL-9.1: NONE for existing data.** No existing row is read or written by a migration. Five new tables, empty at deploy. Their foreign keys
+lock the tables they point to for an instant; writes wait, reads do not. **PL-9.2: LOW.** Three existing PL tables get a wider rule on one column (`origin`
+may also be `ai`); they exist on staging, not on production. Migrations are schema only, `lock_timeout` first, rehearsed up, down, up on PostgreSQL 16, 17
+and 18. No data command.
 **Flag:** one new flag, `ai_enabled`, off at deploy. Flipped only by Pedram.
+
+---
+
+## 0. Rulings (Pedram, 2026-12-13, through the reviewer)
+
+Every line was ruled on 2026-12-13. The sections below are rewritten to match; §14 keeps the questions with the first recommendation, as history.
+
+| #          | Ruling                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Changes    |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Q1         | "The AI provider is Anthropic. The models are Anthropic's Claude models." The route is Anthropic's own API, with a key Pedram creates in his own Anthropic account. That key is for building, his walks and staging, with **invented test data only**. **The route for production is not ruled.** It is decided before `ai_enabled` is ever switched on in production: a company account with Anthropic (data may be processed outside the EU and is stored in the US, and the privacy text must then say so), or the Amazon EU route of §2. Versions built: fake, anthropic, off. The anthropic version refuses to run in production until a setting says the production route was ruled | §2, §16    |
+| Q2         | **Changed.** No hard-coded limits. A platform admin sets them in the admin app, with a reason, recorded in the audit log like a feature flag: platform per month, default per agency per month, an override for one agency, per run. The figures 250, 50 and 0.50 USD appear only as suggestions in the form, never in code or configuration. **Until a limit has been set no AI run is allowed:** "No spending limit is set yet."                                                                                                                                                                                                                                                        | §4, §5     |
+| Q3         | A person accepts every draft. Always. No automatic accepting, now or as a setting                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | as planned |
+| Q4         | Admin, manager and staff may ask for a draft                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | as planned |
+| Q5         | The client is told in the privacy text, not on each draft                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | as planned |
+| Q6         | The privacy text is Jordan's and is needed before production only. It does not block building. `ai_enabled` stays off in production until it is live                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | as planned |
+| Q7         | One flag, `ai_enabled`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | as planned |
+| Q8         | The log never keeps the text that was sent: only which fields, their sizes, the model, the cost, the time, the result, who asked and who accepted                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | as planned |
+| Q9, PL-9.3 | The subtitle check moves to PL-10. PL-9 is **two** chunks: PL-9.1 (the base, USPs, matrix) and PL-9.2 (concepts, scripts, translation)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | §11, §12   |
+| Q10        | On screen it is called "AI draft"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | as planned |
+| Q11        | Yes, in PL-9.1: the script's brief stops using a matrix cell's internal reason, so it can no longer reach a creator                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | §6         |
+| Q12        | No comparison with another provider. Five invented scripts in three languages are kept for Pedram to read before PL-9.2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | §12        |
+| Q13        | A brief file may be sent: one PDF, picked by a person each time, never chosen by the system                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | as planned |
+| Q14        | Languages as proposed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | as planned |
+| Q15, Q16   | Later, not in PL-9                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | as planned |
+| Also       | Staging is deployed after PL-9. The list "FOR THE STAGING DEPLOY" is kept current in every review                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | §16        |
 
 ---
 
@@ -14,7 +41,8 @@ up on PostgreSQL 16, 17 and 18. No data command.
 A person on a strategy or script page can press a button and get a **draft**. The draft stands in its own box, marked as an AI draft. The person
 edits it, accepts it or throws it away. Only then does the text go where a typed text would go, through the same door and under the same rules.
 
-Drafts for: USPs, the messaging matrix, concepts, scripts, and the translation of scripts. Plus a subtitle check, in a smaller form (§11).
+Drafts for: USPs and the messaging matrix (PL-9.1), then concepts, scripts, and the translation of scripts (PL-9.2). The subtitle check moved to PL-10
+(§11).
 
 **Not built:** drafts of personas (the design has no button for it), anything in the client portal or the creator's app, automatic runs of any
 kind, a chat, reading videos.
@@ -24,6 +52,10 @@ Everything keeps working by hand. With the flag off there is no button, no reque
 ---
 
 ## 2. The provider
+
+**Ruled 2026-12-13 (Q1): Anthropic, through its own API, with Pedram's own key, for building, walks and staging, invented test data only.**
+**ROUTE FOR PRODUCTION: OPEN.** §2.1 to §2.3 stay as they were written, as the material for that decision. What is built now is §2.4; what the Amazon
+route would take later is §2.5.
 
 ### 2.1 Comparison
 
@@ -40,7 +72,7 @@ is Claude.** The reviewer should weigh the recommendation with that in mind. The
 | Contract                                | The AWS agreement we already need for hosting; billed on the AWS bill                                        | A new processor, a new agreement, eligibility first                      | A new processor, a new agreement                                                   | A new processor, a new agreement                   |
 | Quality in our 24 languages             | Published scores cover only Spanish, Portuguese, Italian, French and German of ours                          | Not read                                                                 | Not read                                                                           | Their language page could not be read              |
 
-### 2.2 Recommendation
+### 2.2 Recommendation (written before the ruling; route for production: open)
 
 **Claude (Sonnet 5.5) through Amazon Bedrock, with the EU route.** Reasons, in order:
 
@@ -71,17 +103,32 @@ setting, and a test pins it.
 
 ### 2.4 One interface
 
-One contract in our code, `AiProvider`, with three versions: **fake** (the default, and the only one in tests), **bedrock**, and **off**. The real
-one lives in one folder, and a test fails if any other file names it. The model's name is a setting.
+One contract in our code, `AiProvider`, with three versions (ruled, Q1): **fake** (the default, and the only one in tests), **anthropic**, and **off**. The
+real one lives in one folder, and a test fails if any other file names it.
 
-The key: an AWS access that can do one thing, call this model through the EU route. One for staging, another for production, kept in the server's
-settings, never in the repository, a document, a log or the chat. It is made by the colleague.
+- **The model's name is a setting.** Anthropic's documentation names `claude-sonnet-5-5` (read 2026-12-13 on
+  https://platform.claude.com/docs/en/about-claude/models/overview). With no name set, or with a model whose price we do not know, nothing runs: without a
+  price the limit cannot be kept.
+- **In production the anthropic version refuses to run** unless the setting `AI_PRODUCTION_ROUTE_RULED` says yes. Nobody sets it before the route is ruled.
+- **In automated tests it refuses to run as well,** whatever the settings say.
+- **The key:** Pedram creates it in his own Anthropic account and puts it into the settings file of the machine that needs it. Never in the repository, a
+  document, a log or the chat. The implementing agent never sees it.
+- **No new package.** The request is one plain web request; the web client that is already in the product is enough.
+
+### 2.5 What building the Amazon version later would take
+
+One more folder beside Anthropic's, behind the same contract; nothing else in the product changes. In it: the same request in Amazon's envelope, the library
+that is already in the product (not checked yet whether its installed version knows this call), the EU route fixed in the code with a test that pins it, and
+the price with the 10%. Around it: three or four settings, its own row in the register, an access that can only call this one model, "keep nothing" set for
+the region, and one run with invented data. About a day of work and one review, plus the colleague's part at AWS. The texts, the drafts, the limits and the
+screens stay as they are. The instructions were then tried on Anthropic's own service only, so Pedram's reading examples are run once more.
 
 ---
 
 ## 3. What it costs
 
-**These are estimates from assumed text sizes; no run was made.** USD, with the 10% for the EU route.
+**These are estimates from assumed text sizes; no run was made.** USD, with the 10% for the EU route. On Anthropic's own API (the ruled route for now) the 10%
+falls away, so each figure is about a tenth lower.
 
 | One run                      | Sonnet 5.5 | Opus 5.5 (the larger model) |
 | ---------------------------- | ---------- | --------------------------- |
@@ -106,25 +153,34 @@ Assumed tokens (pieces of words, what is billed) in / out per run: USPs 8,000 / 
 
 ---
 
-## 4. The limit
+## 4. The limits (rewritten after ruling Q2)
 
-Three walls, so that a mistake in one does not become a bill:
+**No limit stands in the code or in a configuration file.** A platform admin sets them in the admin app. Each change needs a reason and is written to the
+audit log with the old and the new amount, the way a feature flag is.
 
-1. **Per run:** 0.50 USD at most. The run is given a maximum length; what cannot fit is refused before it starts.
-2. **Per agency and month: 50 USD** (Q2). That is two large waves with everything asked three times, or about eight middle ones.
-3. **For the whole platform and month: 250 USD.** The flag switches AI on for every agency at once, so there must be one roof.
+| Limit                              | Holds for                                                                                | Suggested in the form only |
+| ---------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------- |
+| Platform, per month                | All agencies together. The flag switches AI on for every agency at once, so one roof     | 250 USD                    |
+| Default per agency, per month      | Every agency without its own amount                                                      | 50 USD                     |
+| One agency's own amount, per month | That agency, in place of the default. It can be taken away again; the default then holds | none                       |
+| Per run                            | One press of the button. What could cost more is refused before it starts                | 0.50 USD                   |
 
-Independent of our code, the colleague sets a budget alarm in AWS.
+**Until the platform amount, the amount for the agency (its own or the default) and the amount per run are all set, no run is allowed.** The refusal says "No
+spending limit is set yet." A migration writes no limit: after the deploy there is none, and nothing can be spent. An amount of zero is allowed and stops
+every run.
+
+The limits' routes follow the flag like every other AI route: with `ai_enabled` off they answer "not found". So the order on a server is: flag on, nothing can
+run, then set the amounts.
+
+Independent of our code, Pedram can set a spending limit in his Anthropic account. How that is done there: not read.
 
 **How it counts.** Before a run starts, its highest possible cost is set aside under a lock. Two people pressing at the same second cannot pass the
 limit together. When the run ends, the real cost replaces it. A failed run does not count against the agency; it counts against the platform's roof,
-because the provider may still bill it.
+because the provider may still bill it. Where we cannot know what a broken run cost, the whole amount set aside counts. Months are counted in UTC.
 
 **What a person sees.** At 80%: a quiet line beside the button, "Most of this month's AI budget is used". At the limit: the button is off, with "This
 month's AI budget is used up. You can keep working by hand. It starts again on 1 January." No amounts are shown to staff. Admins and managers of the
 agency see used and limit on the same line. Nothing else on the page changes.
-
-Changing a limit is a setting on the server, made by the colleague. A screen for it is not in this sprint.
 
 ---
 
@@ -135,11 +191,13 @@ Changing a limit is a setting on the server, made by the colleague. A screen for
 **In its own table, never in the live ones.** The client reads USPs, personas and the matrix live, so a draft stored there would be in front of the
 client at once.
 
-| Table             | Holds                                                                                                                                                                                                                                           |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ai_runs`         | Who asked, for what (feature, wave, market, script, language), when, state, provider, model, the number of our instruction text, sizes in and out, cost, duration, a failure code, and **which fields** were sent. Never the text that was sent |
-| `ai_drafts`       | One row per proposed thing (one USP, one cell, one concept, one script, one language of a script): the proposed text, its state (proposed, accepted, accepted after editing, thrown away, replaced), who decided and when, and what it became   |
-| `ai_usage_months` | Per agency and month, and for the platform: set aside and spent. The row that is locked                                                                                                                                                         |
+| Table              | Holds                                                                                                                                                                                                                                           |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ai_runs`          | Who asked, for what (feature, wave, market, script, language), when, state, provider, model, the number of our instruction text, sizes in and out, cost, duration, a failure code, and **which fields** were sent. Never the text that was sent |
+| `ai_drafts`        | One row per proposed thing (one USP, one cell, one concept, one script, one language of a script): the proposed text, its state (proposed, accepted, accepted after editing, thrown away, replaced), who decided and when, and what it became   |
+| `ai_usage_months`  | Per agency and month, and for the platform: set aside and spent. The row that is locked                                                                                                                                                         |
+| `ai_limits`        | The amounts that hold now: platform, default per agency, one agency's own, per run. Empty until a platform admin sets them (Q2)                                                                                                                 |
+| `ai_limit_changes` | Every change of an amount: which limit, the old and the new amount, the reason, who and when. Rows are only added                                                                                                                               |
 
 Cost is stored in millionths of a dollar, because one run costs less than a cent's rounding allows. The house rule is whole cents; this is the one
 exception, and the reason is written in the migration.
@@ -208,7 +266,7 @@ This has to be said in the privacy text.
 
 **Names and walls stay as they are.** No client person's name to the editor, no internal text to the client. The AI features have no page in the portal,
 in the editor's pages or in the creator's app. One old gap is close by: the internal reason of a matrix cell can reach a creator when a persona has no
-angle line. The AI's reason is therefore shown with "A creator may read this" (Q11).
+angle line. **Closed in PL-9.1 (Q11):** the script's brief no longer reads it; with no angle line the brief's angle stays empty.
 
 ---
 
@@ -250,8 +308,10 @@ address answers "not found". Rate limit: 20 runs per person and hour, besides th
   agency's text, as today.
 - **A brand is archived:** its drafts can no longer be opened, and go after the 90 days.
 - **An agency member is removed:** their name stays on what they accepted, as on everything else.
-- **At the provider:** nothing to erase, if "keep nothing" is set. The deploy checks that it is.
-- All three tables and the audit rows are registered in the erasure register; its tests fail otherwise.
+- **At the provider:** Anthropic's privacy page says inputs and outputs are deleted within 30 days, with exceptions (the register's row has them). Only invented
+  data goes there, so there is nobody to erase. For production this is part of the open route.
+- The limits hold an agency and the user who set them, no text but the reason a platform admin typed.
+- All five tables and the audit rows are registered in the erasure register; its tests fail otherwise.
 
 ---
 
@@ -266,9 +326,9 @@ is a step on the list, not a technical problem.
 
 ---
 
-## 11. The subtitle check
+## 11. The subtitle check: MOVED TO PL-10 (ruled 2026-12-13, Q9)
 
-**Recommended: in, but smaller, and last.**
+**Not in PL-9.** The text below is kept for PL-10's own plan. It was recommended as: in, but smaller, and last.
 
 |                                              | In the design         | In PL-9                                                                                                                     |
 | -------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -286,23 +346,22 @@ an upload. The editor can mark it as intended, with a reason the agency sees.
 subtitles without mistakes. None of that is proven. A check that raises false alarms is worse than none. It can be tried later on ten real ads and then
 decided.
 
-**It only makes sense if the editors can hand over a subtitle file.** Most editing programs can export one; whether Pedram's editors work that way is Q9.
-If not, chunk 3 is dropped and the check moves to later.
+**It only makes sense if the editors can hand over a subtitle file.** Most editing programs can export one; whether Pedram's editors work that way is still to
+be asked, for PL-10.
 
 ---
 
 ## 12. Chunks
 
-**Three chunks, the third small.** Two would also do, if Q9 is answered with no.
+**Two chunks** (ruled 2026-12-13).
 
 | Chunk                                     | What                                                                                 | Size | What Pedram walks                                                                                                                                                                                                                                                                                                 |
 | ----------------------------------------- | ------------------------------------------------------------------------------------ | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **PL-9.1 The base, USPs and matrix**      | Provider, runs, limit, worker, flag, drafts and accepting; USP drafts; matrix drafts | L    | First the PL-8X re-check (X1 to X6, XA to XL). Then: a USP draft from the brand's answers, edit one, accept two, throw one away; a matrix draft; a cell he wrote himself stays; an approved section refuses; the client portal shows nothing before accepting; the limit reached; the provider down; the flag off |
 | **PL-9.2 Concepts, scripts, translation** | The three kinds of drafts                                                            | L    | Concepts from the matrix; a first script for a creator; translation into two languages; an approved script refuses; English changed after translating; the brief to the creator holds only what was accepted                                                                                                      |
-| **PL-9.3 Subtitle check**                 | Text file against script                                                             | S    | An editor adds a file with three mistakes; marks one as intended; the agency sees it; an ad without a file works as before                                                                                                                                                                                        |
 
-Each chunk in two stages, as always: the backend with its tests and a green CI, then the screens, then the walk. The small trial of quality (Q12) sits between
-PL-9.1 and PL-9.2.
+Each chunk in two stages, as always: the backend with its tests and a green CI, then the screens, then the walk. The admin page for the limits belongs to the
+screens of PL-9.1. Before PL-9.2 Pedram reads five invented scripts in three languages (Q12); no other provider is compared.
 
 ---
 
@@ -324,7 +383,9 @@ would I accept this, with small changes, or not at all. The same fifteen are kep
 
 ---
 
-## 14. Open questions
+## 14. The questions, all ruled on 2026-12-13 (history)
+
+The rulings are in §0 and win over this table. Q1, Q2, Q9 and Q12 were ruled differently from the recommendation.
 
 | #   | Question                                                                 | Recommendation                                                                                                                   | Reason                                                                                                                                                |
 | --- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -345,8 +406,8 @@ would I accept this, with small changes, or not at all. The same fifteen are kep
 | Q15 | The creator's own words back into English (frame 13)?                    | Later, not in PL-9                                                                                                               | It sends a creator's personal words out, and nothing depends on it                                                                                    |
 | Q16 | Visuals, B-roll and setting in the local language (frame 12)?            | Later                                                                                                                            | They exist in one language only; it changes the script, its frozen versions and the creator's app                                                     |
 
-**Before any real key is set anywhere, also for the fifteen examples:** the AWS row in `docs/compliance/dpa-registry.md` must say who accepted the agreement
-and when. That is our own rule. It needs Pedram or the colleague.
+**Before any real key is set anywhere, also for the examples:** the Anthropic row in `docs/compliance/dpa-registry.md` must say who accepted the agreement and
+when. That is our own rule. It needs Pedram, when he creates the key.
 
 ---
 
@@ -354,7 +415,7 @@ and when. That is our own rule. It needs Pedram or the colleague.
 
 `docs/ACTIVE-PHASE.md` and the Phase 1 and Phase 3 specs (AI was planned for later); `docs/06-INTEGRATIONS.md`; `docs/feature-flags.md`;
 `docs/compliance/dpa-registry.md` and the privacy text; `docs/runbooks/production-queue-worker.md` (the third worker); `docs/security/tenancy.md`; the sprint
-table ("5" chunks).
+table (two chunks; done with the rulings).
 
 ---
 
@@ -388,10 +449,10 @@ values. Staging runs `d710c0cf`; everything since then comes with this deploy.
 
 ### Expected from PL-9 (to be made exact by each review)
 
-**Migrations:** three new tables; the wider rule on `origin` for concepts and the two script text tables. PL-9.3: one table for the subtitle text.
+**Migrations:** PL-9.1: five new tables. PL-9.2: the wider rule on `origin` for concepts and the two script text tables.
 
-**Settings:** `AI_PROVIDER`, `AI_MODEL`, `AI_REGION`, `AI_AWS_KEY_ID`, `AI_AWS_SECRET`, `AI_LIMIT_AGENCY_MONTH`, `AI_LIMIT_PLATFORM_MONTH`,
-`AI_LIMIT_RUN`. The names may still change.
+**Settings:** `AI_PROVIDER`, `AI_MODEL`, `AI_ANTHROPIC_API_KEY`, `AI_PRODUCTION_ROUTE_RULED` (never set before the route for production is ruled). No
+setting holds a limit (Q2).
 
 **Scheduled jobs:** one daily (old drafts and runs), one every 15 minutes (runs that stopped).
 
@@ -399,11 +460,12 @@ values. Staging runs `d710c0cf`; everything since then comes with this deploy.
 
 **Flag:** `ai_enabled`, off.
 
-**At AWS, by the colleague:** access to the model; a key that can only call it through the EU route, different from production's; "keep nothing" set in that region;
-the logging of requests left off; a budget alarm.
+**At Anthropic, by Pedram:** a key for staging in his own account; who accepted the terms and when, written into the register **before** the key is set.
 
-**Checks after the deploy:** one run with invented data works and its cost is in the log; the key is refused for another model and for the global route; the AI
-worker runs and mails are not held up while a draft is written; with the flag off there is no button.
+**Limits:** after the flag is on, a platform admin sets the platform, default and run amounts in the admin app. Until then nothing can run.
+
+**Checks after the deploy:** before any limit is set a run is refused with "No spending limit is set yet."; then one run **with invented data** works and its cost is in
+the log; the AI worker runs and mails are not held up while a draft is written; with the flag off there is no button.
 
 ---
 
