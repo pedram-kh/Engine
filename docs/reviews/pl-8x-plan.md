@@ -304,4 +304,5 @@ This replaces the rule of §2.3 for the Strategy step; the text above stays as i
 - An agreed creator with no script yet has their work at Scripts, so the amber step goes back to Scripts, not to Strategy (R2).
 - A passed Strategy step is green like a done one and keeps its true count ("1 of 5 parts complete") beside the grey note.
 - The note counts every part that is not complete. Concepts and creators have no hand-set mark (they follow approvals), but an
-  unfinished one is counted in the same note, so that the count and the note always add up.
+  unfinished one is counted in the same note, so that the count and the note add up.
+  Only while unagreed creators hold Strategy are they left out of the note: "N creators still here" says it.

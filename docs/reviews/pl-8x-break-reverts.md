@@ -65,3 +65,15 @@ B31 stopped the spec before it reached the measurement "the pop-up does not cove
 seen red.
 
 After the breaks, at `d76f0f47`: `Picture` 53, `Route` 8, `Waves` 15 green on SQLite and PostgreSQL 16; `pl8x-progress` 6 green.
+
+## Ruling R13 (added later on 2026-12-13, on `4c3a322b`)
+
+| #   | What was broken                                                 | Test seen red                     | Result        |
+| --- | --------------------------------------------------------------- | --------------------------------- | ------------- |
+| B35 | The marks hold Strategy again                                   | `Picture` (6 of 64), `Waves` (2)  | red, restored |
+| B36 | Strategy is passed although a creator is not agreed (R2)        | `Picture` (2), `Waves` (1)        | red, restored |
+| B37 | No note about the unfinished parts                              | `Picture` (6), `Waves` (1)        | red, restored |
+| B38 | A written script is enough, approved or not                     | `Picture` (1)                     | red, restored |
+| B39 | A sent brief does not count as past the scripts                 | `Picture` (1)                     | red, restored |
+| B40 | The Next bar asks for the strategy when only a creator holds it | `Picture` (1)                     | red, restored |
+| B41 | The note is amber                                               | `WaveProgressPage.spec` (1 of 28) | red, restored |

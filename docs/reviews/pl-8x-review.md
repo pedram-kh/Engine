@@ -153,10 +153,7 @@ p and q have no round, so no pop-up), the wave page of m, and n as a staff perso
 
 ## Open questions
 
-1. **Amber stays on Strategy while any of its five parts is unfinished, however far the ads are.** On walk wave e every ad is approved by
-   the client, and the page still says "Next: finish the strategy." That follows the plan's rule (amber is the earliest step that is not
-   done), and agency work on ads always comes before it in the Next bar. But if real waves often leave a part unfinished on purpose, the
-   page will nag. To judge in the walk.
+1. Answered by Pedram on 2026-12-13 (R13): Progress moves past an unfinished strategy. See the addendum at the end.
 2. After a hook-words change through "Send update", Footage asks for a second look as well, so amber goes there first, until the clips
    are approved again. True, but perhaps not what one expects; walk wave g shows both lines.
 3. The old tracker and Progress can disagree. The plan's next question (should the system tick the video steps itself?) stays open.
@@ -172,3 +169,29 @@ p and q have no round, so no pop-up), the wave page of m, and n as a staff perso
   minute limit and moved to the background; the next runs started on the same throwaway database and went red. All of it was thrown away,
   the database made new, and every folder run again in shorter parts, one at a time: the counts above.
 - **My own servers** (API and web) ran in the background for the pictures; stopped by their own ids.
+
+## Addendum, 2026-12-13: ruling R13, Progress moves past an unfinished strategy mark
+
+Ruling and how it is applied: `pl-8x-plan.md` §R.2. Commits: `5623c608` (the ruling), `4c3a322b` (the rule, the grey note, the text in 24
+languages, 23 of them machine-written), and the commit with this text. **PROD-DATA RISK: still NONE.** Not pushed.
+
+Built: once a creator is past the scripts (all approved, or the brief sent), hand-set marks hold nothing. Strategy is then green, with
+its true count and "4 parts not marked complete" in grey, and the Next bar does not ask for the strategy. Only a creator who is not
+agreed and not past the scripts still holds Strategy in amber. A late creator who is agreed but has no script puts amber on Scripts.
+
+**Chosen while building, for the reviewer:** the ruling says marks stop holding "once the scripts exist and are approved". Built: once
+ONE creator's scripts are approved, not all. Otherwise a creator added late would let an old mark pull amber back to Strategy, although
+that creator's work is at Scripts.
+
+| What was run on this code                                         | Result                                                           |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------- |
+| The three Progress test files, SQLite and PostgreSQL 16           | 64, 8, 16 green on both                                          |
+| Vitest: the editing folder, the architecture folder               | 318 green, 1073 green                                            |
+| Type check, lint (editing folder), Pint, Larastan (whole backend) | clean                                                            |
+| `pl8x-progress` browser spec, alone, fresh database               | 6 green                                                          |
+| Break-reverts B35 to B41                                          | all red, restored                                                |
+| Not run again                                                     | the other backend folders, the other web tests and browser specs |
+
+The walk waves, read from a freshly seeded throwaway copy: a, b, c, d, h, j, k amber on Client review; e and f all green; g amber on
+Footage; "Scripts Wave 1" (i) amber on Strategy for 7 creators who are not agreed. Pictures of b, e, g and i taken and read. `~/pl8-walk`
+was not started again: its database holds the same waves and only the code changed. `WALK.txt`: P13 and "Good to know" follow the ruling.
