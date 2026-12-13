@@ -234,6 +234,17 @@ it('staff see the same line, marked as not theirs, only where an admin or manage
     expect(pl8xBuild($review, false)['next']['main'])->toMatchArray(['code' => 'review_ads', 'allowed' => true]);
 });
 
+it('an agency round still open after its ad left the script keeps Agency review open, although every live ad is approved', function (): void {
+    $facts = pl8xFacts(['jobs' => [pl8xJob(['state' => 'changes_requested'])], 'batches' => [], 'rounds' => [pl8xRound()],
+        'decisions' => [pl8xSays(1, 101, true), pl8xSays(2, 102, true), pl8xSays(3, 103, false, 7)]]);
+    $p = pl8xBuild($facts);
+    expect($p['steps']['agency_review'])->toMatchArray(['state' => 'in_progress', 'current' => true, 'done' => 2, 'total' => 2]);
+    expect($p['rounds'])->toHaveCount(1)->and($p['rounds'][0]['waiting'])->toBe('editor_works');
+    // Control: the same round resubmitted is over (the ad that left waits for nobody), and the step is done.
+    $over = pl8xBuild(['rounds' => [pl8xRound(['open' => false, 'resubmitted_at' => '2026-12-01T12:00:00+00:00'])]] + $facts);
+    expect($over['steps']['agency_review']['state'])->toBe('done')->and($over['rounds'][0]['state'])->toBe('closed');
+});
+
 it('R8: a script_changed round is no curve, until the agency sends an ad back in it', function (): void {
     $job = pl8xJob(['state' => 'changes_requested']);
     $job['ads'][1] = ['id' => 102, 'state' => 'empty', 'made' => false, 'hook_changed' => false];

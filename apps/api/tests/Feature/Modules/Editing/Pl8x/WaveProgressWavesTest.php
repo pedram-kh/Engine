@@ -3,6 +3,11 @@
 declare(strict_types=1);
 
 use App\Modules\Editing\Models\EditingAd;
+use App\Modules\Editing\Services\EditingJobs;
+use App\Modules\Strategy\Models\FootageSubmission;
+use App\Modules\Strategy\Models\HandoffBrief;
+use App\Modules\Strategy\Models\HandoffBriefVersion;
+use App\Modules\Strategy\Models\HandoffBriefVersionScript;
 use App\Modules\Strategy\Models\WaveScriptHook;
 use App\Modules\Strategy\Models\WaveScriptHookText;
 use App\Modules\Strategy\Services\ClientActor;
@@ -304,6 +309,21 @@ it('a creator who declined, was not selected or was taken off the wave is in no 
     foreach (['Nora No', 'Dee Declined', 'Gus Gone'] as $name) {
         expect(str_contains((string) $r->getContent(), $name))->toBeFalse($name);
     }
+});
+
+it('a job whose script left the brief is in no count', function (): void {
+    $w = P::approved();
+    $b = X::creator($w, 'Vera Second');
+    expect(X::step(X::progress($w), 'editing'))->toMatchArray(['done' => 6, 'total' => 6]);   // control: both jobs count
+    $brief = HandoffBrief::query()->withoutGlobalScopes()->whereKey($b['brief']->id)->firstOrFail();
+    $version = HandoffBriefVersion::query()->where('brief_id', $brief->id)->where('number', $brief->current_version)->firstOrFail();
+    HandoffBriefVersionScript::query()->where('version_id', $version->id)->delete();
+    $submission = FootageSubmission::query()->where('brief_id', $brief->id)->sole();
+    DB::transaction(fn () => EditingJobs::follow($brief, $submission, EditingJobs::CAUSE_UPDATE, null));
+    expect(F::fresh($b['job'])->script_removed_at)->not->toBeNull();   // control: the product took the job out
+    $r = X::progress($w)->assertOk();
+    expect(X::step($r, 'editing'))->toMatchArray(['done' => 3, 'total' => 3, 'lines' => [['code' => 'creators_without_ads', 'n' => 1]]]);
+    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 3, 'total' => 3]);
 });
 
 it('a creator asked to film again: Filming stays done, Footage is amber and says so', function (): void {

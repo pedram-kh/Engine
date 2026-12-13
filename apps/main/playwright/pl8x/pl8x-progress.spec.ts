@@ -241,6 +241,13 @@ test('no rounds: the wave page has the button; Agency review is amber, no curve,
   await ada.goto(`/brands/${ids().bolt}/waves/${ids().wave}`)
   await expect(ada.locator(T('wave-deliverables-btn'))).toBeVisible({ timeout: 30_000 })
   await shot('0-wave-page')
+  // Five buttons never squeeze the wave's name: beside it on a wide screen, under it on a laptop.
+  for (const width of [1600, 1280]) {
+    await ada.setViewportSize({ width, height: 900 })
+    const lead = await ada.locator('.agency-page-header__lead').first().boundingBox()
+    expect(lead?.width ?? 0, `the name's room at ${width}`).toBeGreaterThanOrEqual(480)
+  }
+  await ada.setViewportSize({ width: 1600, height: 1000 })
   await ada.locator(T('wave-progress-btn')).click()
   await expect(ada).toHaveURL(new RegExp(`${progressPath()}$`))
 
