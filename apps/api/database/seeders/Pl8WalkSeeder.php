@@ -195,7 +195,7 @@ final class Pl8WalkSeeder extends Seeder
         $k = $this->world('Walk k · free to send', 'klara', 'Klara Free');
         $this->breathe();
         $campaignK = Campaign::query()->withoutGlobalScopes()->where('agency_id', $this->agency->id)->where('name', 'Bolt Food Walk k · free to send')->firstOrFail();
-        $this->p73->approvedCreator($this->agency, $this->brand, $this->admin, $this->edna, $this->base, $campaignK, $k['wave'], 'leo', 'Leo Free');
+        $this->p73->approvedCreator($this->agency, $this->brand, $this->admin, $this->edna, $this->base, $campaignK, $k['wave'], 'lars', 'Lars Free');
         $this->flagOn();
 
         // i. The PL-7.3 re-check: Dana's ad 1 has V1 (a comment with a drawing) and V2; V2 gets a comment too, so both versions carry one.
