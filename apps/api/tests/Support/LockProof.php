@@ -129,12 +129,13 @@ final class LockProof
 
     /**
      * HOLD: with `$hold` still uncommitted on the test connection, one child runs `$job`. Returns what the child did and whether it
-     * was still waiting when the holder had held the locks for `$seconds`.
+     * was still waiting when the holder had held the locks for `$seconds`. `$then` runs in the holder's transaction while the child waits,
+     * just before the commit: for a lock that is taken to READ a row first and write it later.
      *
      * @param  array<string, mixed>  $job
      * @return array{waited: bool, out: array<string, mixed>}
      */
-    public static function holdAndRun(Closure $hold, array $job, int $seconds = 3): array
+    public static function holdAndRun(Closure $hold, array $job, int $seconds = 3, ?Closure $then = null): array
     {
         $child = null;
         $open = false;
@@ -146,6 +147,9 @@ final class LockProof
             $child = self::spawn($job);
             sleep($seconds);
             $waited = self::running($child);
+            if ($then !== null) {
+                $then();
+            }
 
             DB::commit();
             $open = false;

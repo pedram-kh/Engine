@@ -27,12 +27,14 @@ uses(PostgresCommittedTestCase::class)->group('pg');
  * LOCK ORDER: the wave's row -> the run's row -> the platform's month -> the agency's month.
  *
  *   L1 HOLD a run of one wave holds the months: a run of ANOTHER wave of the agency waits, then is refused (the agency's limit has room for one)
- *           Twice: as the first run of a month (the months' rows are being made) and in a month whose rows are there (only the row lock holds it)
+ *           Twice: as the first run of a month and in a month whose rows are there
  *   L2 RACE two AGENCIES ask at the same moment and the PLATFORM's limit has room for one: one run, one refusal; nothing over the limit.
  *           The first run of the month, so both also try to make the platform's row. Three times, each in a new month.
  *   L3 RACE two people press the same button: one run, both are given it
  *   L4 RACE two workers take the same job: one writes, the cost is counted once
  *   L5 HOLD a person writes a cell: the accepting of its draft waits, then is refused; the person's text stays
+ *   L7 HOLD another run has READ the month and not yet written to it: a run waits and then judges by what was written. This is the row lock
+ *           itself; in L1 and L2 the making of the row ("insert or ignore") already waits for a run that has written
  *   L6 HOLD the client's approval is being recorded: a request for a draft waits, then is refused
  */
 
@@ -142,3 +144,23 @@ it('L6 HOLD: the client\'s approval is being recorded; a request for a draft wai
     expect($held['waited'])->toBeTrue('the request did not wait')->and($held['out']['result'] ?? null)->toBe('ai.section_approved', (string) json_encode($held['out']))
         ->and(AiRun::query()->withoutGlobalScopes()->count())->toBe(0)->and(WaveUsp::query()->withoutGlobalScopes()->count())->toBe(1);
 });
+
+it('L7 HOLD: another run has read the month and not written to it yet; a run waits, and judges by what was written', function (string $which): void {
+    $w = AI::world();
+    $once = lpAiOnce($w);
+    $month = static fn () => AiUsageMonth::query()->where('agency_id', $which === 'platform' ? null : $w['agency']->id);
+    AiUsageMonth::query()->create(['month' => AiLedger::month(), 'agency_id' => null]);
+    AiUsageMonth::query()->create(['month' => AiLedger::month(), 'agency_id' => $w['agency']->id]);
+    $which === 'platform' ? AI::limits($once, AI::MUCH, AI::MUCH) : AI::limits(AI::MUCH, $once, AI::MUCH);
+
+    $held = L::holdAndRun(
+        fn () => $month()->lockForUpdate()->sole(),
+        lpAi($w, 'ai_ask'),
+        then: fn () => $month()->update(['reserved_micros' => $once]),
+    );
+    expect($held['waited'])->toBeTrue('the run did not wait')->and($held['out']['result'] ?? null)->toBe('ai.budget_used', (string) json_encode($held['out']))
+        ->and($month()->sole()->reserved_micros)->toBe($once);
+
+    $month()->update(['reserved_micros' => 0]);   // control: with nothing written, the same call starts a run
+    expect(L::race([lpAi($w, 'ai_ask')])[0]['result'] ?? null)->toBe('ok');
+})->with(['platform', 'agency']);
