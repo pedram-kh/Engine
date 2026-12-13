@@ -257,7 +257,8 @@ final class ClientAdBatches
             if ($made === 0) {
                 throw new EditingRefused(EditingRefused::BATCH_NOTHING_NEW, 'No ad has a newer approved version than the one the client has.', 409);
             }
-            $b->forceFill(['send_count' => $next, 'revision' => $b->revision + 1])->save();
+            // R.X.5 (tech-debt 191): the current sending's own time and sender; `sent_at` and `sent_by_user_id` keep the first one.
+            $b->forceFill(['send_count' => $next, 'last_sent_at' => $now, 'last_sent_by_user_id' => $user->id, 'revision' => $b->revision + 1])->save();
             Audit::log(action: AuditAction::ClientAdBatchSentAgain, actor: $user, subject: $b, metadata: ['batch_id' => $b->id, 'send_number' => $next, 'item_count' => $made], agencyId: $b->agency_id);
             ClientAdBoard::sent($wave, $locked, $b, $user);
             $batchId = $b->id;
@@ -343,7 +344,7 @@ final class ClientAdBatches
         $live = ClientAdBatchItem::query()->withoutGlobalScopes()->whereIn('batch_id', $ids)->whereNull('superseded_at')
             ->whereNotIn('ad_id', ClientAdWall::retiredAds())   // R.5.14: a retired ad's item does not count
             ->selectRaw('batch_id, count(*) as n, count(distinct job_id) as j')->groupBy('batch_id')->get()->keyBy('batch_id');
-        $people = User::query()->whereIn('id', $batches->pluck('sent_by_user_id')->merge($batches->pluck('withdrawn_by_user_id'))->filter()->unique()->all())
+        $people = User::query()->whereIn('id', $batches->pluck('sent_by_user_id')->merge($batches->pluck('withdrawn_by_user_id'))->merge($batches->pluck('last_sent_by_user_id'))->filter()->unique()->all())
             ->get(['id', 'ulid', 'name'])->keyBy('id');
         $person = static function (?int $id) use ($people): ?array {
             $u = $id === null ? null : $people->get($id);
@@ -364,6 +365,9 @@ final class ClientAdBatches
             'revision' => $b->revision,
             'sent_at' => $b->sent_at->toIso8601String(),
             'sent_by' => $person($b->sent_by_user_id),
+            // R.X.5: the sending that is with the client now, once the batch was sent again; NULL on a first sending.
+            'last_sent_at' => $b->last_sent_at?->toIso8601String(),
+            'last_sent_by' => $person($b->last_sent_by_user_id),
             'withdrawn_at' => $b->withdrawn_at?->toIso8601String(),
             'withdrawn_by' => $person($b->withdrawn_by_user_id),
             'item_count' => (int) ($live->get($b->id)->n ?? 0),

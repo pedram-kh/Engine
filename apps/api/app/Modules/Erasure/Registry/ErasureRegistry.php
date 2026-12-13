@@ -453,7 +453,7 @@ final class ErasureRegistry
             ]),
             // PL-8 Stage 1 Part 1: client ad review. No creator data and no user data beyond agency-member ids (nulled when an account is
             // hard-deleted, "a former team member"). A client person's columns become NULL with the person row; their drafts go (RQ14).
-            'client_ad_batches' => new TableRule(Disposition::NotApplicable, 'A named set of approved ads of one wave sent to the wave\'s brand (PL-8): ids, a state word, a downloads switch, a send count and dates. The two user ids are agency members.', ['sent_by_user_id', 'withdrawn_by_user_id'], [], null, [
+            'client_ad_batches' => new TableRule(Disposition::NotApplicable, 'A named set of approved ads of one wave sent to the wave\'s brand (PL-8): ids, a state word, a downloads switch, a send count and dates. The three user ids are agency members.', ['sent_by_user_id', 'withdrawn_by_user_id', 'last_sent_by_user_id'], [], null, [
                 'name' => 'The batch name the agency typed (for example "Spring ads, batch 1"); may name a person. Tech-debt 48. Never in an audit row or a log; shown to the brand in the portal and in the PL-8 Part 2 mail.',
                 'note' => 'An optional message the agency typed for the brand (RQ4); may name a person. Shown in the portal only, never in a mail, an audit row or a log. Tech-debt 48.',
             ]),

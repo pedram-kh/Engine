@@ -21,6 +21,9 @@ use Illuminate\Database\Query\Builder as QueryBuilder;
  *    level, and given a round by the agency's "Send to editor" (PL-8 Part 2). Never a reply of the client conversation, never a draft;
  *  - client person: client-audience comments only, and only on items of their OWN brand's batches that are `sent` (not withdrawn):
  *    submitted ones, every colleague's drafts (RQ3) and the agency's replies. Never an internal comment.
+ * A reply has its OWN audience, which is what these rules read, never its parent's. It is the parent's, with one exception (walk ruling
+ * R.X.10 of 2026-12-13): the editor's reply under a client's comment is `internal`. So the agency and the editor read it, and the client's
+ * rule, which asks for the client audience, does not.
  * Every rule also pins the viewer's agency. Which JOB an agency user or an editor may open stays with the PL-7 services (`worksOn`).
  */
 final class EditingCommentScope

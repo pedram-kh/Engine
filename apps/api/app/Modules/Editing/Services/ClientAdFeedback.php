@@ -104,9 +104,13 @@ final class ClientAdFeedback
         EditingAccess::assertTeam($user);
         $batch = $this->batch($agency, $batchUlid);
         $item = ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->where('ulid', $itemUlid)->first() ?? throw EditingRefused::notFound();
-        $rows = EditingCommentScope::clientOf(Viewer::agency($agency->id, $user->id), $item->id)->orderBy('at_ms')->orderBy('id')->get();
+        $viewer = Viewer::agency($agency->id, $user->id);
+        $rows = EditingCommentScope::clientOf($viewer, $item->id)->orderBy('at_ms')->orderBy('id')->get();
+        // R.X.10: what the editor asked the agency under the client's comments. Internal rows, shown beside the client conversation and
+        // marked so; the client's own answers are made by {@see ClientAdConversation}, which never reads them.
+        $internal = EditingCommentScope::internal($viewer)->whereIn('parent_id', $rows->pluck('id')->all())->orderBy('id')->get();
 
-        return ['comments' => self::presentForAgency($rows, $agency)];
+        return ['comments' => self::presentForAgency($rows, $agency, $internal)];
     }
 
     /**
@@ -310,15 +314,18 @@ final class ClientAdFeedback
 
     /**
      * The client conversation as the agency reads it: a client author by name (NULL once deleted), an agency author by name, never an id
-     * of a client person.
+     * of a client person. The editor's tick (`done`, R.X.9) and the editor's internal replies (`internal_replies`, R.X.10) are for the
+     * agency only: the portal has its own presenter, {@see ClientAdConversation}.
      *
      * @param  Collection<int, EditingComment>  $rows
+     * @param  Collection<int, EditingComment>|null  $internal  internal replies under these comments
      * @return list<array<string, mixed>>
      */
-    private static function presentForAgency(Collection $rows, Agency $agency): array
+    private static function presentForAgency(Collection $rows, Agency $agency, ?Collection $internal = null): array
     {
+        $internal ??= new Collection;
         $clients = ClientPerson::query()->withoutGlobalScopes()->whereIn('id', $rows->pluck('author_client_person_id')->filter()->unique()->all())->pluck('name', 'id');
-        $users = User::query()->whereIn('id', $rows->pluck('author_user_id')->filter()->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
+        $users = User::query()->whereIn('id', $rows->concat($internal)->pluck('author_user_id')->filter()->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
         $one = static function (EditingComment $c) use ($clients, $users): array {
             $u = $c->author_user_id === null ? null : $users->get($c->author_user_id);
 
@@ -333,6 +340,7 @@ final class ClientAdFeedback
             ];
         };
         $replies = $rows->filter(static fn (EditingComment $c): bool => $c->parent_id !== null)->sortBy('id')->groupBy('parent_id');
+        $asides = $internal->groupBy('parent_id');
         $out = [];
         foreach ($rows as $c) {
             if ($c->parent_id !== null && $rows->contains('id', $c->parent_id)) {
@@ -342,7 +350,9 @@ final class ClientAdFeedback
                 'at_ms' => $c->at_ms,
                 'drawing' => $c->drawing,
                 'forwarded' => $c->round_id !== null,
+                'done' => $c->done_at !== null,
                 'replies' => array_values(array_map($one, ($replies->get($c->id) ?? collect())->all())),
+                'internal_replies' => array_values(array_map($one, ($asides->get($c->id) ?? collect())->all())),
             ] : []);
         }
 

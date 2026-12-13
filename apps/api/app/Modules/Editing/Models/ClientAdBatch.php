@@ -27,6 +27,8 @@ use Illuminate\Support\Carbon;
  * @property int|null $withdrawn_by_user_id
  * @property Carbon|null $withdrawn_at
  * @property int $send_count
+ * @property Carbon|null $last_sent_at the current sending's time, once the batch was sent again (R.X.5); NULL on a first sending
+ * @property int|null $last_sent_by_user_id
  * @property int $revision
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -43,13 +45,13 @@ final class ClientAdBatch extends Model
     /** @var list<string> */
     protected $fillable = [
         'agency_id', 'brand_id', 'wave_id', 'name', 'state', 'downloads_enabled', 'note', 'sent_by_user_id', 'sent_at',
-        'withdrawn_by_user_id', 'withdrawn_at', 'send_count', 'revision',
+        'withdrawn_by_user_id', 'withdrawn_at', 'send_count', 'last_sent_at', 'last_sent_by_user_id', 'revision',
     ];
 
     protected function casts(): array
     {
         return [
-            'downloads_enabled' => 'boolean', 'sent_at' => 'datetime', 'withdrawn_at' => 'datetime', 'send_count' => 'integer', 'revision' => 'integer',
+            'downloads_enabled' => 'boolean', 'sent_at' => 'datetime', 'withdrawn_at' => 'datetime', 'last_sent_at' => 'datetime', 'send_count' => 'integer', 'revision' => 'integer',
         ];
     }
 }

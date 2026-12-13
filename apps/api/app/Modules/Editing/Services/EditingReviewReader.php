@@ -159,13 +159,11 @@ final class EditingReviewReader
             if ($clientReview) {
                 // PL-8 Part 2 (plan §3.5 step 4): the brand's comments the agency sent with this round: "Client", no name, no id of a
                 // person or a submission, no replies of the client conversation. Only with client ad review on (else the shape is PL-7's).
-                $rows[array_key_last($rows)]['client_comments'] = $round === null ? [] : array_values(EditingCommentScope::visibleTo($viewer)
+                // R.X.9, R.X.10: each with the editor's tick and the editor's own replies to the agency (internal rows under it).
+                $asked = $round === null ? collect() : EditingCommentScope::visibleTo($viewer)
                     ->where('audience', EditingComment::CLIENT)->where('author_kind', EditingComment::BY_CLIENT)->where('round_id', $round->id)
-                    ->where('ad_id', $ad->id)->whereNull('parent_id')->whereNull('deleted_at')->orderBy('at_ms')->orderBy('id')->get()
-                    ->map(static fn (EditingComment $c): array => [
-                        'id' => $c->ulid, 'at_ms' => $c->at_ms, 'body' => $c->body, 'drawing' => $c->drawing, 'author' => ['label' => 'Client'],
-                        'version' => ['id' => $versions->get($c->ad_version_id)?->ulid, 'number' => $versions->get($c->ad_version_id)?->number],
-                    ])->all());
+                    ->where('ad_id', $ad->id)->whereNull('parent_id')->whereNull('deleted_at')->orderBy('at_ms')->orderBy('id')->get();
+                $rows[array_key_last($rows)]['client_comments'] = self::clientComments($asked, $viewer, $user, $job, $ad, $versions);
             }
         }
         $openUpload = EditingAdVersion::query()->withoutGlobalScopes()->where('job_id', $job->id)->whereIn('status', EditingAdVersion::OPEN)->exists();
@@ -180,6 +178,37 @@ final class EditingReviewReader
                 'resubmit' => $mayEdit && $open && $job->state === EditingJob::CHANGES_REQUESTED && $toFix > 0 && $fixed === $toFix && ! $openUpload,
             ],
         ];
+    }
+
+    /**
+     * The client's comments of one ad in a round: the fields of {@see EditingComments::present()} this page needs, and "Client" as the
+     * author for every reader. Only the job's editor ticks and replies here; the team answers in the client conversation.
+     *
+     * @param  Collection<int, EditingComment>  $asked
+     * @param  Collection<int, EditingAdVersion>  $versions
+     * @return list<array<string, mixed>>
+     */
+    private static function clientComments(Collection $asked, Viewer $viewer, User $user, EditingJob $job, EditingAd $ad, Collection $versions): array
+    {
+        if ($asked->isEmpty()) {
+            return [];
+        }
+        $replies = EditingCommentScope::internal($viewer)->whereIn('parent_id', $asked->pluck('id')->all())->orderBy('id')->get();
+        /** @var array<string, int> $versionOf */
+        $versionOf = $asked->pluck('ad_version_id', 'ulid')->all();
+        $editor = EditingAccess::isEditor($user);
+
+        return array_map(static function (array $c) use ($versions, $versionOf, $editor): array {
+            $v = $versions->get($versionOf[$c['id']] ?? 0);
+
+            return [
+                'id' => $c['id'], 'at_ms' => $c['at_ms'], 'body' => $c['body'], 'drawing' => $c['drawing'], 'author' => ['label' => 'Client'],
+                'version' => ['id' => $v?->ulid, 'number' => $v?->number],
+                'done' => $c['done'],
+                'can' => ['tick' => $c['can']['tick'], 'reply' => $editor && $c['can']['reply']],
+                'replies' => $c['replies'],
+            ];
+        }, EditingComments::present($asked->concat($replies), $user, $job, $ad));
     }
 
     /**

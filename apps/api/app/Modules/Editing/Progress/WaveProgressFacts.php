@@ -189,7 +189,8 @@ final class WaveProgressFacts
             if ($mine === []) {
                 continue;
             }
-            // The date of a later sending is not stored on the batch (tech-debt 191): it is the first item made with that sending number.
+            // The batch stores its first and its current sending (R.X.5), not the ones between, so the date of EVERY later sending is taken
+            // the same way: the first item made with that sending number.
             $sendings = [1 => self::at($b->sent_at)];
             foreach ($items as $i) {
                 if ($i->batch_id === $b->id) {

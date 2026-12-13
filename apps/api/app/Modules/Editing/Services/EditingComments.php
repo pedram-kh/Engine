@@ -7,12 +7,14 @@ namespace App\Modules\Editing\Services;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Models\EditingAd;
 use App\Modules\Editing\Models\EditingAdVersion;
 use App\Modules\Editing\Models\EditingComment;
 use App\Modules\Editing\Models\EditingJob;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Models\ClientPerson;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -22,7 +24,9 @@ use Illuminate\Support\Facades\DB;
  *
  * WHO: the reviewers (agency admin, manager, staff) and the job's editor write (Q20); anyone else gets the same 404 as a version that does
  * not exist (another job's editor, another agency, a creator, a client person, a removed member). Only the job's editor ticks a comment as
- * done; the ticks are their own checklist and are not needed to resubmit.
+ * done; the ticks are their own checklist and are not needed to resubmit. The client's comments that were sent to the editor are ticked the
+ * same way, and the editor may reply under one to the AGENCY (walk rulings R.X.9, R.X.10 of 2026-12-13; {@see answerable()}): both stay on
+ * the internal side, and the client receives neither.
  *
  * WHEN: while the round allows it: the job is `in_review` or `changes_requested` (`editing.round_closed` otherwise), the version is the
  * ad's CURRENT one (`editing.version_not_current`; an older version is read only), and the ad is neither approved (`editing.ad_locked`) nor
@@ -150,7 +154,7 @@ final class EditingComments
     public function reply(Agency $agency, User $user, string $commentUlid, string $body, string $requestId): array
     {
         $viewer = Viewer::forUser($user, $agency->id);
-        $found = EditingCommentScope::internal($viewer)->where('ulid', $commentUlid)->first() ?? throw EditingRefused::notFound();
+        $found = self::answerable($viewer)->where('ulid', $commentUlid)->first() ?? throw EditingRefused::notFound();
         $job = EditingJob::query()->withoutGlobalScopes()->whereKey($found->job_id)->firstOrFail();
         if (! EditingAccess::worksOn($user, $job) || $found->deleted_at !== null) {
             throw EditingRefused::notFound();
@@ -165,7 +169,7 @@ final class EditingComments
             EditingRounds::lockOpen($locked);
             $ad = EditingAd::query()->withoutGlobalScopes()->whereKey($found->ad_id)->lockForUpdate()->firstOrFail();
             $v = EditingAdVersion::query()->withoutGlobalScopes()->whereKey($found->ad_version_id)->lockForUpdate()->firstOrFail();
-            $parent = EditingCommentScope::internal($viewer)->whereKey($found->id)->lockForUpdate()->firstOrFail();
+            $parent = self::answerable($viewer)->whereKey($found->id)->lockForUpdate()->firstOrFail();
             $same = EditingCommentScope::internal($viewer)->where('ad_version_id', $v->id)->where('request_id', $requestId)->first();
             if ($same !== null) {
                 if ($same->author_user_id !== $user->id || $same->parent_id !== $parent->id) {
@@ -264,7 +268,7 @@ final class EditingComments
     public function tick(Agency $agency, User $user, string $commentUlid, bool $done): array
     {
         $viewer = Viewer::forUser($user, $agency->id);
-        $found = EditingCommentScope::internal($viewer)->where('ulid', $commentUlid)->first() ?? throw EditingRefused::notFound();
+        $found = self::answerable($viewer)->where('ulid', $commentUlid)->first() ?? throw EditingRefused::notFound();
         $job = EditingJob::query()->withoutGlobalScopes()->whereKey($found->job_id)->firstOrFail();
         if (! EditingAccess::isEditor($user) || $job->editor_user_id !== $user->id) {
             throw EditingRefused::notFound();
@@ -278,7 +282,7 @@ final class EditingComments
             if (! in_array($job->state, [EditingJob::IN_REVIEW, EditingJob::CHANGES_REQUESTED], true)) {
                 throw new EditingRefused(EditingRefused::ROUND_CLOSED, 'This job is not in review.', 409);
             }
-            $c = EditingCommentScope::internal($viewer)->whereKey($found->id)->lockForUpdate()->firstOrFail();
+            $c = self::answerable($viewer)->whereKey($found->id)->lockForUpdate()->firstOrFail();
             if ($c->deleted_at !== null) {
                 throw EditingRefused::notFound();
             }
@@ -398,6 +402,24 @@ final class EditingComments
     {
         return in_array($job->state, [EditingJob::IN_REVIEW, EditingJob::CHANGES_REQUESTED], true)
             && ! in_array($ad->state, [EditingAd::APPROVED, EditingAd::RETIRED], true);
+    }
+
+    /**
+     * The comments this person may tick or reply under from the internal side: the internal conversation and, for an editor with client
+     * ad review on, the client's comments that were sent to them (R.X.9, R.X.10). Which those are is the ONE scope's own rule for an
+     * editor ({@see EditingCommentScope::visibleTo()}); nothing is added to it. The agency team answers a client's comment in the client
+     * conversation ({@see ClientAdFeedback::reply()}), never here.
+     *
+     * An editor's reply under a client's comment is an ordinary INTERNAL row whose parent is that comment. It carries no batch item, and a
+     * client person reads only rows of the client audience, so no portal answer can hold it.
+     *
+     * @return Builder<EditingComment>
+     */
+    private static function answerable(Viewer $viewer): Builder
+    {
+        return $viewer->kind === Viewer::EDITOR && ClientAdReviewEnabled::active()
+            ? EditingCommentScope::visibleTo($viewer)
+            : EditingCommentScope::internal($viewer);
     }
 
     /**
