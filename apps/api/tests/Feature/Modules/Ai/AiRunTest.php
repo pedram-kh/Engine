@@ -11,6 +11,7 @@ use App\Modules\Ai\Provider\AiProviderFailure;
 use App\Modules\Ai\Provider\AiRequest;
 use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Brands\Enums\BrandStatus;
+use App\Modules\Brands\Models\Brand;
 use App\Modules\Strategy\Models\WaveUsp;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
@@ -78,6 +79,7 @@ it('a failed or refused run saves nothing but its line', function (Closure $line
     'the model would not' => [fn () => [new AiAnswer(AiAnswer::REFUSED, '', 10, 0)], 'failed', 'model_refused', 1],
     'not json, twice' => [fn () => ['I cannot', 'Sorry'], 'failed', 'bad_answer', 2],
     'cut, twice' => [fn () => [new AiAnswer(AiAnswer::CUT, '{"usps":[', 10, 10), new AiAnswer(AiAnswer::CUT, '{"usps":[', 10, 10)], 'failed', 'bad_answer', 2],
+    'cut, but it can be read' => [fn () => [new AiAnswer(AiAnswer::CUT, AI::uspAnswer([['title' => 'Half a set']]), 10, 10), new AiAnswer(AiAnswer::CUT, AI::uspAnswer([['title' => 'Half a set']]), 10, 10)], 'failed', 'bad_answer', 2],
     'our own mistake' => [fn () => [fn () => throw new LogicException('a mistake with a TEXT in it')], 'failed', 'internal_error', 1],
 ]);
 
@@ -87,6 +89,33 @@ it('one bad answer or a provider that was away for a moment is tried once more',
     $run = AI::ask($w);
     expect($run->state->value)->toBe('done')->and($run->attempts)->toBe(2)->and(AI::waiting())->toHaveCount(1);
 })->with(['a bad answer' => [fn () => '{"usps":[]}'], 'busy' => [fn () => new AiProviderFailure(AiProviderFailure::BUSY, true)]]);
+
+it('the queue delivers a job twice while the first is still writing: the provider is asked once', function (): void {
+    $w = AI::world();
+    AI::call($w, 'POST', 'usps')->assertStatus(202);
+    $run = AiRun::query()->withoutGlobalScopes()->sole();
+    AI::fake()->then(function () use ($run): string {
+        AI::work($run);
+
+        return AI::uspAnswer([['title' => 'Once']]);
+    });
+    $run = AI::work($run);
+    expect($run->state->value)->toBe('done')->and($run->attempts)->toBe(1)->and(AI::fake()->requests)->toHaveCount(1)->and(AI::waiting())->toHaveCount(1);
+});
+
+it('a second attempt is made when there is money left for exactly one, whatever the first one cost', function (): void {
+    $w = AI::world();
+    $once = intdiv(AI::ask($w)->set_aside_micros, 2);
+    AiUsageMonth::query()->delete();
+
+    // The first answer costs 20 x 2 + 10 x 10 = 140 millionths.
+    foreach ([[140, 'done', 2], [139, 'failed', 1]] as [$left, $state, $attempts]) {
+        AI::limits(AI::MUCH, AI::MUCH, $once + $left);
+        AI::fake()->then(new AiAnswer(AiAnswer::COMPLETE, 'not json', 20, 10), AI::uspAnswer([['title' => 'Second']]));
+        $run = AI::ask($w);
+        expect([$run->state->value, $run->attempts])->toBe([$state, $attempts], "{$left} millionths left");
+    }
+});
 
 it('no second attempt when the money that was set aside is not enough for one', function (): void {
     $w = AI::world();
@@ -238,6 +267,7 @@ it('not a PDF, too large, another brand\'s, deleted, or gone from the store: not
     $ask(AI::pdf($w, mime: 'image/png')->ulid)->assertStatus(422)->assertJsonPath('errors.0.code', 'ai.file_not_pdf');
     $ask(AI::pdf($w, size: 20 * 1024 * 1024 + 1)->ulid)->assertStatus(422)->assertJsonPath('errors.0.code', 'ai.file_too_large');
     $ask(AI::pdf(['agency' => $w['otherAgency'], 'brand' => $w['otherBrand']])->ulid)->assertNotFound();
+    $ask(AI::pdf(['agency' => $w['agency'], 'brand' => Brand::factory()->forAgency($w['agency']->id)->createOne()])->ulid)->assertNotFound();   // the same agency's
     $deleted = AI::pdf($w);
     $deleted->delete();
     $ask($deleted->ulid)->assertNotFound();

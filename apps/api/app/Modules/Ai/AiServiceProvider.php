@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Pennant\Feature;
 
-/** PL-9.1: AI drafts. The one place that chooses the provider; nothing else names the real one (`AiProviderWallTest`). */
+/** PL-9.1: AI drafts. The one place that chooses the provider; nothing else names the real one (`AiProviderTest`). */
 final class AiServiceProvider extends ServiceProvider
 {
     public function register(): void

@@ -121,8 +121,6 @@ final class AiWriter
     {
         $price = $this->provider->price();
         while (true) {
-            // A second attempt only inside what was set aside: the limit holds even when everything goes wrong.
-            $another = $run->attempts === 0 && $spent->micros + 2 * $once <= $run->set_aside_micros;
             $run->attempts++;
             $run->save();
 
@@ -144,16 +142,22 @@ final class AiWriter
             } catch (AiProviderFailure $e) {
                 $spent->micros += $spent->calling && $e->maybeBilled ? $once : 0;
                 $spent->calling = false;
-                if (! $e->retryable || ! $another || $spent->micros + $once > $run->set_aside_micros) {
+                if (! $e->retryable || ! self::mayTryAgain($run, $spent, $once)) {
                     throw $e;
                 }
                 Sleep::for(self::PAUSE_SECONDS)->seconds();
             } catch (BadAnswer $e) {
-                if (! $another || $spent->micros + $once > $run->set_aside_micros) {
+                if (! self::mayTryAgain($run, $spent, $once)) {
                     throw $e;
                 }
             }
         }
+    }
+
+    /** One second attempt, and only inside what was set aside: the limit holds even when everything goes wrong. */
+    private static function mayTryAgain(AiRun $run, Spent $spent, int $once): bool
+    {
+        return $run->attempts < 2 && $spent->micros + $once <= $run->set_aside_micros;
     }
 
     /** @param  list<array{content: array<string, string|null>, persona_id?: int, usp_id?: int}>  $rows */

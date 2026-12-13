@@ -11,7 +11,7 @@ use App\Modules\Ai\Models\AiRun;
 use Illuminate\Console\Command;
 
 /**
- * PL-9.1 (plan §8): `php artisan ai:prune`, daily. Deletes the text of a draft 90 days after it was decided, or 90 days after it was written
+ * PL-9.1 (plan §9): `php artisan ai:prune`, daily. Deletes the text of a draft 90 days after it was decided, or 90 days after it was written
  * when nobody decided (it then reads `expired`). Deletes a run's line, and its drafts with it, after 24 months. An accepted text is the
  * agency's own by then and stays where it was put. Safe to run by hand: `--dry-run`.
  */

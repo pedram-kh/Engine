@@ -6,6 +6,7 @@ use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Ai\Models\AiDraft;
 use App\Modules\Ai\Models\AiRun;
 use App\Modules\Ai\Models\AiUsageMonth;
+use App\Modules\Ai\Services\AiLedger;
 use App\Modules\Ai\Services\AiRuns;
 use App\Modules\Strategy\Models\WaveMatrixCell;
 use App\Modules\Strategy\Models\WaveUsp;
@@ -26,6 +27,7 @@ uses(PostgresCommittedTestCase::class)->group('pg');
  * LOCK ORDER: the wave's row -> the run's row -> the platform's month -> the agency's month.
  *
  *   L1 HOLD a run of one wave holds the months: a run of ANOTHER wave of the agency waits, then is refused (the agency's limit has room for one)
+ *           Twice: as the first run of a month (the months' rows are being made) and in a month whose rows are there (only the row lock holds it)
  *   L2 RACE two AGENCIES ask at the same moment and the PLATFORM's limit has room for one: one run, one refusal; nothing over the limit.
  *           The first run of the month, so both also try to make the platform's row. Three times, each in a new month.
  *   L3 RACE two people press the same button: one run, both are given it
@@ -51,12 +53,16 @@ function lpAiOnce(array $w): int
     return $once;
 }
 
-it('L1 HOLD: a run holds the months; a run of another wave waits for it, then is refused, and the limit holds', function (): void {
+it('L1 HOLD: a run holds the months; a run of another wave waits for it, then is refused, and the limit holds', function (bool $monthIsThere): void {
     expect(L::database())->toEndWith('_test');
     $w = AI::world();
     $once = lpAiOnce($w);
     AI::limits(AI::MUCH, $once, AI::MUCH);
     $second = Wave::factory()->forBrand($w['agency']->id, $w['brand']->id)->create();
+    if ($monthIsThere) {
+        AiUsageMonth::query()->create(['month' => AiLedger::month(), 'agency_id' => null]);
+        AiUsageMonth::query()->create(['month' => AiLedger::month(), 'agency_id' => $w['agency']->id]);
+    }
 
     $run = L::holdAndRun(
         fn () => app(AiRuns::class)->ask(AiKind::Usps, $w['brand'], $w['wave'], null, $w['staff']),
@@ -67,7 +73,7 @@ it('L1 HOLD: a run holds the months; a run of another wave waits for it, then is
 
     AI::limits(AI::MUCH, 3 * $once, AI::MUCH);   // control: with room for it, the same call starts a run
     expect(L::race([lpAi($w, 'ai_ask', ['wave_id' => $second->id])])[0]['result'] ?? null)->toBe('ok');
-});
+})->with(['the first run of a month' => [false], 'a month whose rows are there' => [true]]);
 
 it('L2 RACE: two agencies at the same moment, room for one on the platform: one run, one refusal, nothing over the limit (three times)', function (): void {
     $w = AI::world();

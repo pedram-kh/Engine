@@ -103,7 +103,8 @@ it('a USP draft: with EVERY question of the questionnaire answered, only the six
             ? expect($listed)->toContain($key)
             : expect(in_array($key, $listed, true))->toBeFalse("the question {$key} is on the list but was not sent");
     }
-    AI::lacks($whole, 'MARK-link', 'secret-link');   // the products' links stay
+    expect($data['questionnaire.products'])->toBe(['MARK-products']);   // the names only: not even a blanked link
+    AI::lacks($whole, 'MARK-link', 'secret-link');
 });
 
 it('nothing else of the brand, the wave, the agency or a person goes out', function (): void {

@@ -275,10 +275,20 @@ it('keeps the class and the frames but drops the message for an exception raised
     }));
     expect($json)->not->toContain('secret campaign idea')->toContain('RuntimeException')->toContain('AiWriter.php');
 
-    $bare = scrubPayload(scrubEventWith(function (Event $e): void {
-        $e->setExceptions([scrubExceptionBag(new BadAnswer('A secret campaign idea'))]);
-    }));
-    expect($bare)->not->toContain('secret campaign idea')->toContain('BadAnswer');
+    // Each sign alone is enough: the class of the exception, the function of a frame, the file of a frame.
+    foreach ([
+        [BadAnswer::class, null],
+        [RuntimeException::class, new Frame('App\\Modules\\Ai\\Services\\AiWriter::write', '/app/other.php', 60, 'App\\Modules\\Ai\\Services\\AiWriter::write')],
+        [RuntimeException::class, new Frame('closure', '/app/app/Modules/Ai/Services/AiWriter.php', 60, 'closure', '/app/app/Modules/Ai/Services/AiWriter.php')],
+        [RuntimeException::class, null],   // control: nothing of the AI module, the words stay
+    ] as $i => [$type, $at]) {
+        $json = scrubPayload(scrubEventWith(function (Event $e) use ($type, $at): void {
+            $bag = scrubExceptionBag(new RuntimeException('A secret campaign idea'), new Stacktrace([$at ?? new Frame('elsewhere', '/app/other.php', 1, 'elsewhere')]));
+            $bag->setType($type);
+            $e->setExceptions([$bag]);
+        }));
+        expect(str_contains($json, 'secret campaign idea'))->toBe($i === 3, "case {$i}");
+    }
 });
 
 it('redacts a brand portal address in any text and in a request url', function (): void {
