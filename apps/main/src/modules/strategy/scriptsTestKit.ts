@@ -87,7 +87,7 @@ export function makeScript(n = 1, over: Partial<WaveScript> = {}): WaveScript {
         },
         { id: '01USP0000000000000000002', title: 'Speed', color_key: 'orange', level: 'support' },
       ],
-      angle: { value: 'The persona angle', source: 'matrix', custom: false },
+      angle: { value: 'The persona angle', source: 'persona', custom: false },
       duration_seconds: 30,
       setting: null,
       revision: 1,

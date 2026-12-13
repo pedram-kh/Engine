@@ -157,7 +157,7 @@ export interface UserAttributes {
     editing?: boolean
     /** PL-8: agency side only; true while client_ad_review_enabled (and everything it needs) is on. UI gate only. */
     client_ad_review?: boolean
-    /** PL-9: agency side only; true while ai_enabled AND strategy (and its flags) are on. UI gate only. */
+    /** PL-9: agency side and platform admin; true while ai_enabled AND strategy (and its flags) are on. UI gate only. */
     ai?: boolean
   }
 }

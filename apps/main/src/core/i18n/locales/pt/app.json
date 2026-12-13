@@ -2505,7 +2505,6 @@
           "angle": "Ângulo",
           "anglePlaceholder": "Escreva o ângulo deste guião",
           "angleFromPersona": "Do ângulo da persona",
-          "angleFromMatrix": "Da matriz de mensagens",
           "angleOwn": "O seu próprio ângulo",
           "useLive": "Usar o ângulo da persona",
           "duration": "Duração",
@@ -3025,6 +3024,102 @@
           "voice": "Voz"
         },
         "approvedCount": "{approved} de {total} aprovados"
+      },
+      "ai": {
+        "button": "Rascunho de IA",
+        "label": "Rascunho de IA",
+        "hidden": "Ninguém vê isto até o aceitar.",
+        "asked": "Pedido {at}.",
+        "askedBy": "Pedido por {name}, {at}.",
+        "waitingBelow": "Rascunhos de IA em espera abaixo: {count}",
+        "loadFailed": "Não foi possível carregar os rascunhos de IA.",
+        "clientSees": "Ao aceitar, o cliente passa a ver isto de imediato.",
+        "addsAngle": "Aceitar uma célula de Prioridade ou Apoio também a adiciona aos ângulos da persona.",
+        "ask": {
+          "titleUsps": "Pedir rascunhos de USPs à IA",
+          "titleMatrix": "Pedir rascunhos à IA · {market}",
+          "introUsps": "A IA escreve rascunhos de novos USPs. Ninguém os vê até aceitar um, e os seus próprios USPs ficam como estão.",
+          "introMatrix": "A IA escreve rascunhos só para as células vazias. Uma célula preenchida fica como está. Ninguém vê um rascunho até o aceitar.",
+          "sentTitle": "O que é enviado ao serviço de IA",
+          "sent": {
+            "brand": "O nome, a descrição e o setor da marca",
+            "answers": "As respostas do cliente no questionário sobre o público, os produtos, os benefícios e o que não dizer",
+            "usps": "Os USPs que esta onda já tem, para não serem repetidos",
+            "file": "O PDF que escolher aqui, se escolher um",
+            "matrixUsps": "Os USPs desta onda",
+            "personas": "As personas deste mercado, sem os nomes próprios",
+            "redLines": "O que o cliente disse que não pode ser dito"
+          },
+          "notSent": "Nunca é enviado: pessoas de contacto, contas de anúncios, objetivos e gastos, comentários e notas.",
+          "file": "Um PDF para ler (opcional)",
+          "noFiles": "Esta marca ainda não tem PDF.",
+          "fileGoes": "Este ficheiro é enviado ao serviço de IA.",
+          "fileKept": "Um PDF carregado aqui fica também guardado com os ficheiros da marca.",
+          "upload": "Carregar um PDF",
+          "uploading": "A carregar {percent}%",
+          "replaces": "Os rascunhos sobre os quais ninguém decidiu são substituídos pelos novos.",
+          "used": "Usado este mês: {used} de {limit}",
+          "nearlyUsed": "Quase todo o orçamento de IA deste mês foi usado.",
+          "submit": "Pedir"
+        },
+        "run": {
+          "waiting": "A aguardar o início…",
+          "writing": "A escrever um rascunho…",
+          "minutes": "{n} min até agora",
+          "note": "Isto pode demorar alguns minutos. Pode continuar a trabalhar ou sair desta página: os rascunhos estarão aqui."
+        },
+        "offer": {
+          "title": "Deixar a IA fazer o rascunho desta matriz",
+          "body": "Lê os USPs da onda e as personas de {market}, e sugere com o que liderar para cada persona.",
+          "usps": "USPs prontos",
+          "personas": "Personas prontas"
+        },
+        "changed": {
+          "usps": "Os USPs mudaram depois de isto ser escrito",
+          "matrix": "Os USPs ou as personas mudaram depois de isto ser escrito",
+          "body": "Leia os rascunhos tendo isso em conta, ou peça de novo.",
+          "again": "Pedir de novo",
+          "dismiss": "Dispensar"
+        },
+        "draft": {
+          "choose": "Escolher o rascunho «{title}»",
+          "edited": "Editado",
+          "tooLong": "Demasiado longo: encurte antes de aceitar",
+          "accept": "Aceitar",
+          "throwAway": "Descartar"
+        },
+        "bulk": {
+          "all": "Escolher todos",
+          "chosen": "Escolhidos: {count}",
+          "tooLong": "Um deles é demasiado longo.",
+          "accept": "Aceitar escolhidos",
+          "throwAway": "Descartar escolhidos",
+          "confirmTitle": "Descartar os rascunhos escolhidos?",
+          "confirmBody": "Rascunhos descartados: {count}. Não é possível recuperá-los."
+        },
+        "why": {
+          "noLimit": "Ainda não há um limite de gastos definido, por isso não se pode pedir nenhum rascunho. A equipa da plataforma define-o.",
+          "budgetUsed": "O orçamento de IA deste mês está esgotado. Pode continuar a trabalhar à mão. Recomeça em {date}.",
+          "runTooExpensive": "Este rascunho podia custar mais do que um rascunho pode custar. Use menos texto ou um ficheiro mais curto.",
+          "notSetUp": "A IA não está configurada aqui. A equipa da plataforma pode ver o motivo.",
+          "sectionApproved": "O cliente aprovou isto. Altere à mão, se for preciso.",
+          "nothingToGoOn": "Ainda não há nada a partir do qual escrever um rascunho. Preencha a descrição da marca ou o questionário, ou escolha um PDF.",
+          "nothingToDraft": "Não há nada vazio aqui, por isso não há onde pôr um rascunho.",
+          "fileNotPdf": "Só se pode enviar um PDF.",
+          "fileTooLarge": "Este ficheiro é demasiado grande para enviar. Um PDF pode ter no máximo {mb} MB.",
+          "fileTooLargeForService": "Isto é demasiado para o serviço de IA. Use um ficheiro mais curto ou menos texto.",
+          "fileGone": "O PDF já não está lá. Escolha outro e peça de novo.",
+          "providerDown": "O serviço de IA não respondeu. Tente de novo mais tarde.",
+          "providerBusy": "O serviço de IA está ocupado. Tente de novo dentro de alguns minutos.",
+          "modelRefused": "A IA não quis escrever este. Escreva-o à mão, ou altere os textos de que ela parte.",
+          "badAnswer": "A resposta da IA não pôde ser usada. Peça de novo.",
+          "stopped": "O rascunho não foi concluído. Peça de novo.",
+          "settingsChanged": "A IA foi desligada ou alterada enquanto isto era escrito. Peça de novo.",
+          "draftDecided": "Alguém já decidiu sobre um destes rascunhos. A lista está agora atualizada.",
+          "draftTooLong": "Este rascunho é demasiado longo. Encurte-o antes de aceitar.",
+          "cellWritten": "Alguém preencheu esta célula entretanto. Nada foi alterado.",
+          "tooMany": "Demasiados pedidos em pouco tempo. Aguarde um minuto e tente de novo."
+        }
       }
     },
     "clientAccess": {

@@ -1,4 +1,5 @@
 export * from './agency'
+export * from './ai'
 export * from './auth'
 export * from './availability'
 export * from './board'

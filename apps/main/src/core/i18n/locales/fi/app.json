@@ -2505,7 +2505,6 @@
           "angle": "Näkökulma",
           "anglePlaceholder": "Kirjoita tämän käsikirjoituksen näkökulma",
           "angleFromPersona": "Persoonan näkökulmasta",
-          "angleFromMatrix": "Viestimatriisista",
           "angleOwn": "Oma näkökulmasi",
           "useLive": "Käytä persoonan näkökulmaa",
           "duration": "Kesto",
@@ -3025,6 +3024,102 @@
           "voice": "Ääni"
         },
         "approvedCount": "{approved} / {total} hyväksytty"
+      },
+      "ai": {
+        "button": "Tekoälyluonnos",
+        "label": "Tekoälyluonnos",
+        "hidden": "Kukaan ei näe tätä, ennen kuin hyväksyt sen.",
+        "asked": "Pyydetty {at}.",
+        "askedBy": "Pyytäjä {name}, {at}.",
+        "waitingBelow": "Tekoälyluonnoksia odottaa alla: {count}",
+        "loadFailed": "Tekoälyluonnoksia ei voitu ladata.",
+        "clientSees": "Hyväksyminen näyttää tämän asiakkaalle heti.",
+        "addsAngle": "Ensisijaisen tai tukevan solun hyväksyminen lisää sen myös personan näkökulmiin.",
+        "ask": {
+          "titleUsps": "Pyydä tekoälyltä luonnoksia USP:istä",
+          "titleMatrix": "Pyydä tekoälyltä luonnoksia · {market}",
+          "introUsps": "Tekoäly kirjoittaa luonnoksia uusista USP:istä. Kukaan ei näe niitä, ennen kuin hyväksyt jonkin, ja omat USP:si pysyvät ennallaan.",
+          "introMatrix": "Tekoäly kirjoittaa luonnokset vain tyhjiin soluihin. Täytetty solu pysyy ennallaan. Kukaan ei näe luonnosta, ennen kuin hyväksyt sen.",
+          "sentTitle": "Mitä tekoälypalveluun lähetetään",
+          "sent": {
+            "brand": "Brändin nimi, kuvaus ja toimiala",
+            "answers": "Asiakkaan vastaukset kyselylomakkeessa yleisöstä, tuotteista, hyödyistä ja siitä, mitä ei saa sanoa",
+            "usps": "Tämän aallon jo olemassa olevat USP:t, jotta niitä ei toisteta",
+            "file": "PDF, jonka valitset tässä, jos valitset",
+            "matrixUsps": "Tämän aallon USP:t",
+            "personas": "Tämän markkinan personat ilman etunimiä",
+            "redLines": "Mitä asiakas sanoi, ettei saa sanoa"
+          },
+          "notSent": "Ei lähetetä koskaan: yhteyshenkilöt, mainostilit, tavoitteet ja kulutus, kommentit ja muistiinpanot.",
+          "file": "Luettava PDF (valinnainen)",
+          "noFiles": "Tällä brändillä ei ole vielä PDF:ää.",
+          "fileGoes": "Tämä tiedosto lähetetään tekoälypalveluun.",
+          "fileKept": "Tässä ladattu PDF tallennetaan myös brändin tiedostoihin.",
+          "upload": "Lataa PDF",
+          "uploading": "Ladataan {percent}%",
+          "replaces": "Luonnokset, joista kukaan ei ole päättänyt, korvataan uusilla.",
+          "used": "Käytetty tässä kuussa: {used} / {limit}",
+          "nearlyUsed": "Suurin osa tämän kuun tekoälybudjetista on käytetty.",
+          "submit": "Pyydä"
+        },
+        "run": {
+          "waiting": "Odottaa aloitusta…",
+          "writing": "Kirjoitetaan luonnosta…",
+          "minutes": "{n} min tähän mennessä",
+          "note": "Tämä voi kestää muutaman minuutin. Voit jatkaa työtä tai poistua sivulta: luonnokset ovat täällä."
+        },
+        "offer": {
+          "title": "Anna tekoälyn luonnostella tämä matriisi",
+          "body": "Se lukee aallon USP:t ja markkinan {market} personat ja ehdottaa, mitä kunkin personan kohdalla kannattaa johtaa.",
+          "usps": "USP:t valmiina",
+          "personas": "Personat valmiina"
+        },
+        "changed": {
+          "usps": "USP:t muuttuivat tämän kirjoittamisen jälkeen",
+          "matrix": "USP:t tai personat muuttuivat tämän kirjoittamisen jälkeen",
+          "body": "Lue luonnokset tämä mielessä tai pyydä uudelleen.",
+          "again": "Pyydä uudelleen",
+          "dismiss": "Sulje"
+        },
+        "draft": {
+          "choose": "Valitse luonnos ”{title}”",
+          "edited": "Muokattu",
+          "tooLong": "Liian pitkä: lyhennä ennen hyväksymistä",
+          "accept": "Hyväksy",
+          "throwAway": "Hylkää"
+        },
+        "bulk": {
+          "all": "Valitse kaikki",
+          "chosen": "Valittu: {count}",
+          "tooLong": "Yksi niistä on liian pitkä.",
+          "accept": "Hyväksy valitut",
+          "throwAway": "Hylkää valitut",
+          "confirmTitle": "Hylätäänkö valitut luonnokset?",
+          "confirmBody": "Hylättäviä luonnoksia: {count}. Niitä ei voi palauttaa."
+        },
+        "why": {
+          "noLimit": "Kulurajaa ei ole vielä asetettu, joten luonnosta ei voi pyytää. Rajan asettaa alustan tiimi.",
+          "budgetUsed": "Tämän kuun tekoälybudjetti on käytetty. Voit jatkaa työtä käsin. Se alkaa uudelleen {date}.",
+          "runTooExpensive": "Tämä luonnos voisi maksaa enemmän kuin yksi luonnos saa maksaa. Käytä vähemmän tekstiä tai lyhyempää tiedostoa.",
+          "notSetUp": "Tekoälyä ei ole otettu täällä käyttöön. Alustan tiimi näkee syyn.",
+          "sectionApproved": "Asiakas hyväksyi tämän. Muuta sitä käsin, jos tarvitset.",
+          "nothingToGoOn": "Luonnoksen pohjaksi ei ole vielä mitään. Täytä brändin kuvaus tai kyselylomake tai valitse PDF.",
+          "nothingToDraft": "Täällä ei ole mitään tyhjää, joten luonnokselle ei ole paikkaa.",
+          "fileNotPdf": "Vain PDF voidaan lähettää.",
+          "fileTooLarge": "Tämä tiedosto on liian suuri lähetettäväksi. PDF saa olla enintään {mb} Mt.",
+          "fileTooLargeForService": "Tämä on tekoälypalvelulle liikaa. Käytä lyhyempää tiedostoa tai vähemmän tekstiä.",
+          "fileGone": "PDF ei ole enää olemassa. Valitse toinen ja pyydä uudelleen.",
+          "providerDown": "Tekoälypalvelu ei vastannut. Yritä myöhemmin uudelleen.",
+          "providerBusy": "Tekoälypalvelu on kiireinen. Yritä muutaman minuutin kuluttua uudelleen.",
+          "modelRefused": "Tekoäly ei halunnut kirjoittaa tätä. Kirjoita se käsin tai muuta tekstejä, joista se työskentelee.",
+          "badAnswer": "Tekoälyn vastausta ei voitu käyttää. Pyydä uudelleen.",
+          "stopped": "Luonnos jäi kesken. Pyydä uudelleen.",
+          "settingsChanged": "Tekoäly kytkettiin pois tai sitä muutettiin luonnoksen kirjoittamisen aikana. Pyydä uudelleen.",
+          "draftDecided": "Joku on jo päättänyt jostakin näistä luonnoksista. Luettelo on nyt ajan tasalla.",
+          "draftTooLong": "Tämä luonnos on liian pitkä. Lyhennä sitä ennen hyväksymistä.",
+          "cellWritten": "Joku täytti tämän solun välillä. Mitään ei muutettu.",
+          "tooMany": "Liian monta pyyntöä lyhyessä ajassa. Odota minuutti ja yritä uudelleen."
+        }
       }
     },
     "clientAccess": {

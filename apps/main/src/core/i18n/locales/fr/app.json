@@ -2505,7 +2505,6 @@
           "angle": "Angle",
           "anglePlaceholder": "Écrivez l'angle de ce script",
           "angleFromPersona": "Depuis l'angle du persona",
-          "angleFromMatrix": "Depuis la matrice de messages",
           "angleOwn": "Votre propre angle",
           "useLive": "Utiliser l'angle du persona",
           "duration": "Durée",
@@ -3025,6 +3024,102 @@
           "voice": "Voix"
         },
         "approvedCount": "{approved} sur {total} approuvés"
+      },
+      "ai": {
+        "button": "Brouillon IA",
+        "label": "Brouillon IA",
+        "hidden": "Personne ne voit ceci tant que vous ne l'avez pas accepté.",
+        "asked": "Demandé le {at}.",
+        "askedBy": "Demandé par {name}, {at}.",
+        "waitingBelow": "Brouillons IA en attente ci-dessous : {count}",
+        "loadFailed": "Les brouillons IA n'ont pas pu être chargés.",
+        "clientSees": "L'accepter le montre aussitôt au client.",
+        "addsAngle": "Accepter une cellule Priorité ou Soutien l'ajoute aussi aux angles du persona.",
+        "ask": {
+          "titleUsps": "Demander des brouillons d'USP à l'IA",
+          "titleMatrix": "Demander des brouillons à l'IA · {market}",
+          "introUsps": "L'IA rédige des brouillons de nouvelles USP. Personne ne les voit tant que vous n'en acceptez pas un, et vos propres USP restent telles quelles.",
+          "introMatrix": "L'IA rédige des brouillons pour les cellules vides uniquement. Une cellule remplie reste telle quelle. Personne ne voit un brouillon tant que vous ne l'avez pas accepté.",
+          "sentTitle": "Ce qui est envoyé au service d'IA",
+          "sent": {
+            "brand": "Le nom, la description et le secteur de la marque",
+            "answers": "Les réponses du client au questionnaire sur l'audience, les produits, les bénéfices et ce qu'il ne faut pas dire",
+            "usps": "Les USP que cette vague compte déjà, pour qu'elles ne soient pas répétées",
+            "file": "Le PDF que vous choisissez ici, si vous en choisissez un",
+            "matrixUsps": "Les USP de cette vague",
+            "personas": "Les personas de ce marché, sans leur prénom",
+            "redLines": "Ce que le client a dit de ne pas dire"
+          },
+          "notSent": "Jamais envoyé : personnes de contact, comptes publicitaires, objectifs et dépenses, commentaires et notes.",
+          "file": "Un PDF à lire (facultatif)",
+          "noFiles": "Cette marque n'a pas encore de PDF.",
+          "fileGoes": "Ce fichier est envoyé au service d'IA.",
+          "fileKept": "Un PDF importé ici est aussi conservé avec les fichiers de la marque.",
+          "upload": "Importer un PDF",
+          "uploading": "Importation {percent} %",
+          "replaces": "Les brouillons sur lesquels personne n'a statué sont remplacés par les nouveaux.",
+          "used": "Utilisé ce mois-ci : {used} sur {limit}",
+          "nearlyUsed": "La plus grande partie du budget d'IA de ce mois est utilisée.",
+          "submit": "Demander"
+        },
+        "run": {
+          "waiting": "En attente de démarrage…",
+          "writing": "Rédaction d'un brouillon…",
+          "minutes": "{n} min jusqu'ici",
+          "note": "Cela peut prendre quelques minutes. Vous pouvez continuer à travailler ou quitter cette page : les brouillons seront ici."
+        },
+        "offer": {
+          "title": "Laisser l'IA rédiger cette matrice",
+          "body": "Elle lit les USP de la vague et les personas de {market}, puis propose quoi mettre en avant pour chaque persona.",
+          "usps": "USP prêtes",
+          "personas": "Personas prêts"
+        },
+        "changed": {
+          "usps": "Les USP ont changé après la rédaction de ceci",
+          "matrix": "Les USP ou les personas ont changé après la rédaction de ceci",
+          "body": "Lisez les brouillons en gardant cela en tête, ou demandez à nouveau.",
+          "again": "Demander à nouveau",
+          "dismiss": "Fermer"
+        },
+        "draft": {
+          "choose": "Choisir le brouillon « {title} »",
+          "edited": "Modifié",
+          "tooLong": "Trop long : raccourcissez avant d'accepter",
+          "accept": "Accepter",
+          "throwAway": "Jeter"
+        },
+        "bulk": {
+          "all": "Tout choisir",
+          "chosen": "Choisis : {count}",
+          "tooLong": "L'un d'eux est trop long.",
+          "accept": "Accepter les choisis",
+          "throwAway": "Jeter les choisis",
+          "confirmTitle": "Jeter les brouillons choisis ?",
+          "confirmBody": "Brouillons jetés : {count}. Ils ne peuvent pas être récupérés."
+        },
+        "why": {
+          "noLimit": "Aucune limite de dépense n'est encore fixée, donc aucun brouillon ne peut être demandé. L'équipe de la plateforme la fixe.",
+          "budgetUsed": "Le budget d'IA de ce mois est épuisé. Vous pouvez continuer à travailler à la main. Il repart le {date}.",
+          "runTooExpensive": "Ce brouillon pourrait coûter plus que ce qu'un brouillon peut coûter. Utilisez moins de texte ou un fichier plus court.",
+          "notSetUp": "L'IA n'est pas configurée ici. L'équipe de la plateforme peut voir pourquoi.",
+          "sectionApproved": "Le client a approuvé ceci. Modifiez-le à la main si nécessaire.",
+          "nothingToGoOn": "Il n'y a encore rien à partir duquel rédiger un brouillon. Renseignez la description de la marque ou le questionnaire, ou choisissez un PDF.",
+          "nothingToDraft": "Rien n'est vide ici, donc il n'y a pas de place pour un brouillon.",
+          "fileNotPdf": "Seul un PDF peut être envoyé.",
+          "fileTooLarge": "Ce fichier est trop volumineux pour être envoyé. Un PDF peut faire {mb} Mo au plus.",
+          "fileTooLargeForService": "C'est trop pour le service d'IA. Utilisez un fichier plus court ou moins de texte.",
+          "fileGone": "Le PDF n'existe plus. Choisissez-en un autre et demandez à nouveau.",
+          "providerDown": "Le service d'IA n'a pas répondu. Réessayez plus tard.",
+          "providerBusy": "Le service d'IA est occupé. Réessayez dans quelques minutes.",
+          "modelRefused": "L'IA n'a pas voulu rédiger celui-ci. Rédigez-le à la main, ou modifiez les textes à partir desquels elle travaille.",
+          "badAnswer": "La réponse de l'IA n'a pas pu être utilisée. Demandez à nouveau.",
+          "stopped": "Le brouillon n'a pas été terminé. Demandez à nouveau.",
+          "settingsChanged": "L'IA a été désactivée ou modifiée pendant la rédaction. Demandez à nouveau.",
+          "draftDecided": "Quelqu'un a déjà statué sur l'un de ces brouillons. La liste est maintenant à jour.",
+          "draftTooLong": "Ce brouillon est trop long. Raccourcissez-le avant de l'accepter.",
+          "cellWritten": "Quelqu'un a rempli cette cellule entre-temps. Rien n'a été modifié.",
+          "tooMany": "Trop de demandes en peu de temps. Attendez une minute et réessayez."
+        }
       }
     },
     "clientAccess": {

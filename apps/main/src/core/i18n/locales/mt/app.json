@@ -2505,7 +2505,6 @@
           "angle": "Angolu",
           "anglePlaceholder": "Ikteb l-angolu ta' dan l-iskript",
           "angleFromPersona": "Mill-angolu tal-persona",
-          "angleFromMatrix": "Mill-matriċi tal-messaġġi",
           "angleOwn": "L-angolu tiegħek stess",
           "useLive": "Uża l-angolu tal-persona",
           "duration": "Tul",
@@ -3025,6 +3024,102 @@
           "voice": "Vuċi"
         },
         "approvedCount": "{approved} minn {total} approvati"
+      },
+      "ai": {
+        "button": "Abbozz AI",
+        "label": "Abbozz AI",
+        "hidden": "Ħadd ma jarah sakemm ma taċċettahx.",
+        "asked": "Mitlub {at}.",
+        "askedBy": "Mitlub minn {name}, {at}.",
+        "waitingBelow": "Abbozzi AI qed jistennew hawn taħt: {count}",
+        "loadFailed": "L-abbozzi AI ma setgħux jitgħabbew.",
+        "clientSees": "Meta taċċetta, il-klijent jarah minnufih.",
+        "addsAngle": "Meta taċċetta ċellola ta' Prijorità jew Appoġġ, tiżdied ukoll mal-angoli tal-persunaġġ.",
+        "ask": {
+          "titleUsps": "Itlob abbozzi ta' USP mill-AI",
+          "titleMatrix": "Itlob abbozzi mill-AI · {market}",
+          "introUsps": "L-AI tikteb abbozzi ta' USPs ġodda. Ħadd ma jarahom sakemm ma taċċetta wieħed, u l-USPs tiegħek jibqgħu kif inhuma.",
+          "introMatrix": "L-AI tikteb abbozzi biss għaċ-ċelloli vojta. Ċellola mimlija tibqa' kif inhi. Ħadd ma jara abbozz sakemm ma taċċettahx.",
+          "sentTitle": "Dak li jintbagħat lis-servizz tal-AI",
+          "sent": {
+            "brand": "L-isem, id-deskrizzjoni u l-industrija tal-marka",
+            "answers": "It-tweġibiet tal-klijent fil-kwestjonarju dwar l-udjenza, il-prodotti, il-benefiċċji u dak li m'għandux jingħad",
+            "usps": "L-USPs li din il-mewġa diġà għandha, biex ma jerġgħux jiġu ripetuti",
+            "file": "Il-PDF li tagħżel hawn, jekk tagħżel wieħed",
+            "matrixUsps": "L-USPs ta' din il-mewġa",
+            "personas": "Il-persunaġġi ta' dan is-suq, mingħajr ismhom",
+            "redLines": "Dak li l-klijent qal li m'għandux jingħad"
+          },
+          "notSent": "Qatt ma jintbagħtu: persuni ta' kuntatt, kontijiet tar-reklamar, miri u nfiq, kummenti u noti.",
+          "file": "PDF biex jinqara (mhux obbligatorju)",
+          "noFiles": "Din il-marka għad m'għandha l-ebda PDF.",
+          "fileGoes": "Dan il-fajl jintbagħat lis-servizz tal-AI.",
+          "fileKept": "PDF li tgħabbi hawn jinżamm ukoll mal-fajls tal-marka.",
+          "upload": "Tgħabbi PDF",
+          "uploading": "Qed jitgħabba {percent}%",
+          "replaces": "L-abbozzi li ħadd ma ddeċieda dwarhom jiġu sostitwiti bil-ġodda.",
+          "used": "Użat dan ix-xahar: {used} minn {limit}",
+          "nearlyUsed": "Il-biċċa l-kbira tal-baġit tal-AI ta' dan ix-xahar intużat.",
+          "submit": "Itlob"
+        },
+        "run": {
+          "waiting": "Qed jistenna biex jibda…",
+          "writing": "Qed jinkiteb abbozz…",
+          "minutes": "{n} min s'issa",
+          "note": "Dan jista' jieħu ftit minuti. Tista' tkompli taħdem jew titlaq minn din il-paġna: l-abbozzi jkunu hawn."
+        },
+        "offer": {
+          "title": "Ħalli l-AI tabbozza din il-matriċi",
+          "body": "Taqra l-USPs tal-mewġa u l-persunaġġi ta' {market}, u tissuġġerixxi b'xiex tibda għal kull persunaġġ.",
+          "usps": "USPs lesti",
+          "personas": "Persunaġġi lesti"
+        },
+        "changed": {
+          "usps": "L-USPs inbidlu wara li dan inkiteb",
+          "matrix": "L-USPs jew il-persunaġġi inbidlu wara li dan inkiteb",
+          "body": "Aqra l-abbozzi b'dan f'moħħok, jew itlob mill-ġdid.",
+          "again": "Itlob mill-ġdid",
+          "dismiss": "Agħlaq"
+        },
+        "draft": {
+          "choose": "Agħżel l-abbozz “{title}”",
+          "edited": "Editjat",
+          "tooLong": "Twil wisq: qassru qabel taċċetta",
+          "accept": "Aċċetta",
+          "throwAway": "Armi"
+        },
+        "bulk": {
+          "all": "Agħżel kollha",
+          "chosen": "Magħżulin: {count}",
+          "tooLong": "Wieħed minnhom huwa twil wisq.",
+          "accept": "Aċċetta l-magħżulin",
+          "throwAway": "Armi l-magħżulin",
+          "confirmTitle": "Tarmi l-abbozzi magħżulin?",
+          "confirmBody": "Abbozzi mormija: {count}. Ma jistgħux jiġu rkuprati."
+        },
+        "why": {
+          "noLimit": "Għad ma ġie ssettjat l-ebda limitu ta' nfiq, allura ma jistax jintalab abbozz. Il-grupp tal-pjattaforma jissettjah.",
+          "budgetUsed": "Il-baġit tal-AI ta' dan ix-xahar intuża kollu. Tista' tkompli taħdem bl-idejn. Jerġa' jibda: {date}.",
+          "runTooExpensive": "Dan l-abbozz jista' jiswa aktar milli jista' jiswa abbozz wieħed. Uża inqas test jew fajl iqsar.",
+          "notSetUp": "L-AI mhix issettjata hawn. Il-grupp tal-pjattaforma jista' jara għaliex.",
+          "sectionApproved": "Il-klijent approva dan. Biddlu bl-idejn jekk ikun hemm bżonn.",
+          "nothingToGoOn": "Għad m'hemm xejn li minnu jinkiteb abbozz. Imla d-deskrizzjoni tal-marka jew il-kwestjonarju, jew agħżel PDF.",
+          "nothingToDraft": "Hawn m'hemm xejn vojt, allura m'hemm post għal abbozz.",
+          "fileNotPdf": "Jista' jintbagħat PDF biss.",
+          "fileTooLarge": "Dan il-fajl huwa kbir wisq biex jintbagħat. Id-daqs massimu ta' PDF: {mb} MB.",
+          "fileTooLargeForService": "Dan huwa wisq għas-servizz tal-AI. Uża fajl iqsar jew inqas test.",
+          "fileGone": "Il-PDF m'għadux hemm. Agħżel ieħor u itlob mill-ġdid.",
+          "providerDown": "Is-servizz tal-AI ma weġibx. Erġa' pprova aktar tard.",
+          "providerBusy": "Is-servizz tal-AI huwa mimli xogħol. Erġa' pprova wara ftit minuti.",
+          "modelRefused": "L-AI ma riedetx tikteb dan. Iktebha bl-idejn, jew ibdel it-testi li taħdem minnhom.",
+          "badAnswer": "It-tweġiba tal-AI ma setgħetx tintuża. Itlob mill-ġdid.",
+          "stopped": "L-abbozz ma tlestiex. Itlob mill-ġdid.",
+          "settingsChanged": "L-AI ġiet mitfija jew inbidlet waqt li kien qed jinkiteb. Itlob mill-ġdid.",
+          "draftDecided": "Xi ħadd diġà ddeċieda dwar wieħed minn dawn l-abbozzi. Il-lista issa hija aġġornata.",
+          "draftTooLong": "Dan l-abbozz huwa twil wisq. Qassru qabel taċċetta.",
+          "cellWritten": "Xi ħadd imla din iċ-ċellola sadanittant. Ma nbidel xejn.",
+          "tooMany": "Wisq talbiet f'ħin qasir. Stenna minuta u erġa' pprova."
+        }
       }
     },
     "clientAccess": {

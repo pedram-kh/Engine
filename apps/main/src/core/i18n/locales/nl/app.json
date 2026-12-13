@@ -2505,7 +2505,6 @@
           "angle": "Invalshoek",
           "anglePlaceholder": "Schrijf de invalshoek van dit script",
           "angleFromPersona": "Uit de invalshoek van de persona",
-          "angleFromMatrix": "Uit de berichtenmatrix",
           "angleOwn": "Je eigen invalshoek",
           "useLive": "Invalshoek van de persona gebruiken",
           "duration": "Duur",
@@ -3025,6 +3024,102 @@
           "voice": "Stem"
         },
         "approvedCount": "{approved} van {total} goedgekeurd"
+      },
+      "ai": {
+        "button": "AI-concept",
+        "label": "AI-concept",
+        "hidden": "Niemand ziet dit totdat je het accepteert.",
+        "asked": "Gevraagd {at}.",
+        "askedBy": "Gevraagd door {name}, {at}.",
+        "waitingBelow": "AI-concepten die hieronder wachten: {count}",
+        "loadFailed": "De AI-concepten konden niet worden geladen.",
+        "clientSees": "Als je accepteert, ziet de klant dit meteen.",
+        "addsAngle": "Als je een cel met Prioriteit of Ondersteunend accepteert, wordt die ook toegevoegd aan de invalshoeken van de persona.",
+        "ask": {
+          "titleUsps": "Vraag de AI om concepten voor USP's",
+          "titleMatrix": "Vraag de AI om concepten · {market}",
+          "introUsps": "De AI schrijft concepten van nieuwe USP's. Niemand ziet ze totdat je er een accepteert, en je eigen USP's blijven zoals ze zijn.",
+          "introMatrix": "De AI schrijft alleen concepten voor de lege cellen. Een ingevulde cel blijft zoals ze is. Niemand ziet een concept totdat je het accepteert.",
+          "sentTitle": "Wat naar de AI-dienst wordt gestuurd",
+          "sent": {
+            "brand": "De naam, de beschrijving en de branche van het merk",
+            "answers": "De antwoorden van de klant in de vragenlijst over het publiek, de producten, de voordelen en wat niet gezegd mag worden",
+            "usps": "De USP's die deze golf al heeft, zodat ze niet worden herhaald",
+            "file": "De pdf die je hier kiest, als je er een kiest",
+            "matrixUsps": "De USP's van deze golf",
+            "personas": "De persona's van deze markt, zonder hun voornamen",
+            "redLines": "Wat de klant heeft gezegd dat niet gezegd mag worden"
+          },
+          "notSent": "Nooit gestuurd: contactpersonen, advertentieaccounts, doelen en uitgaven, opmerkingen en notities.",
+          "file": "Een pdf om te lezen (optioneel)",
+          "noFiles": "Dit merk heeft nog geen pdf.",
+          "fileGoes": "Dit bestand gaat naar de AI-dienst.",
+          "fileKept": "Een pdf die je hier uploadt, wordt ook bewaard bij de bestanden van het merk.",
+          "upload": "Een pdf uploaden",
+          "uploading": "Uploaden {percent}%",
+          "replaces": "De concepten waarover niemand heeft beslist, worden vervangen door de nieuwe.",
+          "used": "Gebruikt deze maand: {used} van {limit}",
+          "nearlyUsed": "Het grootste deel van het AI-budget van deze maand is gebruikt.",
+          "submit": "Vragen"
+        },
+        "run": {
+          "waiting": "Wacht om te beginnen…",
+          "writing": "Een concept schrijven…",
+          "minutes": "{n} min tot nu toe",
+          "note": "Dit kan een paar minuten duren. Je kunt verder werken of deze pagina verlaten: de concepten staan hier straks."
+        },
+        "offer": {
+          "title": "Laat de AI deze matrix opstellen",
+          "body": "Ze leest de USP's van de golf en de persona's van {market}, en stelt voor waarmee je per persona leidt.",
+          "usps": "USP's klaar",
+          "personas": "Persona's klaar"
+        },
+        "changed": {
+          "usps": "De USP's zijn gewijzigd nadat dit is geschreven",
+          "matrix": "De USP's of persona's zijn gewijzigd nadat dit is geschreven",
+          "body": "Lees de concepten met dat in gedachten, of vraag opnieuw.",
+          "again": "Opnieuw vragen",
+          "dismiss": "Sluiten"
+        },
+        "draft": {
+          "choose": "Kies het concept “{title}”",
+          "edited": "Bewerkt",
+          "tooLong": "Te lang: kort in voordat je accepteert",
+          "accept": "Accepteren",
+          "throwAway": "Weggooien"
+        },
+        "bulk": {
+          "all": "Alles kiezen",
+          "chosen": "Gekozen: {count}",
+          "tooLong": "Een ervan is te lang.",
+          "accept": "Gekozen concepten accepteren",
+          "throwAway": "Gekozen concepten weggooien",
+          "confirmTitle": "De gekozen concepten weggooien?",
+          "confirmBody": "Weggegooide concepten: {count}. Ze kunnen niet worden teruggehaald."
+        },
+        "why": {
+          "noLimit": "Er is nog geen uitgavenlimiet ingesteld, dus er kan geen concept worden gevraagd. Het platformteam stelt die in.",
+          "budgetUsed": "Het AI-budget van deze maand is op. Je kunt met de hand verder werken. Het begint opnieuw op {date}.",
+          "runTooExpensive": "Dit concept kan meer kosten dan één concept mag kosten. Gebruik minder tekst of een korter bestand.",
+          "notSetUp": "AI is hier niet ingesteld. Het platformteam kan zien waarom.",
+          "sectionApproved": "De klant heeft dit goedgekeurd. Wijzig het met de hand als dat nodig is.",
+          "nothingToGoOn": "Er is nog niets om een concept van te schrijven. Vul de beschrijving van het merk of de vragenlijst in, of kies een pdf.",
+          "nothingToDraft": "Hier is niets leeg, dus er is geen plek voor een concept.",
+          "fileNotPdf": "Alleen een pdf kan worden gestuurd.",
+          "fileTooLarge": "Dit bestand is te groot om te sturen. Maximale grootte van een pdf: {mb} MB.",
+          "fileTooLargeForService": "Dit is te veel voor de AI-dienst. Gebruik een korter bestand of minder tekst.",
+          "fileGone": "De pdf is er niet meer. Kies een andere en vraag opnieuw.",
+          "providerDown": "De AI-dienst gaf geen antwoord. Probeer het later opnieuw.",
+          "providerBusy": "De AI-dienst is druk. Probeer het over een paar minuten opnieuw.",
+          "modelRefused": "De AI wilde dit niet schrijven. Schrijf het met de hand, of wijzig de teksten waarvan ze uitgaat.",
+          "badAnswer": "Het antwoord van de AI was onbruikbaar. Vraag opnieuw.",
+          "stopped": "Het concept is niet afgemaakt. Vraag opnieuw.",
+          "settingsChanged": "AI is uitgezet of gewijzigd terwijl dit werd geschreven. Vraag opnieuw.",
+          "draftDecided": "Iemand heeft al over een van deze concepten beslist. De lijst is nu bijgewerkt.",
+          "draftTooLong": "Dit concept is te lang. Kort het in voordat je accepteert.",
+          "cellWritten": "Iemand heeft deze cel ondertussen ingevuld. Er is niets gewijzigd.",
+          "tooMany": "Te veel verzoeken in korte tijd. Wacht een minuut en probeer het opnieuw."
+        }
       }
     },
     "clientAccess": {

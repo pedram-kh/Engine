@@ -2505,7 +2505,6 @@
           "angle": "Kut",
           "anglePlaceholder": "Napišite kut ove skripte",
           "angleFromPersona": "Iz kuta persone",
-          "angleFromMatrix": "Iz matrice poruka",
           "angleOwn": "Vaš vlastiti kut",
           "useLive": "Koristi kut persone",
           "duration": "Trajanje",
@@ -3025,6 +3024,102 @@
           "voice": "Glas"
         },
         "approvedCount": "Odobreno {approved} od {total}"
+      },
+      "ai": {
+        "button": "AI skica",
+        "label": "AI skica",
+        "hidden": "Nitko ovo ne vidi dok ga ne prihvatite.",
+        "asked": "Zatraženo {at}.",
+        "askedBy": "Zatražio: {name}, {at}.",
+        "waitingBelow": "AI skica na čekanju u nastavku: {count}",
+        "loadFailed": "AI skice nisu se mogle učitati.",
+        "clientSees": "Prihvaćanjem se ovo odmah prikazuje klijentu.",
+        "addsAngle": "Prihvaćanjem ćelije Prioriteta ili Podrške dodaje se i među kutove persone.",
+        "ask": {
+          "titleUsps": "Zatražite od AI-ja skice USP-ova",
+          "titleMatrix": "Zatražite od AI-ja skice · {market}",
+          "introUsps": "AI piše skice novih USP-ova. Nitko ih ne vidi dok jednu ne prihvatite, a vaši vlastiti USP-ovi ostaju kakvi jesu.",
+          "introMatrix": "AI piše skice samo za prazne ćelije. Popunjena ćelija ostaje kakva jest. Nitko ne vidi skicu dok je ne prihvatite.",
+          "sentTitle": "Što se šalje AI usluzi",
+          "sent": {
+            "brand": "Naziv, opis i industrija brenda",
+            "answers": "Odgovori klijenta u upitniku o publici, proizvodima, prednostima i onome što se ne smije reći",
+            "usps": "USP-ovi koje ovaj val već ima, da se ne ponavljaju",
+            "file": "PDF koji ovdje odaberete, ako ga odaberete",
+            "matrixUsps": "USP-ovi ovog vala",
+            "personas": "Persone ovog tržišta, bez njihovih imena",
+            "redLines": "Što je klijent rekao da se ne smije reći"
+          },
+          "notSent": "Nikad se ne šalje: kontakt osobe, oglasni računi, ciljevi i potrošnja, komentari i bilješke.",
+          "file": "PDF za čitanje (neobavezno)",
+          "noFiles": "Ovaj brend još nema PDF.",
+          "fileGoes": "Ova se datoteka šalje AI usluzi.",
+          "fileKept": "PDF koji ovdje učitate čuva se i među datotekama brenda.",
+          "upload": "Učitaj PDF",
+          "uploading": "Učitavanje {percent}%",
+          "replaces": "Skice o kojima nitko nije odlučio zamjenjuju se novima.",
+          "used": "Iskorišteno ovaj mjesec: {used} od {limit}",
+          "nearlyUsed": "Većina AI proračuna za ovaj mjesec je iskorištena.",
+          "submit": "Zatraži"
+        },
+        "run": {
+          "waiting": "Čeka početak…",
+          "writing": "Piše se skica…",
+          "minutes": "{n} min do sada",
+          "note": "Ovo može potrajati nekoliko minuta. Možete nastaviti raditi ili napustiti ovu stranicu: skice će biti ovdje."
+        },
+        "offer": {
+          "title": "Neka AI napiše skicu ove matrice",
+          "body": "Čita USP-ove vala i persone za {market} te predlaže čime voditi za svaku personu.",
+          "usps": "USP-ovi spremni",
+          "personas": "Persone spremne"
+        },
+        "changed": {
+          "usps": "USP-ovi su se promijenili nakon pisanja ovoga",
+          "matrix": "USP-ovi ili persone promijenili su se nakon pisanja ovoga",
+          "body": "Pročitajte skice imajući to na umu ili zatražite ponovno.",
+          "again": "Zatraži ponovno",
+          "dismiss": "Odbaci"
+        },
+        "draft": {
+          "choose": "Odaberi skicu „{title}”",
+          "edited": "Uređeno",
+          "tooLong": "Predugo: skratite prije prihvaćanja",
+          "accept": "Prihvati",
+          "throwAway": "Odbaci"
+        },
+        "bulk": {
+          "all": "Odaberi sve",
+          "chosen": "Odabrano: {count}",
+          "tooLong": "Jedna od njih je preduga.",
+          "accept": "Prihvati odabrane",
+          "throwAway": "Odbaci odabrane",
+          "confirmTitle": "Odbaciti odabrane skice?",
+          "confirmBody": "Skice za odbacivanje: {count}. Ne mogu se vratiti."
+        },
+        "why": {
+          "noLimit": "Ograničenje potrošnje još nije postavljeno pa se skica ne može zatražiti. Postavlja ga tim platforme.",
+          "budgetUsed": "AI proračun za ovaj mjesec je iskorišten. Možete nastaviti raditi ručno. Ponovno počinje {date}.",
+          "runTooExpensive": "Ova bi skica mogla koštati više nego što jedna skica smije. Upotrijebite manje teksta ili kraću datoteku.",
+          "notSetUp": "AI ovdje nije postavljen. Tim platforme može vidjeti zašto.",
+          "sectionApproved": "Klijent je ovo odobrio. Promijenite ručno ako je potrebno.",
+          "nothingToGoOn": "Još nema ničega iz čega bi se napisala skica. Ispunite opis brenda ili upitnik ili odaberite PDF.",
+          "nothingToDraft": "Ovdje ništa nije prazno pa nema mjesta za skicu.",
+          "fileNotPdf": "Može se poslati samo PDF.",
+          "fileTooLarge": "Ova je datoteka prevelika za slanje. PDF smije imati najviše {mb} MB.",
+          "fileTooLargeForService": "Ovo je previše za AI uslugu. Upotrijebite kraću datoteku ili manje teksta.",
+          "fileGone": "PDF više ne postoji. Odaberite drugi i zatražite ponovno.",
+          "providerDown": "AI usluga nije odgovorila. Pokušajte ponovno kasnije.",
+          "providerBusy": "AI usluga je zauzeta. Pokušajte ponovno za nekoliko minuta.",
+          "modelRefused": "AI ovo nije htio napisati. Napišite ručno ili promijenite tekstove iz kojih radi.",
+          "badAnswer": "Odgovor AI-ja nije se mogao upotrijebiti. Zatražite ponovno.",
+          "stopped": "Skica nije dovršena. Zatražite ponovno.",
+          "settingsChanged": "AI je isključen ili promijenjen dok se ovo pisalo. Zatražite ponovno.",
+          "draftDecided": "Netko je već odlučio o jednoj od ovih skica. Popis je sada ažuran.",
+          "draftTooLong": "Ova je skica preduga. Skratite je prije prihvaćanja.",
+          "cellWritten": "Netko je u međuvremenu ispunio ovu ćeliju. Ništa nije promijenjeno.",
+          "tooMany": "Previše zahtjeva u kratkom vremenu. Pričekajte minutu i pokušajte ponovno."
+        }
       }
     },
     "clientAccess": {

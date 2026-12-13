@@ -1,0 +1,116 @@
+/**
+ * PL-9.1 — the words for why an AI draft was not written, in one place: what the server refuses at once (`ai.*` codes) and what a run
+ * says when it ended without drafts (its `reason`). Every one is a plain sentence; none names the provider or an amount.
+ */
+import { ApiError, type AiRun, type AiStatus } from '@catalyst/api-client'
+
+import { strategyErrorMessage } from './strategyErrors'
+
+type Translate = (key: string, named?: Record<string, unknown>, plural?: number) => string
+
+const P = 'app.strategy.ai.why'
+
+const REASONS: Record<string, string> = {
+  // The provider, or our own worker.
+  model_refused: `${P}.modelRefused`,
+  bad_answer: `${P}.badAnswer`,
+  provider_answer_unreadable: `${P}.badAnswer`,
+  provider_busy: `${P}.providerBusy`,
+  provider_key_refused: `${P}.notSetUp`,
+  provider_billing: `${P}.notSetUp`,
+  provider_unavailable: `${P}.notSetUp`,
+  provider_too_large: `${P}.fileTooLargeForService`,
+  worker_stopped: `${P}.stopped`,
+  not_started: `${P}.stopped`,
+  internal_error: `${P}.stopped`,
+  switched_off: `${P}.settingsChanged`,
+  settings_changed: `${P}.settingsChanged`,
+  brand_archived: 'app.strategy.errors.brandArchived',
+  file_gone: `${P}.fileGone`,
+  // Our own rules, at once or while the run was starting.
+  no_limit: `${P}.noLimit`,
+  no_limit_set: `${P}.noLimit`,
+  budget_used: `${P}.budgetUsed`,
+  platform_month_used: `${P}.budgetUsed`,
+  agency_month_used: `${P}.budgetUsed`,
+  run_too_expensive: `${P}.runTooExpensive`,
+  not_set_up: `${P}.notSetUp`,
+  section_approved: `${P}.sectionApproved`,
+  nothing_to_go_on: `${P}.nothingToGoOn`,
+  nothing_to_draft: `${P}.nothingToDraft`,
+  file_not_pdf: `${P}.fileNotPdf`,
+  file_too_large: `${P}.fileTooLarge`,
+  // Deciding.
+  drafts_mixed: 'app.strategy.errors.saveFailed',
+  draft_decided: `${P}.draftDecided`,
+  draft_too_long: `${P}.draftTooLong`,
+  cell_written: `${P}.cellWritten`,
+}
+
+/** The first day of the next month (the budget's month is UTC), in the viewer's language. */
+export function budgetRestart(locale: string, now: Date = new Date()): string {
+  const first = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1))
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(
+    first,
+  )
+}
+
+/** A US dollar amount given in cents, in the viewer's language. */
+export function dollars(cents: number, locale: string): string {
+  return new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(cents / 100)
+}
+
+/** Why a run gave no drafts. Anything of the provider's that has no sentence of its own reads "did not answer". */
+export function reasonText(code: string | null, t: Translate, locale: string): string {
+  const key = REASONS[code ?? ''] ?? `${P}.providerDown`
+  return t(key, { date: budgetRestart(locale), mb: 20 })
+}
+
+/** What a refused request says: an `ai.*` code from the list above, everything else through the strategy's own reader. */
+export function aiErrorMessage(err: unknown, t: Translate, locale: string): string {
+  if (err instanceof ApiError && err.status === 429) return t(`${P}.tooMany`)
+  if (err instanceof ApiError && err.code.startsWith('ai.')) {
+    const code = err.code.slice(3)
+    if (REASONS[code] !== undefined) return reasonText(code, t, locale)
+  }
+  return strategyErrorMessage(err, t)
+}
+
+export function isGoing(run: AiRun | null): boolean {
+  return run !== null && (run.state === 'asked' || run.state === 'running')
+}
+
+/** What is already known to stop an ask before anybody presses the button, as a reason code; null when it may be asked. */
+export function blockedBy(status: AiStatus | null, approved: boolean): string | null {
+  if (approved) return 'section_approved'
+  if (status === null) return null
+  if (!status.available) return 'not_set_up'
+  if (!status.budget.limit_set) return 'no_limit'
+  if (status.budget.used_up) return 'budget_used'
+  return null
+}
+
+const SHOW_FAILURE_MS = 24 * 60 * 60 * 1000
+
+/**
+ * Whether the last run's failure is worth a line when the page is opened: a failure of the last day. A run our own rules refused the
+ * moment it was asked was told to the person who asked, in the dialog; the next visitor does not need it.
+ */
+export function failureWorthShowing(run: AiRun | null, now: number = Date.now()): boolean {
+  if (run === null || (run.state !== 'failed' && run.state !== 'refused')) return false
+  if (run.state === 'refused' && run.finished_at === run.asked_at) return false
+  return now - Date.parse(run.finished_at ?? run.asked_at) < SHOW_FAILURE_MS
+}
+
+/** "Asked by Sam, 14 Dec, 10:02." The name is missing when that account was deleted. */
+export function askedText(run: AiRun, t: Translate, locale: string): string {
+  const at = new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(run.asked_at))
+  return run.asked_by === null
+    ? t('app.strategy.ai.asked', { at })
+    : t('app.strategy.ai.askedBy', { name: run.asked_by, at })
+}

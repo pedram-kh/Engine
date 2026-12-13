@@ -2505,7 +2505,6 @@
           "angle": "Dearcadh",
           "anglePlaceholder": "Scríobh dearcadh an script seo",
           "angleFromPersona": "Ó dhearcadh na pearsan",
-          "angleFromMatrix": "Ó mhaitrís na dteachtaireachtaí",
           "angleOwn": "Do dhearcadh féin",
           "useLive": "Úsáid dearcadh na pearsan",
           "duration": "Fad",
@@ -3025,6 +3024,102 @@
           "voice": "Guth"
         },
         "approvedCount": "{approved} as {total} ceadaithe"
+      },
+      "ai": {
+        "button": "Dréacht IS",
+        "label": "Dréacht IS",
+        "hidden": "Ní fheiceann aon duine é seo go nglacfaidh tú leis.",
+        "asked": "Iarrtha {at}.",
+        "askedBy": "Iarradh ag {name}, {at}.",
+        "waitingBelow": "Dréachtaí IS ag fanacht thíos: {count}",
+        "loadFailed": "Níorbh fhéidir na dréachtaí IS a lódáil.",
+        "clientSees": "Nuair a ghlactar leis, feiceann an cliant é láithreach.",
+        "addsAngle": "Nuair a ghlactar le cill Tosaíochta nó Tacaíochta, cuirtear le huillinneacha na pearsan í freisin.",
+        "ask": {
+          "titleUsps": "Iarr dréachtaí USP ar an IS",
+          "titleMatrix": "Iarr dréachtaí ar an IS · {market}",
+          "introUsps": "Scríobhann an IS dréachtaí de USPanna nua. Ní fheiceann aon duine iad go nglacfaidh tú le ceann, agus fanann do USPanna féin mar atá.",
+          "introMatrix": "Scríobhann an IS dréachtaí do na cealla folmha amháin. Fanann cill líonta mar atá. Ní fheiceann aon duine dréacht go nglacfaidh tú leis.",
+          "sentTitle": "Cad a sheoltar chuig seirbhís an IS",
+          "sent": {
+            "brand": "Ainm, cur síos agus tionscal an bhranda",
+            "answers": "Freagraí an chliaint sa cheistneoir faoin lucht féachana, na táirgí, na buntáistí agus an méid nár cheart a rá",
+            "usps": "USPanna atá sa tonn seo cheana, ionas nach ndéanfar iad a athrá",
+            "file": "An PDF a roghnaíonn tú anseo, má roghnaíonn tú ceann",
+            "matrixUsps": "USPanna an toinn seo",
+            "personas": "Pearsana an mhargaidh seo, gan a gcéadainmneacha",
+            "redLines": "An méid a dúirt an cliant nár cheart a rá"
+          },
+          "notSent": "Ní sheoltar choíche: daoine teagmhála, cuntais fógraíochta, spriocanna agus caiteachas, tuairimí agus nótaí.",
+          "file": "PDF le léamh (roghnach)",
+          "noFiles": "Níl aon PDF ag an mbrand seo fós.",
+          "fileGoes": "Seoltar an comhad seo chuig seirbhís an IS.",
+          "fileKept": "Coinnítear PDF a uaslódálann tú anseo le comhaid an bhranda freisin.",
+          "upload": "Uaslódáil PDF",
+          "uploading": "Ag uaslódáil {percent}%",
+          "replaces": "Cuirtear dréachtaí nach bhfuil cinneadh déanta orthu in ionad na gcinn nua.",
+          "used": "Úsáidte an mhí seo: {used} as {limit}",
+          "nearlyUsed": "Tá formhór bhuiséad IS na míosa seo úsáidte.",
+          "submit": "Iarr"
+        },
+        "run": {
+          "waiting": "Ag fanacht le tosú…",
+          "writing": "Ag scríobh dréachta…",
+          "minutes": "{n} nóim go dtí seo",
+          "note": "Is féidir leis seo cúpla nóiméad a thógáil. Is féidir leat leanúint ar aghaidh ag obair nó an leathanach seo a fhágáil: beidh na dréachtaí anseo."
+        },
+        "offer": {
+          "title": "Lig don IS an mhaitrís seo a dhréachtú",
+          "body": "Léann sé USPanna an toinn agus pearsana {market}, agus molann sé cad leis ar chóir tosú do gach pearsa.",
+          "usps": "USPanna réidh",
+          "personas": "Pearsana réidh"
+        },
+        "changed": {
+          "usps": "D'athraigh na USPanna tar éis é seo a scríobh",
+          "matrix": "D'athraigh na USPanna nó na pearsana tar éis é seo a scríobh",
+          "body": "Léigh na dréachtaí agus é sin i gcuimhne agat, nó iarr arís.",
+          "again": "Iarr arís",
+          "dismiss": "Dún"
+        },
+        "draft": {
+          "choose": "Roghnaigh an dréacht “{title}”",
+          "edited": "Curtha in eagar",
+          "tooLong": "Rófhada: giorraigh é sula nglacfaidh tú leis",
+          "accept": "Glac leis",
+          "throwAway": "Caith amach"
+        },
+        "bulk": {
+          "all": "Roghnaigh gach ceann",
+          "chosen": "Roghnaithe: {count}",
+          "tooLong": "Tá ceann acu rófhada.",
+          "accept": "Glac leis na cinn roghnaithe",
+          "throwAway": "Caith amach na cinn roghnaithe",
+          "confirmTitle": "An gcaithfear na dréachtaí roghnaithe amach?",
+          "confirmBody": "Dréachtaí le caitheamh amach: {count}. Ní féidir iad a thabhairt ar ais."
+        },
+        "why": {
+          "noLimit": "Níl teorainn chaiteachais socraithe fós, mar sin ní féidir dréacht a iarraidh. Socraíonn foireann an ardáin í.",
+          "budgetUsed": "Tá buiséad IS na míosa seo caite. Is féidir leat leanúint ar aghaidh ag obair de láimh. Tosaíonn sé arís ar {date}.",
+          "runTooExpensive": "D'fhéadfadh an dréacht seo níos mó a chostáil ná mar a cheadaítear do dhréacht amháin. Úsáid níos lú téacs nó comhad níos giorra.",
+          "notSetUp": "Níl an IS socraithe anseo. Is féidir le foireann an ardáin a fheiceáil cén fáth.",
+          "sectionApproved": "Cheadaigh an cliant é seo. Athraigh de láimh é más gá.",
+          "nothingToGoOn": "Níl aon rud ann fós le dréacht a scríobh uaidh. Líon isteach cur síos an bhranda nó an ceistneoir, nó roghnaigh PDF.",
+          "nothingToDraft": "Níl aon rud folamh anseo, mar sin níl áit ann do dhréacht.",
+          "fileNotPdf": "Ní féidir ach PDF a sheoladh.",
+          "fileTooLarge": "Tá an comhad seo rómhór le seoladh. Féadfaidh PDF a bheith {mb} MB ar a mhéad.",
+          "fileTooLargeForService": "Is iomarca é seo do sheirbhís an IS. Úsáid comhad níos giorra nó níos lú téacs.",
+          "fileGone": "Níl an PDF ann a thuilleadh. Roghnaigh ceann eile agus iarr arís.",
+          "providerDown": "Níor fhreagair seirbhís an IS. Bain triail eile as níos déanaí.",
+          "providerBusy": "Tá seirbhís an IS gnóthach. Bain triail eile as i gceann cúpla nóiméad.",
+          "modelRefused": "Níor mhian leis an IS é seo a scríobh. Scríobh de láimh é, nó athraigh na téacsanna a n-oibríonn sé uathu.",
+          "badAnswer": "Níorbh fhéidir freagra an IS a úsáid. Iarr arís.",
+          "stopped": "Níor críochnaíodh an dréacht. Iarr arís.",
+          "settingsChanged": "Cuireadh an IS as nó athraíodh é agus é seo á scríobh. Iarr arís.",
+          "draftDecided": "Tá cinneadh déanta ag duine éigin faoi cheann de na dréachtaí seo cheana. Tá an liosta cothrom le dáta anois.",
+          "draftTooLong": "Tá an dréacht seo rófhada. Giorraigh é sula nglacfaidh tú leis.",
+          "cellWritten": "Líon duine éigin an chill seo idir an dá linn. Níor athraíodh aon rud.",
+          "tooMany": "An iomarca iarratas in achar gearr. Fan nóiméad agus bain triail eile as."
+        }
       }
     },
     "clientAccess": {

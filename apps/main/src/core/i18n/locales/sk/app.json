@@ -2505,7 +2505,6 @@
           "angle": "Uhol",
           "anglePlaceholder": "Napíšte uhol tohto skriptu",
           "angleFromPersona": "Z uhla persóny",
-          "angleFromMatrix": "Z matice odkazov",
           "angleOwn": "Váš vlastný uhol",
           "useLive": "Použiť uhol persóny",
           "duration": "Dĺžka",
@@ -3025,6 +3024,102 @@
           "voice": "Hlas"
         },
         "approvedCount": "Schválené {approved} z {total}"
+      },
+      "ai": {
+        "button": "Návrh od AI",
+        "label": "Návrh od AI",
+        "hidden": "Nikto toto nevidí, kým to neprijmete.",
+        "asked": "Vyžiadané {at}.",
+        "askedBy": "Vyžiadané ({name}), {at}.",
+        "waitingBelow": "Návrhy od AI čakajúce nižšie: {count}",
+        "loadFailed": "Návrhy od AI sa nepodarilo načítať.",
+        "clientSees": "Po prijatí to klient hneď uvidí.",
+        "addsAngle": "Prijatie bunky s prioritou alebo podporou ju pridá aj do uhlov persóny.",
+        "ask": {
+          "titleUsps": "Požiadať AI o návrhy USP",
+          "titleMatrix": "Požiadať AI o návrhy · {market}",
+          "introUsps": "AI napíše návrhy nových USP. Nikto ich nevidí, kým jeden neprijmete, a vaše vlastné USP zostanú, ako sú.",
+          "introMatrix": "AI napíše návrhy len pre prázdne bunky. Vyplnená bunka zostane, ako je. Nikto nevidí návrh, kým ho neprijmete.",
+          "sentTitle": "Čo sa posiela službe AI",
+          "sent": {
+            "brand": "Názov, popis a odvetvie značky",
+            "answers": "Odpovede klienta v dotazníku o publiku, produktoch, prínosoch a o tom, čo sa nesmie povedať",
+            "usps": "USP, ktoré táto vlna už má, aby sa neopakovali",
+            "file": "PDF, ktoré tu vyberiete, ak nejaké vyberiete",
+            "matrixUsps": "USP tejto vlny",
+            "personas": "Persóny tohto trhu bez ich krstných mien",
+            "redLines": "Čo klient povedal, že sa nesmie povedať"
+          },
+          "notSent": "Nikdy sa neposiela: kontaktné osoby, reklamné účty, ciele a výdavky, komentáre a poznámky.",
+          "file": "PDF na prečítanie (voliteľné)",
+          "noFiles": "Táto značka zatiaľ nemá žiadne PDF.",
+          "fileGoes": "Tento súbor sa pošle službe AI.",
+          "fileKept": "PDF nahraté tu sa uloží aj medzi súbory značky.",
+          "upload": "Nahrať PDF",
+          "uploading": "Nahrávanie {percent}%",
+          "replaces": "Návrhy, o ktorých nikto nerozhodol, sa nahradia novými.",
+          "used": "Využité tento mesiac: {used} z {limit}",
+          "nearlyUsed": "Väčšina rozpočtu AI na tento mesiac je využitá.",
+          "submit": "Požiadať"
+        },
+        "run": {
+          "waiting": "Čaká sa na spustenie…",
+          "writing": "Píše sa návrh…",
+          "minutes": "Doteraz {n} min",
+          "note": "Môže to trvať niekoľko minút. Môžete ďalej pracovať alebo túto stránku opustiť: návrhy tu budú."
+        },
+        "offer": {
+          "title": "Nechať AI navrhnúť túto maticu",
+          "body": "Prečíta USP vlny a persóny trhu {market} a navrhne, čím začať pri každej persóne.",
+          "usps": "USP pripravené",
+          "personas": "Persóny pripravené"
+        },
+        "changed": {
+          "usps": "USP sa zmenili po napísaní tohto textu",
+          "matrix": "USP alebo persóny sa zmenili po napísaní tohto textu",
+          "body": "Čítajte návrhy s ohľadom na to alebo požiadajte znova.",
+          "again": "Požiadať znova",
+          "dismiss": "Zavrieť"
+        },
+        "draft": {
+          "choose": "Vybrať návrh „{title}“",
+          "edited": "Upravené",
+          "tooLong": "Príliš dlhé: pred prijatím skráťte",
+          "accept": "Prijať",
+          "throwAway": "Zahodiť"
+        },
+        "bulk": {
+          "all": "Vybrať všetko",
+          "chosen": "Vybrané: {count}",
+          "tooLong": "Jeden z nich je príliš dlhý.",
+          "accept": "Prijať vybrané",
+          "throwAway": "Zahodiť vybrané",
+          "confirmTitle": "Zahodiť vybrané návrhy?",
+          "confirmBody": "Zahodené návrhy: {count}. Nedajú sa vrátiť späť."
+        },
+        "why": {
+          "noLimit": "Zatiaľ nie je nastavený limit výdavkov, takže sa nedá požiadať o žiadny návrh. Nastaví ho tím platformy.",
+          "budgetUsed": "Rozpočet AI na tento mesiac je vyčerpaný. Môžete pracovať ručne. Znova začne {date}.",
+          "runTooExpensive": "Tento návrh by mohol stáť viac, než smie stáť jeden návrh. Použite menej textu alebo kratší súbor.",
+          "notSetUp": "AI tu nie je nastavená. Dôvod vidí tím platformy.",
+          "sectionApproved": "Klient toto schválil. Ak treba, zmeňte to ručne.",
+          "nothingToGoOn": "Zatiaľ nie je z čoho napísať návrh. Vyplňte popis značky alebo dotazník, prípadne vyberte PDF.",
+          "nothingToDraft": "Nič tu nie je prázdne, takže nie je kam dať návrh.",
+          "fileNotPdf": "Dá sa poslať len PDF.",
+          "fileTooLarge": "Tento súbor je príliš veľký na odoslanie. PDF môže mať najviac {mb} MB.",
+          "fileTooLargeForService": "Je to príliš veľa pre službu AI. Použite kratší súbor alebo menej textu.",
+          "fileGone": "PDF tu už nie je. Vyberte iné a požiadajte znova.",
+          "providerDown": "Služba AI neodpovedala. Skúste to neskôr.",
+          "providerBusy": "Služba AI je zaneprázdnená. Skúste to znova o niekoľko minút.",
+          "modelRefused": "AI tento návrh nechcela napísať. Napíšte ho ručne alebo zmeňte texty, z ktorých vychádza.",
+          "badAnswer": "Odpoveď AI sa nedala použiť. Požiadajte znova.",
+          "stopped": "Návrh nebol dokončený. Požiadajte znova.",
+          "settingsChanged": "AI sa počas písania vypla alebo zmenila. Požiadajte znova.",
+          "draftDecided": "Niekto už o jednom z týchto návrhov rozhodol. Zoznam je teraz aktuálny.",
+          "draftTooLong": "Tento návrh je príliš dlhý. Pred prijatím ho skráťte.",
+          "cellWritten": "Niekto túto bunku medzitým vyplnil. Nič sa nezmenilo.",
+          "tooMany": "Príliš veľa žiadostí v krátkom čase. Počkajte minútu a skúste to znova."
+        }
       }
     },
     "clientAccess": {

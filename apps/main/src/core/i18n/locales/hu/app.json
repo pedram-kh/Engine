@@ -2505,7 +2505,6 @@
           "angle": "Szög",
           "anglePlaceholder": "Írd meg a forgatókönyv szögét",
           "angleFromPersona": "A persona szögéből",
-          "angleFromMatrix": "Az üzenetmátrixból",
           "angleOwn": "Saját szög",
           "useLive": "A persona szögének használata",
           "duration": "Időtartam",
@@ -3025,6 +3024,102 @@
           "voice": "Hang"
         },
         "approvedCount": "{approved} / {total} jóváhagyva"
+      },
+      "ai": {
+        "button": "MI-vázlat",
+        "label": "MI-vázlat",
+        "hidden": "Ezt senki sem látja, amíg el nem fogadod.",
+        "asked": "Kérve: {at}.",
+        "askedBy": "Kérte: {name}, {at}.",
+        "waitingBelow": "Lent várakozó MI-vázlatok: {count}",
+        "loadFailed": "Az MI-vázlatokat nem sikerült betölteni.",
+        "clientSees": "Az elfogadással az ügyfél azonnal látja ezt.",
+        "addsAngle": "Egy Elsődleges vagy Támogató cella elfogadása a perszóna szögei közé is felveszi.",
+        "ask": {
+          "titleUsps": "USP-vázlatok kérése az MI-től",
+          "titleMatrix": "Vázlatok kérése az MI-től · {market}",
+          "introUsps": "Az MI új USP-k vázlatait írja. Senki sem látja őket, amíg egyet el nem fogadsz, a saját USP-id pedig változatlanok maradnak.",
+          "introMatrix": "Az MI csak az üres cellákhoz ír vázlatot. A kitöltött cella változatlan marad. Senki sem lát egy vázlatot, amíg el nem fogadod.",
+          "sentTitle": "Mit kap az MI-szolgáltatás",
+          "sent": {
+            "brand": "A márka neve, leírása és iparága",
+            "answers": "Az ügyfél válaszai a kérdőívben a közönségről, a termékekről, az előnyökről és arról, mit nem szabad mondani",
+            "usps": "A hullám már meglévő USP-i, hogy ne ismétlődjenek",
+            "file": "A PDF, amelyet itt kiválasztasz, ha kiválasztasz egyet",
+            "matrixUsps": "A hullám USP-i",
+            "personas": "A piac perszónái, keresztnevük nélkül",
+            "redLines": "Amit az ügyfél szerint nem szabad mondani"
+          },
+          "notSent": "Soha nem kerül elküldésre: kapcsolattartók, hirdetési fiókok, célok és költés, megjegyzések és jegyzetek.",
+          "file": "Elolvasandó PDF (nem kötelező)",
+          "noFiles": "Ennek a márkának még nincs PDF-je.",
+          "fileGoes": "Ez a fájl az MI-szolgáltatáshoz kerül.",
+          "fileKept": "Az itt feltöltött PDF a márka fájljai között is megmarad.",
+          "upload": "PDF feltöltése",
+          "uploading": "Feltöltés {percent}%",
+          "replaces": "Azokat a vázlatokat, amelyekről még nem döntött senki, az újak váltják fel.",
+          "used": "Felhasználva ebben a hónapban: {used} / {limit}",
+          "nearlyUsed": "Az e havi MI-keret nagy része elfogyott.",
+          "submit": "Kérés"
+        },
+        "run": {
+          "waiting": "Indulásra vár…",
+          "writing": "Vázlat írása…",
+          "minutes": "Eddig {n} perc",
+          "note": "Ez eltarthat néhány percig. Dolgozhatsz tovább, vagy elhagyhatod az oldalt: a vázlatok itt lesznek."
+        },
+        "offer": {
+          "title": "Az MI írja meg ennek a mátrixnak a vázlatát",
+          "body": "Elolvassa a hullám USP-it és a(z) {market} perszónáit, és javaslatot tesz arra, mivel vezess az egyes perszónáknál.",
+          "usps": "USP-k készen",
+          "personas": "Perszónák készen"
+        },
+        "changed": {
+          "usps": "Az USP-k megváltoztak a vázlat megírása után",
+          "matrix": "Az USP-k vagy a perszónák megváltoztak a vázlat megírása után",
+          "body": "Ezt szem előtt tartva olvasd a vázlatokat, vagy kérj újat.",
+          "again": "Kérés újra",
+          "dismiss": "Elvetés"
+        },
+        "draft": {
+          "choose": "A(z) „{title}” vázlat kiválasztása",
+          "edited": "Szerkesztve",
+          "tooLong": "Túl hosszú: elfogadás előtt rövidítsd",
+          "accept": "Elfogadás",
+          "throwAway": "Eldobás"
+        },
+        "bulk": {
+          "all": "Összes kiválasztása",
+          "chosen": "Kiválasztva: {count}",
+          "tooLong": "Az egyik túl hosszú.",
+          "accept": "A kiválasztottak elfogadása",
+          "throwAway": "A kiválasztottak eldobása",
+          "confirmTitle": "Eldobod a kiválasztott vázlatokat?",
+          "confirmBody": "Eldobandó vázlatok: {count}. Nem hozhatók vissza."
+        },
+        "why": {
+          "noLimit": "Még nincs költési korlát beállítva, ezért nem kérhető vázlat. A korlátot a platform csapata állítja be.",
+          "budgetUsed": "Az e havi MI-keret elfogyott. Kézzel dolgozhatsz tovább. Ekkor indul újra: {date}.",
+          "runTooExpensive": "Ez a vázlat többe kerülhet, mint amennyibe egy vázlat kerülhet. Használj kevesebb szöveget vagy rövidebb fájlt.",
+          "notSetUp": "Az MI itt nincs beállítva. A platform csapata láthatja, miért.",
+          "sectionApproved": "Az ügyfél ezt jóváhagyta. Ha kell, módosítsd kézzel.",
+          "nothingToGoOn": "Még nincs miből vázlatot írni. Töltsd ki a márka leírását vagy a kérdőívet, vagy válassz egy PDF-et.",
+          "nothingToDraft": "Itt semmi sem üres, ezért nincs hely vázlatnak.",
+          "fileNotPdf": "Csak PDF küldhető.",
+          "fileTooLarge": "Ez a fájl túl nagy a küldéshez. Egy PDF legfeljebb {mb} MB lehet.",
+          "fileTooLargeForService": "Ez túl sok az MI-szolgáltatásnak. Használj rövidebb fájlt vagy kevesebb szöveget.",
+          "fileGone": "A PDF már nincs meg. Válassz másikat, és kérj újra.",
+          "providerDown": "Az MI-szolgáltatás nem válaszolt. Próbáld újra később.",
+          "providerBusy": "Az MI-szolgáltatás elfoglalt. Próbáld újra néhány perc múlva.",
+          "modelRefused": "Az MI nem akarta ezt megírni. Írd meg kézzel, vagy módosítsd a szövegeket, amelyekből dolgozik.",
+          "badAnswer": "Az MI válaszát nem lehetett felhasználni. Kérj újra.",
+          "stopped": "A vázlat nem készült el. Kérj újra.",
+          "settingsChanged": "Az MI-t kikapcsolták vagy módosították írás közben. Kérj újra.",
+          "draftDecided": "Valaki már döntött az egyik vázlatról. A lista most naprakész.",
+          "draftTooLong": "Ez a vázlat túl hosszú. Elfogadás előtt rövidítsd.",
+          "cellWritten": "Valaki közben kitöltötte ezt a cellát. Semmi sem változott.",
+          "tooMany": "Túl sok kérés rövid idő alatt. Várj egy percet, és próbáld újra."
+        }
       }
     },
     "clientAccess": {

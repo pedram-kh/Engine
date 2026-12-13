@@ -177,7 +177,7 @@ export interface ScriptBriefUsp {
   level: 'priority' | 'support'
 }
 
-export type ScriptAngleSource = 'script' | 'persona' | 'matrix' | 'none'
+export type ScriptAngleSource = 'script' | 'persona' | 'none'
 
 export interface ScriptBrief {
   persona: ScriptPersonaRef | null

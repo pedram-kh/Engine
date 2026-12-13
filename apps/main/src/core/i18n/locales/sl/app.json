@@ -2505,7 +2505,6 @@
           "angle": "Kot",
           "anglePlaceholder": "Napišite kot tega scenarija",
           "angleFromPersona": "Iz kota persone",
-          "angleFromMatrix": "Iz matrike sporočil",
           "angleOwn": "Vaš lastni kot",
           "useLive": "Uporabi kot persone",
           "duration": "Trajanje",
@@ -3025,6 +3024,102 @@
           "voice": "Glas"
         },
         "approvedCount": "Odobreno {approved} od {total}"
+      },
+      "ai": {
+        "button": "Osnutek UI",
+        "label": "Osnutek UI",
+        "hidden": "Tega nihče ne vidi, dokler ga ne sprejmete.",
+        "asked": "Zahtevano {at}.",
+        "askedBy": "Zahtevano ({name}), {at}.",
+        "waitingBelow": "Osnutki UI, ki čakajo spodaj: {count}",
+        "loadFailed": "Osnutkov UI ni bilo mogoče naložiti.",
+        "clientSees": "Ko to sprejmete, stranka to takoj vidi.",
+        "addsAngle": "Sprejem celice s prednostjo ali podporo jo doda tudi med kote persone.",
+        "ask": {
+          "titleUsps": "Prosi UI za osnutke USP-jev",
+          "titleMatrix": "Prosi UI za osnutke · {market}",
+          "introUsps": "UI napiše osnutke novih USP-jev. Nihče jih ne vidi, dokler enega ne sprejmete, vaši lastni USP-ji pa ostanejo, kot so.",
+          "introMatrix": "UI napiše osnutke samo za prazne celice. Izpolnjena celica ostane, kot je. Osnutka nihče ne vidi, dokler ga ne sprejmete.",
+          "sentTitle": "Kaj se pošlje storitvi UI",
+          "sent": {
+            "brand": "Ime, opis in panoga blagovne znamke",
+            "answers": "Odgovori stranke v vprašalniku o občinstvu, izdelkih, koristih in o tem, česa se ne sme reči",
+            "usps": "USP-ji, ki jih ta val že ima, da se ne ponavljajo",
+            "file": "PDF, ki ga izberete tukaj, če ga izberete",
+            "matrixUsps": "USP-ji tega vala",
+            "personas": "Persone tega trga brez njihovih imen",
+            "redLines": "Kar je stranka rekla, da se ne sme reči"
+          },
+          "notSent": "Nikoli se ne pošlje: kontaktne osebe, oglaševalski računi, cilji in poraba, komentarji in opombe.",
+          "file": "PDF za branje (neobvezno)",
+          "noFiles": "Ta blagovna znamka še nima PDF-ja.",
+          "fileGoes": "Ta datoteka gre storitvi UI.",
+          "fileKept": "PDF, naložen tukaj, se shrani tudi med datoteke blagovne znamke.",
+          "upload": "Naloži PDF",
+          "uploading": "Nalaganje {percent}%",
+          "replaces": "Osnutki, o katerih nihče ni odločil, se nadomestijo z novimi.",
+          "used": "Porabljeno ta mesec: {used} od {limit}",
+          "nearlyUsed": "Večina proračuna UI za ta mesec je porabljena.",
+          "submit": "Zahtevaj"
+        },
+        "run": {
+          "waiting": "Čaka na začetek…",
+          "writing": "Piše se osnutek…",
+          "minutes": "Doslej {n} min",
+          "note": "To lahko traja nekaj minut. Delate lahko naprej ali zapustite to stran: osnutki bodo tukaj."
+        },
+        "offer": {
+          "title": "Naj UI pripravi osnutek te matrike",
+          "body": "Prebere USP-je vala in persone trga {market} ter predlaga, s čim začeti pri vsaki personi.",
+          "usps": "USP-ji pripravljeni",
+          "personas": "Persone pripravljene"
+        },
+        "changed": {
+          "usps": "USP-ji so se spremenili po tem, ko je bilo to napisano",
+          "matrix": "USP-ji ali persone so se spremenili po tem, ko je bilo to napisano",
+          "body": "Osnutke preberite s tem v mislih ali zahtevajte znova.",
+          "again": "Zahtevaj znova",
+          "dismiss": "Opusti"
+        },
+        "draft": {
+          "choose": "Izberi osnutek „{title}“",
+          "edited": "Urejeno",
+          "tooLong": "Predolgo: pred sprejemom skrajšajte",
+          "accept": "Sprejmi",
+          "throwAway": "Zavrži"
+        },
+        "bulk": {
+          "all": "Izberi vse",
+          "chosen": "Izbrano: {count}",
+          "tooLong": "Eden od njih je predolg.",
+          "accept": "Sprejmi izbrane",
+          "throwAway": "Zavrži izbrane",
+          "confirmTitle": "Zavržem izbrane osnutke?",
+          "confirmBody": "Zavrženi osnutki: {count}. Ni jih mogoče obnoviti."
+        },
+        "why": {
+          "noLimit": "Omejitev porabe še ni nastavljena, zato ni mogoče zahtevati nobenega osnutka. Nastavi jo ekipa platforme.",
+          "budgetUsed": "Proračun UI za ta mesec je porabljen. Delate lahko ročno. Znova se začne {date}.",
+          "runTooExpensive": "Ta osnutek bi lahko stal več, kot sme stati en osnutek. Uporabite manj besedila ali krajšo datoteko.",
+          "notSetUp": "UI tukaj ni nastavljen. Razlog lahko vidi ekipa platforme.",
+          "sectionApproved": "Stranka je to odobrila. Po potrebi spremenite ročno.",
+          "nothingToGoOn": "Zaenkrat ni iz česa napisati osnutka. Izpolnite opis blagovne znamke ali vprašalnik ali izberite PDF.",
+          "nothingToDraft": "Nič ni prazno, zato ni mesta za osnutek.",
+          "fileNotPdf": "Poslati je mogoče samo PDF.",
+          "fileTooLarge": "Ta datoteka je prevelika za pošiljanje. PDF je lahko velik največ {mb} MB.",
+          "fileTooLargeForService": "To je preveč za storitev UI. Uporabite krajšo datoteko ali manj besedila.",
+          "fileGone": "PDF-ja ni več. Izberite drugega in zahtevajte znova.",
+          "providerDown": "Storitev UI se ni odzvala. Poskusite znova pozneje.",
+          "providerBusy": "Storitev UI je zasedena. Poskusite znova čez nekaj minut.",
+          "modelRefused": "UI tega osnutka ni hotel napisati. Napišite ga ročno ali spremenite besedila, iz katerih izhaja.",
+          "badAnswer": "Odgovora UI ni bilo mogoče uporabiti. Zahtevajte znova.",
+          "stopped": "Osnutek ni bil dokončan. Zahtevajte znova.",
+          "settingsChanged": "UI je bil med pisanjem izklopljen ali spremenjen. Zahtevajte znova.",
+          "draftDecided": "Nekdo je že odločil o enem od teh osnutkov. Seznam je zdaj posodobljen.",
+          "draftTooLong": "Ta osnutek je predolg. Pred sprejemom ga skrajšajte.",
+          "cellWritten": "Nekdo je to celico medtem izpolnil. Nič ni bilo spremenjeno.",
+          "tooMany": "Preveč zahtev v kratkem času. Počakajte minuto in poskusite znova."
+        }
       }
     },
     "clientAccess": {

@@ -2505,7 +2505,6 @@
           "angle": "Kampas",
           "anglePlaceholder": "Parašykite šio scenarijaus kampą",
           "angleFromPersona": "Iš personos kampo",
-          "angleFromMatrix": "Iš žinučių matricos",
           "angleOwn": "Jūsų pačių kampas",
           "useLive": "Naudoti personos kampą",
           "duration": "Trukmė",
@@ -3025,6 +3024,102 @@
           "voice": "Balsas"
         },
         "approvedCount": "Patvirtinta {approved} iš {total}"
+      },
+      "ai": {
+        "button": "DI juodraštis",
+        "label": "DI juodraštis",
+        "hidden": "Niekas to nemato, kol nepriimsite.",
+        "asked": "Paprašyta {at}.",
+        "askedBy": "Paprašė {name}, {at}.",
+        "waitingBelow": "DI juodraščių laukia žemiau: {count}",
+        "loadFailed": "Nepavyko įkelti DI juodraščių.",
+        "clientSees": "Priėmus klientas tai pamatys iš karto.",
+        "addsAngle": "Priėmus Prioriteto ar Paramos langelį, jis pridedamas ir prie personos kampų.",
+        "ask": {
+          "titleUsps": "Paprašyti DI USP juodraščių",
+          "titleMatrix": "Paprašyti DI juodraščių · {market}",
+          "introUsps": "DI parašo naujų USP juodraščius. Niekas jų nemato, kol nepriimsite vieno, o Jūsų USP lieka tokie, kokie yra.",
+          "introMatrix": "DI rašo juodraščius tik tuščiems langeliams. Užpildytas langelis lieka toks, koks yra. Niekas nemato juodraščio, kol jo nepriimsite.",
+          "sentTitle": "Kas siunčiama DI paslaugai",
+          "sent": {
+            "brand": "Prekės ženklo pavadinimas, aprašymas ir sritis",
+            "answers": "Kliento atsakymai klausimyne apie auditoriją, produktus, naudą ir ko nesakyti",
+            "usps": "USP, kuriuos ši banga jau turi, kad jie nesikartotų",
+            "file": "Čia pasirinktas PDF, jei jį pasirenkate",
+            "matrixUsps": "Šios bangos USP",
+            "personas": "Šios rinkos personos be jų vardų",
+            "redLines": "Ką klientas pasakė, kad sakyti negalima"
+          },
+          "notSent": "Niekada nesiunčiama: kontaktiniai asmenys, reklamos paskyros, tikslai ir išlaidos, komentarai ir pastabos.",
+          "file": "PDF, kurį reikia perskaityti (neprivaloma)",
+          "noFiles": "Šis prekės ženklas dar neturi PDF.",
+          "fileGoes": "Šis failas siunčiamas DI paslaugai.",
+          "fileKept": "Čia įkeltas PDF taip pat saugomas su prekės ženklo failais.",
+          "upload": "Įkelti PDF",
+          "uploading": "Įkeliama {percent}%",
+          "replaces": "Juodraščiai, dėl kurių niekas nesprendė, pakeičiami naujais.",
+          "used": "Panaudota šį mėnesį: {used} iš {limit}",
+          "nearlyUsed": "Didžioji šio mėnesio DI biudžeto dalis panaudota.",
+          "submit": "Paprašyti"
+        },
+        "run": {
+          "waiting": "Laukiama pradžios…",
+          "writing": "Rašomas juodraštis…",
+          "minutes": "Jau praėjo {n} min.",
+          "note": "Tai gali užtrukti kelias minutes. Galite toliau dirbti arba palikti šį puslapį: juodraščiai bus čia."
+        },
+        "offer": {
+          "title": "Leiskite DI parengti šią matricą",
+          "body": "Ji perskaito bangos USP ir {market} personas ir pasiūlo, nuo ko pradėti kiekvienai personai.",
+          "usps": "USP paruošti",
+          "personas": "Personos paruoštos"
+        },
+        "changed": {
+          "usps": "USP pasikeitė po to, kai tai buvo parašyta",
+          "matrix": "USP ar personos pasikeitė po to, kai tai buvo parašyta",
+          "body": "Skaitykite juodraščius turėdami tai omenyje arba paprašykite dar kartą.",
+          "again": "Paprašyti dar kartą",
+          "dismiss": "Uždaryti"
+        },
+        "draft": {
+          "choose": "Pasirinkti juodraštį „{title}“",
+          "edited": "Redaguota",
+          "tooLong": "Per ilgas: sutrumpinkite prieš priimdami",
+          "accept": "Priimti",
+          "throwAway": "Išmesti"
+        },
+        "bulk": {
+          "all": "Pasirinkti visus",
+          "chosen": "Pasirinkta: {count}",
+          "tooLong": "Vienas iš jų per ilgas.",
+          "accept": "Priimti pasirinktus",
+          "throwAway": "Išmesti pasirinktus",
+          "confirmTitle": "Išmesti pasirinktus juodraščius?",
+          "confirmBody": "Išmesta juodraščių: {count}. Jų atkurti negalima."
+        },
+        "why": {
+          "noLimit": "Išlaidų riba dar nenustatyta, todėl juodraščio paprašyti negalima. Ją nustato platformos komanda.",
+          "budgetUsed": "Šio mėnesio DI biudžetas išnaudotas. Galite toliau dirbti rankiniu būdu. Jis vėl pradės galioti {date}.",
+          "runTooExpensive": "Šis juodraštis galėtų kainuoti daugiau, nei leidžiama vienam juodraščiui. Naudokite mažiau teksto arba trumpesnį failą.",
+          "notSetUp": "DI čia nesukonfigūruotas. Platformos komanda gali pamatyti priežastį.",
+          "sectionApproved": "Klientas tai patvirtino. Jei reikia, pakeiskite rankiniu būdu.",
+          "nothingToGoOn": "Dar nėra iš ko rašyti juodraščio. Užpildykite prekės ženklo aprašymą ar klausimyną arba pasirinkite PDF.",
+          "nothingToDraft": "Čia nėra tuščių vietų, todėl juodraščiui nėra kur dėtis.",
+          "fileNotPdf": "Galima siųsti tik PDF.",
+          "fileTooLarge": "Šis failas per didelis siųsti. Didžiausias PDF dydis: {mb} MB.",
+          "fileTooLargeForService": "Tai per daug DI paslaugai. Naudokite trumpesnį failą arba mažiau teksto.",
+          "fileGone": "PDF nebėra. Pasirinkite kitą ir paprašykite dar kartą.",
+          "providerDown": "DI paslauga neatsakė. Bandykite vėliau.",
+          "providerBusy": "DI paslauga užimta. Bandykite po kelių minučių.",
+          "modelRefused": "DI nenorėjo to rašyti. Parašykite rankiniu būdu arba pakeiskite tekstus, iš kurių jis dirba.",
+          "badAnswer": "DI atsakymo panaudoti nepavyko. Paprašykite dar kartą.",
+          "stopped": "Juodraštis nebuvo baigtas. Paprašykite dar kartą.",
+          "settingsChanged": "DI buvo išjungtas arba pakeistas, kol tai buvo rašoma. Paprašykite dar kartą.",
+          "draftDecided": "Kažkas jau nusprendė dėl vieno iš šių juodraščių. Sąrašas dabar atnaujintas.",
+          "draftTooLong": "Šis juodraštis per ilgas. Sutrumpinkite prieš priimdami.",
+          "cellWritten": "Kažkas tuo metu užpildė šį langelį. Niekas nebuvo pakeista.",
+          "tooMany": "Per daug užklausų per trumpą laiką. Palaukite minutę ir bandykite dar kartą."
+        }
       }
     },
     "clientAccess": {

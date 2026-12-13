@@ -2505,7 +2505,6 @@
           "angle": "Angle",
           "anglePlaceholder": "Write the angle of this script",
           "angleFromPersona": "From the persona's angle",
-          "angleFromMatrix": "From the messaging matrix",
           "angleOwn": "Your own angle",
           "useLive": "Use the persona's angle",
           "duration": "Duration",
@@ -3025,6 +3024,102 @@
           "voice": "Voice"
         },
         "approvedCount": "{approved} of {total} approved"
+      },
+      "ai": {
+        "button": "AI draft",
+        "label": "AI draft",
+        "hidden": "Nobody sees this until you accept it.",
+        "asked": "Asked {at}.",
+        "askedBy": "Asked by {name}, {at}.",
+        "waitingBelow": "AI drafts waiting below: {count}",
+        "loadFailed": "The AI drafts could not be loaded.",
+        "clientSees": "Accepting shows this to the client at once.",
+        "addsAngle": "Accepting a Priority or Support cell also adds it to the persona's angles.",
+        "ask": {
+          "titleUsps": "Ask the AI for USP drafts",
+          "titleMatrix": "Ask the AI for drafts · {market}",
+          "introUsps": "The AI writes drafts of new USPs. Nobody sees them until you accept one, and your own USPs stay as they are.",
+          "introMatrix": "The AI writes drafts for the empty cells only. A filled cell stays as it is. Nobody sees a draft until you accept it.",
+          "sentTitle": "What is sent to the AI service",
+          "sent": {
+            "brand": "The brand's name, description and industry",
+            "answers": "The client's answers in the questionnaire about the audience, the products, the benefits and what not to say",
+            "usps": "The USPs this wave already has, so that they are not repeated",
+            "file": "The PDF you pick here, if you pick one",
+            "matrixUsps": "The USPs of this wave",
+            "personas": "The personas of this market, without their first names",
+            "redLines": "What the client said must not be said"
+          },
+          "notSent": "Never sent: contact people, ad accounts, targets and spend, comments and notes.",
+          "file": "A PDF to read (optional)",
+          "noFiles": "This brand has no PDF yet.",
+          "fileGoes": "This file goes to the AI service.",
+          "fileKept": "A PDF you upload here is also kept with the brand's files.",
+          "upload": "Upload a PDF",
+          "uploading": "Uploading {percent}%",
+          "replaces": "The drafts nobody has decided on are replaced by the new ones.",
+          "used": "Used this month: {used} of {limit}",
+          "nearlyUsed": "Most of this month's AI budget is used.",
+          "submit": "Ask"
+        },
+        "run": {
+          "waiting": "Waiting to start…",
+          "writing": "Writing a draft…",
+          "minutes": "{n} min so far",
+          "note": "This can take a few minutes. You can keep working or leave this page: the drafts will be here."
+        },
+        "offer": {
+          "title": "Let AI draft this matrix",
+          "body": "It reads the wave's USPs and the personas of {market}, and suggests what to lead with for each persona.",
+          "usps": "USPs ready",
+          "personas": "Personas ready"
+        },
+        "changed": {
+          "usps": "The USPs changed after this was written",
+          "matrix": "The USPs or personas changed after this was written",
+          "body": "Read the drafts with that in mind, or ask again.",
+          "again": "Ask again",
+          "dismiss": "Dismiss"
+        },
+        "draft": {
+          "choose": "Choose the draft “{title}”",
+          "edited": "Edited",
+          "tooLong": "Too long: shorten before accepting",
+          "accept": "Accept",
+          "throwAway": "Throw away"
+        },
+        "bulk": {
+          "all": "Choose all",
+          "chosen": "Chosen: {count}",
+          "tooLong": "One of them is too long.",
+          "accept": "Accept chosen",
+          "throwAway": "Throw away chosen",
+          "confirmTitle": "Throw away the chosen drafts?",
+          "confirmBody": "Drafts thrown away: {count}. They cannot be brought back."
+        },
+        "why": {
+          "noLimit": "No spending limit is set yet, so no draft can be asked for. The platform team sets it.",
+          "budgetUsed": "This month's AI budget is used up. You can keep working by hand. It starts again on {date}.",
+          "runTooExpensive": "This draft could cost more than one draft may. Use less text or a shorter file.",
+          "notSetUp": "AI is not set up here. The platform team can see why.",
+          "sectionApproved": "The client approved this. Change it by hand if you need to.",
+          "nothingToGoOn": "There is nothing to write a draft from yet. Fill in the brand's description or the questionnaire, or pick a PDF.",
+          "nothingToDraft": "Nothing is empty here, so there is no place for a draft.",
+          "fileNotPdf": "Only a PDF can be sent.",
+          "fileTooLarge": "This file is too large to send. A PDF may be at most {mb} MB.",
+          "fileTooLargeForService": "This is too much for the AI service. Use a shorter file or less text.",
+          "fileGone": "The PDF is no longer there. Pick another one and ask again.",
+          "providerDown": "The AI service did not answer. Try again later.",
+          "providerBusy": "The AI service is busy. Try again in a few minutes.",
+          "modelRefused": "The AI did not want to write this one. Write it by hand, or change the texts it works from.",
+          "badAnswer": "The AI's answer could not be used. Ask again.",
+          "stopped": "The draft was not finished. Ask again.",
+          "settingsChanged": "AI was switched off or changed while this was being written. Ask again.",
+          "draftDecided": "Somebody already decided on one of these drafts. The list is up to date now.",
+          "draftTooLong": "This draft is too long. Shorten it before accepting.",
+          "cellWritten": "Somebody filled this cell in the meantime. Nothing was changed.",
+          "tooMany": "Too many requests in a short time. Wait a minute and try again."
+        }
       }
     },
     "clientAccess": {

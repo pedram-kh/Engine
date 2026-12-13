@@ -53,7 +53,6 @@ const KEYS = [
   'app.strategy.scripts.brief.angle',
   'app.strategy.scripts.brief.anglePlaceholder',
   'app.strategy.scripts.brief.angleFromPersona',
-  'app.strategy.scripts.brief.angleFromMatrix',
   'app.strategy.scripts.brief.angleOwn',
   'app.strategy.scripts.brief.useLive',
   'app.strategy.scripts.brief.duration',
@@ -366,8 +365,9 @@ function tokens(text: string): string[] {
 }
 
 describe('PL-3.2a, PL-3.2b scripts strings', () => {
-  it('checks 216 keys across 24 locales', () => {
-    expect(KEYS).toHaveLength(216)
+  // 216 until PL-9.1: `brief.angleFromMatrix` left with the branch that could never be reached (ruling Q11).
+  it('checks 215 keys across 24 locales', () => {
+    expect(KEYS).toHaveLength(215)
     expect(UI_LOCALES).toHaveLength(24)
   })
 

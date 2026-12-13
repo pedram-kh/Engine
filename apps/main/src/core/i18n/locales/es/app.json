@@ -2505,7 +2505,6 @@
           "angle": "Enfoque",
           "anglePlaceholder": "Escribe el enfoque de este guion",
           "angleFromPersona": "Del enfoque de la persona",
-          "angleFromMatrix": "De la matriz de mensajes",
           "angleOwn": "Tu propio enfoque",
           "useLive": "Usar el enfoque de la persona",
           "duration": "Duración",
@@ -3025,6 +3024,102 @@
           "voice": "Voz"
         },
         "approvedCount": "{approved} de {total} aprobados"
+      },
+      "ai": {
+        "button": "Borrador de IA",
+        "label": "Borrador de IA",
+        "hidden": "Nadie ve esto hasta que lo aceptes.",
+        "asked": "Solicitado {at}.",
+        "askedBy": "Solicitado por {name}, {at}.",
+        "waitingBelow": "Borradores de IA en espera más abajo: {count}",
+        "loadFailed": "No se pudieron cargar los borradores de IA.",
+        "clientSees": "Al aceptar, el cliente lo ve de inmediato.",
+        "addsAngle": "Al aceptar una celda de Prioridad o Apoyo, también se añade a los ángulos de la persona.",
+        "ask": {
+          "titleUsps": "Pedir a la IA borradores de USP",
+          "titleMatrix": "Pedir a la IA borradores · {market}",
+          "introUsps": "La IA escribe borradores de USP nuevos. Nadie los ve hasta que aceptes uno, y tus propios USP se quedan como están.",
+          "introMatrix": "La IA escribe borradores solo para las celdas vacías. Una celda rellenada se queda como está. Nadie ve un borrador hasta que lo aceptes.",
+          "sentTitle": "Qué se envía al servicio de IA",
+          "sent": {
+            "brand": "El nombre, la descripción y el sector de la marca",
+            "answers": "Las respuestas del cliente en el cuestionario sobre el público, los productos, los beneficios y lo que no se debe decir",
+            "usps": "Los USP que esta oleada ya tiene, para que no se repitan",
+            "file": "El PDF que elijas aquí, si eliges uno",
+            "matrixUsps": "Los USP de esta oleada",
+            "personas": "Las personas de este mercado, sin sus nombres de pila",
+            "redLines": "Lo que el cliente dijo que no se debe decir"
+          },
+          "notSent": "Nunca se envía: personas de contacto, cuentas publicitarias, objetivos y gasto, comentarios y notas.",
+          "file": "Un PDF para leer (opcional)",
+          "noFiles": "Esta marca aún no tiene ningún PDF.",
+          "fileGoes": "Este archivo se envía al servicio de IA.",
+          "fileKept": "Un PDF que subas aquí también se guarda con los archivos de la marca.",
+          "upload": "Subir un PDF",
+          "uploading": "Subiendo {percent} %",
+          "replaces": "Los borradores sobre los que nadie ha decidido se sustituyen por los nuevos.",
+          "used": "Usado este mes: {used} de {limit}",
+          "nearlyUsed": "Casi todo el presupuesto de IA de este mes está usado.",
+          "submit": "Pedir"
+        },
+        "run": {
+          "waiting": "Esperando para empezar…",
+          "writing": "Escribiendo un borrador…",
+          "minutes": "{n} min hasta ahora",
+          "note": "Esto puede tardar unos minutos. Puedes seguir trabajando o salir de esta página: los borradores estarán aquí."
+        },
+        "offer": {
+          "title": "Deja que la IA haga un borrador de esta matriz",
+          "body": "Lee los USP de la oleada y las personas de {market}, y sugiere con qué liderar en cada persona.",
+          "usps": "USP listos",
+          "personas": "Personas listas"
+        },
+        "changed": {
+          "usps": "Los USP cambiaron después de escribir esto",
+          "matrix": "Los USP o las personas cambiaron después de escribir esto",
+          "body": "Lee los borradores teniendo eso en cuenta, o pídelos de nuevo.",
+          "again": "Pedir de nuevo",
+          "dismiss": "Descartar"
+        },
+        "draft": {
+          "choose": "Elegir el borrador «{title}»",
+          "edited": "Editado",
+          "tooLong": "Demasiado largo: acórtalo antes de aceptar",
+          "accept": "Aceptar",
+          "throwAway": "Desechar"
+        },
+        "bulk": {
+          "all": "Elegir todos",
+          "chosen": "Elegidos: {count}",
+          "tooLong": "Uno de ellos es demasiado largo.",
+          "accept": "Aceptar los elegidos",
+          "throwAway": "Desechar los elegidos",
+          "confirmTitle": "¿Desechar los borradores elegidos?",
+          "confirmBody": "Borradores desechados: {count}. No se pueden recuperar."
+        },
+        "why": {
+          "noLimit": "Aún no hay un límite de gasto, así que no se puede pedir ningún borrador. Lo fija el equipo de la plataforma.",
+          "budgetUsed": "El presupuesto de IA de este mes está agotado. Puedes seguir trabajando a mano. Vuelve a empezar el {date}.",
+          "runTooExpensive": "Este borrador podría costar más de lo que puede costar un borrador. Usa menos texto o un archivo más corto.",
+          "notSetUp": "La IA no está configurada aquí. El equipo de la plataforma puede ver por qué.",
+          "sectionApproved": "El cliente aprobó esto. Cámbialo a mano si lo necesitas.",
+          "nothingToGoOn": "Aún no hay nada a partir de lo que escribir un borrador. Rellena la descripción de la marca o el cuestionario, o elige un PDF.",
+          "nothingToDraft": "Aquí no hay nada vacío, así que no hay sitio para un borrador.",
+          "fileNotPdf": "Solo se puede enviar un PDF.",
+          "fileTooLarge": "Este archivo es demasiado grande para enviarlo. Un PDF puede pesar como máximo {mb} MB.",
+          "fileTooLargeForService": "Es demasiado para el servicio de IA. Usa un archivo más corto o menos texto.",
+          "fileGone": "El PDF ya no está. Elige otro y pide de nuevo.",
+          "providerDown": "El servicio de IA no respondió. Inténtalo de nuevo más tarde.",
+          "providerBusy": "El servicio de IA está ocupado. Inténtalo de nuevo en unos minutos.",
+          "modelRefused": "La IA no quiso escribir este. Escríbelo a mano o cambia los textos con los que trabaja.",
+          "badAnswer": "La respuesta de la IA no se pudo usar. Pide de nuevo.",
+          "stopped": "El borrador no se terminó. Pide de nuevo.",
+          "settingsChanged": "La IA se desactivó o se cambió mientras se escribía. Pide de nuevo.",
+          "draftDecided": "Alguien ya ha decidido sobre uno de estos borradores. La lista ya está actualizada.",
+          "draftTooLong": "Este borrador es demasiado largo. Acórtalo antes de aceptar.",
+          "cellWritten": "Alguien rellenó esta celda mientras tanto. No se cambió nada.",
+          "tooMany": "Demasiadas solicitudes en poco tiempo. Espera un minuto e inténtalo de nuevo."
+        }
       }
     },
     "clientAccess": {

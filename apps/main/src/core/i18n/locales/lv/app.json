@@ -2505,7 +2505,6 @@
           "angle": "Leņķis",
           "anglePlaceholder": "Uzrakstiet šī scenārija leņķi",
           "angleFromPersona": "No personas leņķa",
-          "angleFromMatrix": "No ziņojumu matricas",
           "angleOwn": "Jūsu pašu leņķis",
           "useLive": "Izmantot personas leņķi",
           "duration": "Ilgums",
@@ -3025,6 +3024,102 @@
           "voice": "Balss"
         },
         "approvedCount": "Apstiprināti {approved} no {total}"
+      },
+      "ai": {
+        "button": "MI melnraksts",
+        "label": "MI melnraksts",
+        "hidden": "Neviens to neredz, kamēr jūs to nepieņemat.",
+        "asked": "Pieprasīts {at}.",
+        "askedBy": "Pieprasīja {name}, {at}.",
+        "waitingBelow": "MI melnraksti zemāk gaida: {count}",
+        "loadFailed": "Neizdevās ielādēt MI melnrakstus.",
+        "clientSees": "Pēc pieņemšanas klients to redz uzreiz.",
+        "addsAngle": "Pieņemot Prioritātes vai Atbalsta šūnu, tā tiek pievienota arī personas leņķiem.",
+        "ask": {
+          "titleUsps": "Pieprasīt MI USP melnrakstus",
+          "titleMatrix": "Pieprasīt MI melnrakstus · {market}",
+          "introUsps": "MI uzraksta jaunu USP melnrakstus. Neviens tos neredz, kamēr jūs nepieņemat kādu, un jūsu USP paliek nemainīti.",
+          "introMatrix": "MI raksta melnrakstus tikai tukšajām šūnām. Aizpildīta šūna paliek tāda, kāda ir. Neviens neredz melnrakstu, kamēr jūs to nepieņemat.",
+          "sentTitle": "Kas tiek nosūtīts MI pakalpojumam",
+          "sent": {
+            "brand": "Zīmola nosaukums, apraksts un nozare",
+            "answers": "Klienta atbildes aptaujā par auditoriju, produktiem, ieguvumiem un to, ko nevajag teikt",
+            "usps": "USP, kas šim vilnim jau ir, lai tie neatkārtotos",
+            "file": "Šeit izvēlētais PDF, ja tādu izvēlaties",
+            "matrixUsps": "Šī viļņa USP",
+            "personas": "Šī tirgus personas bez viņu vārdiem",
+            "redLines": "Ko klients teicis nesacīt"
+          },
+          "notSent": "Nekad netiek sūtīts: kontaktpersonas, reklāmas konti, mērķi un izdevumi, komentāri un piezīmes.",
+          "file": "PDF, ko izlasīt (pēc izvēles)",
+          "noFiles": "Šim zīmolam vēl nav PDF.",
+          "fileGoes": "Šis fails tiek nosūtīts MI pakalpojumam.",
+          "fileKept": "Šeit augšupielādēts PDF tiek glabāts arī kopā ar zīmola failiem.",
+          "upload": "Augšupielādēt PDF",
+          "uploading": "Augšupielādē {percent}%",
+          "replaces": "Melnrakstus, par kuriem neviens nav izlēmis, aizstāj jaunie.",
+          "used": "Izmantots šomēnes: {used} no {limit}",
+          "nearlyUsed": "Lielākā daļa šī mēneša MI budžeta ir izmantota.",
+          "submit": "Pieprasīt"
+        },
+        "run": {
+          "waiting": "Gaida sākumu…",
+          "writing": "Raksta melnrakstu…",
+          "minutes": "Līdz šim {n} min",
+          "note": "Tas var aizņemt dažas minūtes. Varat turpināt darbu vai atstāt šo lapu: melnraksti būs šeit."
+        },
+        "offer": {
+          "title": "Ļaujiet MI sagatavot šo matricu",
+          "body": "Tā izlasa viļņa USP un {market} personas un iesaka, ar ko vadīt katrai personai.",
+          "usps": "USP gatavi",
+          "personas": "Personas gatavas"
+        },
+        "changed": {
+          "usps": "USP mainījušies pēc šī uzrakstīšanas",
+          "matrix": "USP vai personas mainījušās pēc šī uzrakstīšanas",
+          "body": "Lasiet melnrakstus, to paturot prātā, vai pieprasiet vēlreiz.",
+          "again": "Pieprasīt vēlreiz",
+          "dismiss": "Aizvērt"
+        },
+        "draft": {
+          "choose": "Izvēlēties melnrakstu „{title}“",
+          "edited": "Rediģēts",
+          "tooLong": "Pārāk garš: saīsiniet pirms pieņemšanas",
+          "accept": "Pieņemt",
+          "throwAway": "Izmest"
+        },
+        "bulk": {
+          "all": "Izvēlēties visus",
+          "chosen": "Izvēlēts: {count}",
+          "tooLong": "Viens no tiem ir pārāk garš.",
+          "accept": "Pieņemt izvēlētos",
+          "throwAway": "Izmest izvēlētos",
+          "confirmTitle": "Vai izmest izvēlētos melnrakstus?",
+          "confirmBody": "Izmesti melnraksti: {count}. Tos nevar atgūt."
+        },
+        "why": {
+          "noLimit": "Izdevumu limits vēl nav iestatīts, tāpēc melnrakstu pieprasīt nevar. Limitu iestata platformas komanda.",
+          "budgetUsed": "Šī mēneša MI budžets ir izlietots. Varat turpināt darbu manuāli. Tas atkal sākas {date}.",
+          "runTooExpensive": "Šis melnraksts varētu izmaksāt vairāk, nekā drīkst izmaksāt viens melnraksts. Izmantojiet mazāk teksta vai īsāku failu.",
+          "notSetUp": "MI šeit nav iestatīts. Platformas komanda var redzēt iemeslu.",
+          "sectionApproved": "Klients to apstiprināja. Ja vajag, mainiet to manuāli.",
+          "nothingToGoOn": "Vēl nav no kā rakstīt melnrakstu. Aizpildiet zīmola aprakstu vai aptauju vai izvēlieties PDF.",
+          "nothingToDraft": "Šeit nekas nav tukšs, tāpēc melnrakstam nav vietas.",
+          "fileNotPdf": "Var nosūtīt tikai PDF.",
+          "fileTooLarge": "Šis fails ir pārāk liels, lai to nosūtītu. PDF maksimālais izmērs: {mb} MB.",
+          "fileTooLargeForService": "Tas ir par daudz MI pakalpojumam. Izmantojiet īsāku failu vai mazāk teksta.",
+          "fileGone": "PDF vairs nav. Izvēlieties citu un pieprasiet vēlreiz.",
+          "providerDown": "MI pakalpojums neatbildēja. Mēģiniet vēlāk.",
+          "providerBusy": "MI pakalpojums ir aizņemts. Mēģiniet pēc dažām minūtēm.",
+          "modelRefused": "MI nevēlējās to rakstīt. Uzrakstiet manuāli vai mainiet tekstus, no kuriem tas strādā.",
+          "badAnswer": "MI atbildi nevarēja izmantot. Pieprasiet vēlreiz.",
+          "stopped": "Melnraksts netika pabeigts. Pieprasiet vēlreiz.",
+          "settingsChanged": "MI tika izslēgts vai mainīts, kamēr tas tika rakstīts. Pieprasiet vēlreiz.",
+          "draftDecided": "Kāds jau ir izlēmis par vienu no šiem melnrakstiem. Saraksts tagad ir atjaunināts.",
+          "draftTooLong": "Šis melnraksts ir pārāk garš. Saīsiniet to pirms pieņemšanas.",
+          "cellWritten": "Kāds šajā laikā ir aizpildījis šo šūnu. Nekas netika mainīts.",
+          "tooMany": "Pārāk daudz pieprasījumu īsā laikā. Uzgaidiet minūti un mēģiniet vēlreiz."
+        }
       }
     },
     "clientAccess": {

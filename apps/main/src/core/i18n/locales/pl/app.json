@@ -2505,7 +2505,6 @@
           "angle": "Kąt",
           "anglePlaceholder": "Napisz kąt tego skryptu",
           "angleFromPersona": "Z kąta persony",
-          "angleFromMatrix": "Z macierzy komunikatów",
           "angleOwn": "Twój własny kąt",
           "useLive": "Użyj kąta persony",
           "duration": "Czas trwania",
@@ -3025,6 +3024,102 @@
           "voice": "Głos"
         },
         "approvedCount": "Zatwierdzono {approved} z {total}"
+      },
+      "ai": {
+        "button": "Szkic AI",
+        "label": "Szkic AI",
+        "hidden": "Nikt tego nie widzi, dopóki tego nie zaakceptujesz.",
+        "asked": "Poproszono {at}.",
+        "askedBy": "Prośba od: {name}, {at}.",
+        "waitingBelow": "Szkice AI czekające poniżej: {count}",
+        "loadFailed": "Nie udało się załadować szkiców AI.",
+        "clientSees": "Po zaakceptowaniu klient widzi to od razu.",
+        "addsAngle": "Zaakceptowanie komórki Priorytetu lub Wsparcia dodaje ją także do kątów persony.",
+        "ask": {
+          "titleUsps": "Poproś AI o szkice USP",
+          "titleMatrix": "Poproś AI o szkice · {market}",
+          "introUsps": "AI pisze szkice nowych USP. Nikt ich nie widzi, dopóki nie zaakceptujesz któregoś, a Twoje USP zostają, jakie są.",
+          "introMatrix": "AI pisze szkice tylko dla pustych komórek. Wypełniona komórka zostaje, jaka jest. Nikt nie widzi szkicu, dopóki go nie zaakceptujesz.",
+          "sentTitle": "Co jest wysyłane do usługi AI",
+          "sent": {
+            "brand": "Nazwa, opis i branża marki",
+            "answers": "Odpowiedzi klienta w kwestionariuszu o odbiorcach, produktach, korzyściach i tym, czego nie mówić",
+            "usps": "USP, które ta fala już ma, żeby się nie powtarzały",
+            "file": "PDF wybrany tutaj, jeśli jakiś wybierzesz",
+            "matrixUsps": "USP tej fali",
+            "personas": "Persony tego rynku, bez ich imion",
+            "redLines": "Czego według klienta nie wolno mówić"
+          },
+          "notSent": "Nigdy nie są wysyłane: osoby kontaktowe, konta reklamowe, cele i wydatki, komentarze i notatki.",
+          "file": "PDF do przeczytania (opcjonalnie)",
+          "noFiles": "Ta marka nie ma jeszcze PDF.",
+          "fileGoes": "Ten plik trafia do usługi AI.",
+          "fileKept": "PDF przesłany tutaj jest też zachowywany wśród plików marki.",
+          "upload": "Prześlij PDF",
+          "uploading": "Przesyłanie {percent}%",
+          "replaces": "Szkice, o których nikt nie zdecydował, zostają zastąpione nowymi.",
+          "used": "Wykorzystano w tym miesiącu: {used} z {limit}",
+          "nearlyUsed": "Większość budżetu AI na ten miesiąc jest wykorzystana.",
+          "submit": "Poproś"
+        },
+        "run": {
+          "waiting": "Czekam na start…",
+          "writing": "Piszę szkic…",
+          "minutes": "Dotychczas {n} min",
+          "note": "To może potrwać kilka minut. Możesz pracować dalej lub opuścić tę stronę: szkice będą tutaj."
+        },
+        "offer": {
+          "title": "Pozwól AI przygotować tę macierz",
+          "body": "Czyta USP fali i persony rynku {market} i podpowiada, od czego zacząć dla każdej persony.",
+          "usps": "USP gotowe",
+          "personas": "Persony gotowe"
+        },
+        "changed": {
+          "usps": "USP zmieniły się po napisaniu tego",
+          "matrix": "USP lub persony zmieniły się po napisaniu tego",
+          "body": "Czytaj szkice, pamiętając o tym, albo poproś ponownie.",
+          "again": "Poproś ponownie",
+          "dismiss": "Zamknij"
+        },
+        "draft": {
+          "choose": "Wybierz szkic „{title}”",
+          "edited": "Edytowany",
+          "tooLong": "Za długi: skróć przed zaakceptowaniem",
+          "accept": "Zaakceptuj",
+          "throwAway": "Odrzuć"
+        },
+        "bulk": {
+          "all": "Wybierz wszystkie",
+          "chosen": "Wybrane: {count}",
+          "tooLong": "Jeden z nich jest za długi.",
+          "accept": "Zaakceptuj wybrane",
+          "throwAway": "Odrzuć wybrane",
+          "confirmTitle": "Odrzucić wybrane szkice?",
+          "confirmBody": "Odrzucone szkice: {count}. Nie można ich przywrócić."
+        },
+        "why": {
+          "noLimit": "Limit wydatków nie jest jeszcze ustawiony, więc nie można poprosić o szkic. Ustawia go zespół platformy.",
+          "budgetUsed": "Budżet AI na ten miesiąc jest wykorzystany. Możesz pracować dalej ręcznie. Zacznie się od nowa {date}.",
+          "runTooExpensive": "Ten szkic mógłby kosztować więcej, niż może kosztować jeden szkic. Użyj mniej tekstu lub krótszego pliku.",
+          "notSetUp": "AI nie jest tu skonfigurowane. Zespół platformy może zobaczyć dlaczego.",
+          "sectionApproved": "Klient to zatwierdził. W razie potrzeby zmień to ręcznie.",
+          "nothingToGoOn": "Nie ma jeszcze z czego napisać szkicu. Uzupełnij opis marki lub kwestionariusz albo wybierz PDF.",
+          "nothingToDraft": "Nic tu nie jest puste, więc nie ma miejsca na szkic.",
+          "fileNotPdf": "Można wysłać tylko PDF.",
+          "fileTooLarge": "Ten plik jest za duży, by go wysłać. Maksymalny rozmiar PDF: {mb} MB.",
+          "fileTooLargeForService": "To za dużo dla usługi AI. Użyj krótszego pliku lub mniej tekstu.",
+          "fileGone": "PDF już nie istnieje. Wybierz inny i poproś ponownie.",
+          "providerDown": "Usługa AI nie odpowiedziała. Spróbuj ponownie później.",
+          "providerBusy": "Usługa AI jest zajęta. Spróbuj ponownie za kilka minut.",
+          "modelRefused": "AI nie chciało tego napisać. Napisz to ręcznie albo zmień teksty, z których korzysta.",
+          "badAnswer": "Nie dało się użyć odpowiedzi AI. Poproś ponownie.",
+          "stopped": "Szkic nie został dokończony. Poproś ponownie.",
+          "settingsChanged": "AI zostało wyłączone lub zmienione w trakcie pisania. Poproś ponownie.",
+          "draftDecided": "Ktoś już zdecydował o jednym z tych szkiców. Lista jest teraz aktualna.",
+          "draftTooLong": "Ten szkic jest za długi. Skróć go przed zaakceptowaniem.",
+          "cellWritten": "Ktoś w międzyczasie wypełnił tę komórkę. Nic nie zostało zmienione.",
+          "tooMany": "Za dużo żądań w krótkim czasie. Poczekaj minutę i spróbuj ponownie."
+        }
       }
     },
     "clientAccess": {

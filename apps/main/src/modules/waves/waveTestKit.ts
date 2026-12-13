@@ -117,6 +117,8 @@ export interface MountKitOptions {
   editing?: boolean
   /** PL-8 Session B: `features.client_ad_review`. Left out the key is absent. */
   clientAdReview?: boolean
+  /** PL-9.1: `features.ai`. */
+  ai?: boolean
   route?: string
 }
 
@@ -154,6 +156,7 @@ export async function mountWithApp(
               ...(options.clientAdReview === undefined
                 ? {}
                 : { client_ad_review: options.clientAdReview }),
+              ...(options.ai === undefined ? {} : { ai: options.ai }),
             },
     },
   } as never

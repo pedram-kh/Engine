@@ -9,7 +9,7 @@
  */
 import type { StrategySummaryResource, WaveUspResource } from '@catalyst/api-client'
 import { CEmptyState } from '@catalyst/ui'
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
 
@@ -18,8 +18,12 @@ import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { questionnaireApi, type UspsResult } from '@/modules/brands/api/questionnaire.api'
 import { strategyApi } from '../api/strategy.api'
 import { provideMarkets } from '../useMarkets'
+import { useAiDrafts } from '../composables/useAiDrafts'
 import { useStrategyContext } from '../composables/useStrategyContext'
 import { strategyErrorMessage } from '../strategyErrors'
+import AiAskButton from './AiAskButton.vue'
+import AiAskDialog from './AiAskDialog.vue'
+import AiDraftBox from './AiDraftBox.vue'
 import AudienceTitleDialog from './AudienceTitleDialog.vue'
 import UspCard from './UspCard.vue'
 import UspDeleteDialog from './UspDeleteDialog.vue'
@@ -127,6 +131,29 @@ onMounted(() => {
   void checkImportable()
 })
 
+/**
+ * PL-9.1: AI drafts, only with `features.ai`. Zero-or-one lists, never a `v-if`: with the flag off the page gains no node (not even a
+ * comment) and no request. The drafts are read again when the summary is: a USP, an approval or a share changed.
+ */
+const ai = useAiDrafts(
+  'usps',
+  scope,
+  computed(() => null),
+)
+const aiItems = computed(() => (ai.on.value ? [1] : []))
+const aiWaiting = computed(() => (ai.on.value && ai.drafts.value.length > 0 ? [1] : []))
+const aiAsk = ref(false)
+watch(
+  () => props.summary,
+  () => void ai.refresh(),
+)
+async function showAiBox(): Promise<void> {
+  await nextTick()
+  document
+    .querySelector('[data-test="ai-box"]')
+    ?.scrollIntoView?.({ block: 'start', behavior: 'smooth' })
+}
+
 function openAdd(): void {
   editing.value = null
   uspDialog.value = true
@@ -222,6 +249,7 @@ function move(usp: WaveUspResource, by: -1 | 1): void {
               : t('app.strategy.usp.counter', { count, max: limits.usp_max })
           }}
         </span>
+        <AiAskButton v-for="n in aiItems" :key="`ai${n}`" :ai="ai" @ask="aiAsk = true" />
         <v-btn
           v-if="importable"
           variant="outlined"
@@ -255,6 +283,18 @@ function move(usp: WaveUspResource, by: -1 | 1): void {
         </v-tooltip>
       </div>
     </div>
+
+    <button
+      v-for="n in aiWaiting"
+      :key="`aiw${n}`"
+      type="button"
+      class="usps-ai-waiting"
+      data-test="ai-waiting"
+      @click="showAiBox"
+    >
+      <v-icon icon="mdi-creation-outline" size="14" aria-hidden="true" />
+      {{ t('app.strategy.ai.waitingBelow', { count: ai.drafts.value.length }) }}
+    </button>
 
     <v-alert
       v-if="!loading && !failed && belowWarn"
@@ -337,6 +377,22 @@ function move(usp: WaveUspResource, by: -1 | 1): void {
         />
       </template>
     </draggable>
+
+    <AiDraftBox
+      v-for="n in aiItems"
+      :key="`aib${n}`"
+      :ai="ai"
+      :limits="limits"
+      @ask="aiAsk = true"
+      @accepted="onSaved"
+    />
+    <AiAskDialog
+      v-for="n in aiItems"
+      :key="`aid${n}`"
+      v-model="aiAsk"
+      :ai="ai"
+      @asked="showAiBox"
+    />
 
     <UspDialog
       v-if="scope"
@@ -469,6 +525,24 @@ function move(usp: WaveUspResource, by: -1 | 1): void {
 .usps-bar .step-btn :deep(.v-btn__prepend) {
   margin-inline: 0 8px;
   font-size: 14px;
+}
+/* PL-9.1: the drafts stand under the cards (plan 5.2), so a line here says they are there. */
+.usps-ai-waiting {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--agency-brand-violet);
+  cursor: pointer;
+}
+.usps-ai-waiting:hover {
+  text-decoration: underline;
 }
 .usps-grid {
   display: grid;

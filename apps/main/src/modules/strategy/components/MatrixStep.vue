@@ -28,8 +28,12 @@ import { useRoute, useRouter } from 'vue-router'
 
 import '../matrixColors.css'
 import { strategyApi } from '../api/strategy.api'
+import { useAiDrafts } from '../composables/useAiDrafts'
 import { useStrategyContext } from '../composables/useStrategyContext'
 import { cellKey, changeFor, nextCell, type EditorState, type ManualAngle } from '../matrixLogic'
+import AiAskButton from './AiAskButton.vue'
+import AiAskDialog from './AiAskDialog.vue'
+import AiDraftBox from './AiDraftBox.vue'
 import MatrixCellEditor from './MatrixCellEditor.vue'
 import MatrixTable from './MatrixTable.vue'
 import MatrixUseLineDialog from './MatrixUseLineDialog.vue'
@@ -260,6 +264,28 @@ function onDone(goNext: boolean): void {
 watch(market, () => void load(), { immediate: true })
 
 const errorText = computed(() => (failed.value ? t('app.strategy.errors.loadFailed') : null))
+
+/**
+ * PL-9.1: AI drafts of the market shown, only with `features.ai`. Zero-or-one lists, never a `v-if`: with the flag off the page gains no
+ * node and no request. They are only offered where a table is (a persona and a USP), and read again when the summary is.
+ */
+const ai = useAiDrafts(
+  'matrix',
+  scope,
+  computed(() => (ready.value ? market.value : null)),
+)
+const aiItems = computed(() => (ai.on.value ? [1] : []))
+const aiAsk = ref(false)
+/** The market's name while not one cell is filled: the box then offers to begin. */
+const aiOffer = computed(() => (cells.value.size === 0 ? marketName.value : null))
+watch(
+  () => props.summary,
+  () => void ai.refresh(),
+)
+async function onAiAccepted(): Promise<void> {
+  await load()
+  emit('changed')
+}
 </script>
 
 <template>
@@ -289,7 +315,27 @@ const errorText = computed(() => (failed.value ? t('app.strategy.errors.loadFail
         </h2>
         <p class="step-head__sub">{{ t('app.strategy.matrix.subtitle') }}</p>
       </div>
+      <AiAskButton v-for="n in aiItems" :key="`ai${n}`" :ai="ai" @ask="aiAsk = true" />
     </div>
+
+    <AiDraftBox
+      v-for="n in aiItems"
+      :key="`aib${n}`"
+      :ai="ai"
+      :limits="limits"
+      :usps="usps"
+      :personas="personas"
+      :offer="aiOffer"
+      @ask="aiAsk = true"
+      @accepted="onAiAccepted"
+    />
+    <AiAskDialog
+      v-for="n in aiItems"
+      :key="`aid${n}`"
+      v-model="aiAsk"
+      :ai="ai"
+      :market="marketName"
+    />
 
     <ul class="mx-legend" data-test="matrix-legend">
       <li v-for="l in ['priority', 'support', 'low']" :key="l" class="mx-legend__item">

@@ -2505,7 +2505,6 @@
           "angle": "Unghi",
           "anglePlaceholder": "Scrie unghiul acestui script",
           "angleFromPersona": "Din unghiul personei",
-          "angleFromMatrix": "Din matricea mesajelor",
           "angleOwn": "Unghiul tău propriu",
           "useLive": "Folosește unghiul personei",
           "duration": "Durată",
@@ -3025,6 +3024,102 @@
           "voice": "Voce"
         },
         "approvedCount": "{approved} din {total} aprobate"
+      },
+      "ai": {
+        "button": "Propunere AI",
+        "label": "Propunere AI",
+        "hidden": "Nimeni nu vede asta până nu o accepți.",
+        "asked": "Cerută {at}.",
+        "askedBy": "Cerută de {name}, {at}.",
+        "waitingBelow": "Propuneri AI în așteptare mai jos: {count}",
+        "loadFailed": "Propunerile AI nu au putut fi încărcate.",
+        "clientSees": "Prin acceptare, clientul vede imediat acest text.",
+        "addsAngle": "Acceptarea unei celule Prioritate sau Sprijin o adaugă și la unghiurile persona.",
+        "ask": {
+          "titleUsps": "Cere AI propuneri de USP-uri",
+          "titleMatrix": "Cere AI propuneri · {market}",
+          "introUsps": "AI scrie propuneri de USP-uri noi. Nimeni nu le vede până nu accepți una, iar USP-urile tale rămân cum sunt.",
+          "introMatrix": "AI scrie propuneri doar pentru celulele goale. O celulă completată rămâne cum este. Nimeni nu vede o propunere până nu o accepți.",
+          "sentTitle": "Ce se trimite către serviciul AI",
+          "sent": {
+            "brand": "Numele, descrierea și domeniul brandului",
+            "answers": "Răspunsurile clientului din chestionar despre public, produse, beneficii și ce nu trebuie spus",
+            "usps": "USP-urile pe care acest val le are deja, ca să nu fie repetate",
+            "file": "PDF-ul pe care îl alegi aici, dacă alegi unul",
+            "matrixUsps": "USP-urile acestui val",
+            "personas": "Persona de pe această piață, fără prenumele lor",
+            "redLines": "Ce a spus clientul că nu trebuie spus"
+          },
+          "notSent": "Nu se trimite niciodată: persoane de contact, conturi de reclame, ținte și cheltuieli, comentarii și notițe.",
+          "file": "Un PDF de citit (opțional)",
+          "noFiles": "Acest brand nu are încă niciun PDF.",
+          "fileGoes": "Acest fișier ajunge la serviciul AI.",
+          "fileKept": "Un PDF încărcat aici se păstrează și printre fișierele brandului.",
+          "upload": "Încarcă un PDF",
+          "uploading": "Se încarcă {percent}%",
+          "replaces": "Propunerile asupra cărora nimeni nu a decis sunt înlocuite cu cele noi.",
+          "used": "Folosit luna aceasta: {used} din {limit}",
+          "nearlyUsed": "Cea mai mare parte din bugetul AI al acestei luni este folosită.",
+          "submit": "Cere"
+        },
+        "run": {
+          "waiting": "Se așteaptă pornirea…",
+          "writing": "Se scrie o propunere…",
+          "minutes": "{n} min până acum",
+          "note": "Poate dura câteva minute. Poți continua să lucrezi sau poți părăsi pagina: propunerile vor fi aici."
+        },
+        "offer": {
+          "title": "Lasă AI să propună această matrice",
+          "body": "Citește USP-urile valului și persona de pe {market} și sugerează cu ce să începi pentru fiecare persona.",
+          "usps": "USP-uri gata",
+          "personas": "Persona gata"
+        },
+        "changed": {
+          "usps": "USP-urile s-au schimbat după ce a fost scris acest text",
+          "matrix": "USP-urile sau persona s-au schimbat după ce a fost scris acest text",
+          "body": "Citește propunerile ținând cont de asta sau cere din nou.",
+          "again": "Cere din nou",
+          "dismiss": "Închide"
+        },
+        "draft": {
+          "choose": "Alege propunerea „{title}”",
+          "edited": "Editată",
+          "tooLong": "Prea lungă: scurteaz-o înainte de a accepta",
+          "accept": "Acceptă",
+          "throwAway": "Elimină"
+        },
+        "bulk": {
+          "all": "Alege tot",
+          "chosen": "Alese: {count}",
+          "tooLong": "Una dintre ele este prea lungă.",
+          "accept": "Acceptă cele alese",
+          "throwAway": "Elimină cele alese",
+          "confirmTitle": "Elimini propunerile alese?",
+          "confirmBody": "Propuneri eliminate: {count}. Nu pot fi aduse înapoi."
+        },
+        "why": {
+          "noLimit": "Nu este încă setată o limită de cheltuieli, așa că nu se poate cere nicio propunere. O setează echipa platformei.",
+          "budgetUsed": "Bugetul AI al acestei luni este epuizat. Poți continua să lucrezi manual. Se reia pe {date}.",
+          "runTooExpensive": "Această propunere ar putea costa mai mult decât poate costa o propunere. Folosește mai puțin text sau un fișier mai scurt.",
+          "notSetUp": "AI nu este configurat aici. Echipa platformei poate vedea motivul.",
+          "sectionApproved": "Clientul a aprobat asta. Modifică manual dacă este nevoie.",
+          "nothingToGoOn": "Nu există încă nimic pe baza căruia să se scrie o propunere. Completează descrierea brandului sau chestionarul ori alege un PDF.",
+          "nothingToDraft": "Nimic nu este gol aici, deci nu există loc pentru o propunere.",
+          "fileNotPdf": "Se poate trimite doar un PDF.",
+          "fileTooLarge": "Acest fișier este prea mare pentru a fi trimis. Un PDF poate avea cel mult {mb} MB.",
+          "fileTooLargeForService": "Este prea mult pentru serviciul AI. Folosește un fișier mai scurt sau mai puțin text.",
+          "fileGone": "PDF-ul nu mai există. Alege altul și cere din nou.",
+          "providerDown": "Serviciul AI nu a răspuns. Încearcă din nou mai târziu.",
+          "providerBusy": "Serviciul AI este ocupat. Încearcă din nou peste câteva minute.",
+          "modelRefused": "AI nu a vrut să scrie această propunere. Scrie-o manual sau schimbă textele de la care pornește.",
+          "badAnswer": "Răspunsul AI nu a putut fi folosit. Cere din nou.",
+          "stopped": "Propunerea nu a fost terminată. Cere din nou.",
+          "settingsChanged": "AI a fost oprit sau modificat cât timp se scria. Cere din nou.",
+          "draftDecided": "Cineva a decis deja asupra uneia dintre aceste propuneri. Lista este acum actualizată.",
+          "draftTooLong": "Această propunere este prea lungă. Scurteaz-o înainte de a accepta.",
+          "cellWritten": "Între timp, cineva a completat această celulă. Nu s-a schimbat nimic.",
+          "tooMany": "Prea multe cereri într-un timp scurt. Așteaptă un minut și încearcă din nou."
+        }
       }
     },
     "clientAccess": {

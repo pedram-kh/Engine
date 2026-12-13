@@ -2505,7 +2505,6 @@
           "angle": "Angolo",
           "anglePlaceholder": "Scrivi l'angolo di questo script",
           "angleFromPersona": "Dall'angolo della persona",
-          "angleFromMatrix": "Dalla matrice dei messaggi",
           "angleOwn": "Il tuo angolo",
           "useLive": "Usa l'angolo della persona",
           "duration": "Durata",
@@ -3025,6 +3024,102 @@
           "voice": "Voce"
         },
         "approvedCount": "{approved} di {total} approvati"
+      },
+      "ai": {
+        "button": "Bozza IA",
+        "label": "Bozza IA",
+        "hidden": "Nessuno la vede finché non la accetti.",
+        "asked": "Richiesta {at}.",
+        "askedBy": "Richiesta da {name}, {at}.",
+        "waitingBelow": "Bozze IA in attesa qui sotto: {count}",
+        "loadFailed": "Non è stato possibile caricare le bozze IA.",
+        "clientSees": "Se accetti, il cliente la vede subito.",
+        "addsAngle": "Se accetti una cella Priorità o Supporto, viene aggiunta anche agli angoli della persona.",
+        "ask": {
+          "titleUsps": "Chiedi all'IA bozze di USP",
+          "titleMatrix": "Chiedi all'IA delle bozze · {market}",
+          "introUsps": "L'IA scrive bozze di nuovi USP. Nessuno le vede finché non ne accetti una, e i tuoi USP restano come sono.",
+          "introMatrix": "L'IA scrive bozze solo per le celle vuote. Una cella già compilata resta com'è. Nessuno vede una bozza finché non la accetti.",
+          "sentTitle": "Cosa viene inviato al servizio di IA",
+          "sent": {
+            "brand": "Il nome, la descrizione e il settore del brand",
+            "answers": "Le risposte del cliente nel questionario su pubblico, prodotti, vantaggi e cosa non dire",
+            "usps": "Gli USP che questa ondata ha già, per non ripeterli",
+            "file": "Il PDF che scegli qui, se ne scegli uno",
+            "matrixUsps": "Gli USP di questa ondata",
+            "personas": "Le persone di questo mercato, senza il loro nome",
+            "redLines": "Ciò che il cliente ha detto di non dire"
+          },
+          "notSent": "Non vengono mai inviati: referenti, account pubblicitari, obiettivi e spesa, commenti e note.",
+          "file": "Un PDF da leggere (facoltativo)",
+          "noFiles": "Questo brand non ha ancora un PDF.",
+          "fileGoes": "Questo file viene inviato al servizio di IA.",
+          "fileKept": "Un PDF che carichi qui viene conservato anche tra i file del brand.",
+          "upload": "Carica un PDF",
+          "uploading": "Caricamento {percent}%",
+          "replaces": "Le bozze su cui nessuno ha deciso vengono sostituite da quelle nuove.",
+          "used": "Usato questo mese: {used} di {limit}",
+          "nearlyUsed": "Il budget IA di questo mese è quasi tutto usato.",
+          "submit": "Chiedi"
+        },
+        "run": {
+          "waiting": "In attesa di iniziare…",
+          "writing": "Scrittura di una bozza…",
+          "minutes": "{n} min finora",
+          "note": "Può richiedere qualche minuto. Puoi continuare a lavorare o lasciare questa pagina: le bozze saranno qui."
+        },
+        "offer": {
+          "title": "Lascia che l'IA prepari questa matrice",
+          "body": "Legge gli USP dell'ondata e le persone di {market}, e propone da cosa aprire per ogni persona.",
+          "usps": "USP pronti",
+          "personas": "Persone pronte"
+        },
+        "changed": {
+          "usps": "Gli USP sono cambiati dopo la scrittura",
+          "matrix": "Gli USP o le persone sono cambiati dopo la scrittura",
+          "body": "Leggi le bozze tenendone conto, oppure chiedi di nuovo.",
+          "again": "Chiedi di nuovo",
+          "dismiss": "Chiudi"
+        },
+        "draft": {
+          "choose": "Scegli la bozza «{title}»",
+          "edited": "Modificata",
+          "tooLong": "Troppo lunga: accorciala prima di accettare",
+          "accept": "Accetta",
+          "throwAway": "Scarta"
+        },
+        "bulk": {
+          "all": "Scegli tutte",
+          "chosen": "Scelte: {count}",
+          "tooLong": "Una di queste è troppo lunga.",
+          "accept": "Accetta le scelte",
+          "throwAway": "Scarta le scelte",
+          "confirmTitle": "Scartare le bozze scelte?",
+          "confirmBody": "Bozze scartate: {count}. Non si possono recuperare."
+        },
+        "why": {
+          "noLimit": "Non è ancora impostato un limite di spesa, quindi non si può chiedere nessuna bozza. Lo imposta il team della piattaforma.",
+          "budgetUsed": "Il budget IA di questo mese è esaurito. Puoi continuare a lavorare a mano. Riparte il {date}.",
+          "runTooExpensive": "Questa bozza potrebbe costare più di quanto una bozza possa costare. Usa meno testo o un file più corto.",
+          "notSetUp": "L'IA non è configurata qui. Il team della piattaforma può vederne il motivo.",
+          "sectionApproved": "Il cliente l'ha approvata. Modificala a mano se serve.",
+          "nothingToGoOn": "Non c'è ancora nulla da cui scrivere una bozza. Compila la descrizione del brand o il questionario, oppure scegli un PDF.",
+          "nothingToDraft": "Qui non c'è nulla di vuoto, quindi non c'è posto per una bozza.",
+          "fileNotPdf": "Si può inviare solo un PDF.",
+          "fileTooLarge": "Questo file è troppo grande per essere inviato. Dimensione massima di un PDF: {mb} MB.",
+          "fileTooLargeForService": "È troppo per il servizio di IA. Usa un file più corto o meno testo.",
+          "fileGone": "Il PDF non c'è più. Scegline un altro e chiedi di nuovo.",
+          "providerDown": "Il servizio di IA non ha risposto. Riprova più tardi.",
+          "providerBusy": "Il servizio di IA è occupato. Riprova tra qualche minuto.",
+          "modelRefused": "L'IA non ha voluto scrivere questa. Scrivila a mano, oppure cambia i testi da cui parte.",
+          "badAnswer": "La risposta dell'IA non era utilizzabile. Chiedi di nuovo.",
+          "stopped": "La bozza non è stata finita. Chiedi di nuovo.",
+          "settingsChanged": "L'IA è stata disattivata o cambiata mentre veniva scritta. Chiedi di nuovo.",
+          "draftDecided": "Qualcuno ha già deciso su una di queste bozze. L'elenco ora è aggiornato.",
+          "draftTooLong": "Questa bozza è troppo lunga. Accorciala prima di accettare.",
+          "cellWritten": "Nel frattempo qualcuno ha compilato questa cella. Non è stato cambiato nulla.",
+          "tooMany": "Troppe richieste in poco tempo. Aspetta un minuto e riprova."
+        }
       }
     },
     "clientAccess": {

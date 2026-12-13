@@ -2505,7 +2505,6 @@
           "angle": "Vinkel",
           "anglePlaceholder": "Skriv vinkeln för det här manuset",
           "angleFromPersona": "Från personans vinkel",
-          "angleFromMatrix": "Från budskapsmatrisen",
           "angleOwn": "Din egen vinkel",
           "useLive": "Använd personans vinkel",
           "duration": "Längd",
@@ -3025,6 +3024,102 @@
           "voice": "Röst"
         },
         "approvedCount": "{approved} av {total} godkända"
+      },
+      "ai": {
+        "button": "AI-utkast",
+        "label": "AI-utkast",
+        "hidden": "Ingen ser det här förrän du godkänner det.",
+        "asked": "Begärt {at}.",
+        "askedBy": "Begärt av {name}, {at}.",
+        "waitingBelow": "AI-utkast som väntar nedan: {count}",
+        "loadFailed": "AI-utkasten kunde inte laddas.",
+        "clientSees": "När du godkänner visas det här direkt för kunden.",
+        "addsAngle": "Om du godkänner en cell med prioritet eller stöd läggs den också till bland personans vinklar.",
+        "ask": {
+          "titleUsps": "Be AI om utkast till USP:er",
+          "titleMatrix": "Be AI om utkast · {market}",
+          "introUsps": "AI skriver utkast till nya USP:er. Ingen ser dem förrän du godkänner ett, och dina egna USP:er förblir som de är.",
+          "introMatrix": "AI skriver bara utkast till de tomma cellerna. En ifylld cell förblir som den är. Ingen ser ett utkast förrän du godkänner det.",
+          "sentTitle": "Vad som skickas till AI-tjänsten",
+          "sent": {
+            "brand": "Varumärkets namn, beskrivning och bransch",
+            "answers": "Kundens svar i frågeformuläret om målgruppen, produkterna, fördelarna och vad som inte får sägas",
+            "usps": "De USP:er som vågen redan har, så att de inte upprepas",
+            "file": "PDF-filen du väljer här, om du väljer en",
+            "matrixUsps": "Vågens USP:er",
+            "personas": "Personorna på den här marknaden, utan deras förnamn",
+            "redLines": "Vad kunden sa att man inte får säga"
+          },
+          "notSent": "Skickas aldrig: kontaktpersoner, annonskonton, mål och kostnader, kommentarer och anteckningar.",
+          "file": "En PDF att läsa (valfritt)",
+          "noFiles": "Det här varumärket har ingen PDF än.",
+          "fileGoes": "Den här filen skickas till AI-tjänsten.",
+          "fileKept": "En PDF som du laddar upp här sparas också bland varumärkets filer.",
+          "upload": "Ladda upp en PDF",
+          "uploading": "Laddar upp {percent}%",
+          "replaces": "De utkast som ingen har tagit ställning till ersätts av de nya.",
+          "used": "Använt den här månaden: {used} av {limit}",
+          "nearlyUsed": "Det mesta av månadens AI-budget är använd.",
+          "submit": "Begär"
+        },
+        "run": {
+          "waiting": "Väntar på att starta…",
+          "writing": "Skriver ett utkast…",
+          "minutes": "Hittills {n} min",
+          "note": "Det kan ta några minuter. Du kan fortsätta arbeta eller lämna sidan: utkasten finns kvar här."
+        },
+        "offer": {
+          "title": "Låt AI skriva utkast till den här matrisen",
+          "body": "Den läser vågens USP:er och personorna i {market} och föreslår vad man ska leda med för varje persona.",
+          "usps": "USP:er klara",
+          "personas": "Personor klara"
+        },
+        "changed": {
+          "usps": "USP:erna ändrades efter att det här skrevs",
+          "matrix": "USP:erna eller personorna ändrades efter att det här skrevs",
+          "body": "Läs utkasten med det i åtanke, eller begär nya.",
+          "again": "Begär igen",
+          "dismiss": "Avfärda"
+        },
+        "draft": {
+          "choose": "Välj utkastet ”{title}”",
+          "edited": "Ändrat",
+          "tooLong": "För långt: korta ned innan du godkänner",
+          "accept": "Godkänn",
+          "throwAway": "Kasta"
+        },
+        "bulk": {
+          "all": "Välj alla",
+          "chosen": "Valda: {count}",
+          "tooLong": "Ett av dem är för långt.",
+          "accept": "Godkänn valda",
+          "throwAway": "Kasta valda",
+          "confirmTitle": "Kasta de valda utkasten?",
+          "confirmBody": "Utkast som kastas: {count}. De kan inte tas tillbaka."
+        },
+        "why": {
+          "noLimit": "Ingen kostnadsgräns är satt än, så inget utkast kan begäras. Plattformsteamet sätter den.",
+          "budgetUsed": "Månadens AI-budget är slut. Du kan fortsätta arbeta för hand. Den börjar om {date}.",
+          "runTooExpensive": "Det här utkastet kan kosta mer än ett utkast får kosta. Använd mindre text eller en kortare fil.",
+          "notSetUp": "AI är inte konfigurerat här. Plattformsteamet kan se varför.",
+          "sectionApproved": "Kunden har godkänt det här. Ändra för hand om det behövs.",
+          "nothingToGoOn": "Det finns inget att skriva ett utkast utifrån än. Fyll i varumärkets beskrivning eller frågeformuläret, eller välj en PDF.",
+          "nothingToDraft": "Inget är tomt här, så det finns ingen plats för ett utkast.",
+          "fileNotPdf": "Bara en PDF kan skickas.",
+          "fileTooLarge": "Den här filen är för stor för att skickas. En PDF får vara högst {mb} MB.",
+          "fileTooLargeForService": "Det här är för mycket för AI-tjänsten. Använd en kortare fil eller mindre text.",
+          "fileGone": "PDF-filen finns inte kvar. Välj en annan och begär igen.",
+          "providerDown": "AI-tjänsten svarade inte. Försök igen senare.",
+          "providerBusy": "AI-tjänsten är upptagen. Försök igen om några minuter.",
+          "modelRefused": "AI ville inte skriva det här. Skriv det för hand, eller ändra texterna som det utgår från.",
+          "badAnswer": "AI:ns svar kunde inte användas. Begär igen.",
+          "stopped": "Utkastet blev inte färdigt. Begär igen.",
+          "settingsChanged": "AI stängdes av eller ändrades medan det här skrevs. Begär igen.",
+          "draftDecided": "Någon har redan tagit ställning till ett av de här utkasten. Listan är nu uppdaterad.",
+          "draftTooLong": "Det här utkastet är för långt. Korta ned det innan du godkänner.",
+          "cellWritten": "Någon fyllde i den här cellen under tiden. Inget ändrades.",
+          "tooMany": "För många förfrågningar på kort tid. Vänta en minut och försök igen."
+        }
       }
     },
     "clientAccess": {

@@ -2505,7 +2505,6 @@
           "angle": "Winkel",
           "anglePlaceholder": "Schreibe den Winkel dieses Skripts",
           "angleFromPersona": "Aus dem Winkel der Persona",
-          "angleFromMatrix": "Aus der Messaging-Matrix",
           "angleOwn": "Dein eigener Winkel",
           "useLive": "Winkel der Persona verwenden",
           "duration": "Dauer",
@@ -3025,6 +3024,102 @@
           "voice": "Stimme"
         },
         "approvedCount": "{approved} von {total} freigegeben"
+      },
+      "ai": {
+        "button": "KI-Entwurf",
+        "label": "KI-Entwurf",
+        "hidden": "Niemand sieht das, bis du es annimmst.",
+        "asked": "Angefragt {at}.",
+        "askedBy": "Angefragt von {name}, {at}.",
+        "waitingBelow": "KI-Entwürfe, die unten warten: {count}",
+        "loadFailed": "Die KI-Entwürfe konnten nicht geladen werden.",
+        "clientSees": "Mit dem Annehmen sieht der Kunde das sofort.",
+        "addsAngle": "Wer eine Zelle mit Priorität oder Unterstützung annimmt, fügt sie auch den Ansätzen der Persona hinzu.",
+        "ask": {
+          "titleUsps": "Die KI um USP-Entwürfe bitten",
+          "titleMatrix": "Die KI um Entwürfe bitten · {market}",
+          "introUsps": "Die KI schreibt Entwürfe für neue USPs. Niemand sieht sie, bis du einen annimmst, und deine eigenen USPs bleiben, wie sie sind.",
+          "introMatrix": "Die KI schreibt Entwürfe nur für die leeren Zellen. Eine gefüllte Zelle bleibt, wie sie ist. Niemand sieht einen Entwurf, bis du ihn annimmst.",
+          "sentTitle": "Was an den KI-Dienst gesendet wird",
+          "sent": {
+            "brand": "Name, Beschreibung und Branche der Marke",
+            "answers": "Die Antworten des Kunden im Fragebogen zu Zielgruppe, Produkten, Vorteilen und dazu, was nicht gesagt werden soll",
+            "usps": "Die USPs, die diese Welle schon hat, damit sie nicht wiederholt werden",
+            "file": "Das PDF, das du hier auswählst, falls du eines auswählst",
+            "matrixUsps": "Die USPs dieser Welle",
+            "personas": "Die Personas dieses Marktes, ohne ihre Vornamen",
+            "redLines": "Was der Kunde als nicht sagbar genannt hat"
+          },
+          "notSent": "Nie gesendet: Kontaktpersonen, Werbekonten, Ziele und Ausgaben, Kommentare und Notizen.",
+          "file": "Ein PDF zum Lesen (optional)",
+          "noFiles": "Diese Marke hat noch kein PDF.",
+          "fileGoes": "Diese Datei geht an den KI-Dienst.",
+          "fileKept": "Ein PDF, das du hier hochlädst, wird auch bei den Dateien der Marke gespeichert.",
+          "upload": "PDF hochladen",
+          "uploading": "Hochladen {percent} %",
+          "replaces": "Die Entwürfe, über die noch niemand entschieden hat, werden durch die neuen ersetzt.",
+          "used": "Diesen Monat verbraucht: {used} von {limit}",
+          "nearlyUsed": "Der größte Teil des KI-Budgets dieses Monats ist verbraucht.",
+          "submit": "Anfragen"
+        },
+        "run": {
+          "waiting": "Wartet auf den Start…",
+          "writing": "Ein Entwurf wird geschrieben…",
+          "minutes": "Bisher {n} Min.",
+          "note": "Das kann ein paar Minuten dauern. Du kannst weiterarbeiten oder diese Seite verlassen: Die Entwürfe sind dann hier."
+        },
+        "offer": {
+          "title": "Diese Matrix von der KI entwerfen lassen",
+          "body": "Sie liest die USPs der Welle und die Personas von {market} und schlägt vor, womit bei jeder Persona geführt wird.",
+          "usps": "USPs bereit",
+          "personas": "Personas bereit"
+        },
+        "changed": {
+          "usps": "Die USPs haben sich geändert, nachdem dies geschrieben wurde",
+          "matrix": "Die USPs oder Personas haben sich geändert, nachdem dies geschrieben wurde",
+          "body": "Lies die Entwürfe mit diesem Wissen oder frage erneut an.",
+          "again": "Erneut anfragen",
+          "dismiss": "Schließen"
+        },
+        "draft": {
+          "choose": "Den Entwurf „{title}“ auswählen",
+          "edited": "Bearbeitet",
+          "tooLong": "Zu lang: vor dem Annehmen kürzen",
+          "accept": "Annehmen",
+          "throwAway": "Verwerfen"
+        },
+        "bulk": {
+          "all": "Alle auswählen",
+          "chosen": "Ausgewählt: {count}",
+          "tooLong": "Einer davon ist zu lang.",
+          "accept": "Ausgewählte annehmen",
+          "throwAway": "Ausgewählte verwerfen",
+          "confirmTitle": "Die ausgewählten Entwürfe verwerfen?",
+          "confirmBody": "Verworfene Entwürfe: {count}. Sie können nicht zurückgeholt werden."
+        },
+        "why": {
+          "noLimit": "Es ist noch kein Ausgabenlimit gesetzt, daher kann kein Entwurf angefragt werden. Das Plattform-Team legt es fest.",
+          "budgetUsed": "Das KI-Budget dieses Monats ist aufgebraucht. Du kannst von Hand weiterarbeiten. Es beginnt wieder am {date}.",
+          "runTooExpensive": "Dieser Entwurf könnte mehr kosten, als ein Entwurf kosten darf. Nimm weniger Text oder eine kürzere Datei.",
+          "notSetUp": "KI ist hier nicht eingerichtet. Das Plattform-Team kann sehen, warum.",
+          "sectionApproved": "Der Kunde hat das freigegeben. Ändere es von Hand, wenn nötig.",
+          "nothingToGoOn": "Es gibt noch nichts, woraus ein Entwurf geschrieben werden kann. Fülle die Beschreibung der Marke oder den Fragebogen aus oder wähle ein PDF.",
+          "nothingToDraft": "Hier ist nichts leer, daher gibt es keinen Platz für einen Entwurf.",
+          "fileNotPdf": "Nur ein PDF kann gesendet werden.",
+          "fileTooLarge": "Diese Datei ist zu groß zum Senden. Ein PDF darf höchstens {mb} MB groß sein.",
+          "fileTooLargeForService": "Das ist zu viel für den KI-Dienst. Nimm eine kürzere Datei oder weniger Text.",
+          "fileGone": "Das PDF ist nicht mehr da. Wähle ein anderes und frage erneut an.",
+          "providerDown": "Der KI-Dienst hat nicht geantwortet. Versuche es später erneut.",
+          "providerBusy": "Der KI-Dienst ist ausgelastet. Versuche es in ein paar Minuten erneut.",
+          "modelRefused": "Die KI wollte das nicht schreiben. Schreibe es von Hand oder ändere die Texte, mit denen sie arbeitet.",
+          "badAnswer": "Die Antwort der KI war nicht brauchbar. Frage erneut an.",
+          "stopped": "Der Entwurf wurde nicht fertig. Frage erneut an.",
+          "settingsChanged": "Die KI wurde ausgeschaltet oder geändert, während geschrieben wurde. Frage erneut an.",
+          "draftDecided": "Jemand hat bereits über einen dieser Entwürfe entschieden. Die Liste ist jetzt aktuell.",
+          "draftTooLong": "Dieser Entwurf ist zu lang. Kürze ihn vor dem Annehmen.",
+          "cellWritten": "Jemand hat diese Zelle in der Zwischenzeit ausgefüllt. Es wurde nichts geändert.",
+          "tooMany": "Zu viele Anfragen in kurzer Zeit. Warte eine Minute und versuche es erneut."
+        }
       }
     },
     "clientAccess": {

@@ -107,7 +107,6 @@ const sourceLabel = computed(() => {
   const a = brief.value.angle
   if (a.custom && !block.draft.value.reset) return t('app.strategy.scripts.brief.angleOwn')
   if (a.source === 'persona') return t('app.strategy.scripts.brief.angleFromPersona')
-  if (a.source === 'matrix') return t('app.strategy.scripts.brief.angleFromMatrix')
   return ''
 })
 

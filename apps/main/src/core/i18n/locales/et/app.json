@@ -2505,7 +2505,6 @@
           "angle": "Nurk",
           "anglePlaceholder": "Kirjuta selle skripti nurk",
           "angleFromPersona": "Persona nurgast",
-          "angleFromMatrix": "Sõnumimaatriksist",
           "angleOwn": "Sinu enda nurk",
           "useLive": "Kasuta persona nurka",
           "duration": "Kestus",
@@ -3025,6 +3024,102 @@
           "voice": "Hääl"
         },
         "approvedCount": "{approved} / {total} kinnitatud"
+      },
+      "ai": {
+        "button": "TI mustand",
+        "label": "TI mustand",
+        "hidden": "Keegi ei näe seda enne, kui sa selle vastu võtad.",
+        "asked": "Küsitud {at}.",
+        "askedBy": "Küsis {name}, {at}.",
+        "waitingBelow": "TI mustandeid ootel allpool: {count}",
+        "loadFailed": "TI mustandeid ei õnnestunud laadida.",
+        "clientSees": "Vastuvõtmisel näeb klient seda kohe.",
+        "addsAngle": "Prioriteedi või toetava lahtri vastuvõtmine lisab selle ka persona nurkade hulka.",
+        "ask": {
+          "titleUsps": "Küsi TI-lt USP-de mustandeid",
+          "titleMatrix": "Küsi TI-lt mustandeid · {market}",
+          "introUsps": "TI kirjutab uute USP-de mustandeid. Keegi ei näe neid enne, kui sa ühe vastu võtad, ja sinu enda USP-d jäävad samaks.",
+          "introMatrix": "TI kirjutab mustandid ainult tühjadele lahtritele. Täidetud lahter jääb samaks. Keegi ei näe mustandit enne, kui sa selle vastu võtad.",
+          "sentTitle": "Mida TI-teenusele saadetakse",
+          "sent": {
+            "brand": "Brändi nimi, kirjeldus ja valdkond",
+            "answers": "Kliendi vastused küsimustikus sihtrühma, toodete, kasude ja selle kohta, mida mitte öelda",
+            "usps": "USP-d, mis sellel lainel juba on, et neid ei korrataks",
+            "file": "PDF, mille siin valid, kui valid",
+            "matrixUsps": "Selle laine USP-d",
+            "personas": "Selle turu persoonad ilma eesnimedeta",
+            "redLines": "Mida klient ütles, et ei tohi öelda"
+          },
+          "notSent": "Ei saadeta kunagi: kontaktisikud, reklaamikontod, eesmärgid ja kulu, kommentaarid ja märkmed.",
+          "file": "Loetav PDF (valikuline)",
+          "noFiles": "Sellel brändil pole veel PDF-i.",
+          "fileGoes": "See fail saadetakse TI-teenusele.",
+          "fileKept": "Siin üles laaditud PDF salvestatakse ka brändi failide hulka.",
+          "upload": "Laadi PDF üles",
+          "uploading": "Üleslaadimine {percent}%",
+          "replaces": "Mustandid, mille kohta pole otsust tehtud, asendatakse uutega.",
+          "used": "Kasutatud sel kuul: {used} / {limit}",
+          "nearlyUsed": "Suurem osa selle kuu TI eelarvest on kasutatud.",
+          "submit": "Küsi"
+        },
+        "run": {
+          "waiting": "Alustamise ootel…",
+          "writing": "Mustandi kirjutamine…",
+          "minutes": "{n} min seni",
+          "note": "See võib võtta mõne minuti. Sa võid edasi töötada või sellelt lehelt lahkuda: mustandid on siin olemas."
+        },
+        "offer": {
+          "title": "Lase TI-l see maatriks mustandada",
+          "body": "See loeb laine USP-sid ja turu {market} persoone ning pakub, millega iga persoona puhul juhtida.",
+          "usps": "USP-d valmis",
+          "personas": "Persoonad valmis"
+        },
+        "changed": {
+          "usps": "USP-d muutusid pärast selle kirjutamist",
+          "matrix": "USP-d või persoonad muutusid pärast selle kirjutamist",
+          "body": "Loe mustandeid seda silmas pidades või küsi uuesti.",
+          "again": "Küsi uuesti",
+          "dismiss": "Sulge"
+        },
+        "draft": {
+          "choose": "Vali mustand „{title}“",
+          "edited": "Muudetud",
+          "tooLong": "Liiga pikk: lühenda enne vastuvõtmist",
+          "accept": "Võta vastu",
+          "throwAway": "Viska ära"
+        },
+        "bulk": {
+          "all": "Vali kõik",
+          "chosen": "Valitud: {count}",
+          "tooLong": "Üks neist on liiga pikk.",
+          "accept": "Võta valitud vastu",
+          "throwAway": "Viska valitud ära",
+          "confirmTitle": "Kas visata valitud mustandid ära?",
+          "confirmBody": "Ära visatavaid mustandeid: {count}. Neid ei saa tagasi tuua."
+        },
+        "why": {
+          "noLimit": "Kulupiiri pole veel seatud, seega ei saa mustandit küsida. Piiri seab platvormi meeskond.",
+          "budgetUsed": "Selle kuu TI eelarve on otsas. Sa saad edasi töötada käsitsi. See algab uuesti {date}.",
+          "runTooExpensive": "See mustand võib maksta rohkem, kui ühe mustandi eest on lubatud. Kasuta vähem teksti või lühemat faili.",
+          "notSetUp": "TI pole siin seadistatud. Platvormi meeskond näeb, miks.",
+          "sectionApproved": "Klient kinnitas selle. Vajadusel muuda seda käsitsi.",
+          "nothingToGoOn": "Mustandi aluseks pole veel midagi. Täida brändi kirjeldus või küsimustik või vali PDF.",
+          "nothingToDraft": "Siin pole midagi tühja, seega pole mustandile kohta.",
+          "fileNotPdf": "Saata saab ainult PDF-i.",
+          "fileTooLarge": "See fail on saatmiseks liiga suur. PDF võib olla kuni {mb} MB.",
+          "fileTooLargeForService": "See on TI-teenusele liiga palju. Kasuta lühemat faili või vähem teksti.",
+          "fileGone": "PDF-i pole enam olemas. Vali teine ja küsi uuesti.",
+          "providerDown": "TI-teenus ei vastanud. Proovi hiljem uuesti.",
+          "providerBusy": "TI-teenus on hõivatud. Proovi mõne minuti pärast uuesti.",
+          "modelRefused": "TI ei tahtnud seda kirjutada. Kirjuta see käsitsi või muuda tekste, mille põhjal ta töötab.",
+          "badAnswer": "TI vastust ei saanud kasutada. Küsi uuesti.",
+          "stopped": "Mustand jäi pooleli. Küsi uuesti.",
+          "settingsChanged": "TI lülitati välja või muudeti selle kirjutamise ajal. Küsi uuesti.",
+          "draftDecided": "Keegi on ühe neist mustanditest juba otsustanud. Loend on nüüd ajakohane.",
+          "draftTooLong": "See mustand on liiga pikk. Lühenda seda enne vastuvõtmist.",
+          "cellWritten": "Keegi täitis selle lahtri vahepeal. Midagi ei muudetud.",
+          "tooMany": "Liiga palju päringuid lühikese ajaga. Oota minut ja proovi uuesti."
+        }
       }
     },
     "clientAccess": {

@@ -2505,7 +2505,6 @@
           "angle": "Úhel",
           "anglePlaceholder": "Napište úhel tohoto skriptu",
           "angleFromPersona": "Z úhlu persony",
-          "angleFromMatrix": "Z matice sdělení",
           "angleOwn": "Váš vlastní úhel",
           "useLive": "Použít úhel persony",
           "duration": "Délka",
@@ -3025,6 +3024,102 @@
           "voice": "Hlas"
         },
         "approvedCount": "Schváleno {approved} z {total}"
+      },
+      "ai": {
+        "button": "Návrh od AI",
+        "label": "Návrh od AI",
+        "hidden": "Nikdo to neuvidí, dokud to nepřijmete.",
+        "asked": "Vyžádáno {at}.",
+        "askedBy": "Vyžádal {name}, {at}.",
+        "waitingBelow": "Návrhy od AI čekající níže: {count}",
+        "loadFailed": "Návrhy od AI se nepodařilo načíst.",
+        "clientSees": "Přijetím se to hned ukáže klientovi.",
+        "addsAngle": "Přijetí buňky s prioritou nebo podporou ji přidá také do úhlů persony.",
+        "ask": {
+          "titleUsps": "Požádat AI o návrhy USP",
+          "titleMatrix": "Požádat AI o návrhy · {market}",
+          "introUsps": "AI napíše návrhy nových USP. Nikdo je neuvidí, dokud jeden nepřijmete, a vaše vlastní USP zůstanou, jak jsou.",
+          "introMatrix": "AI napíše návrhy jen pro prázdné buňky. Vyplněná buňka zůstane, jak je. Nikdo návrh neuvidí, dokud ho nepřijmete.",
+          "sentTitle": "Co se posílá službě AI",
+          "sent": {
+            "brand": "Název, popis a obor značky",
+            "answers": "Odpovědi klienta v dotazníku o publiku, produktech, přínosech a o tom, co se nesmí říkat",
+            "usps": "USP, které vlna už má, aby se neopakovala",
+            "file": "PDF, které tu vyberete, pokud nějaké vyberete",
+            "matrixUsps": "USP této vlny",
+            "personas": "Persony tohoto trhu, bez jejich křestních jmen",
+            "redLines": "Co klient řekl, že se říkat nesmí"
+          },
+          "notSent": "Nikdy se neposílá: kontaktní osoby, reklamní účty, cíle a výdaje, komentáře a poznámky.",
+          "file": "PDF k přečtení (volitelné)",
+          "noFiles": "Tato značka zatím nemá žádné PDF.",
+          "fileGoes": "Tento soubor se pošle službě AI.",
+          "fileKept": "PDF, které tu nahrajete, se uloží také mezi soubory značky.",
+          "upload": "Nahrát PDF",
+          "uploading": "Nahrávání {percent} %",
+          "replaces": "Návrhy, o kterých nikdo nerozhodl, se nahradí novými.",
+          "used": "Využito tento měsíc: {used} z {limit}",
+          "nearlyUsed": "Většina rozpočtu AI na tento měsíc je vyčerpána.",
+          "submit": "Požádat"
+        },
+        "run": {
+          "waiting": "Čeká na spuštění…",
+          "writing": "Píše se návrh…",
+          "minutes": "Zatím {n} min",
+          "note": "Může to trvat několik minut. Můžete pracovat dál nebo stránku opustit: návrhy tu budou."
+        },
+        "offer": {
+          "title": "Nechte AI navrhnout tuto matici",
+          "body": "Přečte USP vlny a persony trhu {market} a navrhne, čím u každé persony začít.",
+          "usps": "USP jsou připravena",
+          "personas": "Persony jsou připraveny"
+        },
+        "changed": {
+          "usps": "USP se změnila po napsání tohoto návrhu",
+          "matrix": "USP nebo persony se změnily po napsání tohoto návrhu",
+          "body": "Čtěte návrhy s tím na paměti, nebo požádejte znovu.",
+          "again": "Požádat znovu",
+          "dismiss": "Zavřít"
+        },
+        "draft": {
+          "choose": "Vybrat návrh „{title}“",
+          "edited": "Upraveno",
+          "tooLong": "Příliš dlouhé: před přijetím zkraťte",
+          "accept": "Přijmout",
+          "throwAway": "Zahodit"
+        },
+        "bulk": {
+          "all": "Vybrat vše",
+          "chosen": "Vybráno: {count}",
+          "tooLong": "Jeden z nich je příliš dlouhý.",
+          "accept": "Přijmout vybrané",
+          "throwAway": "Zahodit vybrané",
+          "confirmTitle": "Zahodit vybrané návrhy?",
+          "confirmBody": "Zahozených návrhů: {count}. Nelze je vrátit."
+        },
+        "why": {
+          "noLimit": "Zatím není nastaven limit výdajů, proto nelze o návrh požádat. Nastavuje ho tým platformy.",
+          "budgetUsed": "Rozpočet AI na tento měsíc je vyčerpán. Můžete pracovat dál ručně. Znovu začíná {date}.",
+          "runTooExpensive": "Tento návrh by mohl stát víc, než smí jeden návrh stát. Použijte méně textu nebo kratší soubor.",
+          "notSetUp": "AI zde není nastavena. Tým platformy může zjistit proč.",
+          "sectionApproved": "Klient to schválil. Pokud je to potřeba, změňte to ručně.",
+          "nothingToGoOn": "Zatím není z čeho návrh napsat. Vyplňte popis značky nebo dotazník, nebo vyberte PDF.",
+          "nothingToDraft": "Nic tu není prázdné, takže není kam návrh dát.",
+          "fileNotPdf": "Odeslat lze jen PDF.",
+          "fileTooLarge": "Tento soubor je příliš velký na odeslání. PDF smí mít nejvýše {mb} MB.",
+          "fileTooLargeForService": "Je to pro službu AI příliš. Použijte kratší soubor nebo méně textu.",
+          "fileGone": "PDF už tam není. Vyberte jiné a požádejte znovu.",
+          "providerDown": "Služba AI neodpověděla. Zkuste to později.",
+          "providerBusy": "Služba AI je vytížená. Zkuste to za několik minut.",
+          "modelRefused": "AI tohle napsat nechtěla. Napište to ručně, nebo změňte texty, ze kterých vychází.",
+          "badAnswer": "Odpověď AI nešlo použít. Požádejte znovu.",
+          "stopped": "Návrh nebyl dokončen. Požádejte znovu.",
+          "settingsChanged": "AI byla během psaní vypnuta nebo změněna. Požádejte znovu.",
+          "draftDecided": "Někdo už o jednom z těchto návrhů rozhodl. Seznam je nyní aktuální.",
+          "draftTooLong": "Tento návrh je příliš dlouhý. Před přijetím ho zkraťte.",
+          "cellWritten": "Někdo tuto buňku mezitím vyplnil. Nic se nezměnilo.",
+          "tooMany": "Příliš mnoho požadavků za krátkou dobu. Počkejte minutu a zkuste to znovu."
+        }
       }
     },
     "clientAccess": {
