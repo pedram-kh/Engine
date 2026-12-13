@@ -1984,3 +1984,13 @@ the next chunk). Review:
 Wave Progress view. Agreed by Pedram on 2026-12-12 (sketch E): a Progress button on the wave page; vertical steps; each round a curved
 arrow back to Editing with an 'i' pop-up; the open round amber; a Next bar at the top. Its own chunk after PL-8. The reviewer holds the
 design notes and will give them with that chunk's prompt.
+
+### PL-8X The wave Progress view (2026-12-13; plan `pl-8x-plan.md`, rulings §R)
+
+**Built, committed locally, NOT pushed, not walked.** It replaces "Agreed, not built" above. A Progress button on the wave page opens a
+new page: the Next bar, eight steps from top to bottom, one curve per round back to Editing with an "i" pop-up, the open round amber. A
+Deliverables button next to it. Tech-debt 189 closed (no signed link in the agency's and editor's pages). CI also runs the PL-8 browser
+specs and the Progress spec. Review: `pl-8x-review.md`; break-reverts: `pl-8x-break-reverts.md`. The walk: the PL-8 re-check (F1 to F17)
+first, then "THE PROGRESS VIEW" (P1 to P12) in `~/pl8-walk/WALK.txt`. PL-8 itself is still not closed.
+
+**Merge checklist, added:** nothing. No migration, no new flag (it follows `editing_enabled`), no new environment name, no data command.

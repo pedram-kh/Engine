@@ -118,6 +118,16 @@ discipline in §7.
 
 ## Part 2 — CURRENT STATE ⟵ refresh this block at each session close
 
+### CURRENT STATE, refreshed 2026-12-13 (PL-8X, the wave Progress view)
+
+Where this block and the one of 2026-12-09 below differ, this one wins. What it does not name was not checked again.
+
+- **Branch `pl`:** `origin/pl` = `b6a936ec` (PL-8 walk fixes; CI run 49056891421 green). PL-8X stands on top as local commits, **not
+  pushed** (`git log origin/pl..HEAD`; `pl-8x-review.md`, "Commits").
+- **PL-8 is not closed:** it closes when Pedram's re-check F1 to F17 passes (`production-line-sprints.md`, "PL-8 walk fixes").
+- **Walk stack:** `~/pl8-walk`, database `pl8_walk`, `WALK.txt`; Pedram runs `./reseed.sh` with a password of his own, then `./start.sh`.
+- **Next:** Pedram's walk (the re-check, then P1 to P12), then fixes, then a push on his word. Open questions: `pl-8x-review.md`.
+
 ### CURRENT STATE, refreshed 2026-12-09 (PL-7.3 walk fixes and PL-7 close-out)
 
 This block supersedes the block of 2026-12-07 below (kept as history). Every fact names its source.
