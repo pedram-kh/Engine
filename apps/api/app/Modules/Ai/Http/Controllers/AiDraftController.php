@@ -148,11 +148,17 @@ final class AiDraftController
         return response()->json(['data' => [
             'run' => $last === null ? null : AiPresenter::run($last),
             'drafts' => $drafts->map(AiPresenter::draft(...))->values()->all(),
-            // The USPs (or personas) were changed after these drafts were written.
-            'changed_since' => $drafts->isNotEmpty() && $drafts->first()?->run->basis_hash !== $this->sections->handler($kind)->basisHash($wave, $market),
+            // The USPs (or personas) were changed after these drafts were written; accepting one of the same set is not such a change.
+            'changed_since' => $drafts->isNotEmpty() && $drafts->first()?->run->basis_hash !== $this->sections->handler($kind)->basisHash($wave, $market, $this->uspsOf($drafts->first()->run)),
             'approved' => AiSections::approved($wave, $kind, $market?->id),
             'client_sees' => AiSections::clientSees($wave, $kind, $market),
         ]]);
+    }
+
+    /** @return list<int> the USPs accepted out of this run */
+    private function uspsOf(AiRun $run): array
+    {
+        return array_values(AiDraft::query()->where('run_id', $run->id)->whereNotNull('became_usp_id')->get()->map(static fn (AiDraft $d): int => (int) $d->became_usp_id)->all());
     }
 
     /** @param  array{run: AiRun, started: bool}  $out */

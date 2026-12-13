@@ -28,8 +28,12 @@ interface DraftKind
      */
     public function compose(Brand $brand, Wave $wave, ?WaveMarket $market, ?string $pdf = null, bool $hasFile = false): DraftInput;
 
-    /** The fingerprint of what the drafts are about, now: a different one means "changed after this was written". */
-    public function basisHash(Wave $wave, ?WaveMarket $market): string;
+    /**
+     * The fingerprint of what the drafts are about, now: a different one means "changed after this was written".
+     *
+     * @param  list<int>  $withoutUsps  USPs that came from the same set of drafts: accepting one of a set is not a change of its basis
+     */
+    public function basisHash(Wave $wave, ?WaveMarket $market, array $withoutUsps = []): string;
 
     /**
      * The model's answer as rows for `ai_drafts` (content, and for a cell its persona and USP).

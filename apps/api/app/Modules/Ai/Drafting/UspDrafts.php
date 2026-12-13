@@ -71,9 +71,9 @@ final class UspDrafts implements DraftKind
         );
     }
 
-    public function basisHash(Wave $wave, ?WaveMarket $market): string
+    public function basisHash(Wave $wave, ?WaveMarket $market, array $withoutUsps = []): string
     {
-        return Fields::hash(Fields::usps($wave));
+        return Fields::hash(Fields::usps($wave)->whereNotIn('id', $withoutUsps)->values());
     }
 
     public function read(string $answer, DraftInput $input): array

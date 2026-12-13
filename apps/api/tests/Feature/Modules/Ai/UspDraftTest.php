@@ -104,8 +104,10 @@ it('a new set takes the place of the drafts nobody decided on; decided ones stay
 
 it('the page says when the USPs were changed after the drafts were written', function (): void {
     $w = AI::world();
-    uspDrafts($w, 1);
+    [$one] = uspDrafts($w, 2);
     AI::call($w, 'GET', 'usps')->assertJsonPath('data.changed_since', false);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$one]])->assertOk();
+    AI::call($w, 'GET', 'usps')->assertJsonPath('data.changed_since', false);   // accepting one of the set is not a change of its basis
     ConceptFixtures::usp($w, 'Added meanwhile');
     AI::call($w, 'GET', 'usps')->assertJsonPath('data.changed_since', true);
 });

@@ -83,9 +83,9 @@ final class MatrixDrafts implements DraftKind
         );
     }
 
-    public function basisHash(Wave $wave, ?WaveMarket $market): string
+    public function basisHash(Wave $wave, ?WaveMarket $market, array $withoutUsps = []): string
     {
-        return Fields::hash(Fields::usps($wave), $market === null ? null : Fields::personas($wave, $market));
+        return Fields::hash(Fields::usps($wave)->whereNotIn('id', $withoutUsps)->values(), $market === null ? null : Fields::personas($wave, $market));
     }
 
     public function read(string $answer, DraftInput $input): array
