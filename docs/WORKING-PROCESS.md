@@ -216,6 +216,12 @@ locally" instruction in chunk prompts):
     PostgreSQL), and `tests/Feature/Core/Architecture/PlMigrationListTest.php` fails when a migration file is missing from
     it. A chunk that adds a migration runs both tests (the round trip on SQLite and on PostgreSQL by file) before the push.
     PL-8 Part 1 missed the round trip's former hand-written list and CI run 48444402653 went red on PostgreSQL.
+13. **A push that adds a page or a route: the Waves folder (added 2026-12-13, Pedram).** Before any push that adds a page or
+    a route, run the folder that holds the route-count test, `apps/api/tests/Feature/Modules/Waves` (`WaveApiTest.php`).
+    It was not run before the push of `c9c2340d`, and CI run 49140759131 went red on that count.
+14. **A push cancels a CI run in progress (added 2026-12-13, Pedram).** A new push to a branch cancels the run of the same
+    branch that is still going, and its unfinished jobs never give a result. So a push is not stacked on a run whose result
+    is still needed: wait for that run first.
 
 **Feature flags and throwaway databases (standing rule, Pedram, 2026-11-19, after the PL-2.1 tinker incident).** A `tinker` call meant for a throwaway database wrote to the walk database and switched `strategy_enabled` on (corrected within a minute, disclosed). From now on:
 

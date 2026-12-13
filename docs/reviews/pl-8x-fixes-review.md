@@ -254,3 +254,16 @@ the portal: seen red with an empty list, 19 modules named, green with them. In t
 spec with a cold cache: 17 passed. Portal: 321 unit tests, types, lint and build clean.
 
 Not proven: the fix in CI. `f7546dba` does not hold it, so its run 49145297939 may go red on the same test.
+
+## Third addendum, 2026-12-13: the last push and its CI run
+
+The last push of this work is `e1f57f00`, after `f7546dba`. It holds the portal fix above. Its CI run **49146650287 is green: all ten jobs,
+first attempt**. Two results were missing in CI since `b6a936ec`, and were read in the logs:
+
+- "Backend (Pest on PostgreSQL, whole suite)": 7106 passed, 4 skipped, none failed. The four need a real file store
+  (MinIO), which CI does not have: two of the multipart upload, two of the ad upload.
+- "E2E — main SPA (Playwright)", step "Run Playwright tests (PL-8X wave progress)": 6 passed, no retry. The step before it, PL-8 agency side,
+  where the cold portal server had made test 2 fail: 8 passed, no retry. So the portal fix is now proven in CI.
+
+Still open: Pedram's re-check of the walk fixes (WALK.txt lines X1 to X6, XA to XL). It is the first part of the first PL-9 walk. PL-8X is pushed,
+not closed, and not deployed; staging is deployed after PL-9 (Pedram, 2026-12-13).

@@ -82,6 +82,20 @@ fallback, as designed); copy removed, the original 37 of 37 again.
 Still not caught (as before): a push from a script file or a Git alias whose text does not run `git … push` in the command itself, and a
 push built from pieces (`git $X`). The live `ask` is proven again by the next real push.
 
+## Addendum 2026-12-13: `git stash push` (PREPARED, NOT APPLIED)
+
+Pedram asked that the guard stop asking for `git stash push`, which stays on this machine. The change is ready in
+`command-guard-stash.patch`. **The agent did not apply it:** the guard is the agent's own safety check, and the agent may not
+loosen it, also not when asked. Pedram applies it, from the repository root: `git apply docs/reviews/command-guard-stash.patch`.
+
+What it changes: when the Git subcommand is exactly `stash`, the word `push` after it no longer asks. Everything else asks as before;
+a Git option the guard does not know makes it ask. The environment-file and `~/secrets` blocks are unchanged.
+
+Tested on a copy outside the repository: 9 new cases (allowed: `git stash push`, the same with a message and a path, `git -C . stash push`;
+asks: `git push`, `git stash push && git push origin pl`, `git -C stash push`, `git -c x=stash push origin pl`, `git push origin stash`,
+`git --git-dir stash push`). **46 of 46 as expected**; the 37 earlier cases unchanged. The old guard on the new cases: red on exactly the three
+`git stash push` cases. Not run: the guard in this repository with the change, because it is not applied here.
+
 ## When `.claude/settings.json` is read
 
 Not only at session start. https://code.claude.com/docs/en/settings, "When edits take effect": Claude Code "watches your settings
