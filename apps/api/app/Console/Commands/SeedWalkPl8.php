@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Hash;
  */
 final class SeedWalkPl8 extends Command
 {
-    protected $signature = 'walk:seed-pl8 {password : The password for every walk agency, editor and creator account (at least 12 characters)} {--addresses= : Write the table of sign-ins (no password) to this file} {--without-batch : Build everything but the sent batch (the agency browser spec sends it)} {--walk-states : Also build the walk states a to h of Pedram\'s walk (never used by the browser specs)}';
+    protected $signature = 'walk:seed-pl8 {password : The password for every walk agency, editor and creator account (at least 12 characters)} {--addresses= : Write the table of sign-ins (no password) to this file} {--without-batch : Build everything but the sent batch (the agency browser spec sends it)} {--progress-wave : With --without-batch: also "Progress Wave", in the agency\'s first review (the Progress browser spec)} {--walk-states : Also build the walk states a to r of Pedram\'s walk (never used by the browser specs)}';
 
     protected $description = 'Build the PL-8 walk data on a throwaway local database and print who signs in how.';
 
@@ -44,12 +44,14 @@ final class SeedWalkPl8 extends Command
         Pl8WalkSeeder::$password = $password;
         Pl8WalkSeeder::$withoutBatch = (bool) $this->option('without-batch');
         Pl8WalkSeeder::$walkStates = (bool) $this->option('walk-states');
+        Pl8WalkSeeder::$progressWave = (bool) $this->option('progress-wave');
         try {
             $this->call('db:seed', ['--class' => Pl8WalkSeeder::class, '--force' => true]);
         } finally {
             Pl8WalkSeeder::$password = null;
             Pl8WalkSeeder::$withoutBatch = false;
             Pl8WalkSeeder::$walkStates = false;
+            Pl8WalkSeeder::$progressWave = false;
         }
         // As in the PL-7.3 walk: the typed password goes on every account of this throwaway database. Only the count is printed.
         $all = DB::table('users')->update(['password' => Hash::make($password)]);

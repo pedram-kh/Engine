@@ -73,6 +73,9 @@ final class Pl73WalkSeeder extends Seeder
 
     public const string WANDA = 'wanda';
 
+    /** How far {@see creatorUpTo()} takes a creator, in order. */
+    public const array STAGES = ['added', 'agreed', 'scripted', 'briefed', 'confirmed', 'submitted', 'footage', 'claimed', 'review', 'approved'];
+
     /** Set by the command for one run; never stored. */
     public static ?string $password = null;
 
@@ -176,6 +179,19 @@ final class Pl73WalkSeeder extends Seeder
      */
     public function fullyApprovedWave(Agency $agency, Brand $brand, User $admin, User $edna, string $base, string $waveName = self::WAVE_2, string $local = self::WANDA, string $name = 'Wanda Approved', string $campaignName = 'Bolt Food review walk'): array
     {
+        ['campaign' => $campaign, 'wave' => $wave] = $this->emptyWave($agency, $brand, $admin, $base, $waveName, $campaignName);
+
+        return $this->approvedCreator($agency, $brand, $admin, $edna, $base, $campaign, $wave, $local, $name);
+    }
+
+    /**
+     * A new wave of the brand with its own campaign, its spec and its script languages, and no creator yet (PL-8X: the Progress walk
+     * puts creators in it at different points).
+     *
+     * @return array{campaign: Campaign, wave: Wave}
+     */
+    public function emptyWave(Agency $agency, Brand $brand, User $admin, string $base, string $waveName, string $campaignName): array
+    {
         $campaign = Campaign::factory()->active()->create([
             'agency_id' => $agency->id, 'brand_id' => $brand->id, 'created_by_user_id' => $admin->id, 'name' => $campaignName,
         ]);
@@ -193,7 +209,7 @@ final class Pl73WalkSeeder extends Seeder
         // The market writes Slovak and Hungarian, as Scripts Wave 1's does (the admin's own call).
         $this->request($admin, 'PUT', "/api/v1/agencies/{$agency->ulid}/brands/{$brand->ulid}/waves/{$wave->ulid}/strategy/markets/{$sk}/script-languages", ['languages' => ['sk', 'hu']]);
 
-        return $this->approvedCreator($agency, $brand, $admin, $edna, $base, $campaign, $wave, $local, $name);
+        return ['campaign' => $campaign, 'wave' => $wave];
     }
 
     /**
@@ -203,6 +219,27 @@ final class Pl73WalkSeeder extends Seeder
      */
     public function approvedCreator(Agency $agency, Brand $brand, User $admin, User $edna, string $base, Campaign $campaign, Wave $wave, string $local, string $name): array
     {
+        $c = $this->creatorUpTo('approved', $agency, $brand, $admin, $edna, $base, $campaign, $wave, $local, $name);
+        if ($c['job'] === null || $c['script'] === null) {
+            throw new RuntimeException('Pl73WalkSeeder: an approved creator has a script and a job.');
+        }
+
+        return ['wave' => $wave, 'job' => $c['job'], 'slot' => $c['slot'], 'script' => $c['script'], 'creator' => $c['creator']];
+    }
+
+    /**
+     * One more creator of the wave (market SK), by the product's own calls as far as the named stage (PL-8X walk): in the wave, agreed
+     * by the client, script approved, brief sent, brief confirmed, footage submitted, footage approved, job claimed by the editor, ads
+     * in review, ads approved.
+     *
+     * @return array{wave: Wave, job: EditingJob|null, slot: WaveCreator, script: WaveScript|null, creator: Creator, user: User, assignment: string}
+     */
+    public function creatorUpTo(string $stage, Agency $agency, Brand $brand, User $admin, User $edna, string $base, Campaign $campaign, Wave $wave, string $local, string $name): array
+    {
+        $to = array_search($stage, self::STAGES, true);
+        if ($to === false) {
+            throw new RuntimeException("Pl73WalkSeeder: no stage \"{$stage}\".");
+        }
         $sk = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid');
         $creator = (new Pl32WalkSeeder)->creator($agency, $admin, $local, $name, 'SK', ['lifestyle']);
         $this->flagsOn();
@@ -212,8 +249,15 @@ final class Pl73WalkSeeder extends Seeder
         $user = User::query()->findOrFail($creator->user_id);
         $this->request($user, 'POST', "/api/v1/creators/me/assignments/{$assignment->ulid}/accept");
         $slot = WaveCreator::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('creator_id', $creator->id)->firstOrFail();
+        $c = ['wave' => $wave, 'job' => null, 'slot' => $slot, 'script' => null, 'creator' => $creator, 'user' => $user, 'assignment' => (string) $assignment->ulid];
+        if ($to < 1) {
+            return $c;
+        }
         $yes = ClientActor::agency($admin, 'The client said yes by phone (walk data).');
         app(ClientAnswerService::class)->creator($brand, $wave, $slot->ulid, 'approved', $yes);
+        if ($to < 2) {
+            return $c;
+        }
         $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
         foreach (WaveScriptHook::withoutGlobalScopes()->where('script_id', $script->id)->orderBy('position')->get() as $hook) {
             $texts = ['audio' => [
@@ -228,31 +272,63 @@ final class Pl73WalkSeeder extends Seeder
         app(ScriptService::class)->updateBrief($brand, $wave, $admin, $script->ulid, ['setting' => 'A flat at dinner time, warm light'], WaveScript::withoutGlobalScopes()->whereKey($script->id)->firstOrFail()->brief_revision);
         $version = app(ScriptVersionService::class)->send($brand, $wave, $admin, $script->ulid);
         app(ClientAnswerService::class)->script($brand, $wave, $script->ulid, $version->number, 'approved', $yes);
+        $c['script'] = $script;
+        if ($to < 3) {
+            return $c;
+        }
         app(HandoffSendService::class)->send($brand, $wave, $agency, $admin, $slot->ulid, ['acknowledge_warnings' => true]);
         $this->flagsOn();
+        if ($to < 4) {
+            return $c;
+        }
 
         // Wanda reads the brief and confirms it (her app's own call), which opens her footage slots.
         $this->request($user, 'POST', "/api/v1/creators/me/assignments/{$assignment->ulid}/brief/acknowledge");
+        if ($to < 5) {
+            return $c;
+        }
         $who = ['user' => $user, 'creator' => $creator, 'slot' => $slot, 'assignment' => (string) $assignment->ulid];
         $this->fillFootage($who);
         app(FootageSubmitService::class)->submit($creator, $user, (string) $assignment->ulid, true);
         $this->flagsOn();
-        foreach ($this->clips($wave, $who, 'uploaded') as $file) {
-            app(FootageReviewService::class)->approve($wave, $admin, $slot->ulid, $file['clip']['id']);
-            $this->flagsOn();
+        if ($to < 6) {
+            return $c;
         }
+        $this->approveClips($wave, $admin, $who);
 
-        $job = $this->job($who);
+        $job = $c['job'] = $this->job($who);
+        if ($to < 7) {
+            return $c;
+        }
         $this->request($edna, 'POST', "{$base}/jobs/{$job->ulid}/claim");
+        if ($to < 8) {
+            return $c;
+        }
         foreach ($this->adIds($edna, $base, $job) as $adId) {
             $this->upload($edna, $base, $adId, self::V1, 18_000);
         }
         $this->request($edna, 'POST', "{$base}/jobs/{$job->ulid}/submit");
+        if ($to < 9) {
+            return $c;
+        }
         foreach ($this->current($edna, $base, $job) as $ad) {
             $this->decide($admin, $base, $ad, 'approve');
         }
 
-        return ['wave' => $wave, 'job' => $job, 'slot' => $slot, 'script' => $script, 'creator' => $creator];
+        return $c;
+    }
+
+    /**
+     * The agency approves every clip of the creator that waits for its review.
+     *
+     * @param  array{user: User, creator: Creator, slot: WaveCreator, assignment: string, ...}  $who
+     */
+    public function approveClips(Wave $wave, User $admin, array $who): void
+    {
+        foreach ($this->clips($wave, $who, 'uploaded') as $file) {
+            app(FootageReviewService::class)->approve($wave, $admin, $who['slot']->ulid, $file['clip']['id']);
+            $this->flagsOn();
+        }
     }
 
     /**
@@ -467,7 +543,7 @@ final class Pl73WalkSeeder extends Seeder
     }
 
     /**
-     * @param  array{user: User, creator: Creator, slot: WaveCreator, assignment: string}  $c
+     * @param  array{user: User, creator: Creator, slot: WaveCreator, assignment: string, ...}  $c
      * @return list<array<string, mixed>>
      */
     private function clips(Wave $wave, array $c, string $state): array

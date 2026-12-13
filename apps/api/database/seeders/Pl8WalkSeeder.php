@@ -46,13 +46,15 @@ use RuntimeException;
  *
  * With `walk:seed-pl8 --walk-states` (Pedram's walk; never the browser specs, whose worlds stay as they are) it also builds the walk
  * states a to h, each on its own wave of Bolt Food with its own creator and its own batch, so one walk step cannot spoil the next, and
- * k, a wave with two approved creators that are in no batch. Every
+ * k, a wave with two approved creators that are in no batch; then the Progress view's waves l to r ({@see Pl8xWalkWaves}). Every
  * step is the product's own: the agency's requests through the application kernel as the walk admin or Edna; the brand's steps through
  * the services the portal's controller calls (ClientAdWall, ClientAdDrafts, ClientAdConversation, ClientAdSubmit) as Anna or Ben, the
  * same calls the portal makes once its sign-in has found the person. No row is written directly.
  */
 final class Pl8WalkSeeder extends Seeder
 {
+    use Pl8xWalkWaves;
+
     public const string BATCH = 'Review Wave 2 · first look';
 
     public const string ANNA = 'anna@client.example.test';
@@ -64,8 +66,11 @@ final class Pl8WalkSeeder extends Seeder
     /** The agency browser spec sends the batch itself: the world is built without it (`walk:seed-pl8 --without-batch`). */
     public static bool $withoutBatch = false;
 
-    /** Pedram's walk: the states a to h as well (`walk:seed-pl8 --walk-states`). */
+    /** Pedram's walk: the states a to h and k, and the Progress view's waves l to r, as well (`walk:seed-pl8 --walk-states`). */
     public static bool $walkStates = false;
+
+    /** The Progress browser spec: "Progress Wave", in the agency's first review (`walk:seed-pl8 --without-batch --progress-wave`). */
+    public static bool $progressWave = false;
 
     private Pl73WalkSeeder $p73;
 
@@ -95,7 +100,16 @@ final class Pl8WalkSeeder extends Seeder
             Pl73WalkSeeder::$password = null;
         }
         $this->flagOn();
+        $this->p73 = new Pl73WalkSeeder;
+        $this->agency = Agency::query()->where('slug', Pl32WalkSeeder::AGENCY_A_SLUG)->firstOrFail();
+        $this->brand = Brand::query()->where('agency_id', $this->agency->id)->where('name', 'Bolt Food')->firstOrFail();
+        $this->admin = User::query()->where('email', Pl32WalkSeeder::ADMIN_EMAIL)->firstOrFail();
+        $this->edna = User::query()->where('email', Pl71WalkSeeder::EDNA)->firstOrFail();
+        $this->base = "/api/v1/agencies/{$this->agency->ulid}/editing";
         if (self::$withoutBatch) {
+            if (self::$progressWave) {
+                $this->progressStart();
+            }
             $this->say('PL-8 walk data without a batch: the agency sends it.');
 
             return;
@@ -105,13 +119,6 @@ final class Pl8WalkSeeder extends Seeder
 
             return;
         }
-
-        $this->p73 = new Pl73WalkSeeder;
-        $this->agency = Agency::query()->where('slug', Pl32WalkSeeder::AGENCY_A_SLUG)->firstOrFail();
-        $this->brand = Brand::query()->where('agency_id', $this->agency->id)->where('name', 'Bolt Food')->firstOrFail();
-        $this->admin = User::query()->where('email', Pl32WalkSeeder::ADMIN_EMAIL)->firstOrFail();
-        $this->edna = User::query()->where('email', Pl71WalkSeeder::EDNA)->firstOrFail();
-        $this->base = "/api/v1/agencies/{$this->agency->ulid}/editing";
         $wave = Wave::query()->where('agency_id', $this->agency->id)->where('name', Pl73WalkSeeder::WAVE_2)->firstOrFail();
         $job = (string) DB::table('editing_jobs')
             ->join('handoff_briefs', 'handoff_briefs.id', '=', 'editing_jobs.brief_id')
@@ -130,6 +137,7 @@ final class Pl8WalkSeeder extends Seeder
 
         if (self::$walkStates) {
             $this->states();
+            $this->progressStates();
         }
     }
 
