@@ -306,3 +306,54 @@ This replaces the rule of §2.3 for the Strategy step; the text above stays as i
 - The note counts every part that is not complete. Concepts and creators have no hand-set mark (they follow approvals), but an
   unfinished one is counted in the same note, so that the count and the note add up.
   Only while unagreed creators hold Strategy are they left out of the note: "N creators still here" says it.
+
+---
+
+## R.X. Rulings from Pedram's walk of 2026-12-13
+
+Pedram walked the 17 PL-8 fixes and the Progress view on 2026-12-13. Every step passed, so **PL-8 is closed** (re-check passed, CI run
+49056891421 green at `b6a936ec`). These are the findings of that walk and the improvements Pedram agreed. The letters are the ones of the
+work order. Where a ruling here differs from the text above, the ruling wins.
+
+**PROD-DATA RISK for this part: NONE for existing data.** One new migration for R.X.5: two nullable columns with no default on
+`client_ad_batches`, a table that holds no staging and no production row (PL-8 is pushed, not deployed). Schema only, `lock_timeout`
+first, rehearsed up, down, up on PostgreSQL 16, 17 and 18. R.X.9 and R.X.10 need no migration. No data command, no scheduled job.
+
+### Agency and editor
+
+- **R.X.1 (1).** A revision round gets a button near its title, "Job brief and files", to the job page. While a round is open the job
+  page says at the top "Changes requested: open round N".
+- **R.X.2 (2).** After "Send to editor" is pressed, the page scrolls to the first note box and the cursor is in it.
+- **R.X.3 (3).** "Sent to the client in <batch>" on the review page becomes a small button in the app's style: "Open batch <name>".
+- **R.X.4 (4).** The "This wave" and "Client batches" cards get the normal gap (tech-debt 190).
+- **R.X.5 (5).** After "Send again" the batch page says "Sent again <date> by <name>", the current sending's (tech-debt 191).
+- **R.X.6 (6).** A second sending shows in the steps row, "Sent · sending 2", and in the status, "Waiting for the client · sending 2".
+- **R.X.7 (A).** "Preview as client" shows what the brand will see: the ads play, the agency's message is where the client sees it, and a
+  missing name reads "(no name yet)". `apps/main` still does not import from `apps/portal`.
+- **R.X.8 (B).** In the Ad library each wave is a section that folds: the newest open, the others closed with their count, a wave's
+  creators side by side, one "Download all" when a wave has one creator. The client's Library tab folds the same way.
+- **R.X.9 (C).** The editor ticks the client's comments as done, as the agency's. The editor and the agency see the tick. The client never
+  receives it, in any answer.
+- **R.X.10 (E).** The editor may reply under a client's comment. The reply goes to the agency only: stored as internal, shown to the
+  agency marked "Internal" under the client's comment, never delivered to the client, and the editor still sees no client name. Not built
+  if it would weaken the one comment scope class.
+
+### Portal
+
+- **R.X.11 (D).** Home shows the first three "Review N ads" cards and a line "Show all N".
+- **R.X.12 (K).** The Ads list has three headings with counts: "To review", "With your agency", "Approved". The last two are folded.
+
+### The Progress view
+
+- **R.X.13 (F).** A pop-up opens in the free space right of the steps, joined to its "i" by a thin line. No step and no step's line is
+  covered, at 1600 and at a laptop width. This replaces §4.3's "above the i".
+- **R.X.14 (G).** A third state, "in progress": a step after the amber one that already has work gets a green outline and a legend entry.
+- **R.X.15 (H).** One line per step, counted over the creators in the wave: "5 of 6 creators have an approved script · Lola has no script
+  yet". One or two creators held at a step are named; more are counted.
+- **R.X.16 (I).** When the wave has moved past Strategy, only the grey line about the parts is shown, not the count beside it as well.
+- **R.X.17 (J).** The Next bar leads with the action at the amber step. Everything else goes under "Also waiting", the newest work last.
+  This replaces the order of §2.5.
+
+### The walk tooling
+
+- **R.X.18 (7).** WALK.txt named a wrong job for the job page check. It is corrected and gets one line per item above.
