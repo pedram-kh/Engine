@@ -78,10 +78,12 @@ final class HandoffReadiness
     }
 
     /**
+     * The rule itself, on rows the caller already read (PL-8X: the wave Progress view reads its scripts and briefs once).
+     *
      * @param  list<WaveScript>  $liveScripts
      * @return array{ready: bool, reasons: list<string>}
      */
-    private static function decide(?CampaignAssignment $assignment, ?HandoffBrief $brief, bool $clientApprovedCreator, array $liveScripts): array
+    public static function decide(?CampaignAssignment $assignment, ?HandoffBrief $brief, bool $clientApprovedCreator, array $liveScripts): array
     {
         if ($brief !== null) {
             return ['ready' => false, 'reasons' => [$brief->declined_at !== null ? self::DECLINED : self::ALREADY_SENT]];

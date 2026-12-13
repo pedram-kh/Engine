@@ -6,6 +6,7 @@ use App\Modules\Editing\Http\Controllers\ClientAdBatchController;
 use App\Modules\Editing\Http\Controllers\EditingAdsController;
 use App\Modules\Editing\Http\Controllers\EditingController;
 use App\Modules\Editing\Http\Controllers\EditingReviewController;
+use App\Modules\Editing\Http\Controllers\WaveProgressController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -104,4 +105,14 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::get('brands/{brand}/ad-library', [ClientAdBatchController::class, 'library'])->name('client-batches.library');
         Route::post('ad-library/{item}/play', [ClientAdBatchController::class, 'libraryPlay'])->middleware('throttle:footage-link')->name('client-batches.library.play');
         Route::post('ad-library/{item}/download', [ClientAdBatchController::class, 'libraryDownload'])->middleware('throttle:footage-link')->name('client-batches.library.download');
+    });
+
+/*
+| PL-8X (pl-8x-plan.md §3): where a wave stands, in one read that writes nothing. Agency side only: the name is NOT on the editor wall's
+| allow-list (route class `agency_editor_refused`). `{brand}` and `{wave}` are plain ulids, looked up after the flag and the role.
+*/
+Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
+    ->prefix('agencies/{agency}')
+    ->group(function (): void {
+        Route::get('brands/{brand}/waves/{wave}/progress', [WaveProgressController::class, 'show'])->name('wave-progress.show');
     });

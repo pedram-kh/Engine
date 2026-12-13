@@ -37,25 +37,7 @@ final class EditingAds
      */
     public static function wanted(EditingJob $job): array
     {
-        $content = (array) (WaveScriptVersion::query()->withoutGlobalScopes()->whereKey($job->script_version_id)->value('content') ?? []);
-        if (is_string($content[0] ?? null)) {
-            $content = (array) json_decode((string) $content[0], true);
-        }
-        $out = [];
-        foreach ((array) ($content['hooks'] ?? []) as $i => $h) {
-            if (! is_array($h) || ! isset($h['ref'])) {
-                continue;
-            }
-            $out[] = [
-                'key' => mb_substr((string) $h['ref'], 0, 40),
-                'position' => (int) ($h['position'] ?? ($i + 1)),
-                'code' => isset($h['letter']) ? mb_substr((string) $h['letter'], 0, 8) : null,
-                'hash' => self::hookHash($h),
-            ];
-        }
-        usort($out, static fn (array $a, array $b): int => $a['position'] <=> $b['position']);
-
-        return $out;
+        return self::hooksOf(WaveScriptVersion::query()->withoutGlobalScopes()->whereKey($job->script_version_id)->value('content'));
     }
 
     /**
@@ -201,7 +183,8 @@ final class EditingAds
 
     /**
      * READ ONLY: the ads of each job AS THEY WILL BE after a sync, without writing (a GET under the waves routes never writes). A hook with
-     * no ad row yet is an `empty` ad with no id. Retired ads are left out.
+     * no ad row yet is an `empty` ad with no id. Retired ads are left out. Two queries whatever the number of jobs (PL-8X: the ads, and
+     * every job's script version in one read).
      *
      * @param  Collection<int, EditingJob>  $jobs
      * @return array<int, list<array{ad: EditingAd|null, key: string, position: int, code: string|null, state: string}>> by job id
@@ -212,11 +195,12 @@ final class EditingAds
             return [];
         }
         $ads = EditingAd::query()->withoutGlobalScopes()->whereIn('job_id', $jobs->pluck('id')->all())->orderBy('id')->get()->groupBy('job_id');
+        $versions = WaveScriptVersion::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('script_version_id')->unique()->all())->get(['id', 'content'])->keyBy('id');
         $out = [];
         foreach ($jobs as $job) {
             $mine = ($ads->get($job->id) ?? collect())->keyBy('hook_key');
             $rows = [];
-            foreach (self::wanted($job) as $w) {
+            foreach (self::hooksOf($versions->get($job->script_version_id)?->content) as $w) {
                 /** @var EditingAd|null $ad */
                 $ad = $mine->get($w['key']);
                 $state = $ad === null ? EditingAd::EMPTY : ($ad->state === EditingAd::RETIRED ? self::stateFromVersion($ad) : $ad->state);
@@ -250,6 +234,34 @@ final class EditingAds
     public static function hasCut(int $jobId): bool
     {
         return EditingAdVersion::query()->withoutGlobalScopes()->where('job_id', $jobId)->where('status', EditingAdVersion::UPLOADED)->exists();
+    }
+
+    /**
+     * The hooks of one script version's content, in order ({@see wanted()} and {@see view()}, which reads every version at once).
+     *
+     * @return list<array{key: string, position: int, code: string|null, hash: string}>
+     */
+    private static function hooksOf(mixed $content): array
+    {
+        $content = (array) ($content ?? []);
+        if (is_string($content[0] ?? null)) {
+            $content = (array) json_decode((string) $content[0], true);
+        }
+        $out = [];
+        foreach ((array) ($content['hooks'] ?? []) as $i => $h) {
+            if (! is_array($h) || ! isset($h['ref'])) {
+                continue;
+            }
+            $out[] = [
+                'key' => mb_substr((string) $h['ref'], 0, 40),
+                'position' => (int) ($h['position'] ?? ($i + 1)),
+                'code' => isset($h['letter']) ? mb_substr((string) $h['letter'], 0, 8) : null,
+                'hash' => self::hookHash($h),
+            ];
+        }
+        usort($out, static fn (array $a, array $b): int => $a['position'] <=> $b['position']);
+
+        return $out;
     }
 
     /** The state an ad returns to when its hook comes back: what its current version says (an ad's review state is not kept while retired). */

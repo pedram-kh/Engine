@@ -118,6 +118,7 @@ return [
     'GET|HEAD api/v1/agencies/{agency}/brands/{brand}/waves/{wave}/client-preview/markets/{market}/personas' => 'agency_editor_refused',
     'GET|HEAD api/v1/agencies/{agency}/brands/{brand}/waves/{wave}/client-preview/usps' => 'agency_editor_refused',
     'GET|HEAD api/v1/agencies/{agency}/brands/{brand}/waves/{wave}/client-sharing' => 'agency_editor_refused',
+    'GET|HEAD api/v1/agencies/{agency}/brands/{brand}/waves/{wave}/progress' => 'agency_editor_refused',
     'GET|HEAD api/v1/agencies/{agency}/brands/{brand}/waves/{wave}/strategy' => 'agency_editor_refused',
     'GET|HEAD api/v1/agencies/{agency}/brands/{brand}/waves/{wave}/strategy/client-comments' => 'agency_editor_refused',
     'GET|HEAD api/v1/agencies/{agency}/brands/{brand}/waves/{wave}/strategy/concepts' => 'agency_editor_refused',
