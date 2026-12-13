@@ -1963,3 +1963,20 @@ origin>`, `img-src 'self' data: blob: <API origin> <storage origin>`, `media-src
   come to the portal by short signed links straight from the bucket. The bucket's CORS must allow the portal origin for media (GET,
   range requests), and the portal's CSP `media-src` and `img-src` carry the storage origin (`CATALYST_PORTAL_STORAGE_ORIGIN`, Part P).
   Not read on any environment; to be confirmed before PL-8's screens go to staging.
+
+### PL-8 walk fixes F1 to F17 (2026-12-12 and 2026-12-13; rulings R.6.1 to R.6.17 in `pl-8-plan.md`)
+
+Pedram walked the whole flow on 2026-12-12; it works. The 17 fixes are built and wait for his short re-check; not pushed. Review:
+`pl-8-fixes-review.md`; break-reverts: `pl-8-fixes-break-reverts.md`; changed screens: `pl-8-design-differences.md`, last part.
+
+**Merge checklist, added (names only; no values):**
+
+- Migration `2026_12_12_100600_add_held_submission_to_editing_comments_table.php` (additive, schema only: one nullable column with its
+  foreign key, index and CHECK on `editing_comments`). After the other PL-8 migrations.
+- No new flag, no new environment name, no data command.
+
+**Agreed, not built:**
+
+Wave Progress view. Agreed by Pedram on 2026-12-12 (sketch E): a Progress button on the wave page; vertical steps; each round a curved
+arrow back to Editing with an 'i' pop-up; the open round amber; a Next bar at the top. Its own chunk after PL-8. The reviewer holds the
+design notes and will give them with that chunk's prompt.

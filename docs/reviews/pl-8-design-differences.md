@@ -113,3 +113,26 @@ signed link is in the page (`clean`). The agency screens are desktop only (R.5.2
 
 The batch page, the brand's feedback, Send again and the Ad library (`agency-b` to `agency-f`) have no frame. They use the PL-7
 cards, pills and rail. Seen at 1600 px; the 390 px pictures show the shell's fixed menu (tech-debt 123, R.5.20).
+
+## After the walk fixes (R.6.1 to R.6.17, 2026-12-12 and 2026-12-13)
+
+Figma was **not** read again: the frame column below is taken from the tables above. Where a row here and a row above differ, this one
+is what is built now. Every picture named was read, at 1600 px and, for the portal, at 390 px. All differences are Pedram's rulings.
+
+| Screen (picture)                            | Frame                               | Built now                                                                                               | Ruling         |
+| ------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------- |
+| 07 Send dialog (`agency-a-send-dialog`)     | No preview                          | "Preview as client" beside Cancel and Send, once a creator is ticked                                    | R.6.9          |
+| Preview (`agency-a-preview`, `-preview-ad`) | No frame                            | Full page over the dialog: what the brand sees, nothing is sent or saved                                | R.6.9          |
+| 12 Batch overview                           | Always the first page of a batch    | Only for two or more creators; one creator opens frame 14 directly. **Not pictured in this round**      | R.6.13         |
+| 12 Batch overview, download                 | "Download all"                      | "Download N approved ads" after the Submit, where allowed                                               | R.6.15         |
+| 14 Folder (`frame14-folder`, `-decided`)    | "Catalyst · 20 Oct"                 | The date whole, the agency's name shortened; under the decision "Set by <name> · <time>" and the note   | R.6.12, R.6.14 |
+| 14 Folder, one creator (`folder-submitted`) | —                                   | Also carries the agency's message, the download button and the way back to the list                     | R.6.13, R.6.15 |
+| 15 Player (`frame15-player`, `-decided`)    | No way to the next ad               | The creator's ads across the top with each decision; a lower player so that its buttons stay in sight   | R.6.11         |
+| 15 Decision panel (`frame15-decided`)       | "Changes requested · 3 comments…"   | The same line, then who set it, when, and the note; "Change the note"                                   | R.6.14         |
+| Ads list (`ads-list`)                       | No frame                            | Tabs "Batches" and "Library"; a status on every batch, the ones to review first                         | R.6.10, R.6.16 |
+| P10 Library (`p10-library`)                 | Cards with creator and wave on them | Headings wave and creator; small tiles "Hook A · V1"; count; creator filter; "Download all"; "off" line | R.6.16         |
+| Agency batch page (`agency-b`, `-e`)        | No frame                            | Six steps on top; a status that names the next action                                                   | R.6.5          |
+| Agency ad page (`agency-c-ad`)              | No frame                            | The sent version in the PL-7 player; cards "Client" and "Internal (the client never sees this)"         | R.6.2          |
+| Editor's round (`editor-round-client`)      | No frame                            | The client's marks and drawings, labelled "Client"                                                      | R.6.3, R.6.17  |
+
+At 390 px in the portal nothing reaches past the right edge (checked by the spec). The row of ads scrolls sideways inside itself.
