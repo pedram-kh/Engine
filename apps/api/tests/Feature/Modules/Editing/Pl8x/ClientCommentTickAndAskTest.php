@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Modules\Agencies\Models\Agency;
 use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Models\EditingAdVersion;
 use App\Modules\Editing\Models\EditingComment;
 use App\Modules\Editing\Models\EditingRound;
+use App\Modules\Identity\Models\User;
 use App\Modules\Notifications\Models\Notification;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -28,11 +30,13 @@ uses(TestCase::class, RefreshDatabase::class);
 | PL-8X walk fixes (Pedram's walk of 2026-12-13), the server side:
 |   R.X.9   the editor ticks the client's comments of the round; the editor and the agency see it, the client never;
 |   R.X.10  the editor asks the agency under a client's comment: an internal row, marked so for the agency, never in a portal answer;
+|   R.X.19  the agency answers the editor there: internal too; the bells of both open the place;
 |   R.X.5   the batch names its current sending: when and by whom.
-| The markers of both are also in the canary (ClientAdPart2CanaryTest), over every portal answer and mail.
+| The markers of all three are also in the canary (ClientAdPart2CanaryTest), over every portal answer and mail.
 */
 
 const P8X_ASK = 'P8X-ASK-MARK';
+const P8X_ANSWER = 'P8X-ANSWER-MARK';
 
 /**
  * The brand asked to change Hook A (a comment at 700 ms), the agency sent it to the editor, and the round is open.
@@ -127,7 +131,7 @@ it('R.X.10: the editor\'s question is an internal row under the client\'s commen
     foreach (['admin', 'manager', 'staff'] as $who) {
         $seen = p8xOnBatch($s, $s['w'][$who]);
         expect(array_column($seen['internal_replies'], 'body'))->toBe([P8X_ASK]);
-        expect($seen['internal_replies'][0]['author'])->toMatchArray(['kind' => 'agency', 'name' => 'Yorick Vane']);
+        expect($seen['internal_replies'][0]['author'])->toMatchArray(['name' => 'Yorick Vane', 'is_editor' => true]);
         expect($seen['replies'])->toBe([]);   // never among the replies the brand reads
     }
     // The version's own comment list (the review page) does not show a reply without its comment.
@@ -155,17 +159,126 @@ it('R.X.10: no portal answer holds the editor\'s question or the tick (controls:
     expect($list)->toContain('We will move it.');
 });
 
-it('R.X.10: the editor changes and removes the question; the agency cannot answer a client\'s comment from the internal side', function (): void {
+it('R.X.10: the editor changes and removes the question', function (): void {
     $s = p8xRoundOpen();
     $q = (string) p8xAsk($s['w'], $s['ask'])->assertCreated()->json('data.id');
     F::as($s['w']['editor'])->patchJson(F::url($s['w'], "/comments/{$q}"), ['body' => 'Which logo?'])->assertOk();
     expect(p8xOnBatch($s)['internal_replies'][0]['body'])->toBe('Which logo?');
     F::as($s['w']['editor'])->deleteJson(F::url($s['w'], "/comments/{$q}"))->assertOk();
     expect(p8xOnBatch($s)['internal_replies'][0])->toMatchArray(['body' => null, 'removed' => true]);
+});
+
+it('R.X.19: the agency answers the editor\'s question: an internal row under it, read by the editor and the agency, by nobody else', function (): void {
+    $s = p8xRoundOpen();
+    expect(p8xOnBatch($s)['can'])->toBe(['answer_editor' => false]);   // nothing asked yet
+    p8xAsk($s['w'], $s['ask'])->assertCreated();
+    expect(p8xOnBatch($s)['can'])->toBe(['answer_editor' => true]);
     foreach (['admin', 'manager', 'staff'] as $who) {
-        p8xAsk($s['w'], $s['ask'], 'From the team', $s['w'][$who])->assertNotFound();
+        p8xAsk($s['w'], $s['ask'], P8X_ANSWER.$who, $s['w'][$who])->assertCreated()->assertJsonPath('data.author.name', $s['w'][$who]->name)->assertJsonPath('data.author.is_editor', false);
     }
-    p8xAsk($s['w'], $s['ask'])->assertCreated();   // control
+    $parent = EditingComment::query()->withoutGlobalScopes()->where('ulid', $s['ask'])->firstOrFail();
+    $row = EditingComment::query()->withoutGlobalScopes()->where('parent_id', $parent->id)->where('author_user_id', $s['w']['manager']->id)->sole();
+    expect([$row->audience, $row->author_kind, $row->batch_item_id, $row->client_submission_id, $row->held_submission_id, $row->at_ms, $row->round_id])
+        ->toBe(['internal', 'agency', null, null, null, 700, $parent->round_id]);
+
+    $all = [P8X_ASK, P8X_ANSWER.'admin', P8X_ANSWER.'manager', P8X_ANSWER.'staff'];
+    expect(array_column(p8xOnRound($s)['replies'], 'body'))->toBe($all);   // under the question, oldest first
+    expect(array_column(p8xOnBatch($s)['internal_replies'], 'body'))->toBe($all);
+    expect(p8xOnBatch($s)['replies'])->toBe([]);   // never among the replies the brand reads
+    $list = F::as($s['w']['manager'])->getJson(P::batchUrl($s['w'], $s['batch'], "/items/{$s['item']}/client-comments"))->assertOk();
+    expect($list->json('data.editor'))->toBe(['name' => 'Yorick Vane']);   // the box names its reader before anything is typed
+
+    // Its author changes and removes it; a colleague does not.
+    F::as($s['w']['admin'])->patchJson(F::url($s['w'], "/comments/{$row->ulid}"), ['body' => 'No.'])->assertNotFound();
+    F::as($s['w']['manager'])->patchJson(F::url($s['w'], "/comments/{$row->ulid}"), ['body' => 'The white one.'])->assertOk();
+    expect(p8xOnRound($s)['replies'][2]['body'])->toBe('The white one.');
+    F::as($s['w']['manager'])->deleteJson(F::url($s['w'], "/comments/{$row->ulid}"))->assertOk();
+    expect(p8xOnRound($s)['replies'][2])->toMatchArray(['body' => null, 'removed' => true]);
+});
+
+it('R.X.19: only where the editor asked: not before a question, not once it is removed, not under a comment the editor was never sent', function (): void {
+    $s = p8xRoundOpen();
+    foreach (['admin', 'manager', 'staff'] as $who) {
+        p8xAsk($s['w'], $s['ask'], P8X_ANSWER, $s['w'][$who])->assertStatus(422)->assertJsonPath('errors.0.code', 'editing.reply_not_allowed');
+    }
+    $q = (string) p8xAsk($s['w'], $s['ask'])->assertCreated()->json('data.id');
+    $answer = (string) p8xAsk($s['w'], $s['ask'], P8X_ANSWER, $s['w']['manager'])->assertCreated()->json('data.id');   // control
+    foreach ([[$s['w']['manager'], $answer], [$s['w']['editor'], $q]] as [$who, $id]) {
+        F::as($who)->deleteJson(F::url($s['w'], "/comments/{$id}"))->assertOk();
+    }
+    expect(p8xOnBatch($s)['can'])->toBe(['answer_editor' => false]);
+    p8xAsk($s['w'], $s['ask'], P8X_ANSWER, $s['w']['manager'])->assertStatus(422);
+
+    // The same comments the editor cannot open: a draft, and one that is submitted but was not sent to them. Nor one reply under another.
+    $item = P::current($s['batch'])[0];
+    $by = ['author_kind' => 'client', 'author_client_person_id' => $s['w']['zelda']->id, 'body' => 'Unsent.'];
+    $draft = P::testOnlyComment($item, $by);
+    $submitted = P::testOnlyComment($item, $by + ['client_submission_id' => EditingRound::query()->withoutGlobalScopes()->where('reason', 'client_feedback')->sole()->client_submission_id]);
+    p8xAsk($s['w'], $draft->ulid, P8X_ANSWER, $s['w']['manager'])->assertNotFound();
+    p8xAsk($s['w'], $submitted->ulid, P8X_ANSWER, $s['w']['manager'])->assertNotFound();
+    $toBrand = (string) F::as($s['w']['manager'])->postJson(F::url($s['w'], "/client-comments/{$s['ask']}/replies"), ['request_id' => (string) Str::uuid(), 'body' => 'We will move it.'])->assertCreated()->json('data.id');
+    p8xAsk($s['w'], $toBrand, P8X_ANSWER, $s['w']['manager'])->assertNotFound();
+});
+
+it('R.X.19: another agency\'s manager gets the 404 of a comment that does not exist; a new version closes the answer; the flag off takes it away', function (): void {
+    $s = p8xRoundOpen();
+    p8xAsk($s['w'], $s['ask'])->assertCreated();
+    $other = Agency::factory()->createOne();
+    $stranger = User::factory()->agencyManager($other)->createOne();
+    F::as($stranger)->postJson("/api/v1/agencies/{$other->ulid}/editing/comments/{$s['ask']}/replies", ['request_id' => (string) Str::uuid(), 'body' => P8X_ANSWER])->assertNotFound();
+    p8xAsk($s['w'], $s['ask'], P8X_ANSWER, $s['w']['manager'])->assertCreated();   // control
+
+    Feature::deactivate(ClientAdReviewEnabled::NAME);
+    p8xAsk($s['w'], $s['ask'], P8X_ANSWER, $s['w']['manager'])->assertNotFound();
+    Feature::activate(ClientAdReviewEnabled::NAME);
+    R::reupload($s['w'], $s['w']['ads'][0]);
+    p8xAsk($s['w'], $s['ask'], P8X_ANSWER, $s['w']['manager'])->assertStatus(409)->assertJsonPath('errors.0.code', 'editing.replies_closed');
+    expect(p8xOnBatch($s)['can'])->toBe(['answer_editor' => false]);
+});
+
+/** @return list<array<string, mixed>> the data of this person's reply bells, oldest first */
+function p8xBells(User $who): array
+{
+    return array_values(Notification::query()->where('type', 'editing.comment_replied')->where('recipient_user_id', $who->id)->orderBy('id')->get()->map(static fn (Notification $n): array => (array) $n->data)->all());
+}
+
+it('R.X.19: the bell of a question carries the batch, the ad, the comment and the question, and no other unread reply bell swallows it', function (): void {
+    $s = p8xRoundOpen();
+    [$w, $manager] = [$s['w'], $s['w']['manager']];
+    // The editor replies under one of the agency's own comments: the ordinary bell of the job, unread.
+    $own = (string) R::comment($w, $s['v'], 900, 'Cut this pause.')->assertCreated()->json('data.id');
+    p8xAsk($w, $own, 'Done.')->assertCreated();
+    expect(p8xBells($manager))->toHaveCount(1);
+    expect(array_key_exists('comment_ulid', p8xBells($manager)[0]))->toBeFalse();
+
+    $q = (string) p8xAsk($w, $s['ask'])->assertCreated()->json('data.id');
+    expect(p8xBells($manager))->toHaveCount(2);
+    expect(p8xBells($manager)[1])->toMatchArray([
+        'job_ulid' => R::job($w)->ulid, 'wave_ulid' => $w['wave']->ulid, 'brand_ulid' => $w['brand']->ulid,
+        'batch' => $s['batch'], 'item_ulid' => $s['item'], 'comment_ulid' => $s['ask'], 'reply_ulid' => $q,
+    ]);
+    p8xAsk($w, $s['ask'], 'And the colour?')->assertCreated();   // the same comment, still unread: one bell
+    p8xAsk($w, $own, 'Done again.')->assertCreated();            // the ordinary one, still unread: one bell
+    expect(p8xBells($manager))->toHaveCount(2);
+    Notification::query()->where('recipient_user_id', $manager->id)->update(['read_at' => now()]);
+    p8xAsk($w, $s['ask'], 'And the size?')->assertCreated();
+    expect(p8xBells($manager))->toHaveCount(3);
+});
+
+it('R.X.19: the editor gets a bell when the agency answers: it names the comment, never a batch, never a word', function (): void {
+    $s = p8xRoundOpen();
+    p8xAsk($s['w'], $s['ask'])->assertCreated();
+    expect(p8xBells($s['w']['editor']))->toBe([]);   // their own question rings them not
+    $n = count(p8xBells($s['w']['manager']));
+    p8xAsk($s['w'], $s['ask'], P8X_ANSWER, $s['w']['manager'])->assertCreated();
+    $bells = p8xBells($s['w']['editor']);
+    expect($bells)->toHaveCount(1);
+    expect($bells[0])->toMatchArray(['job_ulid' => R::job($s['w'])->ulid, 'comment_ulid' => $s['ask']]);
+    expect(array_key_exists('batch', $bells[0]))->toBeFalse();
+    expect(array_key_exists('item_ulid', $bells[0]))->toBeFalse();
+    expect((string) json_encode($bells))->not->toContain($s['batch']);
+    expect((string) json_encode($bells))->not->toContain(P8X_ANSWER);
+    expect(count(p8xBells($s['w']['manager'])))->toBe($n);   // an answer rings the editor only
 });
 
 it('R.X.10: it rings the agency as any reply of the editor, with ids only', function (): void {

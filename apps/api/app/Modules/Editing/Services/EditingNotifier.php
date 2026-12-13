@@ -11,6 +11,8 @@ use App\Modules\Agencies\Models\AgencyMembership;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Editing\Mail\EditingChangesRequestedMail;
 use App\Modules\Editing\Mail\EditingJobAssignedMail;
+use App\Modules\Editing\Models\ClientAdBatch;
+use App\Modules\Editing\Models\ClientAdBatchItem;
 use App\Modules\Editing\Models\EditingJob;
 use App\Modules\Identity\Models\User;
 use App\Modules\Notifications\Enums\NotificationType;
@@ -198,8 +200,14 @@ final class EditingNotifier
      * PL-7.3 walk C1: a reply under a comment. The other side: from the job's editor, the agency people of a question (admins, managers,
      * the staff member who assigned the job) and the comment's author when that is a live reviewer of the agency; from a reviewer, the
      * job's editor. Bell only, no mail. BATCHED: a recipient who still has an UNREAD reply bell for this job gets no second one.
+     *
+     * `$about` (PL-8X ruling R.X.19): the reply stands under a CLIENT's comment. Its bell opens that comment, so it is batched by the
+     * comment and not by the job: an unread bell about another comment would lead somewhere else. The agency's bell carries the batch, the
+     * ad in it, the comment and the reply; the editor's only the comment (an editor is never told of a batch).
+     *
+     * @param  array{comment: string, reply: string, item_id: int}|null  $about
      */
-    public function replyPosted(int $jobId, int $authorId, bool $byEditor, ?int $commentAuthorId): void
+    public function replyPosted(int $jobId, int $authorId, bool $byEditor, ?int $commentAuthorId, ?array $about = null): void
     {
         $job = $this->job($jobId);
         if ($job === null) {
@@ -208,10 +216,16 @@ final class EditingNotifier
         if (! $byEditor) {
             $editor = $job->editor_user_id === null ? null : $this->liveEditor($jobId, (int) $job->editor_user_id);
             if ($editor !== null && $editor->id !== $authorId) {
-                $this->bellOnce($editor, $job, $authorId);
+                $this->bellOnce($editor, $job, $authorId, $about === null ? [] : ['comment_ulid' => $about['comment']]);
             }
 
             return;
+        }
+        $place = [];
+        if ($about !== null) {
+            $item = ClientAdBatchItem::query()->withoutGlobalScopes()->whereKey($about['item_id'])->first(['id', 'ulid', 'batch_id']);
+            $batch = $item === null ? null : ClientAdBatch::query()->withoutGlobalScopes()->whereKey($item->batch_id)->value('ulid');
+            $place = ['comment_ulid' => $about['comment'], 'reply_ulid' => $about['reply'], 'item_ulid' => $item?->ulid, 'batch' => $batch];
         }
         $recipients = $this->agencySide($job);
         if ($commentAuthorId !== null && ! $recipients->contains('id', $commentAuthorId)) {
@@ -225,7 +239,7 @@ final class EditingNotifier
         }
         foreach ($recipients as $user) {
             if ($user->id !== $authorId) {
-                $this->bellOnce($user, $job, $authorId);
+                $this->bellOnce($user, $job, $authorId, $place);
             }
         }
     }
@@ -240,13 +254,20 @@ final class EditingNotifier
         }
     }
 
-    /** The reply bell, unless the recipient has an unread one for the same job (the batch). */
-    private function bellOnce(User $recipient, EditingJob $job, int $actorId): void
+    /**
+     * The reply bell, unless the recipient has an unread one for the same job and the same place: the job's ordinary replies are one
+     * place, each client comment is its own (R.X.19).
+     *
+     * @param  array<string, string|null>  $place
+     */
+    private function bellOnce(User $recipient, EditingJob $job, int $actorId, array $place = []): void
     {
+        $about = $place['comment_ulid'] ?? null;
         $unread = Notification::query()->where('recipient_user_id', $recipient->id)->where('type', NotificationType::EditingCommentReplied->value)
-            ->whereNull('read_at')->where('subject_type', $job->getMorphClass())->where('subject_id', $job->id)->exists();
+            ->whereNull('read_at')->where('subject_type', $job->getMorphClass())->where('subject_id', $job->id)->get()
+            ->contains(static fn (Notification $n): bool => ($n->data['comment_ulid'] ?? null) === $about);
         if (! $unread) {
-            $this->bell($recipient, NotificationType::EditingCommentReplied, $job, $actorId);
+            $this->bell($recipient, NotificationType::EditingCommentReplied, $job, $actorId, $place);
         }
     }
 
@@ -270,7 +291,8 @@ final class EditingNotifier
         return $recipients;
     }
 
-    private function bell(User $recipient, NotificationType $type, EditingJob $job, ?int $actorId): void
+    /** @param  array<string, string|null>  $place  more ids of the place the bell opens (R.X.19) */
+    private function bell(User $recipient, NotificationType $type, EditingJob $job, ?int $actorId, array $place = []): void
     {
         $wave = Wave::query()->withoutGlobalScopes()->whereKey($job->wave_id)->first(['id', 'ulid', 'brand_id']);
         $brandUlid = $wave === null ? null : Brand::withTrashed()->withoutGlobalScopes()->whereKey($wave->brand_id)->value('ulid');
@@ -281,7 +303,7 @@ final class EditingNotifier
             actor: $actorId === null ? null : User::query()->find($actorId),
             // `job`, `wave`, `brand`: as written since PL-7.1. The `*_ulid` keys are the route keys of the contract (PL-7.3 walk C10):
             // the bell opens the job's review (agency) or the job's round or page (editor) from them.
-            data: ['job' => $job->ulid, 'wave' => $wave?->ulid, 'brand' => $brandUlid, 'job_ulid' => $job->ulid, 'wave_ulid' => $wave?->ulid, 'brand_ulid' => $brandUlid],
+            data: ['job' => $job->ulid, 'wave' => $wave?->ulid, 'brand' => $brandUlid, 'job_ulid' => $job->ulid, 'wave_ulid' => $wave?->ulid, 'brand_ulid' => $brandUlid] + $place,
         );
     }
 

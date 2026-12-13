@@ -25,8 +25,8 @@ use Illuminate\Support\Facades\DB;
  * WHO: the reviewers (agency admin, manager, staff) and the job's editor write (Q20); anyone else gets the same 404 as a version that does
  * not exist (another job's editor, another agency, a creator, a client person, a removed member). Only the job's editor ticks a comment as
  * done; the ticks are their own checklist and are not needed to resubmit. The client's comments that were sent to the editor are ticked the
- * same way, and the editor may reply under one to the AGENCY (walk rulings R.X.9, R.X.10 of 2026-12-13; {@see answerable()}): both stay on
- * the internal side, and the client receives neither.
+ * same way, and the editor may reply under one to the AGENCY (walk rulings R.X.9, R.X.10 of 2026-12-13; {@see answerable()}); the agency
+ * team answers the editor there (R.X.19). All of it stays on the internal side, and the client receives none of it.
  *
  * WHEN: while the round allows it: the job is `in_review` or `changes_requested` (`editing.round_closed` otherwise), the version is the
  * ad's CURRENT one (`editing.version_not_current`; an older version is read only), and the ad is neither approved (`editing.ad_locked`) nor
@@ -184,6 +184,11 @@ final class EditingComments
             if (! EditingAccess::worksOn($user, $locked) || $parent->deleted_at !== null) {
                 throw EditingRefused::notFound();
             }
+            $underClient = $parent->author_kind === EditingComment::BY_CLIENT;
+            if ($underClient && ! EditingAccess::isEditor($user)
+                && ! self::asked(EditingCommentScope::internal($viewer)->where('parent_id', $parent->id)->get())) {
+                throw new EditingRefused(EditingRefused::REPLY_NOT_ALLOWED, 'The editor asked nothing under this comment.', 422);   // R.X.19
+            }
             $held = self::waiting($user, $locked, $ad, $v->id);
             if ($held === null) {
                 self::assertRepliesOpen($locked, $ad, $v);
@@ -208,8 +213,10 @@ final class EditingComments
             $authorId = $user->id;
             $byEditor = $locked->editor_user_id === $user->id && EditingAccess::isEditor($user);
             $parentAuthorId = $parent->author_user_id;
+            // R.X.19: under a client's comment the bell opens that comment, so it carries its ids (ids only, never a word or a name).
+            $about = $underClient ? ['comment' => $parent->ulid, 'reply' => $r->ulid, 'item_id' => (int) $parent->batch_item_id] : null;
             if ($held === null) {   // a held reply rings nobody: the editor hears of it with the round
-                DB::afterCommit(static fn () => app(EditingNotifier::class)->replyPosted($jobId, $authorId, $byEditor, $parentAuthorId));
+                DB::afterCommit(static fn () => app(EditingNotifier::class)->replyPosted($jobId, $authorId, $byEditor, $parentAuthorId, $about));
             }
 
             return ['reply' => $r, 'ad' => $ad, 'job' => $locked, 'new' => true];
@@ -405,21 +412,35 @@ final class EditingComments
     }
 
     /**
-     * The comments this person may tick or reply under from the internal side: the internal conversation and, for an editor with client
-     * ad review on, the client's comments that were sent to them (R.X.9, R.X.10). Which those are is the ONE scope's own rule for an
-     * editor ({@see EditingCommentScope::visibleTo()}); nothing is added to it. The agency team answers a client's comment in the client
-     * conversation ({@see ClientAdFeedback::reply()}), never here.
+     * R.X.19: did the editor ask something under this client's comment? The team cannot write there first, so any live internal reply
+     * means that a question was asked, and that a question or an answer still stands there.
      *
-     * An editor's reply under a client's comment is an ordinary INTERNAL row whose parent is that comment. It carries no batch item, and a
-     * client person reads only rows of the client audience, so no portal answer can hold it.
+     * @param  Collection<int, EditingComment>  $internalReplies  the internal replies under ONE comment
+     */
+    public static function asked(Collection $internalReplies): bool
+    {
+        return $internalReplies->contains(static fn (EditingComment $r): bool => $r->deleted_at === null);
+    }
+
+    /**
+     * The comments this person may tick or reply under from the internal side: the internal conversation and, with client ad review on,
+     * the client's top-level comments that were sent to the editor (R.X.9, R.X.10; R.X.19 for the agency team, which answers the editor
+     * there). It only NARROWS what the ONE scope lets this viewer read ({@see EditingCommentScope::visibleTo()}); nothing is added to it.
+     * The agency's answer to the CLIENT is written elsewhere ({@see ClientAdFeedback::reply()}), never here.
+     *
+     * A reply written here under a client's comment, the editor's or the team's, is an ordinary INTERNAL row whose parent is that comment.
+     * It carries no batch item, and a client person reads only rows of the client audience, so no portal answer can hold it.
      *
      * @return Builder<EditingComment>
      */
     private static function answerable(Viewer $viewer): Builder
     {
-        return $viewer->kind === Viewer::EDITOR && ClientAdReviewEnabled::active()
-            ? EditingCommentScope::visibleTo($viewer)
-            : EditingCommentScope::internal($viewer);
+        if (! ClientAdReviewEnabled::active()) {
+            return EditingCommentScope::internal($viewer);
+        }
+
+        return EditingCommentScope::visibleTo($viewer)->where(static fn (Builder $q) => $q->where('audience', EditingComment::INTERNAL)
+            ->orWhere(static fn (Builder $c) => $c->where('author_kind', EditingComment::BY_CLIENT)->whereNull('parent_id')->whereNotNull('round_id')));
     }
 
     /**

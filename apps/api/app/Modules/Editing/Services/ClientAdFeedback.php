@@ -95,7 +95,10 @@ final class ClientAdFeedback
     }
 
     /**
-     * @return array{comments: list<array<string, mixed>>}
+     * The client conversation of one item, plus the name of the person who reads what is written to the editor (R.X.19; NULL: the job has
+     * no editor now).
+     *
+     * @return array{comments: list<array<string, mixed>>, editor: array{name: string}|null}
      *
      * @throws EditingRefused
      */
@@ -106,11 +109,35 @@ final class ClientAdFeedback
         $item = ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->where('ulid', $itemUlid)->first() ?? throw EditingRefused::notFound();
         $viewer = Viewer::agency($agency->id, $user->id);
         $rows = EditingCommentScope::clientOf($viewer, $item->id)->orderBy('at_ms')->orderBy('id')->get();
-        // R.X.10: what the editor asked the agency under the client's comments. Internal rows, shown beside the client conversation and
-        // marked so; the client's own answers are made by {@see ClientAdConversation}, which never reads them.
+        // R.X.10, R.X.19: what the editor asked the agency under the client's comments, and the team's answers. Internal rows, shown beside
+        // the client conversation and marked so; the client's own answers are made by {@see ClientAdConversation}, which never reads them.
         $internal = EditingCommentScope::internal($viewer)->whereIn('parent_id', $rows->pluck('id')->all())->orderBy('id')->get();
+        $job = EditingJob::query()->withoutGlobalScopes()->whereKey($item->job_id)->firstOrFail();
+        $ad = EditingAd::query()->withoutGlobalScopes()->whereKey($item->ad_id)->firstOrFail();
+        $open = EditingComments::repliesOpenFor($job, $ad);
+        $users = User::query()->whereIn('id', $internal->pluck('author_user_id')->push($job->editor_user_id)->filter()->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
+        $asides = $internal->groupBy('parent_id');
+        $byUlid = $rows->keyBy('ulid');
+        $comments = array_map(static function (array $c) use ($asides, $byUlid, $open, $ad, $users, $user, $job): array {
+            $row = $byUlid->get($c['id']);
+            if ($row === null || $row->parent_id !== null) {
+                return $c;
+            }
+            /** @var Collection<int, EditingComment> $under */
+            $under = $asides->get($row->id) ?? new Collection;
+            $live = $open && $ad->current_version_id === $row->ad_version_id;
 
-        return ['comments' => self::presentForAgency($rows, $agency, $internal)];
+            return $c + [
+                'internal_replies' => array_values(array_map(
+                    static fn (EditingComment $r): array => EditingComments::presentReply($r, $user, $live, $users->get((int) $r->author_user_id), $job),
+                    $under->all(),
+                )),
+                'can' => ['answer_editor' => $live && $row->round_id !== null && $row->deleted_at === null && EditingComments::asked($under)],
+            ];
+        }, self::presentForAgency($rows, $agency));
+        $editor = $job->editor_user_id === null ? null : $users->get($job->editor_user_id);
+
+        return ['comments' => $comments, 'editor' => $editor === null ? null : ['name' => $editor->name]];
     }
 
     /**
@@ -314,18 +341,16 @@ final class ClientAdFeedback
 
     /**
      * The client conversation as the agency reads it: a client author by name (NULL once deleted), an agency author by name, never an id
-     * of a client person. The editor's tick (`done`, R.X.9) and the editor's internal replies (`internal_replies`, R.X.10) are for the
-     * agency only: the portal has its own presenter, {@see ClientAdConversation}.
+     * of a client person. The editor's tick (`done`, R.X.9) is for the agency only, as are the internal replies that
+     * {@see clientComments()} adds (R.X.10): the portal has its own presenter, {@see ClientAdConversation}.
      *
      * @param  Collection<int, EditingComment>  $rows
-     * @param  Collection<int, EditingComment>|null  $internal  internal replies under these comments
      * @return list<array<string, mixed>>
      */
-    private static function presentForAgency(Collection $rows, Agency $agency, ?Collection $internal = null): array
+    private static function presentForAgency(Collection $rows, Agency $agency): array
     {
-        $internal ??= new Collection;
         $clients = ClientPerson::query()->withoutGlobalScopes()->whereIn('id', $rows->pluck('author_client_person_id')->filter()->unique()->all())->pluck('name', 'id');
-        $users = User::query()->whereIn('id', $rows->concat($internal)->pluck('author_user_id')->filter()->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
+        $users = User::query()->whereIn('id', $rows->pluck('author_user_id')->filter()->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
         $one = static function (EditingComment $c) use ($clients, $users): array {
             $u = $c->author_user_id === null ? null : $users->get($c->author_user_id);
 
@@ -340,7 +365,6 @@ final class ClientAdFeedback
             ];
         };
         $replies = $rows->filter(static fn (EditingComment $c): bool => $c->parent_id !== null)->sortBy('id')->groupBy('parent_id');
-        $asides = $internal->groupBy('parent_id');
         $out = [];
         foreach ($rows as $c) {
             if ($c->parent_id !== null && $rows->contains('id', $c->parent_id)) {
@@ -352,7 +376,6 @@ final class ClientAdFeedback
                 'forwarded' => $c->round_id !== null,
                 'done' => $c->done_at !== null,
                 'replies' => array_values(array_map($one, ($replies->get($c->id) ?? collect())->all())),
-                'internal_replies' => array_values(array_map($one, ($asides->get($c->id) ?? collect())->all())),
             ] : []);
         }
 

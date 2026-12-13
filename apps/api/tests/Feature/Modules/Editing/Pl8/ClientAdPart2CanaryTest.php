@@ -34,7 +34,8 @@ uses(TestCase::class, RefreshDatabase::class);
 |   HELD      the agency's internal comment written while the brand's changes wait (walk ruling R.6.2), and HELDREPLY its reply: to the
 |             editor only after Send to editor; never to the brand;
 |   ASK       the editor's question to the agency under the brand's comment (walk ruling R.X.10 of 2026-12-13): to the agency and the
-|             editor; never to the brand. The editor also ticks that comment as done (R.X.9): no portal answer says so.
+|             editor; never to the brand. The editor also ticks that comment as done (R.X.9): no portal answer says so;
+|   ANSWER    the agency's internal answer to it (R.X.19): to the editor and the agency; never to the brand, in no mail, bell or audit row.
 | Names: the editor is Yorick Vane (never to the brand); the brand person is Zelda Quill (never to the editor; never in a bell or audit
 | row). Each searched value has its own negation; each has a positive control where some side is meant to see it.
 */
@@ -48,6 +49,7 @@ const PL8C_DRAFT = 'PL8C-DRAFT-MARK';
 const PL8C_HELD = 'PL8C-HELD-MARK';
 const PL8C_HELDREPLY = 'PL8C-HELDRE-MARK';
 const PL8C_ASK = 'PL8C-ASK-MARK';
+const PL8C_ANSWER = 'PL8C-ANSWER-MARK';
 
 /** @param  list<TestResponse<Response>>  $responses */
 function pl8cText(array $responses): string
@@ -102,6 +104,11 @@ function pl8cStory(): array
     $editor[] = F::as($w['editor'])->postJson(F::url($w, "/comments/{$comment}/replies"), ['request_id' => (string) Str::uuid(), 'body' => PL8C_ASK])->assertCreated();
     $editor[] = F::as($w['editor'])->postJson(F::url($w, "/comments/{$comment}/done"))->assertOk()->assertJsonPath('data.done', true);
     $editor[] = R::revisions($w)->assertOk();
+    // R.X.19: the agency answers the editor there, and the editor reads it under their question. The same routes, the agency's side.
+    $agency[] = F::as($w['manager'])->postJson(F::url($w, "/comments/{$comment}/replies"), ['request_id' => (string) Str::uuid(), 'body' => PL8C_ANSWER])->assertCreated();
+    $agency[] = F::as($w['manager'])->getJson(P::batchUrl($w, $batch, "/items/{$items[0]->ulid}/client-comments"))->assertOk();
+    $answered = R::revisions($w)->assertOk();
+    $editor[] = $answered;
     $z = P::client($w);
     $portal[] = $z->get("ads/items/{$items[0]->ulid}/comments")->assertOk();
     $portal[] = $z->get("ads/items/{$items[0]->ulid}")->assertOk();
@@ -147,6 +154,7 @@ function pl8cStory(): array
         'agency' => pl8cText($agency),
         'editor' => pl8cText($editor),
         'editor_before' => pl8cText($editorBefore),
+        'editor_answered' => pl8cText([$answered]),
         'portal_mail' => pl8cMails(ClientAdsReadyMail::class),
         'agency_mail' => pl8cMails(ClientAdFeedbackMail::class),
         'editor_mail' => pl8cMails(EditingChangesRequestedMail::class),
@@ -154,6 +162,8 @@ function pl8cStory(): array
         'editor_bells' => (string) json_encode(DB::table('notifications')->where('recipient_user_id', $editorId)->where('created_at', '>=', $since)->get(['type', 'data'])->all()),
         'audit' => (string) json_encode(DB::table('audit_logs')->where(static fn ($q) => $q->where('action', 'like', 'client_ad%')->orWhere('action', 'like', 'editing.comment%'))->get(['action', 'metadata', 'before', 'after'])->all()),
         'batch' => 'Spring ads',
+        'batch_id' => $batch,
+        'manager' => $w['manager']->name,
     ];
 }
 
@@ -168,6 +178,8 @@ it('the brand side: every Part 2 portal answer and portal mail holds no internal
     expect(str_contains($p, PL8C_HELD))->toBeFalse();
     expect(str_contains($p, PL8C_HELDREPLY))->toBeFalse();
     expect(str_contains($p, PL8C_ASK))->toBeFalse();
+    expect(str_contains($p, PL8C_ANSWER))->toBeFalse();
+    expect(str_contains($p, 'answer_editor'))->toBeFalse();
     expect(str_contains($p, '"done"'))->toBeFalse();
     expect(str_contains($p, 'internal_replies'))->toBeFalse();
     expect(str_contains($p, 'last_sent'))->toBeFalse();
@@ -182,6 +194,7 @@ it('the brand side: every Part 2 portal answer and portal mail holds no internal
     expect(str_contains($m, PL8C_HELD))->toBeFalse();
     expect(str_contains($m, PL8C_HELDREPLY))->toBeFalse();
     expect(str_contains($m, PL8C_ASK))->toBeFalse();
+    expect(str_contains($m, PL8C_ANSWER))->toBeFalse();
     expect(str_contains($m, PL8C_CLIENT))->toBeFalse();
     expect(str_contains($m, 'Yorick'))->toBeFalse();
     expect(str_contains($m, 'Vane'))->toBeFalse();
@@ -197,6 +210,13 @@ it('the editor side: every answer, mail and bell holds no brand person\'s name, 
     expect(str_contains($e, PL8C_HELDREPLY))->toBeTrue();
     expect(str_contains($e, PL8C_ASK))->toBeTrue();      // control: the editor reads their own question back
     expect(str_contains($e, '"done":true'))->toBeTrue(); // control: and their tick
+    // R.X.19: the page that holds the agency's answer names no person of the brand, and no batch.
+    $x = $t['editor_answered'];
+    expect(str_contains($x, PL8C_ANSWER))->toBeTrue();   // control: the answer is there
+    expect(str_contains($x, $t['manager']))->toBeTrue(); // control: with the name of who answered
+    expect(str_contains($x, 'Zelda'))->toBeFalse();
+    expect(str_contains($x, 'Quill'))->toBeFalse();
+    expect(str_contains($x, $t['batch_id']))->toBeFalse();
     expect(str_contains($t['editor_before'], PL8C_INTERNAL))->toBeTrue();   // control: before it, they read the ordinary one
     expect(str_contains($t['editor_before'], PL8C_HELD))->toBeFalse();
     expect(str_contains($t['editor_before'], PL8C_HELDREPLY))->toBeFalse();
@@ -209,7 +229,9 @@ it('the editor side: every answer, mail and bell holds no brand person\'s name, 
 
     $mail = $t['editor_mail'].$t['editor_bells'];
     expect(Mail::sent(EditingChangesRequestedMail::class)->count())->toBeGreaterThanOrEqual(1);   // control: the editor was mailed
-    expect($t['editor_bells'])->not->toBe('[]');                                                  // control: and rung
+    expect(str_contains($t['editor_bells'], 'editing.comment_replied'))->toBeTrue();              // control: and rung, for the answer too
+    expect(str_contains($mail, PL8C_ANSWER))->toBeFalse();
+    expect(str_contains($mail, $t['batch_id']))->toBeFalse();
     expect(str_contains($mail, 'Zelda'))->toBeFalse();
     expect(str_contains($mail, 'Quill'))->toBeFalse();
     expect(str_contains($mail, PL8C_CLIENT))->toBeFalse();
@@ -225,6 +247,7 @@ it('the agency side: answers carry the brand\'s words but never a draft; its mai
     expect(str_contains($a, PL8C_CNOTE))->toBeTrue();    // control
     expect(str_contains($a, 'Zelda Quill'))->toBeTrue(); // control: the agency sees who decided
     expect(str_contains($a, PL8C_ASK))->toBeTrue();      // control: and the editor's question, under the brand's comment
+    expect(str_contains($a, PL8C_ANSWER))->toBeTrue();   // control: and the agency's own answer to it
     expect(str_contains($a, '"done":true'))->toBeTrue(); // control: and the editor's tick on it
     expect(str_contains($a, PL8C_DRAFT))->toBeFalse();
 
@@ -243,6 +266,7 @@ it('the agency side: answers carry the brand\'s words but never a draft; its mai
     expect(str_contains($quiet, PL8C_HELD))->toBeFalse();
     expect(str_contains($quiet, PL8C_HELDREPLY))->toBeFalse();
     expect(str_contains($quiet, PL8C_ASK))->toBeFalse();
+    expect(str_contains($quiet, PL8C_ANSWER))->toBeFalse();
 });
 
 it('the canary search itself works: a marker planted in a portal answer is found (seen red once by moving the internal comment to the client side)', function (): void {

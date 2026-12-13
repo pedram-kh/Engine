@@ -338,6 +338,18 @@ first, rehearsed up, down, up on PostgreSQL 16, 17 and 18. R.X.9 and R.X.10 need
   agency marked "Internal" under the client's comment, never delivered to the client, and the editor still sees no client name. Not built
   if it would weaken the one comment scope class.
 
+- **R.X.19 (follow-up to E, the same day).** The agency can answer the editor's question. PROD-DATA RISK: **NONE**, and no migration: the
+  answer is one more internal row under the client's comment, and the bell's extra ids are in its JSON.
+  - Two actions that do not look alike: "Reply to the brand" (as today) and "Answer the editor · the client never sees this", with the lock
+    mark and the internal colour, inside the internal frame. Its box says who will read it before anything is typed.
+  - Stored as internal, shown to the editor under their question, in no client answer; the editor gets no client name with it. Both are in
+    the canary (comments and names).
+  - Offered where the editor has asked, while a question or an answer still stands there, and while the round takes replies. Not on a comment
+    the editor was never sent, and not where nothing was asked. This reading of "answer" is the implementing agent's, to be confirmed.
+  - The bell of a question opens the batch's ad with the question in view. Each client comment has its own bell, so an unread bell about
+    another reply of the job no longer swallows it. The editor's bell for an answer opens the round on that ad and that comment.
+  - The editor's bell never names a batch (an editor is never told of one). The one comment scope class is unchanged.
+
 ### Portal
 
 - **R.X.11 (D).** Home shows the first three "Review N ads" cards and a line "Show all N".
