@@ -34,6 +34,19 @@ Every line was ruled on 2026-12-13. The sections below are rewritten to match; �
 | Q15, Q16   | Later, not in PL-9                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | as planned |
 | Also       | Staging is deployed after PL-9. The list "FOR THE STAGING DEPLOY" is kept current in every review                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | §16        |
 
+### 0.1 Rulings of 2026-12-14, for the screens of PL-9.1 (Pedram and the reviewer)
+
+- **R1.** The wave's existing USPs are sent with a USP draft, so that it does not repeat them. They are on the list of what is sent, in the test of the fields and in the
+  review's table.
+- **R2.** One text that is too long no longer makes the whole answer unusable. The draft is kept and marked "too long: shorten before accepting"; accepting it is refused until it
+  fits. An answer that is broken as a whole still fails.
+- **R3.** Anthropic's terms are not accepted yet. Pedram accepts them when he creates his API account, before his walk, and tells a session the date; that session writes it
+  into `docs/compliance/dpa-registry.md`. Nobody writes a date he has not given.
+- **R4.** Pedram's walk uses the real provider, with his own key, on invented walk data only. The pretend provider is for automated tests and for the implementing agent's own check
+  screenshots, never for his walk.
+- **Matrix, empty cells only** (the same prompt, §2f). This replaces "or cells with AI text that no person touched" in §5.2 and §5.3: a cell that holds a text, whoever wrote it,
+  gets no draft. To get a new one, a person clears the cell first.
+
 ---
 
 ## 1. What is built
