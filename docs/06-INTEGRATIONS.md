@@ -576,6 +576,13 @@ Phase 1 doesn't need to define these contracts in detail — but `app/Core/Searc
 
 ---
 
+### 11a. AI drafts (PL-9.1, built 2026-12-13)
+
+One contract, `App\Modules\Ai\Provider\AiProvider`, three versions: `fake` (default, the only one in tests), `anthropic` (building, walks and staging with invented data; refuses production until the route is ruled) and
+`off`. One folder names the real provider (`AiProviderTest` fails otherwise). Settings by name: `AI_PROVIDER`, `AI_MODEL`, `AI_ANTHROPIC_API_KEY`, `AI_PRODUCTION_ROUTE_RULED`. Plan and rulings: `docs/reviews/pl-9-plan.md`.
+
+---
+
 ## 12. Vendor decision tracker
 
 A living document in `docs/integrations/vendor-decisions.md` (created during Phase 1) tracks:

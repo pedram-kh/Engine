@@ -126,6 +126,39 @@ deploy replaces the code under a job that holds the old classes. Check first: `s
 **Local development** (`composer dev` runs only the default listener): to see an Erase run locally, start `php artisan queue:work database_erasure --queue=erasure --tries=1 --timeout=3600` in a second
 terminal. Without it the job waits in the `jobs` table and the page says "Waiting for the erasure worker to pick it up" (after an hour: that the worker may be down).
 
+### 2b. The AI worker (PL-9.1, a third supervisor program; only where `ai_enabled` is used)
+
+One AI draft can take minutes, and the default worker does one job at a time: a draft there would hold up every mail. So the job `WriteAiDrafts` has its own connection, queue and program.
+
+- **Connection** `database_ai` (`config/queue.php`): the same `jobs` table, queue name `ai`, **`retry_after` 700** (above the job's 600 s, or a run would be delivered, and paid, twice).
+- **The job**: `tries` 1, `timeout` 600, `failOnTimeout`. It makes its one second attempt itself, inside the money set aside for the run.
+
+`/etc/supervisor/conf.d/catalyst-ai-worker.conf`:
+
+```ini
+[program:catalyst-ai-worker]
+process_name=%(program_name)s_%(process_num)02d
+command=php /var/www/catalyst/apps/api/artisan queue:work database_ai --queue=ai --tries=1 --timeout=600 --max-time=3600 --memory=512
+directory=/var/www/catalyst/apps/api
+user=www-data
+numprocs=1
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+; let a draft that is being written finish
+stopwaitsecs=650
+redirect_stderr=true
+stdout_logfile=/var/log/catalyst/ai-worker.log
+stdout_logfile_maxbytes=10MB
+stdout_logfile_backups=5
+```
+
+`supervisorctl status` must show it `RUNNING` before the flag is turned on. Without it a run waits, and `ai:sweep` closes it as "not started" after 15 minutes; it then cost nothing. **The file above was not tried on a
+server.** A deploy while a draft is being written: the run may end as `worker_stopped` and then counts with its highest possible cost.
+
+**Local development:** `php artisan queue:work database_ai --queue=ai --tries=1 --timeout=600` in a second terminal.
+
 ## 3. systemd (alternative, if supervisord isn't installed)
 
 `/etc/systemd/system/catalyst-worker.service`:

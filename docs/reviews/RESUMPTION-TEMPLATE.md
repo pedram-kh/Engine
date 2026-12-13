@@ -118,6 +118,14 @@ discipline in §7.
 
 ## Part 2 — CURRENT STATE ⟵ refresh this block at each session close
 
+### CURRENT STATE, refreshed 2026-12-13, later the same day (PL-9.1 Stage 1)
+
+Where this block and the next differ, this one wins.
+
+- **Branch `pl`:** PL-9.1 Stage 1, the backend of AI drafts, behind `ai_enabled`, off (`pl-9-1-review.md`; `docs/runbooks/deploy-log.md`, "WHERE WE ARE"). No screen yet. No call to Anthropic was ever made.
+- **PL-9 is two chunks;** rulings of 2026-12-13 in `pl-9-plan.md` §0. Staging is deployed after PL-9.
+- **Next:** read the CI run of the push; the screens of PL-9.1; Pedram's key and the terms (`docs/compliance/dpa-registry.md`); five invented scripts in three languages before PL-9.2 (Q12).
+
 ### CURRENT STATE, refreshed 2026-12-13 (PL-8 closed, PL-8X walk fixes)
 
 Where this block and the one of 2026-12-09 below differ, this one wins. What it does not name was not checked again.

@@ -191,13 +191,13 @@ agency see used and limit on the same line. Nothing else on the page changes.
 **In its own table, never in the live ones.** The client reads USPs, personas and the matrix live, so a draft stored there would be in front of the
 client at once.
 
-| Table              | Holds                                                                                                                                                                                                                                           |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ai_runs`          | Who asked, for what (feature, wave, market, script, language), when, state, provider, model, the number of our instruction text, sizes in and out, cost, duration, a failure code, and **which fields** were sent. Never the text that was sent |
-| `ai_drafts`        | One row per proposed thing (one USP, one cell, one concept, one script, one language of a script): the proposed text, its state (proposed, accepted, accepted after editing, thrown away, replaced), who decided and when, and what it became   |
-| `ai_usage_months`  | Per agency and month, and for the platform: set aside and spent. The row that is locked                                                                                                                                                         |
-| `ai_limits`        | The amounts that hold now: platform, default per agency, one agency's own, per run. Empty until a platform admin sets them (Q2)                                                                                                                 |
-| `ai_limit_changes` | Every change of an amount: which limit, the old and the new amount, the reason, who and when. Rows are only added                                                                                                                               |
+| Table              | Holds                                                                                                                                                                                                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ai_runs`          | Who asked, for what (feature, wave, market, script, language), when, state, provider, model, the number of our instruction text, sizes in and out, cost, when it was asked, started and finished, a failure code, and **which fields** were sent. Never the text that was sent |
+| `ai_drafts`        | One row per proposed thing (one USP, one cell, one concept, one script, one language of a script): the proposed text, its state (proposed, accepted, accepted after editing, thrown away, replaced), who decided and when, and what it became                                  |
+| `ai_usage_months`  | Per agency and month, and for the platform: set aside and spent. The row that is locked                                                                                                                                                                                        |
+| `ai_limits`        | The amounts that hold now: platform, default per agency, one agency's own, per run. Empty until a platform admin sets them (Q2)                                                                                                                                                |
+| `ai_limit_changes` | Every change of an amount: which limit, the old and the new amount, the reason, who and when. Rows are only added                                                                                                                                                              |
 
 Cost is stored in millionths of a dollar, because one run costs less than a cent's rounding allows. The house rule is whole cents; this is the one
 exception, and the reason is written in the migration.
@@ -483,3 +483,12 @@ the log; the AI worker runs and mails are not held up while a draft is written; 
 - DeepL (read as summaries; the licence not to its end): https://www.deepl.com/en/pro-license, https://developers.deepl.com/docs/getting-started/about
 
 Not readable: the price tables on https://aws.amazon.com/bedrock/pricing/ and DeepL's table of languages.
+
+---
+
+## 18. Addendum, 2026-12-13: what PL-9.1 Stage 1 built differently
+
+- **§5.1:** a draft can also be `expired` (nobody decided in 90 days; its text is gone). How long a run took is not stored as its own number; it is the time between started and finished.
+- **§7, "It refuses":** the run's state is `failed` with the reason `model_refused`. `refused` is kept for what OUR rules refuse (a limit, an approval, an archived brand).
+- **§16:** the exact lists are in `pl-9-1-review.md`, "FOR THE STAGING DEPLOY".
+- **Counting tokens** (`ai:check`): Anthropic's page says it is free (https://platform.claude.com/docs/en/build-with-claude/token-counting, read 2026-12-13).

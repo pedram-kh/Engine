@@ -14,6 +14,9 @@ The implementing agent (Claude Code from 2026-12-07) implements only features de
 
 Phase 2, 3, and 4 specs (`21-PHASE-2-SPEC.md`, `22-PHASE-3-SPEC.md`, `23-PHASE-4-SPEC.md`) are **REFERENCE ONLY**. They exist so Phase 1 architectural decisions account for what's coming. The implementing agent does not implement features from these documents under any circumstance.
 
+**Exception, ruled by Pedram on 2026-12-13:** AI drafts (Production Line sprint PL-9) are built now, on branch `pl`, behind `ai_enabled`, although the specs planned AI for later phases. The rulings are in
+`docs/reviews/pl-9-plan.md` §0. AI-driven creator matching stays in Phase 3.
+
 ---
 
 ## When Phase 1 is complete
