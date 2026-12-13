@@ -284,3 +284,24 @@ Added by the reviewer:
 existed. Under R8 it draws no curve, because no ad went back. The work is not hidden: Editing says how many ads are still to be made
 for the changed script. If the agency sends an ad back while such a round is open, ads did go back to the editor, and the round is drawn
 like any other agency round. The numbers of the curves count only the rounds that are drawn.
+
+### R.2 R13: Progress moves past an unfinished strategy mark (Pedram, 2026-12-13, after the build, before the walk)
+
+This replaces the rule of §2.3 for the Strategy step; the text above stays as it was written.
+
+- A step is "passed" for the Progress view when every creator who is still in the wave has moved beyond it in fact, whatever a hand-set
+  mark says. An unmarked strategy part does not hold the amber step once the scripts exist and are approved.
+- The unfinished mark is still shown, quietly, on the Strategy step: "2 parts not marked complete", a grey note, with no amber and no
+  place in the Next bar.
+- R2 stays: a creator who really has work at an earlier step (no script yet, no footage yet) still moves the amber step back.
+- A wave where nothing later has started and the strategy is unfinished still shows Strategy amber with "finish the strategy" (wave q).
+
+**How it is applied.** Only Strategy has hand-set marks; every other step already counts facts, so only Strategy changes.
+
+- A creator is beyond the script work when all their scripts are approved, or their brief was sent (a brief needs approved scripts).
+- Once one creator is there, marks hold nothing any more. From then on Strategy waits only for a creator who is not agreed yet
+  and is not beyond the script work either: amber, "1 creator still here", and the Next bar opens the creators, not the strategy.
+- An agreed creator with no script yet has their work at Scripts, so the amber step goes back to Scripts, not to Strategy (R2).
+- A passed Strategy step is green like a done one and keeps its true count ("1 of 5 parts complete") beside the grey note.
+- The note counts every part that is not complete. Concepts and creators have no hand-set mark (they follow approvals), but an
+  unfinished one is counted in the same note, so that the count and the note always add up.
