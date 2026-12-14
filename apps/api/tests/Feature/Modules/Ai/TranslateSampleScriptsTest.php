@@ -90,8 +90,8 @@ it('a language that fails, is refused, is cut or lacks a line is named and left 
     expect(str_contains($page, '### Slovak'))->toBeFalse();
 })->with([
     'the provider is down' => [fn () => new AiProviderFailure(AiProviderFailure::DOWN), 'provider_down'],
-    'refused' => [fn () => new AiAnswer(AiAnswer::REFUSED, '', 10, 1), 'refused'],
-    'cut' => [fn () => new AiAnswer(AiAnswer::CUT, '{"scripts":[', 10, 1), 'cut'],
+    'refused' => [fn () => new AiAnswer(AiAnswer::REFUSED, translated('SK'), 10, 1), 'refused'],
+    'cut, even where it happens to be readable' => [fn () => new AiAnswer(AiAnswer::CUT, translated('SK'), 10, 1), 'cut'],
     'a line is missing' => [fn () => translated('SK', function (array $s): array {
         array_pop($s[2]['lines']);
 
