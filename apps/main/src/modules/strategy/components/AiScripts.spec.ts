@@ -454,7 +454,7 @@ describe('a translation', () => {
     const said = [...(overlay('[data-test="ai-ask-sent"]')?.querySelectorAll('li') ?? [])]
     expect(said.map((li) => li.textContent?.trim())).toEqual([
       'The English texts of this script, and the language to translate into',
-      'The product line below',
+      'The product line above',
       'The products the client named, so that their names stay as they are',
       'Who speaks: the one word you pick above',
     ])

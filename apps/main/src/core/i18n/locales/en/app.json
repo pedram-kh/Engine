@@ -3054,7 +3054,7 @@
             "offers": "The products and the offers the client named, what must not be said, and the legal limits",
             "concept": "The concept you pick, without its hypothesis",
             "conceptPersona": "The persona and the USPs of that concept, without a first name",
-            "productLine": "The product line below",
+            "productLine": "The product line above",
             "length": "The length, the angle and the setting",
             "scriptSoFar": "What is already written in this script, so that the new parts fit it",
             "legal": "What the client said must not be said, and the legal limits",
