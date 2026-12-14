@@ -79,6 +79,7 @@ it('a draft is edited one field at a time with the rules of a concept; its USPs 
     $edit(['title' => ''])->assertStatus(422);
     $edit(['funnel_stage' => 'top'])->assertStatus(422);
     $edit(['key_points' => array_fill(0, StrategyLimits::CONCEPT_KEY_POINTS + 1, 'x')])->assertStatus(422);
+    $edit(['key_points' => ['Fine', str_repeat('x', StrategyLimits::CONCEPT_KEY_POINT + 1)]])->assertStatus(422);
     $edit(['hook' => str_repeat('x', StrategyLimits::CONCEPT_HOOK + 1)])->assertStatus(422);
     $edit(['hook' => str_repeat('x', StrategyLimits::CONCEPT_HOOK)])->assertOk();   // control
     AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$id]])->assertOk()->assertJsonPath('data.0.state', 'accepted_edited');

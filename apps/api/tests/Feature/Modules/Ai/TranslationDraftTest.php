@@ -170,6 +170,12 @@ it('T3 and T4: numbers and words are compared like this', function (string $text
     ['in 2 2026 years', ['2', '2026']], ['none', []],
 ]);
 
+it('T4: a number the English says twice must be there twice', function (): void {
+    $checks = AgainstOriginal::checks(['line_1_text' => 'Buy 2, get 2 free']);
+    expect(AgainstOriginal::numbersMissing($checks, ['line_1_text' => 'Kúp 2, dostaneš ďalšie zadarmo']))->toBe(['line_1_text'])
+        ->and(AgainstOriginal::numbersMissing($checks, ['line_1_text' => 'Kúp 2, 2 dostaneš zadarmo']))->toBe([]);   // control
+});
+
 it('T3: a short on-screen line cannot be "much shorter"', function (): void {
     $checks = AgainstOriginal::checks(['hook_1_overlay' => 'So good', 'hook_2_overlay' => 'Three whole words', 'hook_3_audio' => 'Three whole words']);
     expect(AgainstOriginal::onScreenToCheck($checks, ['hook_1_overlay' => 'Super', 'hook_2_overlay' => 'Super', 'hook_3_audio' => 'Super']))->toBe(['hook_2_overlay'])
