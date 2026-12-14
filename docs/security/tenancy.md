@@ -370,7 +370,7 @@ a `Category` column and recategorize all rows; tracked in `docs/tech-debt.md`.
 ### PL-9.2: AI drafts of concepts, scripts and translations
 
 - **Eight more agency routes** under the same `…/ai…` path and the same stack. A market, a creator's place, a script and a concept are each found THROUGH the wave (a concept also through the market of the creator's
-  place), an archived script is a 404, and the four routes for scripts and their languages are a 404 as well while `creators_scripts_enabled` is off.
+  place), an archived script is a 404, and the six routes for scripts and their languages are a 404 as well while `creators_scripts_enabled` is off.
 - **What the person who asked typed or picked** (the product line, who speaks) is not on the run's line. It travels in the job, whose payload is encrypted (`ShouldBeEncrypted`).
 - **A creator is erased:** every AI draft made for their place or their scripts is deleted with them (`ai_drafts.scripts` in the erasure register).
 

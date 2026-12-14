@@ -2014,7 +2014,7 @@ the waves route pin (the new Progress route was not told to it); fixed. Both: `p
 
 ## PL-9 AI (branch `pl`; plan `pl-9-plan.md`, rulings at its top)
 
-### PL-9.1 Stage 2 (screens) built on branch `pl` (2026-12-14; not pushed, not merged, not deployed; not yet walked)
+### PL-9.1 Stage 2 (screens) built on branch `pl` (2026-12-14; not merged, not deployed; walked 2026-12-14, re-check open)
 
 **Agency:** a button "AI draft" on the USPs page and, per market, on the messaging matrix. A dialog says what is sent before anything is sent and takes one PDF; a calm waiting state that a second person shares; the drafts
 in a violet box of their own, to edit, accept or throw away, one or several; a draft that is too long waits until it is shortened; matrix drafts only for empty cells. Every refusal is one sentence in place; staff see no amounts.
@@ -2030,3 +2030,17 @@ Walk: "AI DRAFTS" in `~/pl8-walk/WALK.txt`. Tech-debt 201, 202 and 204 closed; 2
 - API settings `AI_PROVIDER`, `AI_MODEL`, `AI_ANTHROPIC_API_KEY`; `AI_PRODUCTION_ROUTE_RULED` stays unset. A third queue worker (`production-queue-worker.md` §2b). Scheduled: `ai:sweep`, `ai:prune`.
 - CI runs the two PL-9.1 browser specs, with the pretend provider only.
 - New texts in 24 languages, 23 of them machine-written by script and not read by a native speaker.
+
+**The walk of PL-9.1 (2026-12-14, with the real provider)** passed but for ten points, F1 to F10; they are fixed (addendum of `pl-9-1-screens-review.md`). Its re-check, with X6 and XL, is open.
+
+### PL-9.2 Stage 1 (backend) built on branch `pl` (2026-12-14; not merged, not deployed; no screens)
+
+AI drafts of a market's concepts, of a creator's script (new, or the empty parts of one that is Draft), and of a script's translation into one language of its market. Same base, limits, log and walls as PL-9.1. The person who
+asks says who speaks and what the product is (rulings T1, T2); numbers and on-screen lines of a translation are checked against the English (T3, T4). A person accepts everything. Nothing for the client, the editor or the
+creator. Behind `ai_enabled`, and `creators_scripts_enabled` for scripts. No real model was asked yet. Review: `pl-9-2-review.md`; break-reverts: `pl-9-2-break-reverts.md`; tech-debt 210 to 213 opened.
+
+**Merge checklist, added by PL-9.2 Stage 1:**
+
+- Migrations `2026_12_14_100900`, `2026_12_14_101000`, `2026_12_14_101001` (additive, schema only). The last one widens the rule on `origin` of three tables with live rows; it changes no row.
+- No new flag, setting, worker or scheduled job. No new text in the apps.
+- The privacy text says that one word about the speaker goes out (tech-debt 213).
