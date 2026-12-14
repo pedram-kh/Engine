@@ -367,4 +367,14 @@ async function leaveOut(b: DraftBlock): Promise<void> {
   line-height: normal;
   background: rgb(var(--v-theme-surface-bright));
 }
+@container (max-width: 420px) {
+  .ai-script__row {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ai-script__label,
+  .ai-script__value {
+    flex: none;
+  }
+}
 </style>

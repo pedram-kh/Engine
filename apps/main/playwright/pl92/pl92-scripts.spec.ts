@@ -94,6 +94,7 @@ test('a new script for a creator without one: concept, length and product, then 
   await ada.goto(step(8, 'scripts'))
   await ada.locator(T(`rail-ai-${oat(8).slot}`)).click({ timeout: 30_000 })
   await expect(ada.locator(T('ai-new-title'))).toContainText('Nela New')
+  await expect(ada.locator(T('ai-new-offer'))).toBeVisible()
   await shot('20-new-script-offer')
   const dialog = await openAsk(ada, 'ai-new-ask')
   await expect(ada.locator(T('ai-ask-submit'))).toBeDisabled() // no concept is picked yet

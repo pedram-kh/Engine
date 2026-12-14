@@ -312,4 +312,15 @@ async function leaveOut(p: DraftPair): Promise<void> {
   text-transform: none;
   letter-spacing: normal;
 }
+/* A laptop: the two languages keep their width, the name stands above them. */
+@container (max-width: 420px) {
+  .ai-tr__row {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ai-tr__name,
+  .ai-tr__cols {
+    flex: none;
+  }
+}
 </style>

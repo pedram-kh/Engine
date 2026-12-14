@@ -170,6 +170,8 @@ const acceptOff = computed(
 <style scoped>
 /* The same dashed violet card as a USP's draft (`AiDraftCard.vue`): no frame draws a draft that waits (plan 5.2). */
 .ai-shell {
+  /* A narrow card (a laptop): what is inside puts its names above its texts. */
+  container-type: inline-size;
   --ai: var(--agency-brand-violet);
   display: flex;
   flex-direction: column;
