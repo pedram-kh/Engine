@@ -3048,7 +3048,19 @@
             "file": "El PDF que elijas aquí, si eliges uno",
             "matrixUsps": "Los USP de esta oleada",
             "personas": "Las personas de este mercado, sin sus nombres de pila",
-            "redLines": "Lo que el cliente dijo que no se debe decir"
+            "redLines": "Lo que el cliente dijo que no se debe decir",
+            "matrixCells": "La matriz de este mercado: el nivel y el mensaje de cada celda, nunca tu motivo interno",
+            "conceptTitles": "Los títulos de los conceptos que este mercado ya tiene, para no repetirlos",
+            "offers": "Los productos y las ofertas que nombró el cliente, lo que no se debe decir y los límites legales",
+            "concept": "El concepto que elijas, sin su hipótesis",
+            "conceptPersona": "La persona y los USP de ese concepto, sin nombre de pila",
+            "productLine": "La línea del producto de abajo",
+            "length": "La duración, el enfoque y el lugar",
+            "scriptSoFar": "Lo que ya está escrito en este guion, para que las partes nuevas encajen",
+            "legal": "Lo que el cliente dijo que no se debe decir y los límites legales",
+            "english": "Los textos en inglés de este guion y el idioma al que se traduce",
+            "productNames": "Los productos que nombró el cliente, para que sus nombres queden como están",
+            "speaker": "Quién habla: la única palabra que eliges arriba"
           },
           "notSent": "Nunca se envía: personas de contacto, cuentas publicitarias, objetivos y gasto, comentarios y notas.",
           "file": "Un PDF para leer (opcional)",
@@ -3060,7 +3072,27 @@
           "replaces": "Los borradores sobre los que nadie ha decidido se sustituyen por los nuevos.",
           "used": "Usado este mes: {used} de {limit}",
           "nearlyUsed": "Casi todo el presupuesto de IA de este mes está usado.",
-          "submit": "Pedir"
+          "submit": "Pedir",
+          "titleConcepts": "Pedir a la IA borradores de conceptos · {market}",
+          "titleScript": "Borrador de IA de un guion nuevo · {name}",
+          "titleGaps": "Borrador de IA para las partes vacías de este guion",
+          "titleTranslation": "Borrador de IA de la traducción · {language}",
+          "introConcepts": "La IA escribe de tres a seis borradores de conceptos nuevos, cada uno para una persona. Nadie los ve hasta que aceptes uno, y tus propios conceptos se quedan como están.",
+          "introScript": "La IA escribe el borrador de un guion completo a partir de un concepto. No hay guion nuevo hasta que aceptes el borrador.",
+          "introGaps": "La IA escribe un borrador solo para los ganchos y las líneas vacíos. Lo que está escrito se queda como está. Nadie ve el borrador hasta que lo aceptes.",
+          "introTranslation": "La IA traduce los textos que siguen vacíos. Nadie ve la traducción hasta que la aceptes.",
+          "introAgain": "La IA vuelve a traducir los textos que vinieron de un borrador de IA y que nadie cambió. Un texto que alguien escribió o cambió se queda como está. El texto antiguo se queda hasta que aceptes el nuevo.",
+          "notSentScript": "Nunca se envía: nada sobre el creador, comentarios y notas, objetivos y gasto.",
+          "notSentTranslation": "Aparte de esa única palabra, no se envía nada sobre el creador. Los comentarios, notas, objetivos y gasto nunca se envían.",
+          "noConcepts": "Este mercado aún no tiene ningún concepto. Escribe o acepta primero un concepto: el borrador de un guion parte de uno.",
+          "product": "Producto",
+          "productHint": "El nombre del producto, tal como se debe decir y escribir.",
+          "speaker": "¿Quién habla?",
+          "speakerWoman": "Una mujer",
+          "speakerMan": "Un hombre",
+          "speakerNotSaid": "Sin indicar",
+          "speakerSent": "Esta única palabra sobre el creador se envía al servicio de IA. No se guarda en el perfil del creador.",
+          "weak": "Es probable que la IA sea más floja en este idioma ({language}). Cuenta con más correcciones."
         },
         "run": {
           "waiting": "Esperando para empezar…",
@@ -3079,7 +3111,10 @@
           "matrix": "Los USP o las personas cambiaron después de escribir esto",
           "body": "Lee los borradores teniendo eso en cuenta, o pídelos de nuevo.",
           "again": "Pedir de nuevo",
-          "dismiss": "Descartar"
+          "dismiss": "Descartar",
+          "concepts": "Los USP, las personas o la matriz cambiaron después de escribir esto",
+          "scripts": "El concepto o el guion cambió después de escribir esto",
+          "translation": "El texto en inglés cambió después de escribir esto"
         },
         "draft": {
           "choose": "Elegir el borrador «{title}»",
@@ -3087,7 +3122,15 @@
           "tooLong": "Demasiado largo: acórtalo antes de aceptar",
           "hasCode": "Contiene un código interno: edítalo antes de aceptar",
           "accept": "Aceptar",
-          "throwAway": "Desechar"
+          "throwAway": "Desechar",
+          "partHint": "Al aceptar se añade cada parte que tiene texto aquí. Vacía un campo para dejarlo fuera.",
+          "leftOut": "Fuera",
+          "clear": "Dejar esto fuera",
+          "placeTaken": "Alguien escribió aquí mientras tanto. Deja fuera esta parte para aceptar el resto.",
+          "numberMissing": "Aquí falta un número del texto en inglés.",
+          "checkOnScreen": "Revisa este texto en pantalla: se quitó mucho para que fuera corto.",
+          "speakerNotSaid": "No se indicó el género de quien habla. Revisa las formas que dependen de ello.",
+          "replaces": "Al aceptar se sustituye el texto de IA que hay ahora."
         },
         "bulk": {
           "all": "Elegir todos",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Este borrador es demasiado largo. Acórtalo antes de aceptar.",
           "draftHasCode": "El texto de este borrador contiene un código interno. Edítalo antes de aceptarlo.",
           "cellWritten": "Alguien rellenó esta celda mientras tanto. No se cambió nada.",
-          "tooMany": "Demasiadas solicitudes en poco tiempo. Espera un minuto e inténtalo de nuevo."
+          "tooMany": "Demasiadas solicitudes en poco tiempo. Espera un minuto e inténtalo de nuevo.",
+          "conceptsNothingToGoOn": "Aún no hay nada a partir de lo que escribir conceptos. Este mercado necesita una persona y la oleada, un USP.",
+          "conceptsFull": "Este mercado tiene el máximo de conceptos. Archiva uno antes de pedir borradores.",
+          "scriptNothingToGoOn": "El concepto elegido no tiene texto a partir del que escribir un guion. Rellénalo primero.",
+          "translationNothingToGoOn": "Este guion aún no tiene texto en inglés que traducir.",
+          "translationNothingToDraft": "No hay nada vacío en este idioma y ningún texto de IA se puede traducir de nuevo.",
+          "scriptNotDraft": "Este guion ya no es un borrador, así que no se le puede añadir nada. Devuélvelo primero a Borrador.",
+          "scriptGone": "Este guion ya no está.",
+          "productNeeded": "Indica de qué producto se trata. Aquí no hay ningún nombre que rellenar.",
+          "languageNotOffered": "No se ofrece traducción con IA para este idioma.",
+          "draftEmpty": "A este borrador no le queda texto que aceptar. Escribe algo en él o deséchalo.",
+          "placeTaken": "Alguien escribió en uno de estos sitios mientras tanto. No se cambió nada. Deja fuera esa parte y luego acepta el resto."
+        },
+        "fromDraft": "De un borrador de IA",
+        "fromDraftHint": "Este texto vino de un borrador de IA. La marca desaparece cuando alguien cambia el texto.",
+        "open": {
+          "parts": "Ganchos y líneas vacíos: {count}",
+          "texts": "Textos vacíos en {language}: {count}",
+          "again": "Textos de IA sin cambios en {language}: {count}",
+          "againButton": "Traducir de nuevo"
+        },
+        "newScript": {
+          "title": "Guion nuevo a partir de un borrador de IA · {name}",
+          "body": "La IA escribe ganchos y líneas a partir de un concepto que elijas. Lees y cambias el borrador antes de que sea un guion.",
+          "back": "Volver a los guiones"
         }
       }
     },

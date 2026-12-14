@@ -3048,7 +3048,19 @@
             "file": "Šeit izvēlētais PDF, ja tādu izvēlaties",
             "matrixUsps": "Šī viļņa USP",
             "personas": "Šī tirgus personas bez viņu vārdiem",
-            "redLines": "Ko klients teicis nesacīt"
+            "redLines": "Ko klients teicis nesacīt",
+            "matrixCells": "Šī tirgus matrica: katras šūnas līmenis un vēstījums, nekad jūsu iekšējais pamatojums",
+            "conceptTitles": "Šī tirgus esošo koncepciju nosaukumi, lai tās neatkārtotos",
+            "offers": "Klienta nosauktie produkti un piedāvājumi, ko nedrīkst teikt, un juridiskie ierobežojumi",
+            "concept": "Jūsu izvēlētā koncepcija bez tās hipotēzes",
+            "conceptPersona": "Šīs koncepcijas persona un USP, bez vārda",
+            "productLine": "Produkta rinda zemāk",
+            "length": "Garums, leņķis un vide",
+            "scriptSoFar": "Kas šajā scenārijā jau ir uzrakstīts, lai jaunās daļas tam derētu",
+            "legal": "Ko klients teicis nesacīt, un juridiskie ierobežojumi",
+            "english": "Šī scenārija teksti angļu valodā un valoda, kurā tulkot",
+            "productNames": "Klienta nosauktie produkti, lai to nosaukumi paliktu tādi, kādi ir",
+            "speaker": "Kas runā: vienīgais vārds, ko izvēlaties augstāk"
           },
           "notSent": "Nekad netiek sūtīts: kontaktpersonas, reklāmas konti, mērķi un izdevumi, komentāri un piezīmes.",
           "file": "PDF, ko izlasīt (pēc izvēles)",
@@ -3060,7 +3072,27 @@
           "replaces": "Melnrakstus, par kuriem neviens nav izlēmis, aizstāj jaunie.",
           "used": "Izmantots šomēnes: {used} no {limit}",
           "nearlyUsed": "Lielākā daļa šī mēneša MI budžeta ir izmantota.",
-          "submit": "Pieprasīt"
+          "submit": "Pieprasīt",
+          "titleConcepts": "Pieprasīt MI koncepciju melnrakstus · {market}",
+          "titleScript": "MI melnraksts jaunam scenārijam · {name}",
+          "titleGaps": "MI melnraksts šī scenārija tukšajām daļām",
+          "titleTranslation": "MI melnraksts tulkojumam · {language}",
+          "introConcepts": "MI raksta no trim līdz sešiem jaunu koncepciju melnrakstiem, katru vienai personai. Neviens tos neredz, kamēr jūs kādu nepieņemat, un jūsu pašu koncepcijas paliek tādas, kādas ir.",
+          "introScript": "MI no koncepcijas uzraksta vienu visa scenārija melnrakstu. Jauna scenārija nav, kamēr jūs nepieņemat melnrakstu.",
+          "introGaps": "MI raksta melnrakstu tikai tukšajiem āķiem un rindām. Uzrakstītais paliek tāds, kāds ir. Neviens neredz melnrakstu, kamēr jūs to nepieņemat.",
+          "introTranslation": "MI tulko tekstus, kas vēl ir tukši. Neviens neredz tulkojumu, kamēr jūs to nepieņemat.",
+          "introAgain": "MI vēlreiz tulko tekstus, kas radās no MI melnraksta un ko neviens nav mainījis. Cilvēka rakstīts vai mainīts teksts paliek tāds, kāds ir. Vecais teksts paliek, līdz jūs pieņemat jauno.",
+          "notSentScript": "Nekad netiek sūtīts: nekas par satura veidotāju, komentāri un piezīmes, mērķi un izdevumi.",
+          "notSentTranslation": "Izņemot šo vienu vārdu, par satura veidotāju netiek sūtīts nekas. Komentāri, piezīmes, mērķi un izdevumi nekad netiek sūtīti.",
+          "noConcepts": "Šim tirgum vēl nav koncepcijas. Vispirms uzrakstiet vai pieņemiet koncepciju: scenārija melnraksts sākas ar to.",
+          "product": "Produkts",
+          "productHint": "Produkta nosaukums, kā tas jāsaka un jāraksta.",
+          "speaker": "Kas runā?",
+          "speakerWoman": "Sieviete",
+          "speakerMan": "Vīrietis",
+          "speakerNotSaid": "Nav norādīts",
+          "speakerSent": "Šis viens vārds par satura veidotāju tiek sūtīts MI pakalpojumam. Satura veidotāja profilā tas netiek glabāts.",
+          "weak": "MI šajā valodā ({language}) visticamāk ir vājāks. Rēķinieties ar vairāk labojumiem."
         },
         "run": {
           "waiting": "Gaida sākumu…",
@@ -3079,7 +3111,10 @@
           "matrix": "USP vai personas mainījušās pēc šī uzrakstīšanas",
           "body": "Lasiet melnrakstus, to paturot prātā, vai pieprasiet vēlreiz.",
           "again": "Pieprasīt vēlreiz",
-          "dismiss": "Aizvērt"
+          "dismiss": "Aizvērt",
+          "concepts": "USP, personas vai matrica mainījušās pēc šī uzrakstīšanas",
+          "scripts": "Koncepcija vai scenārijs mainījies pēc šī uzrakstīšanas",
+          "translation": "Teksts angļu valodā mainījies pēc šī uzrakstīšanas"
         },
         "draft": {
           "choose": "Izvēlēties melnrakstu „{title}“",
@@ -3087,7 +3122,15 @@
           "tooLong": "Pārāk garš: saīsiniet pirms pieņemšanas",
           "hasCode": "Satur iekšēju kodu: rediģējiet pirms pieņemšanas",
           "accept": "Pieņemt",
-          "throwAway": "Izmest"
+          "throwAway": "Izmest",
+          "partHint": "Pieņemot tiek pievienota katra daļa, kurai šeit ir teksts. Lai lauku izlaistu, iztukšojiet to.",
+          "leftOut": "Izlaists",
+          "clear": "Izlaist šo",
+          "placeTaken": "Kāds šajā laikā te ir rakstījis. Izlaidiet šo daļu, lai pieņemtu pārējo.",
+          "numberMissing": "Šeit trūkst skaitļa no angļu teksta.",
+          "checkOnScreen": "Pārbaudiet šo ekrāna tekstu: daudz kas izlaists, lai tas būtu īss.",
+          "speakerNotSaid": "Runātāja dzimums nav norādīts. Pārbaudiet formas, kas no tā atkarīgas.",
+          "replaces": "Pieņemot tiek aizstāts MI teksts, kas tur ir tagad."
         },
         "bulk": {
           "all": "Izvēlēties visus",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Šis melnraksts ir pārāk garš. Saīsiniet to pirms pieņemšanas.",
           "draftHasCode": "Šī melnraksta tekstā ir iekšējs kods. Rediģējiet to pirms pieņemšanas.",
           "cellWritten": "Kāds šajā laikā ir aizpildījis šo šūnu. Nekas netika mainīts.",
-          "tooMany": "Pārāk daudz pieprasījumu īsā laikā. Uzgaidiet minūti un mēģiniet vēlreiz."
+          "tooMany": "Pārāk daudz pieprasījumu īsā laikā. Uzgaidiet minūti un mēģiniet vēlreiz.",
+          "conceptsNothingToGoOn": "Vēl nav no kā rakstīt koncepcijas. Šim tirgum vajag personu, un vilnim vajag USP.",
+          "conceptsFull": "Šim tirgum ir lielākais iespējamais koncepciju skaits. Pirms prasāt melnrakstus, vienu arhivējiet.",
+          "scriptNothingToGoOn": "Izvēlētajai koncepcijai nav teksta, no kā rakstīt scenāriju. Vispirms to aizpildiet.",
+          "translationNothingToGoOn": "Šim scenārijam vēl nav teksta angļu valodā, ko tulkot.",
+          "translationNothingToDraft": "Šajā valodā nekas nav tukšs, un nevienu MI tekstu nevar tulkot vēlreiz.",
+          "scriptNotDraft": "Šis scenārijs vairs nav melnraksts, tāpēc tam neko nevar pievienot. Vispirms atgrieziet to statusā “Melnraksts”.",
+          "scriptGone": "Šī scenārija vairs nav.",
+          "productNeeded": "Norādiet, par kuru produktu ir runa. Šeit nav nosaukuma, ko ierakstīt.",
+          "languageNotOffered": "Šai valodai MI tulkojums netiek piedāvāts.",
+          "draftEmpty": "Šajā melnrakstā vairs nav teksta, ko pieņemt. Ierakstiet tajā kaut ko vai izmetiet to.",
+          "placeTaken": "Kāds šajā laikā ir rakstījis vienā no šīm vietām. Nekas netika mainīts. Izlaidiet šo daļu un tad pieņemiet pārējo."
+        },
+        "fromDraft": "No MI melnraksta",
+        "fromDraftHint": "Šis teksts radās no MI melnraksta. Atzīme pazūd, kad kāds tekstu maina.",
+        "open": {
+          "parts": "Tukši āķi un rindas: {count}",
+          "texts": "Tukši teksti, {language}: {count}",
+          "again": "Nemainīti MI teksti, {language}: {count}",
+          "againButton": "Tulkot vēlreiz"
+        },
+        "newScript": {
+          "title": "Jauns scenārijs no MI melnraksta · {name}",
+          "body": "MI raksta āķus un rindas no jūsu izvēlētas koncepcijas. Jūs melnrakstu izlasāt un maināt, pirms tas kļūst par scenāriju.",
+          "back": "Atpakaļ pie scenārijiem"
         }
       }
     },

@@ -3048,7 +3048,19 @@
             "file": "PDF, jonka valitset tässä, jos valitset",
             "matrixUsps": "Tämän aallon USP:t",
             "personas": "Tämän markkinan personat ilman etunimiä",
-            "redLines": "Mitä asiakas sanoi, ettei saa sanoa"
+            "redLines": "Mitä asiakas sanoi, ettei saa sanoa",
+            "matrixCells": "Tämän markkinan matriisi: jokaisen solun taso ja viesti, ei koskaan sisäistä perusteluasi",
+            "conceptTitles": "Tämän markkinan nykyisten konseptien otsikot, jotta ne eivät toistu",
+            "offers": "Asiakkaan nimeämät tuotteet ja tarjoukset, mitä ei saa sanoa ja lailliset rajat",
+            "concept": "Valitsemasi konsepti ilman sen hypoteesia",
+            "conceptPersona": "Kyseisen konseptin persona ja USP:t ilman etunimeä",
+            "productLine": "Alla oleva tuoterivi",
+            "length": "Pituus, näkökulma ja tapahtumapaikka",
+            "scriptSoFar": "Mitä tähän käsikirjoitukseen on jo kirjoitettu, jotta uudet osat sopivat siihen",
+            "legal": "Mitä asiakas sanoi, ettei saa sanoa, ja lailliset rajat",
+            "english": "Tämän käsikirjoituksen englanninkieliset tekstit ja käännöksen kieli",
+            "productNames": "Asiakkaan nimeämät tuotteet, jotta niiden nimet pysyvät ennallaan",
+            "speaker": "Kuka puhuu: yksi sana, jonka valitset yllä"
           },
           "notSent": "Ei lähetetä koskaan: yhteyshenkilöt, mainostilit, tavoitteet ja kulutus, kommentit ja muistiinpanot.",
           "file": "Luettava PDF (valinnainen)",
@@ -3060,7 +3072,27 @@
           "replaces": "Luonnokset, joista kukaan ei ole päättänyt, korvataan uusilla.",
           "used": "Käytetty tässä kuussa: {used} / {limit}",
           "nearlyUsed": "Suurin osa tämän kuun tekoälybudjetista on käytetty.",
-          "submit": "Pyydä"
+          "submit": "Pyydä",
+          "titleConcepts": "Pyydä tekoälyltä konseptiluonnoksia · {market}",
+          "titleScript": "Tekoälyluonnos uudesta käsikirjoituksesta · {name}",
+          "titleGaps": "Tekoälyluonnos tämän käsikirjoituksen tyhjiin osiin",
+          "titleTranslation": "Tekoälyluonnos käännöksestä · {language}",
+          "introConcepts": "Tekoäly kirjoittaa kolmesta kuuteen luonnosta uusista konsepteista, kunkin yhdelle personalle. Kukaan ei näe niitä, ennen kuin hyväksyt jonkin, ja omat konseptisi pysyvät ennallaan.",
+          "introScript": "Tekoäly kirjoittaa konseptin pohjalta yhden luonnoksen koko käsikirjoituksesta. Uutta käsikirjoitusta ei ole, ennen kuin hyväksyt luonnoksen.",
+          "introGaps": "Tekoäly kirjoittaa luonnoksen vain tyhjiin koukkuihin ja riveihin. Kirjoitettu pysyy ennallaan. Kukaan ei näe luonnosta, ennen kuin hyväksyt sen.",
+          "introTranslation": "Tekoäly kääntää tekstit, jotka ovat vielä tyhjiä. Kukaan ei näe käännöstä, ennen kuin hyväksyt sen.",
+          "introAgain": "Tekoäly kääntää uudelleen tekstit, jotka tulivat tekoälyluonnoksesta ja joita kukaan ei ole muuttanut. Ihmisen kirjoittama tai muuttama teksti pysyy ennallaan. Vanha teksti säilyy, kunnes hyväksyt uuden.",
+          "notSentScript": "Ei lähetetä koskaan: mitään tekijästä, kommentteja ja muistiinpanoja, tavoitteita ja kulutusta.",
+          "notSentTranslation": "Tuota yhtä sanaa lukuun ottamatta tekijästä ei lähetetä mitään. Kommentteja, muistiinpanoja, tavoitteita ja kulutusta ei lähetetä koskaan.",
+          "noConcepts": "Tällä markkinalla ei ole vielä konseptia. Kirjoita tai hyväksy ensin konsepti: käsikirjoitusluonnos alkaa siitä.",
+          "product": "Tuote",
+          "productHint": "Tuotteen nimi niin kuin se pitää sanoa ja kirjoittaa.",
+          "speaker": "Kuka puhuu?",
+          "speakerWoman": "Nainen",
+          "speakerMan": "Mies",
+          "speakerNotSaid": "Ei kerrottu",
+          "speakerSent": "Tämä yksi sana tekijästä lähetetään tekoälypalveluun. Sitä ei tallenneta tekijän profiiliin.",
+          "weak": "Tekoäly on tällä kielellä ({language}) todennäköisesti heikompi. Varaudu korjaamaan enemmän."
         },
         "run": {
           "waiting": "Odottaa aloitusta…",
@@ -3079,7 +3111,10 @@
           "matrix": "USP:t tai personat muuttuivat tämän kirjoittamisen jälkeen",
           "body": "Lue luonnokset tämä mielessä tai pyydä uudelleen.",
           "again": "Pyydä uudelleen",
-          "dismiss": "Sulje"
+          "dismiss": "Sulje",
+          "concepts": "USP:t, personat tai matriisi muuttuivat tämän kirjoittamisen jälkeen",
+          "scripts": "Konsepti tai käsikirjoitus muuttui tämän kirjoittamisen jälkeen",
+          "translation": "Englanninkielinen teksti muuttui tämän kirjoittamisen jälkeen"
         },
         "draft": {
           "choose": "Valitse luonnos ”{title}”",
@@ -3087,7 +3122,15 @@
           "tooLong": "Liian pitkä: lyhennä ennen hyväksymistä",
           "hasCode": "Sisältää sisäisen koodin: muokkaa ennen hyväksymistä",
           "accept": "Hyväksy",
-          "throwAway": "Hylkää"
+          "throwAway": "Hylkää",
+          "partHint": "Hyväksyminen lisää jokaisen osan, jossa on tekstiä tässä. Tyhjennä kenttä, jos haluat jättää sen pois.",
+          "leftOut": "Jätetty pois",
+          "clear": "Jätä tämä pois",
+          "placeTaken": "Joku kirjoitti tähän välillä. Jätä tämä osa pois, niin voit hyväksyä loput.",
+          "numberMissing": "Tästä puuttuu englanninkielisen tekstin numero.",
+          "checkOnScreen": "Tarkista tämä ruututeksti: paljon jätettiin pois, jotta se pysyy lyhyenä.",
+          "speakerNotSaid": "Puhujan sukupuolta ei kerrottu. Tarkista muodot, jotka riippuvat siitä.",
+          "replaces": "Hyväksyminen korvaa tekoälytekstin, joka on siinä nyt."
         },
         "bulk": {
           "all": "Valitse kaikki",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Tämä luonnos on liian pitkä. Lyhennä sitä ennen hyväksymistä.",
           "draftHasCode": "Tämän luonnoksen tekstissä on sisäinen koodi. Muokkaa sitä ennen hyväksymistä.",
           "cellWritten": "Joku täytti tämän solun välillä. Mitään ei muutettu.",
-          "tooMany": "Liian monta pyyntöä lyhyessä ajassa. Odota minuutti ja yritä uudelleen."
+          "tooMany": "Liian monta pyyntöä lyhyessä ajassa. Odota minuutti ja yritä uudelleen.",
+          "conceptsNothingToGoOn": "Konseptien pohjaksi ei ole vielä mitään. Tämä markkina tarvitsee personan ja aalto USP:n.",
+          "conceptsFull": "Tällä markkinalla on enimmäismäärä konsepteja. Arkistoi yksi, ennen kuin pyydät luonnoksia.",
+          "scriptNothingToGoOn": "Valitussa konseptissa ei ole tekstiä, josta kirjoittaa käsikirjoitus. Täytä se ensin.",
+          "translationNothingToGoOn": "Tässä käsikirjoituksessa ei ole vielä englanninkielistä tekstiä käännettäväksi.",
+          "translationNothingToDraft": "Tällä kielellä ei ole mitään tyhjää, eikä mitään tekoälytekstiä voi kääntää uudelleen.",
+          "scriptNotDraft": "Tämä käsikirjoitus ei ole enää luonnos, joten siihen ei voi lisätä mitään. Palauta se ensin Luonnos-tilaan.",
+          "scriptGone": "Tätä käsikirjoitusta ei enää ole.",
+          "productNeeded": "Kerro, mistä tuotteesta on kyse. Tässä ei ole valmista nimeä.",
+          "languageNotOffered": "Tekoälykäännöstä ei tarjota tälle kielelle.",
+          "draftEmpty": "Tässä luonnoksessa ei ole enää hyväksyttävää tekstiä. Kirjoita siihen jotain tai hylkää se.",
+          "placeTaken": "Joku kirjoitti yhteen näistä kohdista välillä. Mitään ei muutettu. Jätä se osa pois ja hyväksy sitten loput."
+        },
+        "fromDraft": "Tekoälyluonnoksesta",
+        "fromDraftHint": "Tämä teksti tuli tekoälyluonnoksesta. Merkintä poistuu, kun joku muuttaa tekstiä.",
+        "open": {
+          "parts": "Tyhjiä koukkuja ja rivejä: {count}",
+          "texts": "Tyhjiä tekstejä ({language}): {count}",
+          "again": "Muuttamattomia tekoälytekstejä ({language}): {count}",
+          "againButton": "Käännä uudelleen"
+        },
+        "newScript": {
+          "title": "Uusi käsikirjoitus tekoälyluonnoksesta · {name}",
+          "body": "Tekoäly kirjoittaa koukut ja rivit valitsemasi konseptin pohjalta. Luet ja muutat luonnosta, ennen kuin siitä tulee käsikirjoitus.",
+          "back": "Takaisin käsikirjoituksiin"
         }
       }
     },

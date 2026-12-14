@@ -2,7 +2,7 @@
  * PL-9.1 — the words for why an AI draft was not written, in one place: what the server refuses at once (`ai.*` codes) and what a run
  * says when it ended without drafts (its `reason`). Every one is a plain sentence; none names the provider or an amount.
  */
-import { ApiError, type AiRun, type AiStatus } from '@catalyst/api-client'
+import { ApiError, type AiKind, type AiRun, type AiStatus } from '@catalyst/api-client'
 
 import type { AiDrafts } from './composables/useAiDrafts'
 import { strategyErrorMessage } from './strategyErrors'
@@ -47,6 +47,27 @@ const REASONS: Record<string, string> = {
   draft_too_long: `${P}.draftTooLong`,
   draft_has_code: `${P}.draftHasCode`,
   cell_written: `${P}.cellWritten`,
+  // Scripts and translations (PL-9.2).
+  script_not_draft: `${P}.scriptNotDraft`,
+  script_gone: `${P}.scriptGone`,
+  product_needed: `${P}.productNeeded`,
+  language_not_offered: `${P}.languageNotOffered`,
+  language_not_in_market: 'app.strategy.scripts.errors.languageNotInMarket',
+  draft_empty: `${P}.draftEmpty`,
+  place_taken: `${P}.placeTaken`,
+}
+
+/** Where the same code means something else in another section. */
+const BY_KIND: Partial<Record<AiKind, Record<string, string>>> = {
+  concepts: {
+    nothing_to_go_on: `${P}.conceptsNothingToGoOn`,
+    nothing_to_draft: `${P}.conceptsFull`,
+  },
+  scripts: { nothing_to_go_on: `${P}.scriptNothingToGoOn` },
+  translation: {
+    nothing_to_go_on: `${P}.translationNothingToGoOn`,
+    nothing_to_draft: `${P}.translationNothingToDraft`,
+  },
 }
 
 /** The first day of the next month (the budget's month is UTC), in the viewer's language. */
@@ -63,19 +84,32 @@ export function dollars(cents: number, locale: string): string {
 }
 
 /** Why a run gave no drafts. Anything of the provider's that has no sentence of its own reads "did not answer". */
-export function reasonText(code: string | null, t: Translate, locale: string): string {
-  const key = REASONS[code ?? ''] ?? `${P}.providerDown`
+export function reasonText(
+  code: string | null,
+  t: Translate,
+  locale: string,
+  kind?: AiKind,
+): string {
+  const own = kind === undefined ? undefined : BY_KIND[kind]?.[code ?? '']
+  const key = own ?? REASONS[code ?? ''] ?? `${P}.providerDown`
   return t(key, { date: budgetRestart(locale), mb: 20 })
 }
 
 /** What a refused request says: an `ai.*` code from the list above, everything else through the strategy's own reader. */
-export function aiErrorMessage(err: unknown, t: Translate, locale: string): string {
+export function aiErrorMessage(err: unknown, t: Translate, locale: string, kind?: AiKind): string {
   if (err instanceof ApiError && err.status === 429) return t(`${P}.tooMany`)
   if (err instanceof ApiError && err.code.startsWith('ai.')) {
     const code = err.code.slice(3)
-    if (REASONS[code] !== undefined) return reasonText(code, t, locale)
+    if (REASONS[code] !== undefined) return reasonText(code, t, locale, kind)
   }
   return strategyErrorMessage(err, t)
+}
+
+/** The server's code for "closed here" (`ai.script_not_draft`) as a reason code. */
+export function closedReason(ai: AiDrafts): string | null {
+  if (ai.approved.value) return 'section_approved'
+  const code = ai.closed.value
+  return code === null ? null : code.replace(/^(ai|wave_script)\./, '')
 }
 
 export function isGoing(run: AiRun | null): boolean {
@@ -87,9 +121,12 @@ export function offersToBegin(ai: AiDrafts): boolean {
   return ai.loaded.value && !ai.going.value && !ai.approved.value && ai.drafts.value.length === 0
 }
 
-/** What is already known to stop an ask before anybody presses the button, as a reason code; null when it may be asked. */
-export function blockedBy(status: AiStatus | null, approved: boolean): string | null {
-  if (approved) return 'section_approved'
+/**
+ * What is already known to stop an ask before anybody presses the button, as a reason code; null when it may be asked. `closed` is the
+ * section's own reason ({@link closedReason}): the client approved it, the script is not a Draft, the language is not offered.
+ */
+export function blockedBy(status: AiStatus | null, closed: string | null): string | null {
+  if (closed !== null) return closed
   if (status === null) return null
   if (!status.available) return 'not_set_up'
   if (!status.budget.limit_set) return 'no_limit'

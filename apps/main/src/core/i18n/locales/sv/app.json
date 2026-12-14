@@ -3048,7 +3048,19 @@
             "file": "PDF-filen du väljer här, om du väljer en",
             "matrixUsps": "Vågens USP:er",
             "personas": "Personorna på den här marknaden, utan deras förnamn",
-            "redLines": "Vad kunden sa att man inte får säga"
+            "redLines": "Vad kunden sa att man inte får säga",
+            "matrixCells": "Matrisen för den här marknaden: nivån och budskapet i varje cell, aldrig er interna motivering",
+            "conceptTitles": "Titlarna på de koncept marknaden redan har, så att de inte upprepas",
+            "offers": "Produkterna och erbjudandena som kunden nämnt, vad som inte får sägas och de juridiska gränserna",
+            "concept": "Konceptet du väljer, utan dess hypotes",
+            "conceptPersona": "Personan och USP:erna i det konceptet, utan förnamn",
+            "productLine": "Produktraden nedan",
+            "length": "Längden, vinkeln och platsen",
+            "scriptSoFar": "Det som redan står i det här manuset, så att de nya delarna passar",
+            "legal": "Vad kunden sa att man inte får säga och de juridiska gränserna",
+            "english": "De engelska texterna i det här manuset och språket att översätta till",
+            "productNames": "Produkterna som kunden nämnt, så att namnen förblir som de är",
+            "speaker": "Vem som talar: det enda ord du väljer ovan"
           },
           "notSent": "Skickas aldrig: kontaktpersoner, annonskonton, mål och kostnader, kommentarer och anteckningar.",
           "file": "En PDF att läsa (valfritt)",
@@ -3060,7 +3072,27 @@
           "replaces": "De utkast som ingen har tagit ställning till ersätts av de nya.",
           "used": "Använt den här månaden: {used} av {limit}",
           "nearlyUsed": "Det mesta av månadens AI-budget är använd.",
-          "submit": "Begär"
+          "submit": "Begär",
+          "titleConcepts": "Be AI om utkast till koncept · {market}",
+          "titleScript": "AI-utkast till ett nytt manus · {name}",
+          "titleGaps": "AI-utkast till de tomma delarna av det här manuset",
+          "titleTranslation": "AI-utkast till översättningen · {language}",
+          "introConcepts": "AI skriver tre till sex utkast till nya koncept, vart och ett för en persona. Ingen ser dem förrän du godkänner ett, och dina egna koncept förblir som de är.",
+          "introScript": "AI skriver ett utkast till ett helt manus utifrån ett koncept. Det finns inget nytt manus förrän du godkänner utkastet.",
+          "introGaps": "AI skriver bara ett utkast till de tomma hooksen och raderna. Det som är skrivet förblir som det är. Ingen ser utkastet förrän du godkänner det.",
+          "introTranslation": "AI översätter de texter som fortfarande är tomma. Ingen ser översättningen förrän du godkänner den.",
+          "introAgain": "AI översätter på nytt de texter som kom från ett AI-utkast och som ingen har ändrat. En text som en människa har skrivit eller ändrat förblir som den är. Den gamla texten står kvar tills du godkänner den nya.",
+          "notSentScript": "Skickas aldrig: något om creatorn, kommentarer och anteckningar, mål och kostnader.",
+          "notSentTranslation": "Utöver det enda ordet skickas inget om creatorn. Kommentarer, anteckningar, mål och kostnader skickas aldrig.",
+          "noConcepts": "Den här marknaden har inget koncept än. Skriv eller godkänn ett koncept först: ett manusutkast utgår från ett.",
+          "product": "Produkt",
+          "productHint": "Produktens namn, så som det ska sägas och skrivas.",
+          "speaker": "Vem talar?",
+          "speakerWoman": "En kvinna",
+          "speakerMan": "En man",
+          "speakerNotSaid": "Inte angivet",
+          "speakerSent": "Det här enda ordet om creatorn skickas till AI-tjänsten. Det sparas inte i creatorns profil.",
+          "weak": "AI är troligen svagare på det här språket ({language}). Räkna med mer att rätta."
         },
         "run": {
           "waiting": "Väntar på att starta…",
@@ -3079,7 +3111,10 @@
           "matrix": "USP:erna eller personorna ändrades efter att det här skrevs",
           "body": "Läs utkasten med det i åtanke, eller begär nya.",
           "again": "Begär igen",
-          "dismiss": "Avfärda"
+          "dismiss": "Avfärda",
+          "concepts": "USP:erna, personorna eller matrisen ändrades efter att det här skrevs",
+          "scripts": "Konceptet eller manuset ändrades efter att det här skrevs",
+          "translation": "Den engelska texten ändrades efter att det här skrevs"
         },
         "draft": {
           "choose": "Välj utkastet ”{title}”",
@@ -3087,7 +3122,15 @@
           "tooLong": "För långt: korta ned innan du godkänner",
           "hasCode": "Innehåller en intern kod: redigera innan du godkänner",
           "accept": "Godkänn",
-          "throwAway": "Kasta"
+          "throwAway": "Kasta",
+          "partHint": "När du godkänner läggs varje del till som har text här. Töm ett fält för att utelämna det.",
+          "leftOut": "Utelämnat",
+          "clear": "Utelämna det här",
+          "placeTaken": "Någon skrev här under tiden. Utelämna den här delen för att godkänna resten.",
+          "numberMissing": "Ett tal från den engelska texten saknas här.",
+          "checkOnScreen": "Kontrollera den här texten på skärmen: mycket togs bort för att hålla den kort.",
+          "speakerNotSaid": "Talarens kön angavs inte. Kontrollera de former som beror på det.",
+          "replaces": "När du godkänner ersätts den AI-text som står där nu."
         },
         "bulk": {
           "all": "Välj alla",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Det här utkastet är för långt. Korta ned det innan du godkänner.",
           "draftHasCode": "Texten i det här utkastet innehåller en intern kod. Redigera det innan du godkänner.",
           "cellWritten": "Någon fyllde i den här cellen under tiden. Inget ändrades.",
-          "tooMany": "För många förfrågningar på kort tid. Vänta en minut och försök igen."
+          "tooMany": "För många förfrågningar på kort tid. Vänta en minut och försök igen.",
+          "conceptsNothingToGoOn": "Det finns inget att skriva koncept utifrån än. Marknaden behöver en persona och vågen en USP.",
+          "conceptsFull": "Den här marknaden har högsta antalet koncept. Arkivera ett innan du ber om utkast.",
+          "scriptNothingToGoOn": "Konceptet du valde har ingen text att skriva ett manus utifrån. Fyll i det först.",
+          "translationNothingToGoOn": "Det här manuset har ingen engelsk text att översätta än.",
+          "translationNothingToDraft": "Inget är tomt på det här språket, och ingen AI-text kan översättas på nytt.",
+          "scriptNotDraft": "Det här manuset är inte längre ett utkast, så inget kan läggas till. Ställ först tillbaka det till Utkast.",
+          "scriptGone": "Det här manuset finns inte längre.",
+          "productNeeded": "Ange vilken produkt det gäller. Det finns inget namn att fylla i här.",
+          "languageNotOffered": "AI-översättning erbjuds inte för det här språket.",
+          "draftEmpty": "Det här utkastet har ingen text kvar att godkänna. Skriv något i det eller släng det.",
+          "placeTaken": "Någon skrev på ett av de här ställena under tiden. Inget ändrades. Utelämna den delen och godkänn sedan resten."
+        },
+        "fromDraft": "Från ett AI-utkast",
+        "fromDraftHint": "Den här texten kom från ett AI-utkast. Märket försvinner när någon ändrar texten.",
+        "open": {
+          "parts": "Tomma hooks och rader: {count}",
+          "texts": "Tomma texter på {language}: {count}",
+          "again": "Oförändrade AI-texter på {language}: {count}",
+          "againButton": "Översätt igen"
+        },
+        "newScript": {
+          "title": "Nytt manus från ett AI-utkast · {name}",
+          "body": "AI skriver hooks och rader utifrån ett koncept du väljer. Du läser och ändrar utkastet innan det blir ett manus.",
+          "back": "Tillbaka till manusen"
         }
       }
     },

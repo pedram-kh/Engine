@@ -533,6 +533,8 @@ export interface WaveConceptResource {
     market: string
     number: number
     title: string
+    /** PL-9.2: the idea came from an AI draft. Only while `ai_enabled` is on, and never for the client. */
+    from_ai?: boolean
     status: ConceptStatus
     persona: { id: string; code: string; title: string; name: string; color_key: UspColorKey }
     funnel_stage: FunnelStage | null

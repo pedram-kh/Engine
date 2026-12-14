@@ -3048,7 +3048,19 @@
             "file": "O PDF que escolher aqui, se escolher um",
             "matrixUsps": "Os USPs desta onda",
             "personas": "As personas deste mercado, sem os nomes próprios",
-            "redLines": "O que o cliente disse que não pode ser dito"
+            "redLines": "O que o cliente disse que não pode ser dito",
+            "matrixCells": "A matriz deste mercado: o nível e a mensagem de cada célula, nunca o seu motivo interno",
+            "conceptTitles": "Os títulos dos conceitos que este mercado já tem, para não os repetir",
+            "offers": "Os produtos e as ofertas que o cliente indicou, o que não pode ser dito e os limites legais",
+            "concept": "O conceito que escolher, sem a sua hipótese",
+            "conceptPersona": "A persona e os USPs desse conceito, sem nome próprio",
+            "productLine": "A linha do produto abaixo",
+            "length": "A duração, o ângulo e o cenário",
+            "scriptSoFar": "O que já está escrito neste guião, para que as partes novas se ajustem",
+            "legal": "O que o cliente disse que não pode ser dito e os limites legais",
+            "english": "Os textos em inglês deste guião e a língua para a qual se traduz",
+            "productNames": "Os produtos que o cliente indicou, para que os nomes fiquem como estão",
+            "speaker": "Quem fala: a única palavra que escolhe acima"
           },
           "notSent": "Nunca é enviado: pessoas de contacto, contas de anúncios, objetivos e gastos, comentários e notas.",
           "file": "Um PDF para ler (opcional)",
@@ -3060,7 +3072,27 @@
           "replaces": "Os rascunhos sobre os quais ninguém decidiu são substituídos pelos novos.",
           "used": "Usado este mês: {used} de {limit}",
           "nearlyUsed": "Quase todo o orçamento de IA deste mês foi usado.",
-          "submit": "Pedir"
+          "submit": "Pedir",
+          "titleConcepts": "Pedir à IA rascunhos de conceitos · {market}",
+          "titleScript": "Rascunho de IA de um novo guião · {name}",
+          "titleGaps": "Rascunho de IA para as partes vazias deste guião",
+          "titleTranslation": "Rascunho de IA da tradução · {language}",
+          "introConcepts": "A IA escreve de três a seis rascunhos de novos conceitos, cada um para uma persona. Ninguém os vê até aceitar um, e os seus próprios conceitos ficam como estão.",
+          "introScript": "A IA escreve o rascunho de um guião inteiro a partir de um conceito. Não há guião novo até aceitar o rascunho.",
+          "introGaps": "A IA escreve um rascunho só para os ganchos e as linhas vazios. O que está escrito fica como está. Ninguém vê o rascunho até o aceitar.",
+          "introTranslation": "A IA traduz os textos que ainda estão vazios. Ninguém vê a tradução até a aceitar.",
+          "introAgain": "A IA volta a traduzir os textos que vieram de um rascunho de IA e que ninguém alterou. Um texto que uma pessoa escreveu ou alterou fica como está. O texto antigo fica até aceitar o novo.",
+          "notSentScript": "Nunca é enviado: nada sobre o criador, comentários e notas, objetivos e gastos.",
+          "notSentTranslation": "Além dessa única palavra, nada sobre o criador é enviado. Comentários, notas, objetivos e gastos nunca são enviados.",
+          "noConcepts": "Este mercado ainda não tem nenhum conceito. Escreva ou aceite primeiro um conceito: o rascunho de um guião parte dele.",
+          "product": "Produto",
+          "productHint": "O nome do produto, tal como deve ser dito e escrito.",
+          "speaker": "Quem fala?",
+          "speakerWoman": "Uma mulher",
+          "speakerMan": "Um homem",
+          "speakerNotSaid": "Não indicado",
+          "speakerSent": "Esta única palavra sobre o criador é enviada ao serviço de IA. Não fica guardada no perfil do criador.",
+          "weak": "A IA é provavelmente mais fraca nesta língua ({language}). Conte com mais correções."
         },
         "run": {
           "waiting": "A aguardar o início…",
@@ -3079,7 +3111,10 @@
           "matrix": "Os USPs ou as personas mudaram depois de isto ser escrito",
           "body": "Leia os rascunhos tendo isso em conta, ou peça de novo.",
           "again": "Pedir de novo",
-          "dismiss": "Dispensar"
+          "dismiss": "Dispensar",
+          "concepts": "Os USPs, as personas ou a matriz mudaram depois de isto ser escrito",
+          "scripts": "O conceito ou o guião mudou depois de isto ser escrito",
+          "translation": "O texto em inglês mudou depois de isto ser escrito"
         },
         "draft": {
           "choose": "Escolher o rascunho «{title}»",
@@ -3087,7 +3122,15 @@
           "tooLong": "Demasiado longo: encurte antes de aceitar",
           "hasCode": "Contém um código interno: edite antes de aceitar",
           "accept": "Aceitar",
-          "throwAway": "Descartar"
+          "throwAway": "Descartar",
+          "partHint": "Ao aceitar, é adicionada cada parte que tem texto aqui. Esvazie um campo para o deixar de fora.",
+          "leftOut": "Deixado de fora",
+          "clear": "Deixar de fora",
+          "placeTaken": "Alguém escreveu aqui entretanto. Deixe esta parte de fora para aceitar o resto.",
+          "numberMissing": "Falta aqui um número do texto em inglês.",
+          "checkOnScreen": "Verifique este texto no ecrã: muito foi retirado para o manter curto.",
+          "speakerNotSaid": "O género de quem fala não foi indicado. Verifique as formas que dependem disso.",
+          "replaces": "Ao aceitar, é substituído o texto de IA que está lá agora."
         },
         "bulk": {
           "all": "Escolher todos",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Este rascunho é demasiado longo. Encurte-o antes de aceitar.",
           "draftHasCode": "O texto deste rascunho contém um código interno. Edite-o antes de aceitar.",
           "cellWritten": "Alguém preencheu esta célula entretanto. Nada foi alterado.",
-          "tooMany": "Demasiados pedidos em pouco tempo. Aguarde um minuto e tente de novo."
+          "tooMany": "Demasiados pedidos em pouco tempo. Aguarde um minuto e tente de novo.",
+          "conceptsNothingToGoOn": "Ainda não há nada a partir do qual escrever conceitos. Este mercado precisa de uma persona e a onda de um USP.",
+          "conceptsFull": "Este mercado tem o número máximo de conceitos. Arquive um antes de pedir rascunhos.",
+          "scriptNothingToGoOn": "O conceito escolhido não tem texto a partir do qual escrever um guião. Preencha-o primeiro.",
+          "translationNothingToGoOn": "Este guião ainda não tem texto em inglês para traduzir.",
+          "translationNothingToDraft": "Não há nada vazio nesta língua e nenhum texto de IA pode ser traduzido de novo.",
+          "scriptNotDraft": "Este guião já não é um rascunho, por isso nada lhe pode ser adicionado. Volte a pô-lo primeiro em Rascunho.",
+          "scriptGone": "Este guião já não existe.",
+          "productNeeded": "Indique de que produto se trata. Não há aqui nenhum nome para preencher.",
+          "languageNotOffered": "A tradução por IA não é oferecida para esta língua.",
+          "draftEmpty": "Este rascunho já não tem texto para aceitar. Escreva algo nele ou deite-o fora.",
+          "placeTaken": "Alguém escreveu num destes lugares entretanto. Nada foi alterado. Deixe essa parte de fora e depois aceite o resto."
+        },
+        "fromDraft": "De um rascunho de IA",
+        "fromDraftHint": "Este texto veio de um rascunho de IA. A marca desaparece quando alguém altera o texto.",
+        "open": {
+          "parts": "Ganchos e linhas vazios: {count}",
+          "texts": "Textos vazios em {language}: {count}",
+          "again": "Textos de IA sem alterações em {language}: {count}",
+          "againButton": "Traduzir de novo"
+        },
+        "newScript": {
+          "title": "Novo guião a partir de um rascunho de IA · {name}",
+          "body": "A IA escreve ganchos e linhas a partir de um conceito que escolher. Lê e altera o rascunho antes de ele se tornar um guião.",
+          "back": "Voltar aos guiões"
         }
       }
     },

@@ -3048,7 +3048,19 @@
             "file": "PDF, které tu vyberete, pokud nějaké vyberete",
             "matrixUsps": "USP této vlny",
             "personas": "Persony tohoto trhu, bez jejich křestních jmen",
-            "redLines": "Co klient řekl, že se říkat nesmí"
+            "redLines": "Co klient řekl, že se říkat nesmí",
+            "matrixCells": "Matice tohoto trhu: úroveň a sdělení každé buňky, nikdy váš interní důvod",
+            "conceptTitles": "Názvy konceptů, které tento trh už má, aby se neopakovaly",
+            "offers": "Produkty a nabídky, které klient uvedl, co se říkat nesmí, a právní omezení",
+            "concept": "Koncept, který vyberete, bez jeho hypotézy",
+            "conceptPersona": "Persona a USP tohoto konceptu, bez křestního jména",
+            "productLine": "Řádek s produktem níže",
+            "length": "Délka, úhel a prostředí",
+            "scriptSoFar": "Co už je v tomto skriptu napsané, aby k tomu nové části seděly",
+            "legal": "Co klient řekl, že se říkat nesmí, a právní omezení",
+            "english": "Anglické texty tohoto skriptu a jazyk překladu",
+            "productNames": "Produkty, které klient uvedl, aby jejich názvy zůstaly, jak jsou",
+            "speaker": "Kdo mluví: jediné slovo, které výše vyberete"
           },
           "notSent": "Nikdy se neposílá: kontaktní osoby, reklamní účty, cíle a výdaje, komentáře a poznámky.",
           "file": "PDF k přečtení (volitelné)",
@@ -3060,7 +3072,27 @@
           "replaces": "Návrhy, o kterých nikdo nerozhodl, se nahradí novými.",
           "used": "Využito tento měsíc: {used} z {limit}",
           "nearlyUsed": "Většina rozpočtu AI na tento měsíc je vyčerpána.",
-          "submit": "Požádat"
+          "submit": "Požádat",
+          "titleConcepts": "Požádat AI o návrhy konceptů · {market}",
+          "titleScript": "Návrh nového skriptu od AI · {name}",
+          "titleGaps": "Návrh od AI pro prázdné části tohoto skriptu",
+          "titleTranslation": "Návrh překladu od AI · {language}",
+          "introConcepts": "AI napíše tři až šest návrhů nových konceptů, každý pro jednu personu. Nikdo je neuvidí, dokud některý nepřijmete, a vaše vlastní koncepty zůstanou, jak jsou.",
+          "introScript": "AI napíše z konceptu jeden návrh celého skriptu. Nový skript nevznikne, dokud návrh nepřijmete.",
+          "introGaps": "AI napíše návrh jen pro prázdné hooky a řádky. Co je napsané, zůstane, jak je. Nikdo návrh neuvidí, dokud ho nepřijmete.",
+          "introTranslation": "AI přeloží texty, které jsou ještě prázdné. Nikdo překlad neuvidí, dokud ho nepřijmete.",
+          "introAgain": "AI znovu přeloží texty, které vznikly z návrhu od AI a které nikdo nezměnil. Text, který napsal nebo změnil člověk, zůstane, jak je. Starý text zůstane, dokud nepřijmete nový.",
+          "notSentScript": "Nikdy se neposílá: cokoli o tvůrci, komentáře a poznámky, cíle a výdaje.",
+          "notSentTranslation": "Kromě tohoto jednoho slova se o tvůrci neposílá nic. Komentáře, poznámky, cíle a výdaje se nikdy neposílají.",
+          "noConcepts": "Tento trh zatím nemá žádný koncept. Nejdřív koncept napište nebo přijměte: návrh skriptu z něj vychází.",
+          "product": "Produkt",
+          "productHint": "Název produktu tak, jak se má říkat a psát.",
+          "speaker": "Kdo mluví?",
+          "speakerWoman": "Žena",
+          "speakerMan": "Muž",
+          "speakerNotSaid": "Neuvedeno",
+          "speakerSent": "Toto jedno slovo o tvůrci se posílá službě AI. V profilu tvůrce se neukládá.",
+          "weak": "AI je v tomto jazyce ({language}) pravděpodobně slabší. Počítejte s více opravami."
         },
         "run": {
           "waiting": "Čeká na spuštění…",
@@ -3079,7 +3111,10 @@
           "matrix": "USP nebo persony se změnily po napsání tohoto návrhu",
           "body": "Čtěte návrhy s tím na paměti, nebo požádejte znovu.",
           "again": "Požádat znovu",
-          "dismiss": "Zavřít"
+          "dismiss": "Zavřít",
+          "concepts": "USP, persony nebo matice se změnily po napsání tohoto návrhu",
+          "scripts": "Koncept nebo skript se změnil po napsání tohoto návrhu",
+          "translation": "Anglický text se změnil po napsání tohoto návrhu"
         },
         "draft": {
           "choose": "Vybrat návrh „{title}“",
@@ -3087,7 +3122,15 @@
           "tooLong": "Příliš dlouhé: před přijetím zkraťte",
           "hasCode": "Obsahuje interní kód: před přijetím upravte",
           "accept": "Přijmout",
-          "throwAway": "Zahodit"
+          "throwAway": "Zahodit",
+          "partHint": "Přijetím se přidá každá část, která tu má text. Pole vyprázdněte, chcete-li ho vynechat.",
+          "leftOut": "Vynecháno",
+          "clear": "Vynechat",
+          "placeTaken": "Někdo sem mezitím něco napsal. Vynechte tuto část a přijměte zbytek.",
+          "numberMissing": "Chybí tu číslo z anglického textu.",
+          "checkOnScreen": "Zkontrolujte tento text na obrazovce: hodně se vynechalo, aby zůstal krátký.",
+          "speakerNotSaid": "Pohlaví mluvící osoby nebylo uvedeno. Zkontrolujte tvary, které na něm závisí.",
+          "replaces": "Přijetím se nahradí text od AI, který tu teď je."
         },
         "bulk": {
           "all": "Vybrat vše",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Tento návrh je příliš dlouhý. Před přijetím ho zkraťte.",
           "draftHasCode": "V textu tohoto návrhu je interní kód. Před přijetím ho upravte.",
           "cellWritten": "Někdo tuto buňku mezitím vyplnil. Nic se nezměnilo.",
-          "tooMany": "Příliš mnoho požadavků za krátkou dobu. Počkejte minutu a zkuste to znovu."
+          "tooMany": "Příliš mnoho požadavků za krátkou dobu. Počkejte minutu a zkuste to znovu.",
+          "conceptsNothingToGoOn": "Zatím není z čeho koncepty napsat. Tento trh potřebuje personu a vlna USP.",
+          "conceptsFull": "Tento trh má nejvyšší možný počet konceptů. Než požádáte o návrhy, jeden archivujte.",
+          "scriptNothingToGoOn": "Vybraný koncept nemá text, ze kterého by se dal napsat skript. Nejdřív ho vyplňte.",
+          "translationNothingToGoOn": "Tento skript zatím nemá anglický text k překladu.",
+          "translationNothingToDraft": "V tomto jazyce nic není prázdné a žádný text od AI nelze přeložit znovu.",
+          "scriptNotDraft": "Tento skript už není ve stavu Koncept, takže do něj nelze nic přidat. Nejdřív ho vraťte do stavu Koncept.",
+          "scriptGone": "Tento skript už neexistuje.",
+          "productNeeded": "Uveďte, o jaký produkt jde. Není tu název, který by se dal doplnit.",
+          "languageNotOffered": "Překlad pomocí AI se pro tento jazyk nenabízí.",
+          "draftEmpty": "V tomto návrhu nezbyl text k přijetí. Něco do něj napište, nebo ho zahoďte.",
+          "placeTaken": "Na jedno z těchto míst mezitím někdo něco napsal. Nic se nezměnilo. Vynechte tuto část a pak přijměte zbytek."
+        },
+        "fromDraft": "Z návrhu od AI",
+        "fromDraftHint": "Tento text vznikl z návrhu od AI. Značka zmizí, jakmile text někdo změní.",
+        "open": {
+          "parts": "Prázdné hooky a řádky: {count}",
+          "texts": "Prázdné texty, {language}: {count}",
+          "again": "Nezměněné texty od AI, {language}: {count}",
+          "againButton": "Přeložit znovu"
+        },
+        "newScript": {
+          "title": "Nový skript z návrhu od AI · {name}",
+          "body": "AI napíše hooky a řádky z konceptu, který vyberete. Návrh si přečtete a upravíte, než se z něj stane skript.",
+          "back": "Zpět na skripty"
         }
       }
     },

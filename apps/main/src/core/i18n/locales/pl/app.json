@@ -3048,7 +3048,19 @@
             "file": "PDF wybrany tutaj, jeśli jakiś wybierzesz",
             "matrixUsps": "USP tej fali",
             "personas": "Persony tego rynku, bez ich imion",
-            "redLines": "Czego według klienta nie wolno mówić"
+            "redLines": "Czego według klienta nie wolno mówić",
+            "matrixCells": "Macierz tego rynku: poziom i przekaz każdej komórki, nigdy wasz wewnętrzny powód",
+            "conceptTitles": "Tytuły konceptów, które ten rynek już ma, żeby się nie powtarzały",
+            "offers": "Produkty i oferty podane przez klienta, to, czego nie wolno mówić, i ograniczenia prawne",
+            "concept": "Wybrany koncept, bez jego hipotezy",
+            "conceptPersona": "Persona i USP tego konceptu, bez imienia",
+            "productLine": "Wiersz z produktem poniżej",
+            "length": "Długość, kąt i otoczenie",
+            "scriptSoFar": "To, co już jest napisane w tym skrypcie, żeby nowe części pasowały",
+            "legal": "To, czego według klienta nie wolno mówić, i ograniczenia prawne",
+            "english": "Angielskie teksty tego skryptu i język tłumaczenia",
+            "productNames": "Produkty podane przez klienta, żeby ich nazwy zostały bez zmian",
+            "speaker": "Kto mówi: jedno słowo, które wybierasz powyżej"
           },
           "notSent": "Nigdy nie są wysyłane: osoby kontaktowe, konta reklamowe, cele i wydatki, komentarze i notatki.",
           "file": "PDF do przeczytania (opcjonalnie)",
@@ -3060,7 +3072,27 @@
           "replaces": "Szkice, o których nikt nie zdecydował, zostają zastąpione nowymi.",
           "used": "Wykorzystano w tym miesiącu: {used} z {limit}",
           "nearlyUsed": "Większość budżetu AI na ten miesiąc jest wykorzystana.",
-          "submit": "Poproś"
+          "submit": "Poproś",
+          "titleConcepts": "Poproś AI o szkice konceptów · {market}",
+          "titleScript": "Szkic AI nowego skryptu · {name}",
+          "titleGaps": "Szkic AI dla pustych części tego skryptu",
+          "titleTranslation": "Szkic AI tłumaczenia · {language}",
+          "introConcepts": "AI pisze od trzech do sześciu szkiców nowych konceptów, każdy dla jednej persony. Nikt ich nie widzi, dopóki któregoś nie zaakceptujesz, a twoje własne koncepty zostają, jakie są.",
+          "introScript": "AI pisze na podstawie konceptu jeden szkic całego skryptu. Nowego skryptu nie ma, dopóki nie zaakceptujesz szkicu.",
+          "introGaps": "AI pisze szkic tylko dla pustych hooków i wierszy. To, co napisane, zostaje, jakie jest. Nikt nie widzi szkicu, dopóki go nie zaakceptujesz.",
+          "introTranslation": "AI tłumaczy teksty, które są jeszcze puste. Nikt nie widzi tłumaczenia, dopóki go nie zaakceptujesz.",
+          "introAgain": "AI tłumaczy ponownie teksty, które pochodzą ze szkicu AI i których nikt nie zmienił. Tekst napisany lub zmieniony przez człowieka zostaje, jaki jest. Stary tekst zostaje, dopóki nie zaakceptujesz nowego.",
+          "notSentScript": "Nigdy nie są wysyłane: nic o twórcy, komentarze i notatki, cele i wydatki.",
+          "notSentTranslation": "Poza tym jednym słowem nic o twórcy nie jest wysyłane. Komentarze, notatki, cele i wydatki nigdy nie są wysyłane.",
+          "noConcepts": "Ten rynek nie ma jeszcze konceptu. Najpierw napisz lub zaakceptuj koncept: szkic skryptu zaczyna się od niego.",
+          "product": "Produkt",
+          "productHint": "Nazwa produktu, tak jak ma być mówiona i pisana.",
+          "speaker": "Kto mówi?",
+          "speakerWoman": "Kobieta",
+          "speakerMan": "Mężczyzna",
+          "speakerNotSaid": "Nie podano",
+          "speakerSent": "To jedno słowo o twórcy jest wysyłane do usługi AI. Nie jest zapisywane w profilu twórcy.",
+          "weak": "AI jest w tym języku ({language}) prawdopodobnie słabsza. Spodziewaj się większej liczby poprawek."
         },
         "run": {
           "waiting": "Czekam na start…",
@@ -3079,7 +3111,10 @@
           "matrix": "USP lub persony zmieniły się po napisaniu tego",
           "body": "Czytaj szkice, pamiętając o tym, albo poproś ponownie.",
           "again": "Poproś ponownie",
-          "dismiss": "Zamknij"
+          "dismiss": "Zamknij",
+          "concepts": "USP, persony lub macierz zmieniły się po napisaniu tego",
+          "scripts": "Koncept lub skrypt zmienił się po napisaniu tego",
+          "translation": "Tekst angielski zmienił się po napisaniu tego"
         },
         "draft": {
           "choose": "Wybierz szkic „{title}”",
@@ -3087,7 +3122,15 @@
           "tooLong": "Za długi: skróć przed zaakceptowaniem",
           "hasCode": "Zawiera wewnętrzny kod: popraw przed akceptacją",
           "accept": "Zaakceptuj",
-          "throwAway": "Odrzuć"
+          "throwAway": "Odrzuć",
+          "partHint": "Akceptacja dodaje każdą część, która ma tu tekst. Opróżnij pole, żeby je pominąć.",
+          "leftOut": "Pominięto",
+          "clear": "Pomiń to",
+          "placeTaken": "Ktoś w międzyczasie tu coś napisał. Pomiń tę część, żeby zaakceptować resztę.",
+          "numberMissing": "Brakuje tu liczby z tekstu angielskiego.",
+          "checkOnScreen": "Sprawdź ten tekst na ekranie: dużo pominięto, żeby był krótki.",
+          "speakerNotSaid": "Nie podano płci osoby mówiącej. Sprawdź formy, które od niej zależą.",
+          "replaces": "Akceptacja zastępuje tekst AI, który jest tu teraz."
         },
         "bulk": {
           "all": "Wybierz wszystkie",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Ten szkic jest za długi. Skróć go przed zaakceptowaniem.",
           "draftHasCode": "Tekst tego szkicu zawiera wewnętrzny kod. Popraw go przed akceptacją.",
           "cellWritten": "Ktoś w międzyczasie wypełnił tę komórkę. Nic nie zostało zmienione.",
-          "tooMany": "Za dużo żądań w krótkim czasie. Poczekaj minutę i spróbuj ponownie."
+          "tooMany": "Za dużo żądań w krótkim czasie. Poczekaj minutę i spróbuj ponownie.",
+          "conceptsNothingToGoOn": "Nie ma jeszcze z czego napisać konceptów. Ten rynek potrzebuje persony, a fala USP.",
+          "conceptsFull": "Ten rynek ma maksymalną liczbę konceptów. Zarchiwizuj jeden, zanim poprosisz o szkice.",
+          "scriptNothingToGoOn": "Wybrany koncept nie ma tekstu, z którego można napisać skrypt. Najpierw go uzupełnij.",
+          "translationNothingToGoOn": "Ten skrypt nie ma jeszcze angielskiego tekstu do przetłumaczenia.",
+          "translationNothingToDraft": "W tym języku nic nie jest puste i żadnego tekstu AI nie można przetłumaczyć ponownie.",
+          "scriptNotDraft": "Ten skrypt nie jest już wersją roboczą, więc nic nie można do niego dodać. Najpierw przywróć status Wersja robocza.",
+          "scriptGone": "Tego skryptu już nie ma.",
+          "productNeeded": "Podaj, o jaki produkt chodzi. Nie ma tu nazwy do wpisania.",
+          "languageNotOffered": "Tłumaczenie przez AI nie jest dostępne dla tego języka.",
+          "draftEmpty": "W tym szkicu nie ma już tekstu do zaakceptowania. Napisz coś w nim albo go odrzuć.",
+          "placeTaken": "Ktoś w międzyczasie napisał coś w jednym z tych miejsc. Nic nie zostało zmienione. Pomiń tę część, a potem zaakceptuj resztę."
+        },
+        "fromDraft": "Ze szkicu AI",
+        "fromDraftHint": "Ten tekst pochodzi ze szkicu AI. Oznaczenie znika, gdy ktoś zmieni tekst.",
+        "open": {
+          "parts": "Puste hooki i wiersze: {count}",
+          "texts": "Puste teksty, {language}: {count}",
+          "again": "Niezmienione teksty AI, {language}: {count}",
+          "againButton": "Przetłumacz ponownie"
+        },
+        "newScript": {
+          "title": "Nowy skrypt ze szkicu AI · {name}",
+          "body": "AI pisze hooki i wiersze na podstawie wybranego konceptu. Czytasz i zmieniasz szkic, zanim stanie się skryptem.",
+          "back": "Wróć do skryptów"
         }
       }
     },

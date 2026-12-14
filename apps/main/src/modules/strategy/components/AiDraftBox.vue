@@ -5,12 +5,15 @@
  * together. Accepting several is all or nothing, as on the server.
  *
  * The box draws nothing when there is nothing to say, and it is only mounted while `features.ai` is on.
+ *
+ * PL-9.2: a page with a draft of another shape (a concept, a script, a translation) gives its own card in the slot `draft`. A script and a
+ * translation have one draft at a time, so there is nothing to choose among.
  */
 import type { AiDraft, AiDraftContent, StrategyLimits } from '@catalyst/api-client'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { aiErrorMessage, askedText, offersToBegin, reasonText } from '../aiLogic'
+import { aiErrorMessage, askedText, closedReason, offersToBegin, reasonText } from '../aiLogic'
 import type { AiDrafts } from '../composables/useAiDrafts'
 import AiDraftCard from './AiDraftCard.vue'
 import AiDraftMatrix from './AiDraftMatrix.vue'
@@ -29,7 +32,8 @@ interface PersonaRef {
 
 const props = defineProps<{
   ai: AiDrafts
-  limits: StrategyLimits
+  /** The USPs and the matrix: how long a text may be. The other cards bring their own. */
+  limits?: StrategyLimits
   /** The matrix only: the rows and columns the drafts belong to. */
   usps?: UspRef[]
   personas?: PersonaRef[]
@@ -38,14 +42,17 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  /** Something became real: the page reads its own data again. */
-  accepted: []
+  /** Something became real (`became` of each): the page reads its own data again. */
+  accepted: [drafts: AiDraft[]]
   ask: []
 }>()
 
 const { t, locale } = useI18n()
 const ai = props.ai
 const matrix = ai.kind === 'matrix'
+/** One draft at a time, accepted or thrown away as a whole. */
+const single = ai.kind === 'scripts' || ai.kind === 'translation'
+const closed = computed(() => closedReason(ai))
 
 const drafts = computed(() => ai.drafts.value)
 const personaOf = computed(() => new Map((props.personas ?? []).map((p) => [p.id, p] as const)))
@@ -83,10 +90,10 @@ async function decide(what: 'accept' | 'throwAway', ids: string[]): Promise<void
   busy.value = true
   error.value = null
   try {
-    await ai[what](ids)
-    if (what === 'accept') emit('accepted')
+    if (what === 'accept') emit('accepted', await ai.accept(ids))
+    else await ai.throwAway(ids)
   } catch (err) {
-    error.value = aiErrorMessage(err, t, locale.value)
+    error.value = aiErrorMessage(err, t, locale.value, ai.kind)
     // Somebody else may have decided, or a cell was filled: show what stands now, under the reason.
     await ai.refresh()
   } finally {
@@ -97,15 +104,14 @@ async function throwChosen(): Promise<void> {
   confirming.value = false
   await decide('throwAway', [...chosen.value])
 }
-/** What every card gets, in the list of the USPs and in the table of the matrix. */
+/** What every card gets, in a list, in the table of the matrix and in the slot of a page. `approved`: nothing can be accepted here. */
 function cardOf(d: AiDraft) {
   return {
     draft: d,
-    limits: props.limits,
     place: placeOf(d),
     selected: chosen.value.includes(d.id),
     busy: busy.value,
-    approved: ai.approved.value,
+    approved: closed.value !== null,
     save: saver(d.id),
     onSelect: (on: boolean) => choose(d.id, on),
     onAccept: () => void decide('accept', [d.id]),
@@ -117,8 +123,16 @@ function saver(id: string): (body: AiDraftContent) => Promise<void> {
 }
 
 const failure = computed(() =>
-  ai.failure.value === null ? null : reasonText(ai.failure.value.reason, t, locale.value),
+  ai.failure.value === null ? null : reasonText(ai.failure.value.reason, t, locale.value, ai.kind),
 )
+const changedTitle = computed(() => {
+  if (ai.kind === 'usps') return t('app.strategy.ai.changed.usps')
+  if (ai.kind === 'matrix') return t('app.strategy.ai.changed.matrix')
+  if (ai.kind === 'concepts') return t('app.strategy.ai.changed.concepts')
+  return ai.kind === 'scripts'
+    ? t('app.strategy.ai.changed.scripts')
+    : t('app.strategy.ai.changed.translation')
+})
 const asked = computed(() =>
   ai.run.value === null || ai.run.value.state !== 'done'
     ? null
@@ -216,7 +230,7 @@ const visible = computed(
         <v-icon icon="mdi-alert-outline" size="18" aria-hidden="true" />
         <div class="ai-changed__body">
           <p class="ai-changed__title">
-            {{ matrix ? t('app.strategy.ai.changed.matrix') : t('app.strategy.ai.changed.usps') }}
+            {{ changedTitle }}
           </p>
           <p class="ai-changed__text">{{ t('app.strategy.ai.changed.body') }}</p>
           <div class="ai-changed__actions">
@@ -225,7 +239,7 @@ const visible = computed(
               color="primary"
               variant="flat"
               prepend-icon="mdi-refresh"
-              :disabled="ai.going.value || ai.approved.value"
+              :disabled="ai.going.value || closed !== null"
               data-test="ai-ask-again"
               @click="emit('ask')"
             >
@@ -247,6 +261,10 @@ const visible = computed(
         <v-icon icon="mdi-lock-outline" size="14" aria-hidden="true" />
         {{ reasonText('section_approved', t, locale) }}
       </p>
+      <p v-else-if="closed !== null" class="ai-note ai-note--warn" data-test="ai-closed">
+        <v-icon icon="mdi-lock-outline" size="14" aria-hidden="true" />
+        {{ reasonText(closed, t, locale, ai.kind) }}
+      </p>
       <p v-else-if="ai.clientSees.value" class="ai-note ai-note--warn" data-test="ai-client-sees">
         <v-icon icon="mdi-eye-outline" size="14" aria-hidden="true" />
         {{ t('app.strategy.ai.clientSees') }}
@@ -256,7 +274,7 @@ const visible = computed(
         {{ t('app.strategy.ai.addsAngle') }}
       </p>
 
-      <div class="ai-bulk" data-test="ai-bulk">
+      <div v-if="!single" class="ai-bulk" data-test="ai-bulk">
         <v-checkbox
           :model-value="all"
           :indeterminate="chosen.length > 0 && !all"
@@ -293,7 +311,7 @@ const visible = computed(
           color="primary"
           variant="flat"
           :loading="busy"
-          :disabled="chosen.length === 0 || chosenTooLong || chosenHasCode || ai.approved.value"
+          :disabled="chosen.length === 0 || chosenTooLong || chosenHasCode || closed !== null"
           data-test="ai-accept-chosen"
           @click="decide('accept', [...chosen])"
         >
@@ -307,16 +325,22 @@ const visible = computed(
     </p>
 
     <AiDraftMatrix
-      v-if="matrix && drafts.length > 0"
+      v-if="matrix && limits && drafts.length > 0"
       v-slot="{ draft }"
       :usps="usps ?? []"
       :personas="personas ?? []"
       :drafts="drafts"
     >
-      <AiDraftCard v-bind="cardOf(draft)" compact />
+      <AiDraftCard v-bind="cardOf(draft)" :limits="limits" compact />
     </AiDraftMatrix>
-    <div v-else-if="drafts.length > 0" class="ai-grid">
-      <AiDraftCard v-for="d in drafts" :key="d.id" v-bind="cardOf(d)" />
+    <div
+      v-else-if="drafts.length > 0"
+      class="ai-grid"
+      :class="{ 'ai-grid--wide': ai.kind === 'concepts', 'ai-grid--one': single }"
+    >
+      <slot v-for="d in drafts" :key="d.id" name="draft" :card="cardOf(d)">
+        <AiDraftCard v-if="limits" v-bind="cardOf(d)" :limits="limits" />
+      </slot>
     </div>
 
     <v-dialog v-model="confirming" max-width="440" data-test="ai-throw-dialog">
@@ -540,5 +564,12 @@ const visible = computed(
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 16px;
   align-items: start;
+}
+/* Concepts are as wide as the real ones beside them (444 in frame 13:4598); a script or a translation takes the whole width. */
+.ai-grid--wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+}
+.ai-grid--one {
+  grid-template-columns: minmax(0, 1fr);
 }
 </style>

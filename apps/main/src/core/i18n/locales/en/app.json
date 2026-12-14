@@ -3048,7 +3048,19 @@
             "file": "The PDF you pick here, if you pick one",
             "matrixUsps": "The USPs of this wave",
             "personas": "The personas of this market, without their first names",
-            "redLines": "What the client said must not be said"
+            "redLines": "What the client said must not be said",
+            "matrixCells": "The matrix of this market: the level and the message of each cell, never your internal reason",
+            "conceptTitles": "The titles of the concepts this market already has, so that they are not repeated",
+            "offers": "The products and the offers the client named, what must not be said, and the legal limits",
+            "concept": "The concept you pick, without its hypothesis",
+            "conceptPersona": "The persona and the USPs of that concept, without a first name",
+            "productLine": "The product line below",
+            "length": "The length, the angle and the setting",
+            "scriptSoFar": "What is already written in this script, so that the new parts fit it",
+            "legal": "What the client said must not be said, and the legal limits",
+            "english": "The English texts of this script, and the language to translate into",
+            "productNames": "The products the client named, so that their names stay as they are",
+            "speaker": "Who speaks: the one word you pick above"
           },
           "notSent": "Never sent: contact people, ad accounts, targets and spend, comments and notes.",
           "file": "A PDF to read (optional)",
@@ -3060,7 +3072,27 @@
           "replaces": "The drafts nobody has decided on are replaced by the new ones.",
           "used": "Used this month: {used} of {limit}",
           "nearlyUsed": "Most of this month's AI budget is used.",
-          "submit": "Ask"
+          "submit": "Ask",
+          "titleConcepts": "Ask the AI for concept drafts · {market}",
+          "titleScript": "AI draft of a new script · {name}",
+          "titleGaps": "AI draft for the empty parts of this script",
+          "titleTranslation": "AI draft of the translation · {language}",
+          "introConcepts": "The AI writes three to six drafts of new concepts, each for one persona. Nobody sees them until you accept one, and your own concepts stay as they are.",
+          "introScript": "The AI writes one draft of a whole script from a concept. There is no new script until you accept the draft.",
+          "introGaps": "The AI writes a draft for the empty hooks and lines only. What is written stays as it is. Nobody sees the draft until you accept it.",
+          "introTranslation": "The AI translates the texts that are still empty. Nobody sees the translation until you accept it.",
+          "introAgain": "The AI translates again the texts that came from an AI draft and that nobody changed. A text a person wrote or changed stays as it is. The old text stays until you accept the new one.",
+          "notSentScript": "Never sent: anything about the creator, comments and notes, targets and spend.",
+          "notSentTranslation": "Apart from that one word, nothing about the creator is sent. Comments, notes, targets and spend are never sent.",
+          "noConcepts": "This market has no concept yet. Write or accept a concept first: a script draft starts from one.",
+          "product": "Product",
+          "productHint": "The name of the product, as it should be said and written.",
+          "speaker": "Who speaks?",
+          "speakerWoman": "A woman",
+          "speakerMan": "A man",
+          "speakerNotSaid": "Not said",
+          "speakerSent": "This one word about the creator is sent to the AI service. It is not kept in the creator's profile.",
+          "weak": "AI is likely weaker in this language ({language}). Expect more to correct."
         },
         "run": {
           "waiting": "Waiting to start…",
@@ -3079,7 +3111,10 @@
           "matrix": "The USPs or personas changed after this was written",
           "body": "Read the drafts with that in mind, or ask again.",
           "again": "Ask again",
-          "dismiss": "Dismiss"
+          "dismiss": "Dismiss",
+          "concepts": "The USPs, personas or matrix changed after this was written",
+          "scripts": "The concept or the script changed after this was written",
+          "translation": "The English text changed after this was written"
         },
         "draft": {
           "choose": "Choose the draft “{title}”",
@@ -3087,7 +3122,15 @@
           "tooLong": "Too long: shorten before accepting",
           "hasCode": "Has an internal code: edit before accepting",
           "accept": "Accept",
-          "throwAway": "Throw away"
+          "throwAway": "Throw away",
+          "partHint": "Accepting adds every part that has text here. Empty a field to leave it out.",
+          "leftOut": "Left out",
+          "clear": "Leave this out",
+          "placeTaken": "Somebody wrote here in the meantime. Leave this part out to accept the rest.",
+          "numberMissing": "A number from the English text is missing here.",
+          "checkOnScreen": "Check this on-screen line: much was left out to keep it short.",
+          "speakerNotSaid": "The speaker's gender was not given. Check the forms that depend on it.",
+          "replaces": "Accepting replaces the AI text that is there now."
         },
         "bulk": {
           "all": "Choose all",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "This draft is too long. Shorten it before accepting.",
           "draftHasCode": "This draft has an internal code in its text. Edit it before accepting.",
           "cellWritten": "Somebody filled this cell in the meantime. Nothing was changed.",
-          "tooMany": "Too many requests in a short time. Wait a minute and try again."
+          "tooMany": "Too many requests in a short time. Wait a minute and try again.",
+          "conceptsNothingToGoOn": "There is nothing to write concepts from yet. This market needs a persona, and the wave needs a USP.",
+          "conceptsFull": "This market has the most concepts it can have. Archive one before you ask for drafts.",
+          "scriptNothingToGoOn": "The concept you picked has no text to write a script from. Fill it in first.",
+          "translationNothingToGoOn": "This script has no English text to translate yet.",
+          "translationNothingToDraft": "Nothing is empty in this language, and no AI text can be translated again.",
+          "scriptNotDraft": "This script is no longer a draft, so nothing can be added to it. Move it back to Draft first.",
+          "scriptGone": "This script is no longer there.",
+          "productNeeded": "Say which product this is for. There is no name to fill in here.",
+          "languageNotOffered": "AI translation is not offered for this language.",
+          "draftEmpty": "This draft has no text left to accept. Write something in it or throw it away.",
+          "placeTaken": "Somebody wrote in one of these places in the meantime. Nothing was changed. Leave that part out, then accept the rest."
+        },
+        "fromDraft": "From an AI draft",
+        "fromDraftHint": "This text came from an AI draft. The mark goes when somebody changes the text.",
+        "open": {
+          "parts": "Empty hooks and lines: {count}",
+          "texts": "Empty texts in {language}: {count}",
+          "again": "Unchanged AI texts in {language}: {count}",
+          "againButton": "Translate again"
+        },
+        "newScript": {
+          "title": "New script from an AI draft · {name}",
+          "body": "The AI writes hooks and lines from a concept you pick. You read and change the draft before it becomes a script.",
+          "back": "Back to the scripts"
         }
       }
     },

@@ -237,7 +237,7 @@ describe('asking', () => {
     const going = run({ state: 'asked', finished_at: null })
     vi.mocked(aiApi.ask).mockResolvedValue({ data: { run: going, started: true } })
     await click('[data-test="ai-ask-submit"]')
-    expect(aiApi.ask).toHaveBeenCalledWith(SCOPE, 'usps', null, null)
+    expect(aiApi.ask).toHaveBeenCalledWith(SCOPE, 'usps', null, {})
     expect(w.get('[data-test="ai-running-title"]').text()).toBe('Waiting to start…')
     expect(w.get('[data-test="ai-waiting"]').text()).toBe('Waiting to start…')
     expect(w.get('[data-test="ai-ask"]').attributes('disabled')).toBeDefined()
@@ -351,7 +351,7 @@ describe('asking', () => {
       data: { run: run({ state: 'asked' }), started: true },
     })
     await click('[data-test="ai-ask-submit"]')
-    expect(aiApi.ask).toHaveBeenCalledWith(SCOPE, 'usps', null, '01PDF')
+    expect(aiApi.ask).toHaveBeenCalledWith(SCOPE, 'usps', null, { file: '01PDF' })
     w.unmount()
   })
 })

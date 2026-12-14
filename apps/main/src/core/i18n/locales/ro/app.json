@@ -3048,7 +3048,19 @@
             "file": "PDF-ul pe care îl alegi aici, dacă alegi unul",
             "matrixUsps": "USP-urile acestui val",
             "personas": "Persona de pe această piață, fără prenumele lor",
-            "redLines": "Ce a spus clientul că nu trebuie spus"
+            "redLines": "Ce a spus clientul că nu trebuie spus",
+            "matrixCells": "Matricea acestei piețe: nivelul și mesajul fiecărei celule, niciodată motivul tău intern",
+            "conceptTitles": "Titlurile conceptelor pe care această piață le are deja, ca să nu fie repetate",
+            "offers": "Produsele și ofertele numite de client, ce nu trebuie spus și limitele legale",
+            "concept": "Conceptul pe care îl alegi, fără ipoteza lui",
+            "conceptPersona": "Persona și USP-urile acelui concept, fără prenume",
+            "productLine": "Rândul cu produsul de mai jos",
+            "length": "Durata, unghiul și decorul",
+            "scriptSoFar": "Ce este deja scris în acest script, ca părțile noi să se potrivească",
+            "legal": "Ce a spus clientul că nu trebuie spus și limitele legale",
+            "english": "Textele în engleză ale acestui script și limba în care se traduce",
+            "productNames": "Produsele numite de client, ca numele lor să rămână cum sunt",
+            "speaker": "Cine vorbește: singurul cuvânt pe care îl alegi mai sus"
           },
           "notSent": "Nu se trimite niciodată: persoane de contact, conturi de reclame, ținte și cheltuieli, comentarii și notițe.",
           "file": "Un PDF de citit (opțional)",
@@ -3060,7 +3072,27 @@
           "replaces": "Propunerile asupra cărora nimeni nu a decis sunt înlocuite cu cele noi.",
           "used": "Folosit luna aceasta: {used} din {limit}",
           "nearlyUsed": "Cea mai mare parte din bugetul AI al acestei luni este folosită.",
-          "submit": "Cere"
+          "submit": "Cere",
+          "titleConcepts": "Cere AI propuneri de concepte · {market}",
+          "titleScript": "Propunere AI pentru un script nou · {name}",
+          "titleGaps": "Propunere AI pentru părțile goale ale acestui script",
+          "titleTranslation": "Propunere AI de traducere · {language}",
+          "introConcepts": "AI scrie între trei și șase propuneri de concepte noi, fiecare pentru o persona. Nimeni nu le vede până nu accepți una, iar conceptele tale rămân cum sunt.",
+          "introScript": "AI scrie o propunere pentru un script întreg, pornind de la un concept. Nu există un script nou până nu accepți propunerea.",
+          "introGaps": "AI scrie o propunere doar pentru hook-urile și rândurile goale. Ce este scris rămâne cum este. Nimeni nu vede propunerea până nu o accepți.",
+          "introTranslation": "AI traduce textele care sunt încă goale. Nimeni nu vede traducerea până nu o accepți.",
+          "introAgain": "AI traduce din nou textele care provin dintr-o propunere AI și pe care nimeni nu le-a modificat. Un text scris sau modificat de o persoană rămâne cum este. Textul vechi rămâne până îl accepți pe cel nou.",
+          "notSentScript": "Nu se trimite niciodată: nimic despre creator, comentarii și notițe, ținte și cheltuieli.",
+          "notSentTranslation": "În afară de acel singur cuvânt, nu se trimite nimic despre creator. Comentariile, notițele, țintele și cheltuielile nu se trimit niciodată.",
+          "noConcepts": "Această piață nu are încă niciun concept. Scrie sau acceptă mai întâi un concept: propunerea de script pornește de la el.",
+          "product": "Produs",
+          "productHint": "Numele produsului, așa cum trebuie spus și scris.",
+          "speaker": "Cine vorbește?",
+          "speakerWoman": "O femeie",
+          "speakerMan": "Un bărbat",
+          "speakerNotSaid": "Nespecificat",
+          "speakerSent": "Acest singur cuvânt despre creator se trimite serviciului AI. Nu se păstrează în profilul creatorului.",
+          "weak": "AI este probabil mai slab în această limbă ({language}). Așteaptă-te la mai multe corecturi."
         },
         "run": {
           "waiting": "Se așteaptă pornirea…",
@@ -3079,7 +3111,10 @@
           "matrix": "USP-urile sau persona s-au schimbat după ce a fost scris acest text",
           "body": "Citește propunerile ținând cont de asta sau cere din nou.",
           "again": "Cere din nou",
-          "dismiss": "Închide"
+          "dismiss": "Închide",
+          "concepts": "USP-urile, persona sau matricea s-au schimbat după ce a fost scris acest text",
+          "scripts": "Conceptul sau scriptul s-a schimbat după ce a fost scris acest text",
+          "translation": "Textul în engleză s-a schimbat după ce a fost scris acesta"
         },
         "draft": {
           "choose": "Alege propunerea „{title}”",
@@ -3087,7 +3122,15 @@
           "tooLong": "Prea lungă: scurteaz-o înainte de a accepta",
           "hasCode": "Conține un cod intern: editează înainte de acceptare",
           "accept": "Acceptă",
-          "throwAway": "Elimină"
+          "throwAway": "Elimină",
+          "partHint": "La acceptare se adaugă fiecare parte care are text aici. Golește un câmp ca să îl lași deoparte.",
+          "leftOut": "Lăsat deoparte",
+          "clear": "Lasă deoparte",
+          "placeTaken": "Între timp, cineva a scris aici. Lasă deoparte această parte ca să accepți restul.",
+          "numberMissing": "Aici lipsește un număr din textul în engleză.",
+          "checkOnScreen": "Verifică acest text de pe ecran: s-a scos mult ca să rămână scurt.",
+          "speakerNotSaid": "Genul persoanei care vorbește nu a fost precizat. Verifică formele care depind de el.",
+          "replaces": "La acceptare se înlocuiește textul AI care este acum acolo."
         },
         "bulk": {
           "all": "Alege tot",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Această propunere este prea lungă. Scurteaz-o înainte de a accepta.",
           "draftHasCode": "Textul acestei ciorne conține un cod intern. Editeaz-o înainte de acceptare.",
           "cellWritten": "Între timp, cineva a completat această celulă. Nu s-a schimbat nimic.",
-          "tooMany": "Prea multe cereri într-un timp scurt. Așteaptă un minut și încearcă din nou."
+          "tooMany": "Prea multe cereri într-un timp scurt. Așteaptă un minut și încearcă din nou.",
+          "conceptsNothingToGoOn": "Nu există încă nimic pe baza căruia să se scrie concepte. Această piață are nevoie de o persona, iar valul de un USP.",
+          "conceptsFull": "Această piață are numărul maxim de concepte. Arhivează unul înainte să ceri propuneri.",
+          "scriptNothingToGoOn": "Conceptul ales nu are text pe baza căruia să se scrie un script. Completează-l mai întâi.",
+          "translationNothingToGoOn": "Acest script nu are încă un text în engleză de tradus.",
+          "translationNothingToDraft": "Nimic nu este gol în această limbă și niciun text AI nu poate fi tradus din nou.",
+          "scriptNotDraft": "Acest script nu mai este ciornă, așa că nu i se poate adăuga nimic. Readu-l mai întâi la Ciornă.",
+          "scriptGone": "Acest script nu mai există.",
+          "productNeeded": "Spune despre ce produs este vorba. Aici nu există un nume de completat.",
+          "languageNotOffered": "Traducerea cu AI nu este oferită pentru această limbă.",
+          "draftEmpty": "Această propunere nu mai are text de acceptat. Scrie ceva în ea sau arunc-o.",
+          "placeTaken": "Între timp, cineva a scris într-unul dintre aceste locuri. Nu s-a schimbat nimic. Lasă deoparte acea parte, apoi acceptă restul."
+        },
+        "fromDraft": "Dintr-o propunere AI",
+        "fromDraftHint": "Acest text provine dintr-o propunere AI. Marcajul dispare când cineva modifică textul.",
+        "open": {
+          "parts": "Hook-uri și rânduri goale: {count}",
+          "texts": "Texte goale în {language}: {count}",
+          "again": "Texte AI nemodificate în {language}: {count}",
+          "againButton": "Tradu din nou"
+        },
+        "newScript": {
+          "title": "Script nou dintr-o propunere AI · {name}",
+          "body": "AI scrie hook-uri și rânduri pornind de la un concept ales de tine. Citești și modifici propunerea înainte să devină script.",
+          "back": "Înapoi la scripturi"
         }
       }
     },

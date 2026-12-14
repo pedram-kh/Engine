@@ -3048,7 +3048,19 @@
             "file": "PDF, ki ga izberete tukaj, če ga izberete",
             "matrixUsps": "USP-ji tega vala",
             "personas": "Persone tega trga brez njihovih imen",
-            "redLines": "Kar je stranka rekla, da se ne sme reči"
+            "redLines": "Kar je stranka rekla, da se ne sme reči",
+            "matrixCells": "Matrika tega trga: raven in sporočilo vsake celice, nikoli vaš notranji razlog",
+            "conceptTitles": "Naslovi konceptov, ki jih ta trg že ima, da se ne ponavljajo",
+            "offers": "Izdelki in ponudbe, ki jih je navedla stranka, česar se ne sme reči, in pravne omejitve",
+            "concept": "Koncept, ki ga izberete, brez njegove hipoteze",
+            "conceptPersona": "Persona in USP-ji tega koncepta, brez imena",
+            "productLine": "Vrstica z izdelkom spodaj",
+            "length": "Dolžina, kot in okolje",
+            "scriptSoFar": "Kar je v tem scenariju že napisano, da se novi deli ujemajo",
+            "legal": "Kar je stranka rekla, da se ne sme reči, in pravne omejitve",
+            "english": "Angleška besedila tega scenarija in jezik prevoda",
+            "productNames": "Izdelki, ki jih je navedla stranka, da njihova imena ostanejo, kot so",
+            "speaker": "Kdo govori: edina beseda, ki jo izberete zgoraj"
           },
           "notSent": "Nikoli se ne pošlje: kontaktne osebe, oglaševalski računi, cilji in poraba, komentarji in opombe.",
           "file": "PDF za branje (neobvezno)",
@@ -3060,7 +3072,27 @@
           "replaces": "Osnutki, o katerih nihče ni odločil, se nadomestijo z novimi.",
           "used": "Porabljeno ta mesec: {used} od {limit}",
           "nearlyUsed": "Večina proračuna UI za ta mesec je porabljena.",
-          "submit": "Zahtevaj"
+          "submit": "Zahtevaj",
+          "titleConcepts": "Prosi UI za osnutke konceptov · {market}",
+          "titleScript": "Osnutek UI za nov scenarij · {name}",
+          "titleGaps": "Osnutek UI za prazne dele tega scenarija",
+          "titleTranslation": "Osnutek UI za prevod · {language}",
+          "introConcepts": "UI napiše od tri do šest osnutkov novih konceptov, vsakega za eno persono. Nihče jih ne vidi, dokler katerega ne sprejmete, vaši koncepti pa ostanejo, kot so.",
+          "introScript": "UI iz koncepta napiše en osnutek celega scenarija. Novega scenarija ni, dokler osnutka ne sprejmete.",
+          "introGaps": "UI napiše osnutek samo za prazne kavlje in vrstice. Kar je napisano, ostane, kot je. Osnutka nihče ne vidi, dokler ga ne sprejmete.",
+          "introTranslation": "UI prevede besedila, ki so še prazna. Prevoda nihče ne vidi, dokler ga ne sprejmete.",
+          "introAgain": "UI znova prevede besedila, ki so nastala iz osnutka UI in jih nihče ni spremenil. Besedilo, ki ga je napisal ali spremenil človek, ostane, kot je. Staro besedilo ostane, dokler ne sprejmete novega.",
+          "notSentScript": "Nikoli se ne pošlje: karkoli o ustvarjalcu, komentarji in opombe, cilji in poraba.",
+          "notSentTranslation": "Razen te ene besede se o ustvarjalcu ne pošlje nič. Komentarji, opombe, cilji in poraba se nikoli ne pošljejo.",
+          "noConcepts": "Ta trg še nima koncepta. Najprej napišite ali sprejmite koncept: osnutek scenarija izhaja iz njega.",
+          "product": "Izdelek",
+          "productHint": "Ime izdelka, kot ga je treba izgovoriti in napisati.",
+          "speaker": "Kdo govori?",
+          "speakerWoman": "Ženska",
+          "speakerMan": "Moški",
+          "speakerNotSaid": "Ni navedeno",
+          "speakerSent": "Ta ena beseda o ustvarjalcu se pošlje storitvi UI. V profil ustvarjalca se ne shrani.",
+          "weak": "UI je v tem jeziku ({language}) verjetno šibkejša. Pričakujte več popravkov."
         },
         "run": {
           "waiting": "Čaka na začetek…",
@@ -3079,7 +3111,10 @@
           "matrix": "USP-ji ali persone so se spremenili po tem, ko je bilo to napisano",
           "body": "Osnutke preberite s tem v mislih ali zahtevajte znova.",
           "again": "Zahtevaj znova",
-          "dismiss": "Opusti"
+          "dismiss": "Opusti",
+          "concepts": "USP-ji, persone ali matrika so se spremenili po tem, ko je bilo to napisano",
+          "scripts": "Koncept ali scenarij se je spremenil po tem, ko je bilo to napisano",
+          "translation": "Angleško besedilo se je spremenilo po tem, ko je bilo to napisano"
         },
         "draft": {
           "choose": "Izberi osnutek „{title}“",
@@ -3087,7 +3122,15 @@
           "tooLong": "Predolgo: pred sprejemom skrajšajte",
           "hasCode": "Vsebuje interno kodo: uredite pred sprejetjem",
           "accept": "Sprejmi",
-          "throwAway": "Zavrži"
+          "throwAway": "Zavrži",
+          "partHint": "Ob sprejetju se doda vsak del, ki ima tu besedilo. Polje izpraznite, če ga želite izpustiti.",
+          "leftOut": "Izpuščeno",
+          "clear": "Izpusti to",
+          "placeTaken": "Nekdo je medtem pisal sem. Izpustite ta del, da sprejmete preostanek.",
+          "numberMissing": "Tu manjka številka iz angleškega besedila.",
+          "checkOnScreen": "Preverite to besedilo na zaslonu: veliko je bilo izpuščenega, da ostane kratko.",
+          "speakerNotSaid": "Spol govorca ni bil naveden. Preverite oblike, ki so od njega odvisne.",
+          "replaces": "Ob sprejetju se zamenja besedilo UI, ki je zdaj tam."
         },
         "bulk": {
           "all": "Izberi vse",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Ta osnutek je predolg. Pred sprejemom ga skrajšajte.",
           "draftHasCode": "V besedilu tega osnutka je interna koda. Uredite ga pred sprejetjem.",
           "cellWritten": "Nekdo je to celico medtem izpolnil. Nič ni bilo spremenjeno.",
-          "tooMany": "Preveč zahtev v kratkem času. Počakajte minuto in poskusite znova."
+          "tooMany": "Preveč zahtev v kratkem času. Počakajte minuto in poskusite znova.",
+          "conceptsNothingToGoOn": "Zaenkrat ni iz česa napisati konceptov. Ta trg potrebuje persono, val pa USP.",
+          "conceptsFull": "Ta trg ima največje število konceptov. Enega arhivirajte, preden prosite za osnutke.",
+          "scriptNothingToGoOn": "Izbrani koncept nima besedila, iz katerega bi napisali scenarij. Najprej ga izpolnite.",
+          "translationNothingToGoOn": "Ta scenarij še nima angleškega besedila za prevod.",
+          "translationNothingToDraft": "V tem jeziku ni nič prazno in nobenega besedila UI ni mogoče znova prevesti.",
+          "scriptNotDraft": "Ta scenarij ni več osnutek, zato mu ni mogoče ničesar dodati. Najprej ga vrnite v stanje Osnutek.",
+          "scriptGone": "Tega scenarija ni več.",
+          "productNeeded": "Navedite, za kateri izdelek gre. Tu ni imena za vnos.",
+          "languageNotOffered": "Prevod z UI za ta jezik ni na voljo.",
+          "draftEmpty": "V tem osnutku ni več besedila za sprejetje. Napišite kaj vanj ali ga zavrzite.",
+          "placeTaken": "Nekdo je medtem pisal na eno od teh mest. Nič ni bilo spremenjeno. Izpustite ta del in nato sprejmite preostanek."
+        },
+        "fromDraft": "Iz osnutka UI",
+        "fromDraftHint": "To besedilo je nastalo iz osnutka UI. Oznaka izgine, ko nekdo besedilo spremeni.",
+        "open": {
+          "parts": "Prazni kavlji in vrstice: {count}",
+          "texts": "Prazna besedila, {language}: {count}",
+          "again": "Nespremenjena besedila UI, {language}: {count}",
+          "againButton": "Prevedi znova"
+        },
+        "newScript": {
+          "title": "Nov scenarij iz osnutka UI · {name}",
+          "body": "UI napiše kavlje in vrstice iz koncepta, ki ga izberete. Osnutek preberete in spremenite, preden postane scenarij.",
+          "back": "Nazaj na scenarije"
         }
       }
     },

@@ -3048,7 +3048,19 @@
             "file": "PDF, mille siin valid, kui valid",
             "matrixUsps": "Selle laine USP-d",
             "personas": "Selle turu persoonad ilma eesnimedeta",
-            "redLines": "Mida klient ütles, et ei tohi öelda"
+            "redLines": "Mida klient ütles, et ei tohi öelda",
+            "matrixCells": "Selle turu maatriks: iga lahtri tase ja sõnum, mitte kunagi sinu sisemine põhjendus",
+            "conceptTitles": "Selle turu olemasolevate kontseptsioonide pealkirjad, et need ei korduks",
+            "offers": "Kliendi nimetatud tooted ja pakkumised, mida ei tohi öelda, ning õiguslikud piirid",
+            "concept": "Sinu valitud kontseptsioon ilma hüpoteesita",
+            "conceptPersona": "Selle kontseptsiooni persoona ja USP-d ilma eesnimeta",
+            "productLine": "Allolev toote rida",
+            "length": "Pikkus, nurk ja keskkond",
+            "scriptSoFar": "Mis on selles skriptis juba kirjas, et uued osad sellega sobiksid",
+            "legal": "Mida klient ütles, et ei tohi öelda, ning õiguslikud piirid",
+            "english": "Selle skripti ingliskeelsed tekstid ja tõlke keel",
+            "productNames": "Kliendi nimetatud tooted, et nende nimed jääksid samaks",
+            "speaker": "Kes räägib: üks sõna, mille sa ülal valid"
           },
           "notSent": "Ei saadeta kunagi: kontaktisikud, reklaamikontod, eesmärgid ja kulu, kommentaarid ja märkmed.",
           "file": "Loetav PDF (valikuline)",
@@ -3060,7 +3072,27 @@
           "replaces": "Mustandid, mille kohta pole otsust tehtud, asendatakse uutega.",
           "used": "Kasutatud sel kuul: {used} / {limit}",
           "nearlyUsed": "Suurem osa selle kuu TI eelarvest on kasutatud.",
-          "submit": "Küsi"
+          "submit": "Küsi",
+          "titleConcepts": "Küsi TI-lt kontseptsioonide mustandeid · {market}",
+          "titleScript": "TI mustand uuele skriptile · {name}",
+          "titleGaps": "TI mustand selle skripti tühjadele osadele",
+          "titleTranslation": "TI mustand tõlkele · {language}",
+          "introConcepts": "TI kirjutab kolm kuni kuus uue kontseptsiooni mustandit, igaühe ühele persoonale. Keegi ei näe neid enne, kui sa ühe vastu võtad, ja sinu enda kontseptsioonid jäävad samaks.",
+          "introScript": "TI kirjutab kontseptsioonist ühe terve skripti mustandi. Uut skripti ei ole enne, kui sa mustandi vastu võtad.",
+          "introGaps": "TI kirjutab mustandi ainult tühjadele konksudele ja ridadele. Kirjutatu jääb samaks. Keegi ei näe mustandit enne, kui sa selle vastu võtad.",
+          "introTranslation": "TI tõlgib tekstid, mis on veel tühjad. Keegi ei näe tõlget enne, kui sa selle vastu võtad.",
+          "introAgain": "TI tõlgib uuesti tekstid, mis tulid TI mustandist ja mida keegi pole muutnud. Inimese kirjutatud või muudetud tekst jääb samaks. Vana tekst jääb alles, kuni sa uue vastu võtad.",
+          "notSentScript": "Ei saadeta kunagi: midagi looja kohta, kommentaarid ja märkmed, eesmärgid ja kulu.",
+          "notSentTranslation": "Peale selle ühe sõna ei saadeta looja kohta midagi. Kommentaare, märkmeid, eesmärke ja kulu ei saadeta kunagi.",
+          "noConcepts": "Sellel turul pole veel ühtegi kontseptsiooni. Kirjuta või võta esmalt vastu kontseptsioon: skripti mustand algab sellest.",
+          "product": "Toode",
+          "productHint": "Toote nimi nii, nagu seda tuleb öelda ja kirjutada.",
+          "speaker": "Kes räägib?",
+          "speakerWoman": "Naine",
+          "speakerMan": "Mees",
+          "speakerNotSaid": "Pole öeldud",
+          "speakerSent": "See üks sõna looja kohta saadetakse TI-teenusele. Seda ei salvestata looja profiili.",
+          "weak": "TI on selles keeles ({language}) tõenäoliselt nõrgem. Arvesta rohkemate parandustega."
         },
         "run": {
           "waiting": "Alustamise ootel…",
@@ -3079,7 +3111,10 @@
           "matrix": "USP-d või persoonad muutusid pärast selle kirjutamist",
           "body": "Loe mustandeid seda silmas pidades või küsi uuesti.",
           "again": "Küsi uuesti",
-          "dismiss": "Sulge"
+          "dismiss": "Sulge",
+          "concepts": "USP-d, persoonad või maatriks muutusid pärast selle kirjutamist",
+          "scripts": "Kontseptsioon või skript muutus pärast selle kirjutamist",
+          "translation": "Ingliskeelne tekst muutus pärast selle kirjutamist"
         },
         "draft": {
           "choose": "Vali mustand „{title}“",
@@ -3087,7 +3122,15 @@
           "tooLong": "Liiga pikk: lühenda enne vastuvõtmist",
           "hasCode": "Sisaldab sisemist koodi: muuda enne vastuvõtmist",
           "accept": "Võta vastu",
-          "throwAway": "Viska ära"
+          "throwAway": "Viska ära",
+          "partHint": "Vastuvõtmisel lisatakse iga osa, millel on siin tekst. Väljajätmiseks tühjenda väli.",
+          "leftOut": "Välja jäetud",
+          "clear": "Jäta see välja",
+          "placeTaken": "Keegi kirjutas siia vahepeal. Ülejäänu vastuvõtmiseks jäta see osa välja.",
+          "numberMissing": "Siin puudub ingliskeelse teksti arv.",
+          "checkOnScreen": "Kontrolli seda ekraaniteksti: palju jäeti välja, et see oleks lühike.",
+          "speakerNotSaid": "Rääkija sugu ei öeldud. Kontrolli sellest sõltuvaid vorme.",
+          "replaces": "Vastuvõtmisel asendatakse seal praegu olev TI tekst."
         },
         "bulk": {
           "all": "Vali kõik",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "See mustand on liiga pikk. Lühenda seda enne vastuvõtmist.",
           "draftHasCode": "Selle mustandi tekstis on sisemine kood. Muuda seda enne vastuvõtmist.",
           "cellWritten": "Keegi täitis selle lahtri vahepeal. Midagi ei muudetud.",
-          "tooMany": "Liiga palju päringuid lühikese ajaga. Oota minut ja proovi uuesti."
+          "tooMany": "Liiga palju päringuid lühikese ajaga. Oota minut ja proovi uuesti.",
+          "conceptsNothingToGoOn": "Kontseptsioonide kirjutamiseks pole veel alust. See turg vajab persoonat ja laine USP-d.",
+          "conceptsFull": "Sellel turul on suurim lubatud arv kontseptsioone. Arhiveeri üks, enne kui mustandeid küsid.",
+          "scriptNothingToGoOn": "Valitud kontseptsioonil pole teksti, millest skripti kirjutada. Täida see esmalt.",
+          "translationNothingToGoOn": "Sellel skriptil pole veel ingliskeelset teksti, mida tõlkida.",
+          "translationNothingToDraft": "Selles keeles pole midagi tühja ja ühtegi TI teksti ei saa uuesti tõlkida.",
+          "scriptNotDraft": "See skript ei ole enam mustand, seega ei saa sinna midagi lisada. Vii see esmalt tagasi olekusse Mustand.",
+          "scriptGone": "Seda skripti enam ei ole.",
+          "productNeeded": "Ütle, millise toote kohta see käib. Siin pole nime, mida täita.",
+          "languageNotOffered": "Selle keele jaoks TI tõlget ei pakuta.",
+          "draftEmpty": "Selles mustandis pole enam teksti, mida vastu võtta. Kirjuta sinna midagi või viska see ära.",
+          "placeTaken": "Keegi kirjutas vahepeal ühte neist kohtadest. Midagi ei muudetud. Jäta see osa välja ja võta siis ülejäänu vastu."
+        },
+        "fromDraft": "TI mustandist",
+        "fromDraftHint": "See tekst tuli TI mustandist. Märge kaob, kui keegi teksti muudab.",
+        "open": {
+          "parts": "Tühje konkse ja ridu: {count}",
+          "texts": "Tühje tekste, {language}: {count}",
+          "again": "Muutmata TI tekste, {language}: {count}",
+          "againButton": "Tõlgi uuesti"
+        },
+        "newScript": {
+          "title": "Uus skript TI mustandist · {name}",
+          "body": "TI kirjutab konksud ja read sinu valitud kontseptsioonist. Sa loed ja muudad mustandit, enne kui sellest saab skript.",
+          "back": "Tagasi skriptide juurde"
         }
       }
     },

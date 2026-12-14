@@ -201,6 +201,8 @@ export interface ScriptHook {
   shot_type: ShotType | null
   visual_description: string | null
   texts: ScriptHookTexts
+  /** PL-9.2: the texts accepted from an AI draft that nobody changed since (`"audio:en"`). Only while `ai_enabled` is on. */
+  ai_texts?: string[]
   images: ScriptImage[]
   /** The hook block's own revision: send it back with the save. */
   revision: number
@@ -226,6 +228,8 @@ export interface ScriptLine {
   visual_description: string | null
   /** Spoken text by language (`en` first); an empty text is absent. */
   texts: Record<string, string>
+  /** PL-9.2: the languages whose text was accepted from an AI draft and not changed since. Only while `ai_enabled` is on. */
+  ai_texts?: string[]
   broll: ScriptBroll[]
   images: ScriptImage[]
   /** The line block's own revision: send it back with the save. */

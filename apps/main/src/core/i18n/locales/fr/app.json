@@ -3048,7 +3048,19 @@
             "file": "Le PDF que vous choisissez ici, si vous en choisissez un",
             "matrixUsps": "Les USP de cette vague",
             "personas": "Les personas de ce marché, sans leur prénom",
-            "redLines": "Ce que le client a dit de ne pas dire"
+            "redLines": "Ce que le client a dit de ne pas dire",
+            "matrixCells": "La matrice de ce marché : le niveau et le message de chaque cellule, jamais votre raison interne",
+            "conceptTitles": "Les titres des concepts que ce marché a déjà, pour ne pas les répéter",
+            "offers": "Les produits et les offres cités par le client, ce qu'il ne faut pas dire et les limites légales",
+            "concept": "Le concept que vous choisissez, sans son hypothèse",
+            "conceptPersona": "La persona et les USP de ce concept, sans prénom",
+            "productLine": "La ligne produit ci-dessous",
+            "length": "La durée, l'angle et le décor",
+            "scriptSoFar": "Ce qui est déjà écrit dans ce script, pour que les nouvelles parties s'accordent",
+            "legal": "Ce que le client a dit de ne pas dire et les limites légales",
+            "english": "Les textes anglais de ce script et la langue de traduction",
+            "productNames": "Les produits cités par le client, pour que leurs noms restent tels quels",
+            "speaker": "Qui parle : le seul mot que vous choisissez ci-dessus"
           },
           "notSent": "Jamais envoyé : personnes de contact, comptes publicitaires, objectifs et dépenses, commentaires et notes.",
           "file": "Un PDF à lire (facultatif)",
@@ -3060,7 +3072,27 @@
           "replaces": "Les brouillons sur lesquels personne n'a statué sont remplacés par les nouveaux.",
           "used": "Utilisé ce mois-ci : {used} sur {limit}",
           "nearlyUsed": "La plus grande partie du budget d'IA de ce mois est utilisée.",
-          "submit": "Demander"
+          "submit": "Demander",
+          "titleConcepts": "Demander à l'IA des brouillons de concepts · {market}",
+          "titleScript": "Brouillon IA d'un nouveau script · {name}",
+          "titleGaps": "Brouillon IA pour les parties vides de ce script",
+          "titleTranslation": "Brouillon IA de la traduction · {language}",
+          "introConcepts": "L'IA rédige de trois à six brouillons de nouveaux concepts, chacun pour une persona. Personne ne les voit tant que vous n'en avez pas accepté un, et vos propres concepts restent tels quels.",
+          "introScript": "L'IA rédige le brouillon d'un script entier à partir d'un concept. Il n'y a pas de nouveau script tant que vous n'avez pas accepté le brouillon.",
+          "introGaps": "L'IA rédige un brouillon pour les accroches et les lignes vides uniquement. Ce qui est écrit reste tel quel. Personne ne voit le brouillon tant que vous ne l'avez pas accepté.",
+          "introTranslation": "L'IA traduit les textes encore vides. Personne ne voit la traduction tant que vous ne l'avez pas acceptée.",
+          "introAgain": "L'IA retraduit les textes issus d'un brouillon IA que personne n'a modifiés. Un texte écrit ou modifié par une personne reste tel quel. L'ancien texte reste jusqu'à ce que vous acceptiez le nouveau.",
+          "notSentScript": "Jamais envoyé : tout ce qui concerne le créateur, les commentaires et notes, les objectifs et dépenses.",
+          "notSentTranslation": "À part ce seul mot, rien sur le créateur n'est envoyé. Les commentaires, notes, objectifs et dépenses ne sont jamais envoyés.",
+          "noConcepts": "Ce marché n'a pas encore de concept. Écrivez ou acceptez d'abord un concept : un brouillon de script part de là.",
+          "product": "Produit",
+          "productHint": "Le nom du produit, tel qu'il doit être dit et écrit.",
+          "speaker": "Qui parle ?",
+          "speakerWoman": "Une femme",
+          "speakerMan": "Un homme",
+          "speakerNotSaid": "Non précisé",
+          "speakerSent": "Ce seul mot sur le créateur est envoyé au service d'IA. Il n'est pas conservé dans le profil du créateur.",
+          "weak": "L'IA est probablement moins bonne dans cette langue ({language}). Attendez-vous à plus de corrections."
         },
         "run": {
           "waiting": "En attente de démarrage…",
@@ -3079,7 +3111,10 @@
           "matrix": "Les USP ou les personas ont changé après la rédaction de ceci",
           "body": "Lisez les brouillons en gardant cela en tête, ou demandez à nouveau.",
           "again": "Demander à nouveau",
-          "dismiss": "Fermer"
+          "dismiss": "Fermer",
+          "concepts": "Les USP, les personas ou la matrice ont changé après la rédaction de ceci",
+          "scripts": "Le concept ou le script a changé après la rédaction de ceci",
+          "translation": "Le texte anglais a changé après la rédaction de ceci"
         },
         "draft": {
           "choose": "Choisir le brouillon « {title} »",
@@ -3087,7 +3122,15 @@
           "tooLong": "Trop long : raccourcissez avant d'accepter",
           "hasCode": "Contient un code interne : à modifier avant d'accepter",
           "accept": "Accepter",
-          "throwAway": "Jeter"
+          "throwAway": "Jeter",
+          "partHint": "Accepter ajoute chaque partie qui a du texte ici. Videz un champ pour le laisser de côté.",
+          "leftOut": "Laissé de côté",
+          "clear": "Laisser de côté",
+          "placeTaken": "Quelqu'un a écrit ici entre-temps. Laissez cette partie de côté pour accepter le reste.",
+          "numberMissing": "Un nombre du texte anglais manque ici.",
+          "checkOnScreen": "Vérifiez ce texte à l'écran : beaucoup a été retiré pour rester court.",
+          "speakerNotSaid": "Le genre de la personne qui parle n'a pas été précisé. Vérifiez les formes qui en dépendent.",
+          "replaces": "Accepter remplace le texte de l'IA qui s'y trouve maintenant."
         },
         "bulk": {
           "all": "Tout choisir",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Ce brouillon est trop long. Raccourcissez-le avant de l'accepter.",
           "draftHasCode": "Le texte de ce brouillon contient un code interne. Modifiez-le avant de l'accepter.",
           "cellWritten": "Quelqu'un a rempli cette cellule entre-temps. Rien n'a été modifié.",
-          "tooMany": "Trop de demandes en peu de temps. Attendez une minute et réessayez."
+          "tooMany": "Trop de demandes en peu de temps. Attendez une minute et réessayez.",
+          "conceptsNothingToGoOn": "Il n'y a encore rien à partir duquel rédiger des concepts. Ce marché a besoin d'une persona et la vague d'un USP.",
+          "conceptsFull": "Ce marché a le nombre maximal de concepts. Archivez-en un avant de demander des brouillons.",
+          "scriptNothingToGoOn": "Le concept choisi n'a pas de texte à partir duquel rédiger un script. Remplissez-le d'abord.",
+          "translationNothingToGoOn": "Ce script n'a pas encore de texte anglais à traduire.",
+          "translationNothingToDraft": "Rien n'est vide dans cette langue et aucun texte de l'IA ne peut être retraduit.",
+          "scriptNotDraft": "Ce script n'est plus un brouillon, rien ne peut y être ajouté. Remettez-le d'abord au statut Brouillon.",
+          "scriptGone": "Ce script n'est plus là.",
+          "productNeeded": "Indiquez de quel produit il s'agit. Il n'y a pas de nom à remplir ici.",
+          "languageNotOffered": "La traduction par IA n'est pas proposée pour cette langue.",
+          "draftEmpty": "Ce brouillon n'a plus de texte à accepter. Écrivez-y quelque chose ou jetez-le.",
+          "placeTaken": "Quelqu'un a écrit à l'un de ces endroits entre-temps. Rien n'a été modifié. Laissez cette partie de côté, puis acceptez le reste."
+        },
+        "fromDraft": "Issu d'un brouillon IA",
+        "fromDraftHint": "Ce texte vient d'un brouillon IA. La marque disparaît dès que quelqu'un modifie le texte.",
+        "open": {
+          "parts": "Accroches et lignes vides : {count}",
+          "texts": "Textes vides en {language} : {count}",
+          "again": "Textes IA non modifiés en {language} : {count}",
+          "againButton": "Traduire à nouveau"
+        },
+        "newScript": {
+          "title": "Nouveau script à partir d'un brouillon IA · {name}",
+          "body": "L'IA rédige des accroches et des lignes à partir d'un concept que vous choisissez. Vous lisez et modifiez le brouillon avant qu'il ne devienne un script.",
+          "back": "Retour aux scripts"
         }
       }
     },

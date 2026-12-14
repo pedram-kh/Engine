@@ -3048,7 +3048,19 @@
             "file": "Il-PDF li tagħżel hawn, jekk tagħżel wieħed",
             "matrixUsps": "L-USPs ta' din il-mewġa",
             "personas": "Il-persunaġġi ta' dan is-suq, mingħajr ismhom",
-            "redLines": "Dak li l-klijent qal li m'għandux jingħad"
+            "redLines": "Dak li l-klijent qal li m'għandux jingħad",
+            "matrixCells": "Il-matriċi ta' dan is-suq: il-livell u l-messaġġ ta' kull ċellola, qatt ir-raġuni interna tiegħek",
+            "conceptTitles": "It-titli tal-kunċetti li dan is-suq diġà għandu, biex ma jiġux ripetuti",
+            "offers": "Il-prodotti u l-offerti li semma l-klijent, dak li m'għandux jingħad u l-limiti legali",
+            "concept": "Il-kunċett li tagħżel, mingħajr l-ipoteżi tiegħu",
+            "conceptPersona": "Il-persunaġġ u l-USPs ta' dak il-kunċett, mingħajr isem",
+            "productLine": "Il-linja tal-prodott hawn taħt",
+            "length": "It-tul, l-angolu u l-ambjent",
+            "scriptSoFar": "Dak li diġà hemm miktub f'dan l-iskript, biex il-partijiet il-ġodda jaqblu",
+            "legal": "Dak li l-klijent qal li m'għandux jingħad u l-limiti legali",
+            "english": "It-testi bl-Ingliż ta' dan l-iskript u l-lingwa li jiġu tradotti għaliha",
+            "productNames": "Il-prodotti li semma l-klijent, biex isimhom jibqa' kif inhu",
+            "speaker": "Min qed jitkellem: il-kelma waħda li tagħżel hawn fuq"
           },
           "notSent": "Qatt ma jintbagħtu: persuni ta' kuntatt, kontijiet tar-reklamar, miri u nfiq, kummenti u noti.",
           "file": "PDF biex jinqara (mhux obbligatorju)",
@@ -3060,7 +3072,27 @@
           "replaces": "L-abbozzi li ħadd ma ddeċieda dwarhom jiġu sostitwiti bil-ġodda.",
           "used": "Użat dan ix-xahar: {used} minn {limit}",
           "nearlyUsed": "Il-biċċa l-kbira tal-baġit tal-AI ta' dan ix-xahar intużat.",
-          "submit": "Itlob"
+          "submit": "Itlob",
+          "titleConcepts": "Itlob abbozzi ta' kunċetti mill-AI · {market}",
+          "titleScript": "Abbozz AI ta' skript ġdid · {name}",
+          "titleGaps": "Abbozz AI għall-partijiet vojta ta' dan l-iskript",
+          "titleTranslation": "Abbozz AI tat-traduzzjoni · {language}",
+          "introConcepts": "L-AI tikteb minn tlieta sa sitt abbozzi ta' kunċetti ġodda, kull wieħed għal persunaġġ wieħed. Ħadd ma jarahom sakemm ma taċċettax wieħed, u l-kunċetti tiegħek jibqgħu kif inhuma.",
+          "introScript": "L-AI tikteb abbozz wieħed ta' skript sħiħ minn kunċett. M'hemmx skript ġdid sakemm ma taċċettax l-abbozz.",
+          "introGaps": "L-AI tikteb abbozz għall-hooks u l-linji vojta biss. Dak li hu miktub jibqa' kif inhu. Ħadd ma jara l-abbozz sakemm ma taċċettahx.",
+          "introTranslation": "L-AI tittraduċi t-testi li għadhom vojta. Ħadd ma jara t-traduzzjoni sakemm ma taċċettahiex.",
+          "introAgain": "L-AI terġa' tittraduċi t-testi li ġew minn abbozz AI u li ħadd ma biddilhom. Test li kitbu jew biddlu bniedem jibqa' kif inhu. It-test il-qadim jibqa' sakemm taċċetta l-ġdid.",
+          "notSentScript": "Qatt ma jintbagħtu: xi ħaġa dwar il-kreatur, kummenti u noti, miri u nfiq.",
+          "notSentTranslation": "Apparti dik il-kelma waħda, ma jintbagħat xejn dwar il-kreatur. Kummenti, noti, miri u nfiq qatt ma jintbagħtu.",
+          "noConcepts": "Dan is-suq għad m'għandux kunċett. L-ewwel ikteb jew aċċetta kunċett: abbozz ta' skript jibda minnu.",
+          "product": "Prodott",
+          "productHint": "L-isem tal-prodott, kif għandu jingħad u jinkiteb.",
+          "speaker": "Min qed jitkellem?",
+          "speakerWoman": "Mara",
+          "speakerMan": "Raġel",
+          "speakerNotSaid": "Mhux speċifikat",
+          "speakerSent": "Din il-kelma waħda dwar il-kreatur tintbagħat lis-servizz tal-AI. Ma tinżammx fil-profil tal-kreatur.",
+          "weak": "L-AI x'aktarx hija aktar dgħajfa f'din il-lingwa ({language}). Stenna aktar korrezzjonijiet."
         },
         "run": {
           "waiting": "Qed jistenna biex jibda…",
@@ -3079,7 +3111,10 @@
           "matrix": "L-USPs jew il-persunaġġi inbidlu wara li dan inkiteb",
           "body": "Aqra l-abbozzi b'dan f'moħħok, jew itlob mill-ġdid.",
           "again": "Itlob mill-ġdid",
-          "dismiss": "Agħlaq"
+          "dismiss": "Agħlaq",
+          "concepts": "L-USPs, il-persunaġġi jew il-matriċi inbidlu wara li dan inkiteb",
+          "scripts": "Il-kunċett jew l-iskript inbidel wara li dan inkiteb",
+          "translation": "It-test bl-Ingliż inbidel wara li dan inkiteb"
         },
         "draft": {
           "choose": "Agħżel l-abbozz “{title}”",
@@ -3087,7 +3122,15 @@
           "tooLong": "Twil wisq: qassru qabel taċċetta",
           "hasCode": "Fih kodiċi intern: editja qabel taċċetta",
           "accept": "Aċċetta",
-          "throwAway": "Armi"
+          "throwAway": "Armi",
+          "partHint": "Meta taċċetta tiżdied kull parti li għandha test hawn. Battal qasam biex tħallih barra.",
+          "leftOut": "Imħolli barra",
+          "clear": "Ħalli dan barra",
+          "placeTaken": "Xi ħadd kiteb hawn sadanittant. Ħalli din il-parti barra biex taċċetta l-bqija.",
+          "numberMissing": "Hawn jonqos numru mit-test bl-Ingliż.",
+          "checkOnScreen": "Iċċekkja dan it-test fuq l-iskrin: ħafna tħalla barra biex jibqa' qasir.",
+          "speakerNotSaid": "Il-ġeneru ta' min qed jitkellem ma ngħatax. Iċċekkja l-forom li jiddependu minnu.",
+          "replaces": "Meta taċċetta jinbidel it-test tal-AI li hemm bħalissa."
         },
         "bulk": {
           "all": "Agħżel kollha",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Dan l-abbozz huwa twil wisq. Qassru qabel taċċetta.",
           "draftHasCode": "It-test ta' dan l-abbozz fih kodiċi intern. Editjah qabel taċċettah.",
           "cellWritten": "Xi ħadd imla din iċ-ċellola sadanittant. Ma nbidel xejn.",
-          "tooMany": "Wisq talbiet f'ħin qasir. Stenna minuta u erġa' pprova."
+          "tooMany": "Wisq talbiet f'ħin qasir. Stenna minuta u erġa' pprova.",
+          "conceptsNothingToGoOn": "Għad m'hemm xejn li minnu jinkitbu kunċetti. Dan is-suq jeħtieġ persunaġġ u l-mewġa teħtieġ USP.",
+          "conceptsFull": "Dan is-suq għandu l-akbar numru ta' kunċetti. Arkivja wieħed qabel titlob abbozzi.",
+          "scriptNothingToGoOn": "Il-kunċett li għażilt m'għandux test li minnu jinkiteb skript. L-ewwel imlieh.",
+          "translationNothingToGoOn": "Dan l-iskript għad m'għandux test bl-Ingliż x'jiġi tradott.",
+          "translationNothingToDraft": "M'hemm xejn vojt f'din il-lingwa, u l-ebda test tal-AI ma jista' jerġa' jiġi tradott.",
+          "scriptNotDraft": "Dan l-iskript m'għadux abbozz, allura ma jista' jiżdied xejn miegħu. L-ewwel reġġgħu għal Abbozz.",
+          "scriptGone": "Dan l-iskript m'għadux hemm.",
+          "productNeeded": "Għid liema prodott hu. M'hemmx isem x'jimtela hawn.",
+          "languageNotOffered": "It-traduzzjoni bl-AI mhix offruta għal din il-lingwa.",
+          "draftEmpty": "Dan l-abbozz m'għadx fadallu test x'taċċetta. Ikteb xi ħaġa fih jew armih.",
+          "placeTaken": "Xi ħadd kiteb f'wieħed minn dawn il-postijiet sadanittant. Ma nbidel xejn. Ħalli dik il-parti barra, imbagħad aċċetta l-bqija."
+        },
+        "fromDraft": "Minn abbozz AI",
+        "fromDraftHint": "Dan it-test ġie minn abbozz AI. Il-marka titlaq meta xi ħadd jibdel it-test.",
+        "open": {
+          "parts": "Hooks u linji vojta: {count}",
+          "texts": "Testi vojta, {language}: {count}",
+          "again": "Testi AI mhux mibdula, {language}: {count}",
+          "againButton": "Erġa' ttraduċi"
+        },
+        "newScript": {
+          "title": "Skript ġdid minn abbozz AI · {name}",
+          "body": "L-AI tikteb hooks u linji minn kunċett li tagħżel. Taqra u tibdel l-abbozz qabel ma jsir skript.",
+          "back": "Lura għall-iskripts"
         }
       }
     },

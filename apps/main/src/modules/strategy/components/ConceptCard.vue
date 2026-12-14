@@ -87,6 +87,8 @@ const current = computed<StandingRow | null>(() =>
 async function loadHistory(): Promise<StandingRow[]> {
   return (await strategyApi.conceptDecisions(props.scope, props.concept.id)).data.map(rowOfConcept)
 }
+/** PL-9.2: the idea came from an AI draft. A zero-or-one list: without the mark the card gains no node. */
+const fromAi = computed(() => (a.value.from_ai === true ? [1] : []))
 const menuOpen = ref(false)
 const stageOpen = ref(false)
 
@@ -270,6 +272,15 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
           data-test="concept-usp"
         >
           <span class="concept-card__usp-dot" aria-hidden="true" />{{ u.title }}
+        </span>
+        <span
+          v-for="n in fromAi"
+          :key="`ai${n}`"
+          class="concept-card__from-ai"
+          data-test="concept-from-ai"
+        >
+          <v-icon icon="mdi-creation-outline" size="12" aria-hidden="true" />
+          {{ t('app.strategy.ai.fromDraft') }}
         </span>
       </div>
     </header>
@@ -539,6 +550,14 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
   height: 6px;
   border-radius: 9999px;
   background: var(--usp-color);
+}
+.concept-card__from-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  line-height: normal;
+  color: var(--agency-brand-violet);
 }
 .concept-card__body {
   display: flex;

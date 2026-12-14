@@ -3048,7 +3048,19 @@
             "file": "An PDF a roghnaíonn tú anseo, má roghnaíonn tú ceann",
             "matrixUsps": "USPanna an toinn seo",
             "personas": "Pearsana an mhargaidh seo, gan a gcéadainmneacha",
-            "redLines": "An méid a dúirt an cliant nár cheart a rá"
+            "redLines": "An méid a dúirt an cliant nár cheart a rá",
+            "matrixCells": "Maitrís an mhargaidh seo: leibhéal agus teachtaireacht gach cille, ná do chúis inmheánach choíche",
+            "conceptTitles": "Teidil na gcoincheap atá ag an margadh seo cheana, ionas nach ndéanfar arís iad",
+            "offers": "Na táirgí agus na tairiscintí a luaigh an cliant, an méid nár cheart a rá agus na teorainneacha dlí",
+            "concept": "An coincheap a roghnaíonn tú, gan a hipitéis",
+            "conceptPersona": "Pearsa agus USPanna an choincheapa sin, gan céadainm",
+            "productLine": "Líne an táirge thíos",
+            "length": "An fad, an dearcadh agus an suíomh",
+            "scriptSoFar": "An méid atá scríofa sa script seo cheana, ionas go n-oirfidh na codanna nua dó",
+            "legal": "An méid a dúirt an cliant nár cheart a rá agus na teorainneacha dlí",
+            "english": "Téacsanna Béarla an scripte seo agus an teanga le haistriú go dtí í",
+            "productNames": "Na táirgí a luaigh an cliant, ionas go bhfanfaidh a n-ainmneacha mar atá",
+            "speaker": "Cé atá ag caint: an t-aon fhocal a roghnaíonn tú thuas"
           },
           "notSent": "Ní sheoltar choíche: daoine teagmhála, cuntais fógraíochta, spriocanna agus caiteachas, tuairimí agus nótaí.",
           "file": "PDF le léamh (roghnach)",
@@ -3060,7 +3072,27 @@
           "replaces": "Cuirtear dréachtaí nach bhfuil cinneadh déanta orthu in ionad na gcinn nua.",
           "used": "Úsáidte an mhí seo: {used} as {limit}",
           "nearlyUsed": "Tá formhór bhuiséad IS na míosa seo úsáidte.",
-          "submit": "Iarr"
+          "submit": "Iarr",
+          "titleConcepts": "Iarr dréachtaí coincheap ar an IS · {market}",
+          "titleScript": "Dréacht IS de script nua · {name}",
+          "titleGaps": "Dréacht IS do na codanna folmha den script seo",
+          "titleTranslation": "Dréacht IS den aistriúchán · {language}",
+          "introConcepts": "Scríobhann an IS idir trí agus sé dhréacht de choincheapa nua, gach ceann do phearsa amháin. Ní fheiceann aon duine iad go nglacfaidh tú le ceann, agus fanann do choincheapa féin mar atá.",
+          "introScript": "Scríobhann an IS dréacht amháin de script iomlán ó choincheap. Níl aon script nua ann go nglacfaidh tú leis an dréacht.",
+          "introGaps": "Scríobhann an IS dréacht do na hamhráin ghreamaitheacha agus na línte folmha amháin. Fanann an méid atá scríofa mar atá. Ní fheiceann aon duine an dréacht go nglacfaidh tú leis.",
+          "introTranslation": "Aistríonn an IS na téacsanna atá folamh fós. Ní fheiceann aon duine an t-aistriúchán go nglacfaidh tú leis.",
+          "introAgain": "Aistríonn an IS arís na téacsanna a tháinig ó dhréacht IS agus nár athraigh aon duine. Fanann téacs a scríobh nó a d'athraigh duine mar atá. Fanann an seantéacs go nglacfaidh tú leis an gceann nua.",
+          "notSentScript": "Ní sheoltar choíche: aon rud faoin gcruthaitheoir, tuairimí agus nótaí, spriocanna agus caiteachas.",
+          "notSentTranslation": "Seachas an t-aon fhocal sin, ní sheoltar aon rud faoin gcruthaitheoir. Ní sheoltar tuairimí, nótaí, spriocanna ná caiteachas choíche.",
+          "noConcepts": "Níl aon choincheap ag an margadh seo fós. Scríobh coincheap nó glac le ceann ar dtús: tosaíonn dréacht scripte uaidh.",
+          "product": "Táirge",
+          "productHint": "Ainm an táirge, mar is cóir é a rá agus a scríobh.",
+          "speaker": "Cé atá ag caint?",
+          "speakerWoman": "Bean",
+          "speakerMan": "Fear",
+          "speakerNotSaid": "Gan a rá",
+          "speakerSent": "Seoltar an t-aon fhocal seo faoin gcruthaitheoir chuig an tseirbhís IS. Ní choinnítear i bpróifíl an chruthaitheora é.",
+          "weak": "Is dócha go bhfuil an IS níos laige sa teanga seo ({language}). Bí ag súil le níos mó ceartúchán."
         },
         "run": {
           "waiting": "Ag fanacht le tosú…",
@@ -3079,7 +3111,10 @@
           "matrix": "D'athraigh na USPanna nó na pearsana tar éis é seo a scríobh",
           "body": "Léigh na dréachtaí agus é sin i gcuimhne agat, nó iarr arís.",
           "again": "Iarr arís",
-          "dismiss": "Dún"
+          "dismiss": "Dún",
+          "concepts": "D'athraigh na USPanna, na pearsana nó an mhaitrís tar éis é seo a scríobh",
+          "scripts": "D'athraigh an coincheap nó an script tar éis é seo a scríobh",
+          "translation": "D'athraigh an téacs Béarla tar éis é seo a scríobh"
         },
         "draft": {
           "choose": "Roghnaigh an dréacht “{title}”",
@@ -3087,7 +3122,15 @@
           "tooLong": "Rófhada: giorraigh é sula nglacfaidh tú leis",
           "hasCode": "Tá cód inmheánach ann: cuir in eagar é sula nglacann tú leis",
           "accept": "Glac leis",
-          "throwAway": "Caith amach"
+          "throwAway": "Caith amach",
+          "partHint": "Nuair a ghlacann tú leis, cuirtear isteach gach cuid a bhfuil téacs aici anseo. Folmhaigh réimse chun é a fhágáil amach.",
+          "leftOut": "Fágtha amach",
+          "clear": "Fág é seo amach",
+          "placeTaken": "Scríobh duine éigin anseo idir an dá linn. Fág an chuid seo amach chun glacadh leis an gcuid eile.",
+          "numberMissing": "Tá uimhir ón téacs Béarla ar iarraidh anseo.",
+          "checkOnScreen": "Seiceáil an téacs scáileáin seo: fágadh go leor amach chun é a choinneáil gearr.",
+          "speakerNotSaid": "Níor tugadh inscne an chainteora. Seiceáil na foirmeacha a bhraitheann uirthi.",
+          "replaces": "Nuair a ghlacann tú leis, cuirtear é in ionad an téacs IS atá ann anois."
         },
         "bulk": {
           "all": "Roghnaigh gach ceann",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Tá an dréacht seo rófhada. Giorraigh é sula nglacfaidh tú leis.",
           "draftHasCode": "Tá cód inmheánach i dtéacs an dréachta seo. Cuir in eagar é sula nglacann tú leis.",
           "cellWritten": "Líon duine éigin an chill seo idir an dá linn. Níor athraíodh aon rud.",
-          "tooMany": "An iomarca iarratas in achar gearr. Fan nóiméad agus bain triail eile as."
+          "tooMany": "An iomarca iarratas in achar gearr. Fan nóiméad agus bain triail eile as.",
+          "conceptsNothingToGoOn": "Níl aon rud ann fós le coincheapa a scríobh uaidh. Teastaíonn pearsa ón margadh seo agus USP ón tonn.",
+          "conceptsFull": "Tá an líon is mó coincheap ag an margadh seo. Cuir ceann sa chartlann sula n-iarrann tú dréachtaí.",
+          "scriptNothingToGoOn": "Níl aon téacs sa choincheap a roghnaigh tú le script a scríobh uaidh. Líon isteach é ar dtús.",
+          "translationNothingToGoOn": "Níl aon téacs Béarla le haistriú sa script seo fós.",
+          "translationNothingToDraft": "Níl aon rud folamh sa teanga seo, agus ní féidir aon téacs IS a aistriú arís.",
+          "scriptNotDraft": "Ní dréacht í an script seo a thuilleadh, mar sin ní féidir aon rud a chur léi. Cuir ar ais go Dréacht í ar dtús.",
+          "scriptGone": "Níl an script seo ann a thuilleadh.",
+          "productNeeded": "Abair cén táirge atá i gceist. Níl aon ainm le líonadh isteach anseo.",
+          "languageNotOffered": "Ní thairgtear aistriúchán IS don teanga seo.",
+          "draftEmpty": "Níl aon téacs fágtha sa dréacht seo le glacadh leis. Scríobh rud éigin ann nó caith amach é.",
+          "placeTaken": "Scríobh duine éigin i gceann de na háiteanna seo idir an dá linn. Níor athraíodh aon rud. Fág an chuid sin amach, ansin glac leis an gcuid eile."
+        },
+        "fromDraft": "Ó dhréacht IS",
+        "fromDraftHint": "Ó dhréacht IS a tháinig an téacs seo. Imíonn an marc nuair a athraíonn duine éigin an téacs.",
+        "open": {
+          "parts": "Amhráin ghreamaitheacha agus línte folmha: {count}",
+          "texts": "Téacsanna folmha, {language}: {count}",
+          "again": "Téacsanna IS gan athrú, {language}: {count}",
+          "againButton": "Aistrigh arís"
+        },
+        "newScript": {
+          "title": "Script nua ó dhréacht IS · {name}",
+          "body": "Scríobhann an IS amhráin ghreamaitheacha agus línte ó choincheap a roghnaíonn tú. Léann agus athraíonn tú an dréacht sula ndéantar script de.",
+          "back": "Ar ais chuig na scripteanna"
         }
       }
     },

@@ -3048,7 +3048,19 @@
             "file": "Das PDF, das du hier auswählst, falls du eines auswählst",
             "matrixUsps": "Die USPs dieser Welle",
             "personas": "Die Personas dieses Marktes, ohne ihre Vornamen",
-            "redLines": "Was der Kunde als nicht sagbar genannt hat"
+            "redLines": "Was der Kunde als nicht sagbar genannt hat",
+            "matrixCells": "Die Matrix dieses Marktes: die Stufe und die Botschaft jeder Zelle, nie deine interne Begründung",
+            "conceptTitles": "Die Titel der Konzepte, die dieser Markt schon hat, damit sie sich nicht wiederholen",
+            "offers": "Die Produkte und Angebote, die der Kunde genannt hat, was nicht gesagt werden darf und die rechtlichen Grenzen",
+            "concept": "Das Konzept, das du wählst, ohne seine Hypothese",
+            "conceptPersona": "Die Persona und die USPs dieses Konzepts, ohne Vornamen",
+            "productLine": "Die Produktzeile unten",
+            "length": "Die Länge, der Blickwinkel und der Ort",
+            "scriptSoFar": "Was in diesem Skript schon steht, damit die neuen Teile dazu passen",
+            "legal": "Was laut Kunde nicht gesagt werden darf und die rechtlichen Grenzen",
+            "english": "Die englischen Texte dieses Skripts und die Zielsprache",
+            "productNames": "Die Produkte, die der Kunde genannt hat, damit ihre Namen unverändert bleiben",
+            "speaker": "Wer spricht: das eine Wort, das du oben wählst"
           },
           "notSent": "Nie gesendet: Kontaktpersonen, Werbekonten, Ziele und Ausgaben, Kommentare und Notizen.",
           "file": "Ein PDF zum Lesen (optional)",
@@ -3060,7 +3072,27 @@
           "replaces": "Die Entwürfe, über die noch niemand entschieden hat, werden durch die neuen ersetzt.",
           "used": "Diesen Monat verbraucht: {used} von {limit}",
           "nearlyUsed": "Der größte Teil des KI-Budgets dieses Monats ist verbraucht.",
-          "submit": "Anfragen"
+          "submit": "Anfragen",
+          "titleConcepts": "Die KI um Konzeptentwürfe bitten · {market}",
+          "titleScript": "KI-Entwurf für ein neues Skript · {name}",
+          "titleGaps": "KI-Entwurf für die leeren Teile dieses Skripts",
+          "titleTranslation": "KI-Entwurf der Übersetzung · {language}",
+          "introConcepts": "Die KI schreibt drei bis sechs Entwürfe für neue Konzepte, jeden für eine Persona. Niemand sieht sie, bis du einen annimmst, und deine eigenen Konzepte bleiben, wie sie sind.",
+          "introScript": "Die KI schreibt aus einem Konzept einen Entwurf für ein ganzes Skript. Ein neues Skript gibt es erst, wenn du den Entwurf annimmst.",
+          "introGaps": "Die KI schreibt einen Entwurf nur für die leeren Hooks und Zeilen. Was geschrieben ist, bleibt, wie es ist. Niemand sieht den Entwurf, bis du ihn annimmst.",
+          "introTranslation": "Die KI übersetzt die Texte, die noch leer sind. Niemand sieht die Übersetzung, bis du sie annimmst.",
+          "introAgain": "Die KI übersetzt die Texte noch einmal, die aus einem KI-Entwurf stammen und die niemand geändert hat. Ein Text, den ein Mensch geschrieben oder geändert hat, bleibt, wie er ist. Der alte Text bleibt, bis du den neuen annimmst.",
+          "notSentScript": "Nie gesendet: alles über den Creator, Kommentare und Notizen, Ziele und Ausgaben.",
+          "notSentTranslation": "Außer diesem einen Wort wird nichts über den Creator gesendet. Kommentare, Notizen, Ziele und Ausgaben werden nie gesendet.",
+          "noConcepts": "Dieser Markt hat noch kein Konzept. Schreibe oder übernimm zuerst ein Konzept: Ein Skriptentwurf beginnt damit.",
+          "product": "Produkt",
+          "productHint": "Der Name des Produkts, so wie er gesagt und geschrieben werden soll.",
+          "speaker": "Wer spricht?",
+          "speakerWoman": "Eine Frau",
+          "speakerMan": "Ein Mann",
+          "speakerNotSaid": "Keine Angabe",
+          "speakerSent": "Dieses eine Wort über den Creator wird an den KI-Dienst gesendet. Es wird nicht im Profil des Creators gespeichert.",
+          "weak": "Die KI ist in dieser Sprache ({language}) wahrscheinlich schwächer. Rechne mit mehr Korrekturen."
         },
         "run": {
           "waiting": "Wartet auf den Start…",
@@ -3079,7 +3111,10 @@
           "matrix": "Die USPs oder Personas haben sich geändert, nachdem dies geschrieben wurde",
           "body": "Lies die Entwürfe mit diesem Wissen oder frage erneut an.",
           "again": "Erneut anfragen",
-          "dismiss": "Schließen"
+          "dismiss": "Schließen",
+          "concepts": "Die USPs, Personas oder die Matrix haben sich geändert, nachdem dies geschrieben wurde",
+          "scripts": "Das Konzept oder das Skript hat sich geändert, nachdem dies geschrieben wurde",
+          "translation": "Der englische Text hat sich geändert, nachdem dies geschrieben wurde"
         },
         "draft": {
           "choose": "Den Entwurf „{title}“ auswählen",
@@ -3087,7 +3122,15 @@
           "tooLong": "Zu lang: vor dem Annehmen kürzen",
           "hasCode": "Enthält einen internen Code: vor dem Annehmen bearbeiten",
           "accept": "Annehmen",
-          "throwAway": "Verwerfen"
+          "throwAway": "Verwerfen",
+          "partHint": "Beim Annehmen wird jeder Teil hinzugefügt, der hier Text hat. Leere ein Feld, um es wegzulassen.",
+          "leftOut": "Weggelassen",
+          "clear": "Das weglassen",
+          "placeTaken": "Jemand hat hier in der Zwischenzeit geschrieben. Lass diesen Teil weg, um den Rest anzunehmen.",
+          "numberMissing": "Hier fehlt eine Zahl aus dem englischen Text.",
+          "checkOnScreen": "Prüfe diesen Text im Bild: Es wurde viel weggelassen, damit er kurz bleibt.",
+          "speakerNotSaid": "Das Geschlecht der sprechenden Person wurde nicht angegeben. Prüfe die Formen, die davon abhängen.",
+          "replaces": "Beim Annehmen wird der KI-Text ersetzt, der jetzt dort steht."
         },
         "bulk": {
           "all": "Alle auswählen",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Dieser Entwurf ist zu lang. Kürze ihn vor dem Annehmen.",
           "draftHasCode": "Im Text dieses Entwurfs steht ein interner Code. Bearbeiten Sie ihn vor dem Annehmen.",
           "cellWritten": "Jemand hat diese Zelle in der Zwischenzeit ausgefüllt. Es wurde nichts geändert.",
-          "tooMany": "Zu viele Anfragen in kurzer Zeit. Warte eine Minute und versuche es erneut."
+          "tooMany": "Zu viele Anfragen in kurzer Zeit. Warte eine Minute und versuche es erneut.",
+          "conceptsNothingToGoOn": "Es gibt noch nichts, woraus Konzepte geschrieben werden können. Dieser Markt braucht eine Persona und die Welle einen USP.",
+          "conceptsFull": "Dieser Markt hat die höchste Zahl an Konzepten. Archiviere eines, bevor du um Entwürfe bittest.",
+          "scriptNothingToGoOn": "Das gewählte Konzept hat keinen Text, aus dem ein Skript entstehen kann. Fülle es zuerst aus.",
+          "translationNothingToGoOn": "Dieses Skript hat noch keinen englischen Text zum Übersetzen.",
+          "translationNothingToDraft": "In dieser Sprache ist nichts leer, und kein KI-Text kann neu übersetzt werden.",
+          "scriptNotDraft": "Dieses Skript ist kein Entwurf mehr, daher kann nichts hinzugefügt werden. Setze es zuerst zurück auf „Entwurf“.",
+          "scriptGone": "Dieses Skript ist nicht mehr da.",
+          "productNeeded": "Sag, um welches Produkt es geht. Hier gibt es keinen Namen, der eingesetzt werden kann.",
+          "languageNotOffered": "Für diese Sprache wird keine KI-Übersetzung angeboten.",
+          "draftEmpty": "Dieser Entwurf hat keinen Text mehr zum Annehmen. Schreibe etwas hinein oder verwirf ihn.",
+          "placeTaken": "Jemand hat in der Zwischenzeit an einer dieser Stellen geschrieben. Es wurde nichts geändert. Lass diesen Teil weg und nimm dann den Rest an."
+        },
+        "fromDraft": "Aus einem KI-Entwurf",
+        "fromDraftHint": "Dieser Text stammt aus einem KI-Entwurf. Die Markierung verschwindet, sobald jemand den Text ändert.",
+        "open": {
+          "parts": "Leere Hooks und Zeilen: {count}",
+          "texts": "Leere Texte auf {language}: {count}",
+          "again": "Unveränderte KI-Texte auf {language}: {count}",
+          "againButton": "Neu übersetzen"
+        },
+        "newScript": {
+          "title": "Neues Skript aus einem KI-Entwurf · {name}",
+          "body": "Die KI schreibt Hooks und Zeilen aus einem Konzept, das du wählst. Du liest und änderst den Entwurf, bevor daraus ein Skript wird.",
+          "back": "Zurück zu den Skripten"
         }
       }
     },

@@ -3048,7 +3048,19 @@
             "file": "PDF koji ovdje odaberete, ako ga odaberete",
             "matrixUsps": "USP-ovi ovog vala",
             "personas": "Persone ovog tržišta, bez njihovih imena",
-            "redLines": "Što je klijent rekao da se ne smije reći"
+            "redLines": "Što je klijent rekao da se ne smije reći",
+            "matrixCells": "Matrica ovog tržišta: razina i poruka svake ćelije, nikad vaš interni razlog",
+            "conceptTitles": "Naslovi koncepata koje ovo tržište već ima, da se ne ponavljaju",
+            "offers": "Proizvodi i ponude koje je klijent naveo, što se ne smije reći i pravna ograničenja",
+            "concept": "Koncept koji odaberete, bez njegove hipoteze",
+            "conceptPersona": "Persona i USP-ovi tog koncepta, bez imena",
+            "productLine": "Redak s proizvodom u nastavku",
+            "length": "Trajanje, kut i ambijent",
+            "scriptSoFar": "Ono što je već napisano u ovoj skripti, da se novi dijelovi uklope",
+            "legal": "Što je klijent rekao da se ne smije reći i pravna ograničenja",
+            "english": "Engleski tekstovi ove skripte i jezik prijevoda",
+            "productNames": "Proizvodi koje je klijent naveo, da im nazivi ostanu kakvi jesu",
+            "speaker": "Tko govori: jedna riječ koju odaberete gore"
           },
           "notSent": "Nikad se ne šalje: kontakt osobe, oglasni računi, ciljevi i potrošnja, komentari i bilješke.",
           "file": "PDF za čitanje (neobavezno)",
@@ -3060,7 +3072,27 @@
           "replaces": "Skice o kojima nitko nije odlučio zamjenjuju se novima.",
           "used": "Iskorišteno ovaj mjesec: {used} od {limit}",
           "nearlyUsed": "Većina AI proračuna za ovaj mjesec je iskorištena.",
-          "submit": "Zatraži"
+          "submit": "Zatraži",
+          "titleConcepts": "Zatražite od AI-ja skice koncepata · {market}",
+          "titleScript": "AI skica nove skripte · {name}",
+          "titleGaps": "AI skica za prazne dijelove ove skripte",
+          "titleTranslation": "AI skica prijevoda · {language}",
+          "introConcepts": "AI piše od tri do šest skica novih koncepata, svaku za jednu personu. Nitko ih ne vidi dok neku ne prihvatite, a vaši vlastiti koncepti ostaju kakvi jesu.",
+          "introScript": "AI iz koncepta piše jednu skicu cijele skripte. Nove skripte nema dok ne prihvatite skicu.",
+          "introGaps": "AI piše skicu samo za prazne hookove i retke. Ono što je napisano ostaje kakvo jest. Nitko ne vidi skicu dok je ne prihvatite.",
+          "introTranslation": "AI prevodi tekstove koji su još prazni. Nitko ne vidi prijevod dok ga ne prihvatite.",
+          "introAgain": "AI ponovno prevodi tekstove koji su došli iz AI skice i koje nitko nije mijenjao. Tekst koji je napisala ili promijenila osoba ostaje kakav jest. Stari tekst ostaje dok ne prihvatite novi.",
+          "notSentScript": "Nikad se ne šalje: ništa o kreatoru, komentari i bilješke, ciljevi i potrošnja.",
+          "notSentTranslation": "Osim te jedne riječi, o kreatoru se ne šalje ništa. Komentari, bilješke, ciljevi i potrošnja nikad se ne šalju.",
+          "noConcepts": "Ovo tržište još nema koncept. Najprije napišite ili prihvatite koncept: skica skripte polazi od njega.",
+          "product": "Proizvod",
+          "productHint": "Naziv proizvoda, onako kako se treba izgovoriti i napisati.",
+          "speaker": "Tko govori?",
+          "speakerWoman": "Žena",
+          "speakerMan": "Muškarac",
+          "speakerNotSaid": "Nije navedeno",
+          "speakerSent": "Ova jedna riječ o kreatoru šalje se AI usluzi. Ne sprema se u profil kreatora.",
+          "weak": "AI je na ovom jeziku ({language}) vjerojatno slabiji. Očekujte više ispravaka."
         },
         "run": {
           "waiting": "Čeka početak…",
@@ -3079,7 +3111,10 @@
           "matrix": "USP-ovi ili persone promijenili su se nakon pisanja ovoga",
           "body": "Pročitajte skice imajući to na umu ili zatražite ponovno.",
           "again": "Zatraži ponovno",
-          "dismiss": "Odbaci"
+          "dismiss": "Odbaci",
+          "concepts": "USP-ovi, persone ili matrica promijenili su se nakon pisanja ovoga",
+          "scripts": "Koncept ili skripta promijenili su se nakon pisanja ovoga",
+          "translation": "Engleski tekst promijenio se nakon pisanja ovoga"
         },
         "draft": {
           "choose": "Odaberi skicu „{title}”",
@@ -3087,7 +3122,15 @@
           "tooLong": "Predugo: skratite prije prihvaćanja",
           "hasCode": "Sadrži interni kod: uredite prije prihvaćanja",
           "accept": "Prihvati",
-          "throwAway": "Odbaci"
+          "throwAway": "Odbaci",
+          "partHint": "Prihvaćanjem se dodaje svaki dio koji ovdje ima tekst. Ispraznite polje da ga izostavite.",
+          "leftOut": "Izostavljeno",
+          "clear": "Izostavi ovo",
+          "placeTaken": "Netko je u međuvremenu pisao ovdje. Izostavite ovaj dio da prihvatite ostatak.",
+          "numberMissing": "Ovdje nedostaje broj iz engleskog teksta.",
+          "checkOnScreen": "Provjerite ovaj tekst na zaslonu: mnogo je izostavljeno da ostane kratak.",
+          "speakerNotSaid": "Spol osobe koja govori nije naveden. Provjerite oblike koji o njemu ovise.",
+          "replaces": "Prihvaćanjem se zamjenjuje AI tekst koji je sada ondje."
         },
         "bulk": {
           "all": "Odaberi sve",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Ova je skica preduga. Skratite je prije prihvaćanja.",
           "draftHasCode": "Tekst ovog nacrta sadrži interni kod. Uredite ga prije prihvaćanja.",
           "cellWritten": "Netko je u međuvremenu ispunio ovu ćeliju. Ništa nije promijenjeno.",
-          "tooMany": "Previše zahtjeva u kratkom vremenu. Pričekajte minutu i pokušajte ponovno."
+          "tooMany": "Previše zahtjeva u kratkom vremenu. Pričekajte minutu i pokušajte ponovno.",
+          "conceptsNothingToGoOn": "Još nema ničega iz čega bi se napisali koncepti. Ovom tržištu treba persona, a valu USP.",
+          "conceptsFull": "Ovo tržište ima najveći broj koncepata. Arhivirajte jedan prije nego što zatražite skice.",
+          "scriptNothingToGoOn": "Odabrani koncept nema tekst iz kojeg bi se napisala skripta. Najprije ga ispunite.",
+          "translationNothingToGoOn": "Ova skripta još nema engleski tekst za prijevod.",
+          "translationNothingToDraft": "Na ovom jeziku ništa nije prazno i nijedan se AI tekst ne može ponovno prevesti.",
+          "scriptNotDraft": "Ova skripta više nije skica pa joj se ništa ne može dodati. Najprije je vratite u status Skica.",
+          "scriptGone": "Ove skripte više nema.",
+          "productNeeded": "Navedite o kojem je proizvodu riječ. Ovdje nema naziva koji bi se upisao.",
+          "languageNotOffered": "AI prijevod nije dostupan za ovaj jezik.",
+          "draftEmpty": "U ovoj skici nema više teksta za prihvaćanje. Napišite nešto u nju ili je odbacite.",
+          "placeTaken": "Netko je u međuvremenu pisao na jednom od ovih mjesta. Ništa nije promijenjeno. Izostavite taj dio, a zatim prihvatite ostatak."
+        },
+        "fromDraft": "Iz AI skice",
+        "fromDraftHint": "Ovaj je tekst došao iz AI skice. Oznaka nestaje kad netko promijeni tekst.",
+        "open": {
+          "parts": "Prazni hookovi i retci: {count}",
+          "texts": "Prazni tekstovi, {language}: {count}",
+          "again": "Nepromijenjeni AI tekstovi, {language}: {count}",
+          "againButton": "Prevedi ponovno"
+        },
+        "newScript": {
+          "title": "Nova skripta iz AI skice · {name}",
+          "body": "AI piše hookove i retke iz koncepta koji odaberete. Skicu čitate i mijenjate prije nego što postane skripta.",
+          "back": "Natrag na skripte"
         }
       }
     },

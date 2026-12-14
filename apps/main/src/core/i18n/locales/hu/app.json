@@ -3048,7 +3048,19 @@
             "file": "A PDF, amelyet itt kiválasztasz, ha kiválasztasz egyet",
             "matrixUsps": "A hullám USP-i",
             "personas": "A piac perszónái, keresztnevük nélkül",
-            "redLines": "Amit az ügyfél szerint nem szabad mondani"
+            "redLines": "Amit az ügyfél szerint nem szabad mondani",
+            "matrixCells": "A piac mátrixa: minden cella szintje és üzenete, a belső indoklásod soha",
+            "conceptTitles": "A piac meglévő koncepcióinak címei, hogy ne ismétlődjenek",
+            "offers": "Az ügyfél által megnevezett termékek és ajánlatok, amit nem szabad mondani, és a jogi korlátok",
+            "concept": "A kiválasztott koncepció, a hipotézise nélkül",
+            "conceptPersona": "A koncepció perszónája és USP-i, keresztnév nélkül",
+            "productLine": "Az alábbi terméksor",
+            "length": "A hossz, a szög és a helyszín",
+            "scriptSoFar": "Ami már szerepel ebben a forgatókönyvben, hogy az új részek illeszkedjenek hozzá",
+            "legal": "Amit az ügyfél szerint nem szabad mondani, és a jogi korlátok",
+            "english": "A forgatókönyv angol szövegei és a fordítás nyelve",
+            "productNames": "Az ügyfél által megnevezett termékek, hogy a nevük változatlan maradjon",
+            "speaker": "Ki beszél: az egyetlen szó, amelyet fent kiválasztasz"
           },
           "notSent": "Soha nem kerül elküldésre: kapcsolattartók, hirdetési fiókok, célok és költés, megjegyzések és jegyzetek.",
           "file": "Elolvasandó PDF (nem kötelező)",
@@ -3060,7 +3072,27 @@
           "replaces": "Azokat a vázlatokat, amelyekről még nem döntött senki, az újak váltják fel.",
           "used": "Felhasználva ebben a hónapban: {used} / {limit}",
           "nearlyUsed": "Az e havi MI-keret nagy része elfogyott.",
-          "submit": "Kérés"
+          "submit": "Kérés",
+          "titleConcepts": "Koncepcióvázlatok kérése az MI-től · {market}",
+          "titleScript": "MI-vázlat új forgatókönyvhöz · {name}",
+          "titleGaps": "MI-vázlat a forgatókönyv üres részeihez",
+          "titleTranslation": "MI-vázlat a fordításhoz · {language}",
+          "introConcepts": "Az MI három–hat vázlatot ír új koncepciókhoz, mindegyiket egy perszónának. Senki sem látja őket, amíg el nem fogadsz egyet, és a saját koncepcióid változatlanok maradnak.",
+          "introScript": "Az MI egy koncepcióból egy teljes forgatókönyv vázlatát írja meg. Új forgatókönyv csak akkor jön létre, ha elfogadod a vázlatot.",
+          "introGaps": "Az MI csak az üres hookokhoz és sorokhoz ír vázlatot. Ami már meg van írva, változatlan marad. Senki sem látja a vázlatot, amíg el nem fogadod.",
+          "introTranslation": "Az MI lefordítja a még üres szövegeket. Senki sem látja a fordítást, amíg el nem fogadod.",
+          "introAgain": "Az MI újra lefordítja azokat a szövegeket, amelyek MI-vázlatból származnak, és amelyeket senki sem módosított. Az ember által írt vagy módosított szöveg változatlan marad. A régi szöveg megmarad, amíg el nem fogadod az újat.",
+          "notSentScript": "Soha nem kerül elküldésre: semmi az alkotóról, megjegyzések és jegyzetek, célok és költés.",
+          "notSentTranslation": "Ezen az egy szón kívül semmi sem kerül elküldésre az alkotóról. Megjegyzések, jegyzetek, célok és költés soha nem kerülnek elküldésre.",
+          "noConcepts": "Ennek a piacnak még nincs koncepciója. Előbb írj vagy fogadj el egy koncepciót: a forgatókönyv vázlata abból indul ki.",
+          "product": "Termék",
+          "productHint": "A termék neve, ahogyan mondani és írni kell.",
+          "speaker": "Ki beszél?",
+          "speakerWoman": "Egy nő",
+          "speakerMan": "Egy férfi",
+          "speakerNotSaid": "Nincs megadva",
+          "speakerSent": "Ezt az egy szót az alkotóról elküldjük az MI-szolgáltatásnak. Nem tároljuk az alkotó profiljában.",
+          "weak": "Az MI ezen a nyelven ({language}) valószínűleg gyengébb. Számíts több javításra."
         },
         "run": {
           "waiting": "Indulásra vár…",
@@ -3079,7 +3111,10 @@
           "matrix": "Az USP-k vagy a perszónák megváltoztak a vázlat megírása után",
           "body": "Ezt szem előtt tartva olvasd a vázlatokat, vagy kérj újat.",
           "again": "Kérés újra",
-          "dismiss": "Elvetés"
+          "dismiss": "Elvetés",
+          "concepts": "Az USP-k, a perszónák vagy a mátrix megváltozott a vázlat megírása után",
+          "scripts": "A koncepció vagy a forgatókönyv megváltozott a vázlat megírása után",
+          "translation": "Az angol szöveg megváltozott a vázlat megírása után"
         },
         "draft": {
           "choose": "A(z) „{title}” vázlat kiválasztása",
@@ -3087,7 +3122,15 @@
           "tooLong": "Túl hosszú: elfogadás előtt rövidítsd",
           "hasCode": "Belső kódot tartalmaz: elfogadás előtt szerkessze",
           "accept": "Elfogadás",
-          "throwAway": "Eldobás"
+          "throwAway": "Eldobás",
+          "partHint": "Az elfogadás minden olyan részt hozzáad, amelynek itt van szövege. Ürítsd ki a mezőt, ha ki akarod hagyni.",
+          "leftOut": "Kihagyva",
+          "clear": "Kihagyás",
+          "placeTaken": "Valaki közben írt ide. Hagyd ki ezt a részt, hogy elfogadhasd a többit.",
+          "numberMissing": "Innen hiányzik egy szám az angol szövegből.",
+          "checkOnScreen": "Ellenőrizd ezt a képernyőszöveget: sok minden kimaradt, hogy rövid maradjon.",
+          "speakerNotSaid": "A beszélő neme nem lett megadva. Ellenőrizd az ettől függő alakokat.",
+          "replaces": "Az elfogadás lecseréli a most ott lévő MI-szöveget."
         },
         "bulk": {
           "all": "Összes kiválasztása",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Ez a vázlat túl hosszú. Elfogadás előtt rövidítsd.",
           "draftHasCode": "A vázlat szövege belső kódot tartalmaz. Elfogadás előtt szerkessze.",
           "cellWritten": "Valaki közben kitöltötte ezt a cellát. Semmi sem változott.",
-          "tooMany": "Túl sok kérés rövid idő alatt. Várj egy percet, és próbáld újra."
+          "tooMany": "Túl sok kérés rövid idő alatt. Várj egy percet, és próbáld újra.",
+          "conceptsNothingToGoOn": "Még nincs miből koncepciókat írni. Ennek a piacnak perszóna, a hullámnak pedig USP kell.",
+          "conceptsFull": "Ezen a piacon a lehető legtöbb koncepció van. Archiválj egyet, mielőtt vázlatokat kérsz.",
+          "scriptNothingToGoOn": "A kiválasztott koncepciónak nincs szövege, amelyből forgatókönyv írható. Előbb töltsd ki.",
+          "translationNothingToGoOn": "Ennek a forgatókönyvnek még nincs lefordítható angol szövege.",
+          "translationNothingToDraft": "Ezen a nyelven semmi sem üres, és egyetlen MI-szöveg sem fordítható újra.",
+          "scriptNotDraft": "Ez a forgatókönyv már nem vázlat, ezért nem lehet hozzáadni semmit. Előbb állítsd vissza Vázlat állapotba.",
+          "scriptGone": "Ez a forgatókönyv már nincs meg.",
+          "productNeeded": "Add meg, melyik termékről van szó. Itt nincs beírható név.",
+          "languageNotOffered": "Ehhez a nyelvhez nem kínálunk MI-fordítást.",
+          "draftEmpty": "Ebben a vázlatban nem maradt elfogadható szöveg. Írj bele valamit, vagy dobd el.",
+          "placeTaken": "Valaki közben írt az egyik helyre. Semmi sem változott. Hagyd ki azt a részt, majd fogadd el a többit."
+        },
+        "fromDraft": "MI-vázlatból",
+        "fromDraftHint": "Ez a szöveg MI-vázlatból származik. A jelölés eltűnik, amint valaki módosítja a szöveget.",
+        "open": {
+          "parts": "Üres hookok és sorok: {count}",
+          "texts": "Üres szövegek, {language}: {count}",
+          "again": "Változatlan MI-szövegek, {language}: {count}",
+          "againButton": "Újrafordítás"
+        },
+        "newScript": {
+          "title": "Új forgatókönyv MI-vázlatból · {name}",
+          "body": "Az MI hookokat és sorokat ír egy általad választott koncepcióból. A vázlatot elolvasod és módosítod, mielőtt forgatókönyv lesz belőle.",
+          "back": "Vissza a forgatókönyvekhez"
         }
       }
     },

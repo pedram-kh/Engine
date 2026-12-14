@@ -1,35 +1,58 @@
 <script setup lang="ts">
 /**
- * PL-9.1 — before an AI draft is asked for: what is sent, in plain words; for the USPs one optional PDF, picked by a person each time
- * (ruling Q13); and, in the same place, why it cannot be asked now. No frame draws this dialog; it uses the module's dialog.
+ * PL-9.1, PL-9.2 — before an AI draft is asked for: what is sent and what is never sent, in plain words, and what a person has to say
+ * first. For the USPs that is one optional PDF, picked each time (ruling Q13); for a script the concept, the length of a new one and the
+ * product; for a translation who speaks (rulings T1 and D4: asked every time) and the product. And, in the same place, why it cannot be
+ * asked now. No frame draws this dialog; it uses the module's dialog.
  *
  * The state of the budget is read when the dialog opens, so it is never older than the question. Staff get no amounts: the server does
  * not send them.
  */
-import { uploadToPresignedUrl, type AiStatus, type BrandFileResource } from '@catalyst/api-client'
+import {
+  AI_SPEAKERS,
+  SCRIPT_DURATIONS,
+  uploadToPresignedUrl,
+  type AiAskBody,
+  type AiSpeaker,
+  type AiStatus,
+  type BrandFileResource,
+  type WaveConceptResource,
+} from '@catalyst/api-client'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { brandFilesApi } from '@/modules/brands/api/brandFiles.api'
 import { aiApi } from '../api/ai.api'
-import { aiErrorMessage, blockedBy, dollars, reasonText } from '../aiLogic'
+import { strategyApi } from '../api/strategy.api'
+import { aiErrorMessage, blockedBy, closedReason, dollars, reasonText } from '../aiLogic'
 import type { AiDrafts } from '../composables/useAiDrafts'
 import { MENU_PROPS } from '../constants'
+import AiProductField from './AiProductField.vue'
 
 const props = defineProps<{
   modelValue: boolean
   ai: AiDrafts
-  /** The matrix only: the market's name, for the title. */
+  /** The matrix and the concepts: the market's name, for the title. */
   market?: string
+  /** A script: the market (its ULID) whose concepts can be picked. */
+  marketId?: string
+  /** A NEW script: the creator's name. Without it the empty parts of the script that is open are asked for. */
+  creator?: string | null
+  /** A translation: the language, by name; whether AI text nobody touched is translated again (ruling D2). */
+  language?: string
+  again?: boolean
+  /** A translation: what was picked last in this visit. The page keeps it in memory and nowhere else (ruling D4). */
+  speaker?: AiSpeaker | null
 }>()
 const emit = defineEmits<{
   'update:modelValue': [value: boolean]
+  'update:speaker': [value: AiSpeaker]
   asked: []
 }>()
 
 const { t, locale } = useI18n()
 const ai = props.ai
-const matrix = ai.kind === 'matrix'
+const kind = ai.kind
 const PDF = 'application/pdf'
 const MB = 1024 * 1024
 
@@ -44,6 +67,101 @@ const uploading = ref<number | null>(null)
 const fileError = ref<string | null>(null)
 /** Bumped on every open: an answer for a dialog that was closed must not fill the next one. */
 let session = 0
+
+// What a person says first (scripts and translations) ------------------------------------------------------------
+const concepts = ref<WaveConceptResource[] | null>(null)
+const concept = ref<string | null>(null)
+const seconds = ref<number>(30)
+const who = ref<AiSpeaker | null>(null)
+/** The line a person typed; null while the one the page filled in still stands. */
+const typed = ref<string | null>(null)
+const isNew = computed(() => typeof props.creator === 'string')
+const product = computed({
+  get: () => {
+    if (typed.value !== null) return typed.value
+    const own = concepts.value?.find((c) => c.id === concept.value)?.attributes.product
+    return own ?? ai.facts.value.product?.line ?? ''
+  },
+  set: (v: string) => {
+    typed.value = v
+  },
+})
+const conceptItems = computed(() =>
+  (concepts.value ?? []).map((c) => ({
+    value: c.id,
+    title: `${c.attributes.number}. ${c.attributes.title} (${c.attributes.persona.code})`,
+  })),
+)
+const secondsItems = computed(() =>
+  SCRIPT_DURATIONS.map((n) => ({
+    value: n as number,
+    title: t('app.strategy.scripts.brief.seconds', { n }),
+  })),
+)
+const missing = computed(() => {
+  if (kind === 'scripts') return concept.value === null
+  return kind === 'translation' && who.value === null
+})
+
+const title = computed(() => {
+  switch (kind) {
+    case 'usps':
+      return t('app.strategy.ai.ask.titleUsps')
+    case 'matrix':
+      return t('app.strategy.ai.ask.titleMatrix', { market: props.market ?? '' })
+    case 'concepts':
+      return t('app.strategy.ai.ask.titleConcepts', { market: props.market ?? '' })
+    case 'scripts':
+      return isNew.value
+        ? t('app.strategy.ai.ask.titleScript', { name: props.creator ?? '' })
+        : t('app.strategy.ai.ask.titleGaps')
+    default:
+      return t('app.strategy.ai.ask.titleTranslation', { language: props.language ?? '' })
+  }
+})
+const intro = computed(() => {
+  switch (kind) {
+    case 'usps':
+      return t('app.strategy.ai.ask.introUsps')
+    case 'matrix':
+      return t('app.strategy.ai.ask.introMatrix')
+    case 'concepts':
+      return t('app.strategy.ai.ask.introConcepts')
+    case 'scripts':
+      return isNew.value ? t('app.strategy.ai.ask.introScript') : t('app.strategy.ai.ask.introGaps')
+    default:
+      return props.again
+        ? t('app.strategy.ai.ask.introAgain')
+        : t('app.strategy.ai.ask.introTranslation')
+  }
+})
+/** In plain words what `SentFields.php` lists for this kind. */
+const sent = computed(() => {
+  switch (kind) {
+    case 'usps':
+      return ['brand', 'answers', 'usps', 'file']
+    case 'matrix':
+      return ['matrixUsps', 'personas', 'redLines']
+    case 'concepts':
+      return ['matrixUsps', 'personas', 'matrixCells', 'conceptTitles', 'offers']
+    case 'scripts':
+      return [
+        'concept',
+        'conceptPersona',
+        'productLine',
+        'length',
+        ...(isNew.value ? [] : ['scriptSoFar']),
+        'legal',
+      ]
+    default:
+      return ['english', 'productLine', 'productNames', 'speaker']
+  }
+})
+const notSent = computed(() => {
+  if (kind === 'scripts') return t('app.strategy.ai.ask.notSentScript')
+  if (kind === 'translation') return t('app.strategy.ai.ask.notSentTranslation')
+  return t('app.strategy.ai.ask.notSent')
+})
 
 const maxBytes = computed(() => status.value?.file_max_bytes ?? 20 * MB)
 const fileItems = computed(() =>
@@ -61,8 +179,8 @@ function size(bytes: number): string {
 }
 
 const blocked = computed(() => {
-  const code = blockedBy(status.value, ai.approved.value)
-  return code === null ? null : reasonText(code, t, locale.value)
+  const code = blockedBy(status.value, closedReason(ai))
+  return code === null ? null : reasonText(code, t, locale.value, kind)
 })
 const used = computed(() => {
   const b = status.value?.budget
@@ -73,9 +191,6 @@ const used = computed(() => {
         limit: dollars(b.limit_cents, locale.value),
       })
 })
-const sent = computed(() =>
-  matrix ? ['matrixUsps', 'personas', 'redLines'] : ['brand', 'answers', 'usps', 'file'],
-)
 
 async function load(): Promise<void> {
   const s = ai.scope.value
@@ -86,16 +201,31 @@ async function load(): Promise<void> {
     const answer = (await aiApi.status(s)).data
     if (mine === session) status.value = answer
   } catch (err) {
-    if (mine === session) error.value = aiErrorMessage(err, t, locale.value)
+    if (mine === session) error.value = aiErrorMessage(err, t, locale.value, kind)
   } finally {
     if (mine === session) loading.value = false
   }
-  if (matrix || mine !== session) return
-  try {
-    const list = (await brandFilesApi.list(s.agencyId, s.brandId, { per_page: 100 })).data
-    if (mine === session) files.value = list.filter((f) => f.attributes.mime_type === PDF)
-  } catch {
-    // The list of files is a help: without it a PDF can still be uploaded, or none sent.
+  if (mine !== session) return
+  if (kind === 'usps') {
+    try {
+      const list = (await brandFilesApi.list(s.agencyId, s.brandId, { per_page: 100 })).data
+      if (mine === session) files.value = list.filter((f) => f.attributes.mime_type === PDF)
+    } catch {
+      // The list of files is a help: without it a PDF can still be uploaded, or none sent.
+    }
+  }
+  if (kind === 'scripts' && props.marketId !== undefined) {
+    try {
+      const list = (await strategyApi.listConcepts(s, props.marketId)).data
+      if (mine !== session) return
+      concepts.value = list
+      // The concept of the last question stays picked; with one concept there is nothing to pick.
+      const last = ai.run.value?.concept ?? null
+      concept.value =
+        list.find((c) => c.id === last)?.id ?? (list.length === 1 ? (list[0]?.id ?? null) : null)
+    } catch {
+      if (mine === session) error.value = t('app.strategy.errors.loadFailed')
+    }
   }
 }
 
@@ -113,6 +243,11 @@ watch(
     picked.value = null
     uploading.value = null
     asking.value = false
+    concepts.value = null
+    concept.value = null
+    seconds.value = 30
+    typed.value = null
+    who.value = props.speaker ?? null
     void load()
   },
   { immediate: true },
@@ -168,19 +303,40 @@ function onChosen(e: Event): void {
   input.value = ''
 }
 
+function body(): AiAskBody {
+  const line = product.value.trim()
+  const out: AiAskBody = {}
+  if (kind === 'usps' && picked.value !== null) out.file = picked.value
+  if (kind === 'scripts') {
+    if (concept.value !== null) out.concept = concept.value
+    if (isNew.value) out.duration_seconds = seconds.value
+  }
+  if (kind === 'translation') {
+    if (who.value !== null) out.speaker = who.value
+    if (props.again === true) out.again = true
+  }
+  if ((kind === 'scripts' || kind === 'translation') && line !== '') out.product = line
+  return out
+}
 async function submit(): Promise<void> {
   if (asking.value) return
   asking.value = true
   error.value = null
   try {
-    await ai.ask(picked.value)
+    await ai.ask(body())
     emit('asked')
     emit('update:modelValue', false)
   } catch (err) {
-    error.value = aiErrorMessage(err, t, locale.value)
+    error.value = aiErrorMessage(err, t, locale.value, kind)
   } finally {
     asking.value = false
   }
+}
+function pickSpeaker(v: unknown): void {
+  const found = AI_SPEAKERS.find((s) => s === v)
+  if (found === undefined) return
+  who.value = found
+  emit('update:speaker', found)
 }
 function close(): void {
   if (!asking.value) emit('update:modelValue', false)
@@ -203,26 +359,102 @@ defineExpose({ upload })
   >
     <v-card>
       <v-card-title class="text-h6 text-wrap text-break pt-4 px-6" data-test="ai-ask-title">
-        {{
-          matrix
-            ? t('app.strategy.ai.ask.titleMatrix', { market: market ?? '' })
-            : t('app.strategy.ai.ask.titleUsps')
-        }}
+        {{ title }}
       </v-card-title>
       <v-card-text class="ai-ask px-6">
-        <p class="ai-ask__p">
-          {{ matrix ? t('app.strategy.ai.ask.introMatrix') : t('app.strategy.ai.ask.introUsps') }}
+        <p class="ai-ask__p" data-test="ai-ask-intro">{{ intro }}</p>
+
+        <p
+          v-if="ai.facts.value.language?.weak"
+          class="ai-ask__p ai-ask__weak"
+          data-test="ai-ask-weak"
+        >
+          <v-icon icon="mdi-alert-outline" size="16" aria-hidden="true" />
+          {{ t('app.strategy.ai.ask.weak', { language: language ?? '' }) }}
         </p>
+
+        <div v-if="kind === 'scripts'" class="ai-ask__fields" data-test="ai-ask-script">
+          <p
+            v-if="concepts !== null && concepts.length === 0"
+            class="ai-ask__p"
+            data-test="ai-ask-no-concepts"
+          >
+            {{ t('app.strategy.ai.ask.noConcepts') }}
+          </p>
+          <v-select
+            v-else
+            v-model="concept"
+            :items="conceptItems"
+            item-title="title"
+            item-value="value"
+            :label="t('app.strategy.concepts.decision.concept')"
+            :loading="concepts === null && loading"
+            variant="outlined"
+            density="comfortable"
+            hide-details
+            :menu-props="MENU_PROPS"
+            data-test="ai-ask-concept"
+          />
+          <v-select
+            v-if="isNew"
+            v-model="seconds"
+            :items="secondsItems"
+            item-title="title"
+            item-value="value"
+            :label="t('app.strategy.scripts.brief.duration')"
+            variant="outlined"
+            density="comfortable"
+            hide-details
+            :menu-props="MENU_PROPS"
+            data-test="ai-ask-seconds"
+          />
+        </div>
+
+        <div v-if="kind === 'translation'" class="ai-ask__fields" data-test="ai-ask-speaker">
+          <v-radio-group
+            :model-value="who"
+            :label="t('app.strategy.ai.ask.speaker')"
+            inline
+            density="compact"
+            hide-details
+            class="ai-ask__speaker"
+            @update:model-value="pickSpeaker"
+          >
+            <v-radio
+              v-for="s in AI_SPEAKERS"
+              :key="s"
+              :value="s"
+              :label="
+                s === 'woman'
+                  ? t('app.strategy.ai.ask.speakerWoman')
+                  : s === 'man'
+                    ? t('app.strategy.ai.ask.speakerMan')
+                    : t('app.strategy.ai.ask.speakerNotSaid')
+              "
+              :data-test="`ai-ask-speaker-${s}`"
+            />
+          </v-radio-group>
+          <p class="ai-ask__goes" data-test="ai-ask-speaker-goes">
+            <v-icon icon="mdi-arrow-top-right" size="14" aria-hidden="true" />
+            {{ t('app.strategy.ai.ask.speakerSent') }}
+          </p>
+        </div>
+
+        <AiProductField
+          v-if="kind === 'scripts' || kind === 'translation'"
+          v-model="product"
+          :names="ai.facts.value.product?.names ?? []"
+        />
 
         <div>
           <h3 class="ai-ask__h">{{ t('app.strategy.ai.ask.sentTitle') }}</h3>
           <ul class="ai-ask__list" data-test="ai-ask-sent">
             <li v-for="key in sent" :key="key">{{ t(`app.strategy.ai.ask.sent.${key}`) }}</li>
           </ul>
-          <p class="ai-ask__p ai-ask__p--small">{{ t('app.strategy.ai.ask.notSent') }}</p>
+          <p class="ai-ask__p ai-ask__p--small" data-test="ai-ask-not-sent">{{ notSent }}</p>
         </div>
 
-        <div v-if="!matrix" class="ai-ask__file">
+        <div v-if="kind === 'usps'" class="ai-ask__file">
           <div class="ai-ask__file-row">
             <v-select
               v-model="picked"
@@ -302,7 +534,9 @@ defineExpose({ upload })
           variant="flat"
           prepend-icon="mdi-creation-outline"
           :loading="asking"
-          :disabled="loading || blocked !== null || uploading !== null || status === null"
+          :disabled="
+            loading || blocked !== null || uploading !== null || status === null || missing
+          "
           data-test="ai-ask-submit"
           @click="submit"
         >
@@ -328,6 +562,32 @@ defineExpose({ upload })
   font-size: 12px;
   line-height: 17px;
   color: rgb(var(--v-theme-on-surface-variant));
+}
+.ai-ask__weak {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 600;
+}
+.ai-ask__weak .v-icon {
+  margin-top: 2px;
+  color: var(--agency-brand-amber);
+}
+.ai-ask__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ai-ask__speaker :deep(.v-selection-control-group) {
+  gap: 4px 16px;
+}
+.ai-ask__speaker :deep(.v-label) {
+  font-size: 14px;
+  opacity: 1;
+}
+.ai-ask__speaker :deep(.v-input__control > .v-label) {
+  margin-inline-start: 0;
+  font-weight: 600;
 }
 .ai-ask__h {
   margin: 0 0 6px;

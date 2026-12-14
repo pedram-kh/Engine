@@ -4,7 +4,13 @@ import { useI18n } from 'vue-i18n'
 
 import type { AiDrafts } from '../composables/useAiDrafts'
 
-const props = defineProps<{ ai: AiDrafts; disabled?: boolean }>()
+const props = defineProps<{
+  ai: AiDrafts
+  disabled?: boolean
+  /** Other words than "AI draft", and the name tests find it by ("Translate again"). */
+  label?: string
+  testId?: string
+}>()
 const emit = defineEmits<{ ask: [] }>()
 const { t } = useI18n()
 const going = props.ai.going
@@ -18,10 +24,10 @@ const loaded = props.ai.loaded
     class="ai-ask-btn"
     prepend-icon="mdi-creation-outline"
     :disabled="disabled || going || !loaded"
-    data-test="ai-ask"
+    :data-test="testId ?? 'ai-ask'"
     @click="emit('ask')"
   >
-    {{ t('app.strategy.ai.button') }}
+    {{ label ?? t('app.strategy.ai.button') }}
   </v-btn>
 </template>
 

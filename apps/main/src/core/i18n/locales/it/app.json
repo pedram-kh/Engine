@@ -3048,7 +3048,19 @@
             "file": "Il PDF che scegli qui, se ne scegli uno",
             "matrixUsps": "Gli USP di questa ondata",
             "personas": "Le persone di questo mercato, senza il loro nome",
-            "redLines": "Ciò che il cliente ha detto di non dire"
+            "redLines": "Ciò che il cliente ha detto di non dire",
+            "matrixCells": "La matrice di questo mercato: il livello e il messaggio di ogni cella, mai il tuo motivo interno",
+            "conceptTitles": "I titoli dei concept che questo mercato ha già, per non ripeterli",
+            "offers": "I prodotti e le offerte indicati dal cliente, ciò che non si deve dire e i limiti legali",
+            "concept": "Il concept che scegli, senza la sua ipotesi",
+            "conceptPersona": "La persona e gli USP di quel concept, senza il nome",
+            "productLine": "La riga del prodotto qui sotto",
+            "length": "La durata, l'angolo e l'ambientazione",
+            "scriptSoFar": "Ciò che è già scritto in questo script, perché le nuove parti si accordino",
+            "legal": "Ciò che il cliente ha detto di non dire e i limiti legali",
+            "english": "I testi inglesi di questo script e la lingua in cui tradurre",
+            "productNames": "I prodotti indicati dal cliente, perché i loro nomi restino come sono",
+            "speaker": "Chi parla: l'unica parola che scegli sopra"
           },
           "notSent": "Non vengono mai inviati: referenti, account pubblicitari, obiettivi e spesa, commenti e note.",
           "file": "Un PDF da leggere (facoltativo)",
@@ -3060,7 +3072,27 @@
           "replaces": "Le bozze su cui nessuno ha deciso vengono sostituite da quelle nuove.",
           "used": "Usato questo mese: {used} di {limit}",
           "nearlyUsed": "Il budget IA di questo mese è quasi tutto usato.",
-          "submit": "Chiedi"
+          "submit": "Chiedi",
+          "titleConcepts": "Chiedi all'IA bozze di concept · {market}",
+          "titleScript": "Bozza IA di un nuovo script · {name}",
+          "titleGaps": "Bozza IA per le parti vuote di questo script",
+          "titleTranslation": "Bozza IA della traduzione · {language}",
+          "introConcepts": "L'IA scrive da tre a sei bozze di nuovi concept, ognuna per una persona. Nessuno le vede finché non ne accetti una, e i tuoi concept restano come sono.",
+          "introScript": "L'IA scrive la bozza di uno script intero a partire da un concept. Non c'è un nuovo script finché non accetti la bozza.",
+          "introGaps": "L'IA scrive una bozza solo per gli hook e le righe vuoti. Ciò che è scritto resta com'è. Nessuno vede la bozza finché non la accetti.",
+          "introTranslation": "L'IA traduce i testi ancora vuoti. Nessuno vede la traduzione finché non la accetti.",
+          "introAgain": "L'IA traduce di nuovo i testi venuti da una bozza IA che nessuno ha modificato. Un testo scritto o modificato da una persona resta com'è. Il vecchio testo resta finché non accetti quello nuovo.",
+          "notSentScript": "Non viene mai inviato: nulla sul creator, commenti e note, obiettivi e spesa.",
+          "notSentTranslation": "A parte quell'unica parola, non viene inviato nulla sul creator. Commenti, note, obiettivi e spesa non vengono mai inviati.",
+          "noConcepts": "Questo mercato non ha ancora un concept. Scrivi o accetta prima un concept: la bozza di uno script parte da lì.",
+          "product": "Prodotto",
+          "productHint": "Il nome del prodotto, come va detto e scritto.",
+          "speaker": "Chi parla?",
+          "speakerWoman": "Una donna",
+          "speakerMan": "Un uomo",
+          "speakerNotSaid": "Non indicato",
+          "speakerSent": "Quest'unica parola sul creator viene inviata al servizio di IA. Non viene conservata nel profilo del creator.",
+          "weak": "L'IA è probabilmente più debole in questa lingua ({language}). Aspettati più correzioni."
         },
         "run": {
           "waiting": "In attesa di iniziare…",
@@ -3079,7 +3111,10 @@
           "matrix": "Gli USP o le persone sono cambiati dopo la scrittura",
           "body": "Leggi le bozze tenendone conto, oppure chiedi di nuovo.",
           "again": "Chiedi di nuovo",
-          "dismiss": "Chiudi"
+          "dismiss": "Chiudi",
+          "concepts": "Gli USP, le persone o la matrice sono cambiati dopo la scrittura",
+          "scripts": "Il concept o lo script è cambiato dopo la scrittura",
+          "translation": "Il testo inglese è cambiato dopo la scrittura"
         },
         "draft": {
           "choose": "Scegli la bozza «{title}»",
@@ -3087,7 +3122,15 @@
           "tooLong": "Troppo lunga: accorciala prima di accettare",
           "hasCode": "Contiene un codice interno: modifica prima di accettare",
           "accept": "Accetta",
-          "throwAway": "Scarta"
+          "throwAway": "Scarta",
+          "partHint": "Accettando si aggiunge ogni parte che qui ha del testo. Svuota un campo per lasciarlo fuori.",
+          "leftOut": "Lasciato fuori",
+          "clear": "Lascia fuori",
+          "placeTaken": "Nel frattempo qualcuno ha scritto qui. Lascia fuori questa parte per accettare il resto.",
+          "numberMissing": "Qui manca un numero del testo inglese.",
+          "checkOnScreen": "Controlla questo testo a schermo: molto è stato tolto per tenerlo breve.",
+          "speakerNotSaid": "Il genere di chi parla non è stato indicato. Controlla le forme che ne dipendono.",
+          "replaces": "Accettando si sostituisce il testo dell'IA che c'è ora."
         },
         "bulk": {
           "all": "Scegli tutte",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Questa bozza è troppo lunga. Accorciala prima di accettare.",
           "draftHasCode": "Il testo di questa bozza contiene un codice interno. Modificalo prima di accettare.",
           "cellWritten": "Nel frattempo qualcuno ha compilato questa cella. Non è stato cambiato nulla.",
-          "tooMany": "Troppe richieste in poco tempo. Aspetta un minuto e riprova."
+          "tooMany": "Troppe richieste in poco tempo. Aspetta un minuto e riprova.",
+          "conceptsNothingToGoOn": "Non c'è ancora nulla da cui scrivere dei concept. A questo mercato serve una persona e all'ondata un USP.",
+          "conceptsFull": "Questo mercato ha il numero massimo di concept. Archiviane uno prima di chiedere bozze.",
+          "scriptNothingToGoOn": "Il concept scelto non ha testo da cui scrivere uno script. Compilalo prima.",
+          "translationNothingToGoOn": "Questo script non ha ancora un testo inglese da tradurre.",
+          "translationNothingToDraft": "In questa lingua non c'è nulla di vuoto e nessun testo dell'IA può essere tradotto di nuovo.",
+          "scriptNotDraft": "Questo script non è più una bozza, quindi non si può aggiungere nulla. Riportalo prima a Bozza.",
+          "scriptGone": "Questo script non c'è più.",
+          "productNeeded": "Indica di quale prodotto si tratta. Qui non c'è un nome da inserire.",
+          "languageNotOffered": "La traduzione con l'IA non è offerta per questa lingua.",
+          "draftEmpty": "In questa bozza non è rimasto testo da accettare. Scrivi qualcosa o scartala.",
+          "placeTaken": "Nel frattempo qualcuno ha scritto in uno di questi punti. Non è stato cambiato nulla. Lascia fuori quella parte, poi accetta il resto."
+        },
+        "fromDraft": "Da una bozza IA",
+        "fromDraftHint": "Questo testo viene da una bozza IA. Il segno sparisce quando qualcuno modifica il testo.",
+        "open": {
+          "parts": "Hook e righe vuoti: {count}",
+          "texts": "Testi vuoti in {language}: {count}",
+          "again": "Testi IA non modificati in {language}: {count}",
+          "againButton": "Traduci di nuovo"
+        },
+        "newScript": {
+          "title": "Nuovo script da una bozza IA · {name}",
+          "body": "L'IA scrive hook e righe a partire da un concept che scegli. Leggi e modifichi la bozza prima che diventi uno script.",
+          "back": "Torna agli script"
         }
       }
     },

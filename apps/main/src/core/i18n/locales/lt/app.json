@@ -3048,7 +3048,19 @@
             "file": "Čia pasirinktas PDF, jei jį pasirenkate",
             "matrixUsps": "Šios bangos USP",
             "personas": "Šios rinkos personos be jų vardų",
-            "redLines": "Ką klientas pasakė, kad sakyti negalima"
+            "redLines": "Ką klientas pasakė, kad sakyti negalima",
+            "matrixCells": "Šios rinkos matrica: kiekvieno langelio lygis ir žinutė, niekada jūsų vidinė priežastis",
+            "conceptTitles": "Šios rinkos jau turimų koncepcijų pavadinimai, kad jos nesikartotų",
+            "offers": "Kliento nurodyti produktai ir pasiūlymai, ko negalima sakyti, ir teisiniai apribojimai",
+            "concept": "Jūsų pasirinkta koncepcija be jos hipotezės",
+            "conceptPersona": "Tos koncepcijos persona ir USP, be vardo",
+            "productLine": "Žemiau esanti produkto eilutė",
+            "length": "Trukmė, kampas ir aplinka",
+            "scriptSoFar": "Kas šiame scenarijuje jau parašyta, kad naujos dalys derėtų",
+            "legal": "Ką klientas pasakė, kad sakyti negalima, ir teisiniai apribojimai",
+            "english": "Šio scenarijaus angliški tekstai ir kalba, į kurią verčiama",
+            "productNames": "Kliento nurodyti produktai, kad jų pavadinimai liktų tokie, kokie yra",
+            "speaker": "Kas kalba: vienintelis žodis, kurį pasirenkate viršuje"
           },
           "notSent": "Niekada nesiunčiama: kontaktiniai asmenys, reklamos paskyros, tikslai ir išlaidos, komentarai ir pastabos.",
           "file": "PDF, kurį reikia perskaityti (neprivaloma)",
@@ -3060,7 +3072,27 @@
           "replaces": "Juodraščiai, dėl kurių niekas nesprendė, pakeičiami naujais.",
           "used": "Panaudota šį mėnesį: {used} iš {limit}",
           "nearlyUsed": "Didžioji šio mėnesio DI biudžeto dalis panaudota.",
-          "submit": "Paprašyti"
+          "submit": "Paprašyti",
+          "titleConcepts": "Paprašyti DI koncepcijų juodraščių · {market}",
+          "titleScript": "Naujo scenarijaus DI juodraštis · {name}",
+          "titleGaps": "DI juodraštis tuščioms šio scenarijaus dalims",
+          "titleTranslation": "Vertimo DI juodraštis · {language}",
+          "introConcepts": "DI rašo nuo trijų iki šešių naujų koncepcijų juodraščių, kiekvieną vienai personai. Niekas jų nemato, kol kurio nors nepriimsite, o jūsų pačių koncepcijos lieka tokios, kokios yra.",
+          "introScript": "DI iš koncepcijos parašo vieną viso scenarijaus juodraštį. Naujo scenarijaus nėra, kol nepriimsite juodraščio.",
+          "introGaps": "DI rašo juodraštį tik tuštiems kabliukams ir eilutėms. Kas parašyta, lieka taip, kaip yra. Niekas nemato juodraščio, kol jo nepriimsite.",
+          "introTranslation": "DI verčia tekstus, kurie dar tušti. Niekas nemato vertimo, kol jo nepriimsite.",
+          "introAgain": "DI iš naujo verčia tekstus, kurie atsirado iš DI juodraščio ir kurių niekas nepakeitė. Žmogaus parašytas ar pakeistas tekstas lieka toks, koks yra. Senasis tekstas lieka, kol nepriimsite naujojo.",
+          "notSentScript": "Niekada nesiunčiama: nieko apie kūrėją, komentarai ir pastabos, tikslai ir išlaidos.",
+          "notSentTranslation": "Be šio vieno žodžio, apie kūrėją nesiunčiama nieko. Komentarai, pastabos, tikslai ir išlaidos niekada nesiunčiami.",
+          "noConcepts": "Ši rinka dar neturi koncepcijos. Pirmiausia parašykite arba priimkite koncepciją: scenarijaus juodraštis prasideda nuo jos.",
+          "product": "Produktas",
+          "productHint": "Produkto pavadinimas taip, kaip jį reikia sakyti ir rašyti.",
+          "speaker": "Kas kalba?",
+          "speakerWoman": "Moteris",
+          "speakerMan": "Vyras",
+          "speakerNotSaid": "Nenurodyta",
+          "speakerSent": "Šis vienas žodis apie kūrėją siunčiamas DI paslaugai. Kūrėjo profilyje jis nesaugomas.",
+          "weak": "DI šia kalba ({language}) tikriausiai silpnesnis. Tikėkitės daugiau taisymų."
         },
         "run": {
           "waiting": "Laukiama pradžios…",
@@ -3079,7 +3111,10 @@
           "matrix": "USP ar personos pasikeitė po to, kai tai buvo parašyta",
           "body": "Skaitykite juodraščius turėdami tai omenyje arba paprašykite dar kartą.",
           "again": "Paprašyti dar kartą",
-          "dismiss": "Uždaryti"
+          "dismiss": "Uždaryti",
+          "concepts": "USP, personos ar matrica pasikeitė po to, kai tai buvo parašyta",
+          "scripts": "Koncepcija ar scenarijus pasikeitė po to, kai tai buvo parašyta",
+          "translation": "Angliškas tekstas pasikeitė po to, kai tai buvo parašyta"
         },
         "draft": {
           "choose": "Pasirinkti juodraštį „{title}“",
@@ -3087,7 +3122,15 @@
           "tooLong": "Per ilgas: sutrumpinkite prieš priimdami",
           "hasCode": "Yra vidinis kodas: pataisykite prieš priimdami",
           "accept": "Priimti",
-          "throwAway": "Išmesti"
+          "throwAway": "Išmesti",
+          "partHint": "Priėmus pridedama kiekviena dalis, kuri čia turi teksto. Kad lauką praleistumėte, jį ištuštinkite.",
+          "leftOut": "Praleista",
+          "clear": "Praleisti",
+          "placeTaken": "Kažkas tuo metu čia rašė. Praleiskite šią dalį, kad priimtumėte likusias.",
+          "numberMissing": "Čia trūksta skaičiaus iš angliško teksto.",
+          "checkOnScreen": "Patikrinkite šį ekrano tekstą: daug praleista, kad jis liktų trumpas.",
+          "speakerNotSaid": "Kalbančiojo lytis nenurodyta. Patikrinkite nuo jos priklausančias formas.",
+          "replaces": "Priėmus pakeičiamas dabar ten esantis DI tekstas."
         },
         "bulk": {
           "all": "Pasirinkti visus",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Šis juodraštis per ilgas. Sutrumpinkite prieš priimdami.",
           "draftHasCode": "Šio juodraščio tekste yra vidinis kodas. Pataisykite prieš priimdami.",
           "cellWritten": "Kažkas tuo metu užpildė šį langelį. Niekas nebuvo pakeista.",
-          "tooMany": "Per daug užklausų per trumpą laiką. Palaukite minutę ir bandykite dar kartą."
+          "tooMany": "Per daug užklausų per trumpą laiką. Palaukite minutę ir bandykite dar kartą.",
+          "conceptsNothingToGoOn": "Dar nėra iš ko rašyti koncepcijų. Šiai rinkai reikia personos, o bangai – USP.",
+          "conceptsFull": "Ši rinka turi didžiausią koncepcijų skaičių. Prieš prašydami juodraščių, vieną suarchyvuokite.",
+          "scriptNothingToGoOn": "Pasirinkta koncepcija neturi teksto, iš kurio būtų galima rašyti scenarijų. Pirmiausia ją užpildykite.",
+          "translationNothingToGoOn": "Šis scenarijus dar neturi angliško teksto, kurį būtų galima versti.",
+          "translationNothingToDraft": "Šia kalba nieko tuščio nėra ir nė vieno DI teksto negalima versti iš naujo.",
+          "scriptNotDraft": "Šis scenarijus nebėra juodraštis, todėl jo papildyti negalima. Pirmiausia grąžinkite jį į būseną „Juodraštis“.",
+          "scriptGone": "Šio scenarijaus nebėra.",
+          "productNeeded": "Nurodykite, kuriam produktui tai skirta. Čia nėra pavadinimo, kurį būtų galima įrašyti.",
+          "languageNotOffered": "Šiai kalbai DI vertimas nesiūlomas.",
+          "draftEmpty": "Šiame juodraštyje nebeliko teksto, kurį būtų galima priimti. Ką nors jame parašykite arba jį išmeskite.",
+          "placeTaken": "Kažkas tuo metu rašė vienoje iš šių vietų. Niekas nebuvo pakeista. Praleiskite tą dalį, tada priimkite likusias."
+        },
+        "fromDraft": "Iš DI juodraščio",
+        "fromDraftHint": "Šis tekstas atsirado iš DI juodraščio. Žyma dingsta, kai kas nors pakeičia tekstą.",
+        "open": {
+          "parts": "Tušti kabliukai ir eilutės: {count}",
+          "texts": "Tušti tekstai, {language}: {count}",
+          "again": "Nepakeisti DI tekstai, {language}: {count}",
+          "againButton": "Versti iš naujo"
+        },
+        "newScript": {
+          "title": "Naujas scenarijus iš DI juodraščio · {name}",
+          "body": "DI rašo kabliukus ir eilutes iš jūsų pasirinktos koncepcijos. Juodraštį perskaitote ir pakeičiate, prieš jam tampant scenarijumi.",
+          "back": "Atgal į scenarijus"
         }
       }
     },

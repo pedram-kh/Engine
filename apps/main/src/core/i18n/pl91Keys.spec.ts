@@ -1,5 +1,5 @@
 /**
- * PL-9.1 — every text of the AI drafts (`app.strategy.ai.*`) exists in all 24 UI locales, keeps the English `{placeholders}`, and every
+ * PL-9.1, PL-9.2 — every text of the AI drafts (`app.strategy.ai.*`) exists in all 24 UI locales, keeps the English `{placeholders}`, and every
  * key the code builds from the stem `app.strategy.ai` is a real text. The 23 other languages are machine-written: this pins that they
  * exist and are well-formed, not that a native speaker approved them.
  */
@@ -37,7 +37,7 @@ function used(): string[] {
   const files = [
     path.join(STRATEGY, 'aiLogic.ts'),
     ...readdirSync(path.join(STRATEGY, 'components'))
-      .filter((f) => /^(Ai.*|UspsStep|MatrixStep)\.vue$/.test(f))
+      .filter((f) => /^(Ai.*|UspsStep|MatrixStep|Concept.*|Script.*)\.vue$/.test(f))
       .map((f) => path.join(STRATEGY, 'components', f)),
   ]
   const out = new Set<string>()
@@ -53,10 +53,10 @@ function used(): string[] {
   return [...out].sort()
 }
 
-describe('PL-9.1 texts', () => {
+describe('PL-9.1 and PL-9.2 texts', () => {
   it('there are 24 locales and the English set is the one the screens were built with', () => {
     expect(UI_LOCALES).toHaveLength(24)
-    expect(Object.keys(en)).toHaveLength(81) // 78, and the three of fix F6
+    expect(Object.keys(en)).toHaveLength(144) // PL-9.1: 78, and the three of fix F6; PL-9.2: 63
   })
 
   it.each([...UI_LOCALES])(

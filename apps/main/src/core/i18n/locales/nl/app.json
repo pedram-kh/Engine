@@ -3048,7 +3048,19 @@
             "file": "De pdf die je hier kiest, als je er een kiest",
             "matrixUsps": "De USP's van deze golf",
             "personas": "De persona's van deze markt, zonder hun voornamen",
-            "redLines": "Wat de klant heeft gezegd dat niet gezegd mag worden"
+            "redLines": "Wat de klant heeft gezegd dat niet gezegd mag worden",
+            "matrixCells": "De matrix van deze markt: het niveau en de boodschap van elke cel, nooit je interne reden",
+            "conceptTitles": "De titels van de concepten die deze markt al heeft, zodat ze niet worden herhaald",
+            "offers": "De producten en aanbiedingen die de klant noemde, wat niet gezegd mag worden en de wettelijke grenzen",
+            "concept": "Het concept dat je kiest, zonder de hypothese",
+            "conceptPersona": "De persona en de USP's van dat concept, zonder voornaam",
+            "productLine": "De productregel hieronder",
+            "length": "De lengte, de invalshoek en de setting",
+            "scriptSoFar": "Wat er al in dit script staat, zodat de nieuwe delen erbij passen",
+            "legal": "Wat volgens de klant niet gezegd mag worden en de wettelijke grenzen",
+            "english": "De Engelse teksten van dit script en de taal waarin wordt vertaald",
+            "productNames": "De producten die de klant noemde, zodat hun namen blijven zoals ze zijn",
+            "speaker": "Wie er spreekt: het ene woord dat je hierboven kiest"
           },
           "notSent": "Nooit gestuurd: contactpersonen, advertentieaccounts, doelen en uitgaven, opmerkingen en notities.",
           "file": "Een pdf om te lezen (optioneel)",
@@ -3060,7 +3072,27 @@
           "replaces": "De concepten waarover niemand heeft beslist, worden vervangen door de nieuwe.",
           "used": "Gebruikt deze maand: {used} van {limit}",
           "nearlyUsed": "Het grootste deel van het AI-budget van deze maand is gebruikt.",
-          "submit": "Vragen"
+          "submit": "Vragen",
+          "titleConcepts": "Vraag de AI om voorstellen voor concepten · {market}",
+          "titleScript": "AI-voorstel voor een nieuw script · {name}",
+          "titleGaps": "AI-voorstel voor de lege delen van dit script",
+          "titleTranslation": "AI-voorstel voor de vertaling · {language}",
+          "introConcepts": "De AI schrijft drie tot zes voorstellen voor nieuwe concepten, elk voor één persona. Niemand ziet ze totdat je er een accepteert, en je eigen concepten blijven zoals ze zijn.",
+          "introScript": "De AI schrijft op basis van een concept één voorstel voor een heel script. Er is pas een nieuw script als je het voorstel accepteert.",
+          "introGaps": "De AI schrijft alleen een voorstel voor de lege hooks en regels. Wat er staat, blijft zoals het is. Niemand ziet het voorstel totdat je het accepteert.",
+          "introTranslation": "De AI vertaalt de teksten die nog leeg zijn. Niemand ziet de vertaling totdat je die accepteert.",
+          "introAgain": "De AI vertaalt opnieuw de teksten die uit een AI-voorstel komen en die niemand heeft gewijzigd. Een tekst die iemand heeft geschreven of gewijzigd, blijft zoals die is. De oude tekst blijft staan totdat je de nieuwe accepteert.",
+          "notSentScript": "Nooit gestuurd: iets over de creator, opmerkingen en notities, doelen en uitgaven.",
+          "notSentTranslation": "Behalve dat ene woord wordt er niets over de creator gestuurd. Opmerkingen, notities, doelen en uitgaven worden nooit gestuurd.",
+          "noConcepts": "Deze markt heeft nog geen concept. Schrijf of accepteer eerst een concept: een scriptvoorstel begint daarmee.",
+          "product": "Product",
+          "productHint": "De naam van het product, zoals die gezegd en geschreven moet worden.",
+          "speaker": "Wie spreekt er?",
+          "speakerWoman": "Een vrouw",
+          "speakerMan": "Een man",
+          "speakerNotSaid": "Niet gezegd",
+          "speakerSent": "Dit ene woord over de creator wordt naar de AI-dienst gestuurd. Het wordt niet in het profiel van de creator bewaard.",
+          "weak": "AI is in deze taal ({language}) waarschijnlijk zwakker. Reken op meer correcties."
         },
         "run": {
           "waiting": "Wacht om te beginnen…",
@@ -3079,7 +3111,10 @@
           "matrix": "De USP's of persona's zijn gewijzigd nadat dit is geschreven",
           "body": "Lees de concepten met dat in gedachten, of vraag opnieuw.",
           "again": "Opnieuw vragen",
-          "dismiss": "Sluiten"
+          "dismiss": "Sluiten",
+          "concepts": "De USP's, persona's of matrix zijn gewijzigd nadat dit is geschreven",
+          "scripts": "Het concept of het script is gewijzigd nadat dit is geschreven",
+          "translation": "De Engelse tekst is gewijzigd nadat dit is geschreven"
         },
         "draft": {
           "choose": "Kies het concept “{title}”",
@@ -3087,7 +3122,15 @@
           "tooLong": "Te lang: kort in voordat je accepteert",
           "hasCode": "Bevat een interne code: bewerk voor je accepteert",
           "accept": "Accepteren",
-          "throwAway": "Weggooien"
+          "throwAway": "Weggooien",
+          "partHint": "Accepteren voegt elk deel toe dat hier tekst heeft. Maak een veld leeg om het weg te laten.",
+          "leftOut": "Weggelaten",
+          "clear": "Dit weglaten",
+          "placeTaken": "Iemand heeft hier ondertussen geschreven. Laat dit deel weg om de rest te accepteren.",
+          "numberMissing": "Hier ontbreekt een getal uit de Engelse tekst.",
+          "checkOnScreen": "Controleer deze tekst in beeld: er is veel weggelaten om hem kort te houden.",
+          "speakerNotSaid": "Het geslacht van de spreker is niet opgegeven. Controleer de vormen die daarvan afhangen.",
+          "replaces": "Accepteren vervangt de AI-tekst die er nu staat."
         },
         "bulk": {
           "all": "Alles kiezen",
@@ -3121,7 +3164,31 @@
           "draftTooLong": "Dit concept is te lang. Kort het in voordat je accepteert.",
           "draftHasCode": "De tekst van dit concept bevat een interne code. Bewerk het voor je het accepteert.",
           "cellWritten": "Iemand heeft deze cel ondertussen ingevuld. Er is niets gewijzigd.",
-          "tooMany": "Te veel verzoeken in korte tijd. Wacht een minuut en probeer het opnieuw."
+          "tooMany": "Te veel verzoeken in korte tijd. Wacht een minuut en probeer het opnieuw.",
+          "conceptsNothingToGoOn": "Er is nog niets om concepten van te schrijven. Deze markt heeft een persona nodig en de golf een USP.",
+          "conceptsFull": "Deze markt heeft het maximale aantal concepten. Archiveer er een voordat je om voorstellen vraagt.",
+          "scriptNothingToGoOn": "Het gekozen concept heeft geen tekst om een script van te schrijven. Vul het eerst in.",
+          "translationNothingToGoOn": "Dit script heeft nog geen Engelse tekst om te vertalen.",
+          "translationNothingToDraft": "Er is niets leeg in deze taal en er is geen AI-tekst die opnieuw vertaald kan worden.",
+          "scriptNotDraft": "Dit script heeft niet meer de status Concept, dus er kan niets aan worden toegevoegd. Zet het eerst terug op Concept.",
+          "scriptGone": "Dit script is er niet meer.",
+          "productNeeded": "Geef aan om welk product het gaat. Er is hier geen naam om in te vullen.",
+          "languageNotOffered": "Voor deze taal wordt geen AI-vertaling aangeboden.",
+          "draftEmpty": "Dit voorstel heeft geen tekst meer om te accepteren. Schrijf er iets in of gooi het weg.",
+          "placeTaken": "Iemand heeft ondertussen op een van deze plekken geschreven. Er is niets gewijzigd. Laat dat deel weg en accepteer dan de rest."
+        },
+        "fromDraft": "Uit een AI-concept",
+        "fromDraftHint": "Deze tekst komt uit een AI-concept. De markering verdwijnt zodra iemand de tekst wijzigt.",
+        "open": {
+          "parts": "Lege hooks en regels: {count}",
+          "texts": "Lege teksten in het {language}: {count}",
+          "again": "Ongewijzigde AI-teksten in het {language}: {count}",
+          "againButton": "Opnieuw vertalen"
+        },
+        "newScript": {
+          "title": "Nieuw script uit een AI-voorstel · {name}",
+          "body": "De AI schrijft hooks en regels op basis van een concept dat je kiest. Je leest en wijzigt het voorstel voordat het een script wordt.",
+          "back": "Terug naar de scripts"
         }
       }
     },

@@ -20,7 +20,7 @@ import type {
   WaveUspResource,
 } from '@catalyst/api-client'
 import { CEmptyState } from '@catalyst/ui'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useFocusFromRoute } from '../client/useFocusFromRoute'
@@ -31,9 +31,14 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { strategyApi } from '../api/strategy.api'
 import { bannerState, marketCounts, nextFunnelNote, showUnderMinimum } from '../conceptsLogic'
+import { useAiDrafts } from '../composables/useAiDrafts'
 import { useStrategyContext } from '../composables/useStrategyContext'
 import { nearLimit } from '../limitLogic'
 import { isGone, strategyErrorMessage } from '../strategyErrors'
+import AiAskButton from './AiAskButton.vue'
+import AiAskDialog from './AiAskDialog.vue'
+import AiConceptCard from './AiConceptCard.vue'
+import AiDraftBox from './AiDraftBox.vue'
 import ConceptCard from './ConceptCard.vue'
 import ConceptDecisionDialog from './ConceptDecisionDialog.vue'
 import ConceptDialog from './ConceptDialog.vue'
@@ -185,6 +190,49 @@ async function reload(): Promise<void> {
   emit('changed')
 }
 
+/**
+ * PL-9.2: AI drafts of concepts of the market shown, only with `features.ai`. Zero-or-one lists, never a `v-if`: with the flag off the
+ * page gains no node (not even a comment) and no request. The drafts are read again when the summary is.
+ */
+const ai = useAiDrafts(
+  'concepts',
+  scope,
+  computed(() => (market.value === '' ? null : market.value)),
+)
+const aiItems = computed(() => (ai.on.value ? [1] : []))
+const aiAsk = ref(false)
+/** The box stands under the cards, so the line above them says that a draft is being written, or how many are waiting. */
+const aiWaiting = computed(() =>
+  ai.on.value && (ai.going.value || ai.drafts.value.length > 0) ? [1] : [],
+)
+const aiLine = computed(() => {
+  if (!ai.going.value) return t('app.strategy.ai.waitingBelow', { count: ai.drafts.value.length })
+  return ai.run.value?.state === 'asked'
+    ? t('app.strategy.ai.run.waiting')
+    : t('app.strategy.ai.run.writing')
+})
+const aiUsps = computed(() =>
+  usps.value.map((u) => ({
+    id: u.id,
+    title: u.attributes.title,
+    color_key: u.attributes.color_key,
+  })),
+)
+function aiPersona(id: string | null) {
+  const p = personas.value.find((x) => x.id === id)?.attributes
+  return p === undefined ? null : { code: p.code, title: p.title, color_key: p.color_key }
+}
+watch(
+  () => props.summary,
+  () => void ai.refresh(),
+)
+async function showAiBox(): Promise<void> {
+  await nextTick()
+  document
+    .querySelector('[data-test="ai-box"]')
+    ?.scrollIntoView?.({ block: 'start', behavior: 'smooth' })
+}
+
 // Dialogs --------------------------------------------------------------------------------------------------
 const dialogOpen = ref(false)
 const editing = ref<WaveConceptResource | null>(null)
@@ -309,6 +357,13 @@ const deleteBody = computed(() => {
         </p>
       </div>
       <div class="step-head__actions">
+        <AiAskButton
+          v-for="n in aiItems"
+          :key="`ai${n}`"
+          :ai="ai"
+          :disabled="atMax || loading || failed || noPersonas || market === ''"
+          @ask="aiAsk = true"
+        />
         <v-btn
           variant="outlined"
           size="small"
@@ -322,6 +377,18 @@ const deleteBody = computed(() => {
         </v-btn>
       </div>
     </div>
+
+    <button
+      v-for="n in aiWaiting"
+      :key="`aiw${n}`"
+      type="button"
+      class="concepts-ai-waiting"
+      data-test="ai-waiting"
+      @click="showAiBox"
+    >
+      <v-icon icon="mdi-creation-outline" size="14" aria-hidden="true" />
+      {{ aiLine }}
+    </button>
 
     <div
       v-if="!loading && !failed && banner !== 'none' && counts"
@@ -500,6 +567,30 @@ const deleteBody = computed(() => {
       </div>
     </template>
 
+    <AiDraftBox
+      v-for="n in aiItems"
+      :key="`aib${n}`"
+      :ai="ai"
+      @ask="aiAsk = true"
+      @accepted="reload"
+    >
+      <template #draft="{ card }">
+        <AiConceptCard
+          v-bind="card"
+          :limits="limits"
+          :persona="aiPersona(card.draft.persona)"
+          :usps="aiUsps"
+        />
+      </template>
+    </AiDraftBox>
+    <AiAskDialog
+      v-for="n in aiItems"
+      :key="`aid${n}`"
+      v-model="aiAsk"
+      :ai="ai"
+      :market="marketName"
+    />
+
     <ConceptDialog
       v-if="scope"
       v-model="dialogOpen"
@@ -601,6 +692,24 @@ const deleteBody = computed(() => {
 .concepts-banner .step-btn :deep(.v-btn__prepend) {
   margin-inline: 0 8px;
   font-size: 14px;
+}
+/* PL-9.2: the drafts stand under the cards, as on the USPs step, so a line here says they are there. */
+.concepts-ai-waiting {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--agency-brand-violet);
+  cursor: pointer;
+}
+.concepts-ai-waiting:hover {
+  text-decoration: underline;
 }
 .concepts-filter {
   display: flex;
