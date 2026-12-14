@@ -47,6 +47,25 @@ Every line was ruled on 2026-12-13. The sections below are rewritten to match; �
 - **Matrix, empty cells only** (the same prompt, §2f). This replaces "or cells with AI text that no person touched" in §5.2 and §5.3: a cell that holds a text, whoever wrote it,
   gets no draft. To get a new one, a person clears the cell first.
 
+### 0.2 Rulings of 2026-12-14, for PL-9.2 (Pedram and the reviewer, after the walk of PL-9.1 and the translation sample)
+
+**What the sample showed** (Q12: five invented scripts into German, Slovak and Hungarian, translated by the real model, read by the reviewer, who is **not** a native speaker of
+Slovak or Hungarian): every number came through right; the careful script stayed careful; the model guessed who was speaking (Slovak came out as a man once and a woman three
+times); it used the wrong gender for a product the script never names; short on-screen lines lost words; small slips of meaning remain.
+
+- **T1, who speaks.** A translation is given the speaker's gender. It is taken from the creator's profile if the profile already says; otherwise the person who asks picks "a woman /
+  a man / not said". With "not said" the model is told to avoid gendered forms where the language allows, and the draft says "the speaker's gender was not given".
+- **T2, what the product is.** One short line naming the product is sent with every translation and every script draft. Where the wave or the brand does not give one, the person who
+  asks types it.
+- **T3, on-screen lines** are checked on their own: a translated on-screen line that lost a number, or is much shorter than its original in words, marks the draft "check the
+  on-screen line".
+- **T4, numbers.** Every number in the original must be in the translation; a draft where one is missing is marked "a number is missing".
+- **T5.** A translation is a draft like every other: a person accepts it, always. Nothing says or implies that a native speaker has read it.
+- **T6.** All earlier rulings hold: the limits, the flag, the log that never keeps the sent text, who may ask, "AI draft" on screen, nothing to the client, the fake provider in every
+  test.
+- **F6, for every kind of draft.** No text names a USP or a persona by one of our codes ("so U2 leads") or by its place in a list. The model is told so, the persona's code is no
+  longer sent, and a draft that still has one is kept, marked "has an internal code: edit before accepting", and refused until it was edited.
+
 ---
 
 ## 1. What is built
