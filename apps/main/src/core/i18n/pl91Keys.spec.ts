@@ -56,7 +56,7 @@ function used(): string[] {
 describe('PL-9.1 texts', () => {
   it('there are 24 locales and the English set is the one the screens were built with', () => {
     expect(UI_LOCALES).toHaveLength(24)
-    expect(Object.keys(en)).toHaveLength(78)
+    expect(Object.keys(en)).toHaveLength(81) // 78, and the three of fix F6
   })
 
   it.each([...UI_LOCALES])(
