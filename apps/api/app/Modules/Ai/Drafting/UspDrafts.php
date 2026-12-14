@@ -6,6 +6,7 @@ namespace App\Modules\Ai\Drafting;
 
 use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Ai\Models\AiDraft;
+use App\Modules\Ai\Models\AiRun;
 use App\Modules\Ai\Provider\AiRequest;
 use App\Modules\Ai\Services\AiRefused;
 use App\Modules\Brands\Models\Brand;
@@ -16,7 +17,6 @@ use App\Modules\Strategy\Services\StrategyText;
 use App\Modules\Strategy\Services\UspService;
 use App\Modules\Strategy\StrategyLimits;
 use App\Modules\Waves\Models\Wave;
-use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
 
@@ -35,8 +35,9 @@ final class UspDrafts implements DraftKind
         return AiKind::Usps;
     }
 
-    public function compose(Brand $brand, Wave $wave, ?WaveMarket $market, ?string $pdf = null, bool $hasFile = false): DraftInput
+    public function compose(Brand $brand, Wave $wave, Place $place, Asked $asked): DraftInput
     {
+        $pdf = $asked->pdf;
         $usps = Fields::usps($wave);
         $room = StrategyLimits::USP_MAX - $usps->count();
         if ($room <= 0) {
@@ -48,7 +49,7 @@ final class UspDrafts implements DraftKind
             $values['questionnaire.'.$key] = $value;
         }
         [$data, $sizes] = Fields::prepare($values);
-        if (array_diff_key($sizes, ['brand.name' => 1, 'brand.industry' => 1]) === [] && ! $hasFile) {
+        if (array_diff_key($sizes, ['brand.name' => 1, 'brand.industry' => 1]) === [] && ! $asked->hasFile) {
             throw AiRefused::nothingToGoOn();   // a name alone would only bring invented claims
         }
         // After that check on purpose: USPs that are already there are a thing not to repeat, not a thing to write from.
@@ -72,9 +73,9 @@ final class UspDrafts implements DraftKind
         );
     }
 
-    public function basisHash(Wave $wave, ?WaveMarket $market, array $withoutUsps = []): string
+    public function basisNow(Wave $wave, Place $place, AiRun $run): string
     {
-        return Fields::hash(Fields::usps($wave)->whereNotIn('id', $withoutUsps)->values());
+        return Fields::hash(Fields::usps($wave)->whereNotIn('id', $run->acceptedUsps())->values());
     }
 
     public function read(string $answer, DraftInput $input): array
@@ -109,8 +110,14 @@ final class UspDrafts implements DraftKind
         return ['title' => $data['title'], 'explainer' => $data['explainer'] ?? null, 'creative_angle' => $data['creative_angle'] ?? null, 'copy_seed' => $data['copy_seed'] ?? null];
     }
 
+    /** A draft only adds a USP: it has no place that somebody could have filled. */
+    public function taken(AiDraft $draft): array
+    {
+        return [];
+    }
+
     /** @param  Collection<int, AiDraft>  $drafts */
-    public function accept(Brand $brand, Wave $wave, ?WaveMarket $market, User $actor, Collection $drafts): void
+    public function accept(Brand $brand, Wave $wave, Place $place, User $actor, Collection $drafts): void
     {
         foreach ($drafts as $draft) {
             $draft->became_usp_id = $this->usps->create($brand, $wave, $actor, $this->validated($draft->content ?? []))->id;

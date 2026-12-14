@@ -8,12 +8,12 @@ use App\Modules\Ai\Enums\AiKind;
 use LogicException;
 
 /**
- * EVERYTHING that may leave for the AI provider, by kind of draft (PL-9.1, plan §6; inventory §4). It is a list of what may go, not of what
+ * EVERYTHING that may leave for the AI provider, by kind of draft (PL-9.1 and 9.2, plan §6; inventory §4). It is a list of what may go, not of what
  * may not: a field that is not here cannot be sent, because {@see self::only()} refuses it. `SentFieldsTest` holds the same list by hand and
  * fails when one of the two changes alone.
  *
  * Never here, on purpose: the contact, sign-off and finance people, ad account ids, access links, targets and spend, client comments, internal
- * notes, decisions, creators, agency people, a persona's invented name or its code (a code in the data came back in a text: fix F6), anything about a video.
+ * notes, decisions, a creator's name, handle or profile, agency people, a persona's invented name or its code (a code in the data came back in a text: fix F6), anything about a video.
  */
 final class SentFields
 {
@@ -24,6 +24,9 @@ final class SentFields
     ];
 
     public const USPS = ['title', 'explainer', 'creative_angle', 'copy_seed'];
+
+    /** Not `hypothesis`: why the agency thinks it could work is for the agency, not for a script (the thought behind ruling Q11). */
+    public const CONCEPT = ['title', 'funnel_stage', 'angle', 'primary_message', 'hook', 'format_visual', 'key_points', 'payoff', 'cta'];
 
     public const PERSONAS = ['title', 'summary', 'core_job', 'need', 'drivers', 'goals', 'self_talk', 'barriers'];
 
@@ -42,6 +45,27 @@ final class SentFields
                 ...array_map(static fn (string $f): string => 'usps.'.$f, self::USPS),
                 ...array_map(static fn (string $f): string => 'personas.'.$f, self::PERSONAS),
                 'questionnaire.red_lines',
+            ],
+            AiKind::Concepts => [
+                ...array_map(static fn (string $f): string => 'usps.'.$f, self::USPS),
+                ...array_map(static fn (string $f): string => 'personas.'.$f, self::PERSONAS),
+                // The level and the message of a cell. Its `rationale` is the agency's internal reason and stays here.
+                'matrix.level', 'matrix.message_line',
+                'concepts.title',
+                'questionnaire.products', 'questionnaire.offers', 'questionnaire.red_lines', 'questionnaire.legal_constraints',
+            ],
+            // Nothing of the matrix (ruling Q11): a script brief never uses a cell's internal reason. Nothing of the creator, not even a name.
+            AiKind::Scripts => [
+                'product.line',
+                ...array_map(static fn (string $f): string => 'concept.'.$f, self::CONCEPT),
+                ...array_map(static fn (string $f): string => 'personas.'.$f, self::PERSONAS),
+                ...array_map(static fn (string $f): string => 'usps.'.$f, self::USPS),
+                'script.angle', 'script.setting', 'script.duration_seconds',
+                'questionnaire.red_lines', 'questionnaire.legal_constraints',
+            ],
+            // The one thing about the creator that goes out: whether a woman or a man speaks, as the person who asked said it (ruling T1).
+            AiKind::Translation => [
+                'product.line', 'speaker.gender', 'script.language', 'script.hook_audio', 'script.hook_overlay', 'script.line_text', 'questionnaire.products',
             ],
         };
     }

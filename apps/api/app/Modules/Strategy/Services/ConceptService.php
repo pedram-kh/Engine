@@ -95,12 +95,12 @@ final class ConceptService
     /**
      * @param  array<string, mixed>  $data  market, persona (ulid), title and any optional field (already cleaned)
      */
-    public function create(Brand $brand, Wave $wave, User $actor, array $data): WaveConcept
+    public function create(Brand $brand, Wave $wave, User $actor, array $data, ConceptOrigin $origin = ConceptOrigin::Manual): WaveConcept
     {
         StrategyGuard::assertBrandWritable($brand);
         $market = PersonaService::assertMarketInWave($wave, (string) $data['market']);
 
-        return StrategyTrackerSync::transaction($wave, $actor, [StrategyStepState::CONCEPTS], function () use ($wave, $actor, $data, $market): WaveConcept {
+        return StrategyTrackerSync::transaction($wave, $actor, [StrategyStepState::CONCEPTS], function () use ($wave, $actor, $data, $market, $origin): WaveConcept {
             $locked = StrategyGuard::lockWave($wave);
 
             $persona = $this->persona($locked, $market->id, (string) $data['persona']);
@@ -118,7 +118,7 @@ final class ConceptService
                 'title' => (string) $data['title'],
                 'funnel_stage' => $data['funnel_stage'] ?? null,
                 'status' => ConceptStatus::Awaiting,
-                'origin' => ConceptOrigin::Manual,
+                'origin' => $origin,
             ];
             foreach ([...self::TEXT_KEYS, 'key_points'] as $key) {
                 if ($key !== 'title' && array_key_exists($key, $data)) {

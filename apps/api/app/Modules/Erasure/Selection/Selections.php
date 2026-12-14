@@ -214,6 +214,13 @@ final class Selections
                         $q->whereIn('wave_creator_id', fn (Builder $w) => $w->select('id')->from('wave_creators')->where('creator_id', $s->creatorId))
                             ->orWhereIn('script_id', fn (Builder $w) => $w->select('id')->from('wave_scripts')->where('creator_id', $s->creatorId));
                     })),
+            // PL-9.2 (plan §9): what the AI proposed for a script of the creator, decided or not.
+            new Selection('ai_drafts.scripts', 'ai_drafts', Disposition::EraseRow, '4c', 'AI drafts of a script of the creator, of its translation, or of a new script for one of their places',
+                fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('ai_drafts')
+                    ->where(function (Builder $q) use ($s): void {
+                        $q->whereIn('wave_creator_id', fn (Builder $w) => $w->select('id')->from('wave_creators')->where('creator_id', $s->creatorId))
+                            ->orWhereIn('script_id', fn (Builder $w) => $w->select('id')->from('wave_scripts')->where('creator_id', $s->creatorId));
+                    })),
             new Selection('wave_strategy_notes.script_body', 'wave_strategy_notes', Disposition::Anon, '4c', 'internal notes on a script of the creator whose body is not yet erased',
                 fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('wave_strategy_notes')
                     ->whereIn('script_id', fn (Builder $q) => $q->select('id')->from('wave_scripts')->where('creator_id', $s->creatorId))

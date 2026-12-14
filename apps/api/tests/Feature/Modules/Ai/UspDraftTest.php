@@ -48,7 +48,7 @@ it('accepting adds USPs after the ones a person wrote, records who and when, and
     $draft = AiDraft::query()->withoutGlobalScopes()->where('ulid', $one)->firstOrFail();
     expect($draft->decided_by_user_id)->toBe($w['manager']->id)->and($draft->decided_at)->not->toBeNull()->and($draft->became_usp_id)->toBe($usps[1]?->id);
     $audit = AuditLog::query()->where('action', 'ai_drafts.accepted')->sole();
-    expect($audit->actor_id)->toBe($w['manager']->id)->and((array) $audit->metadata)->toEqual(['wave' => $w['wave']->ulid, 'market' => null, 'ai_kind' => 'usps', 'ai_drafts' => [$one, $two]]);
+    expect($audit->actor_id)->toBe($w['manager']->id)->and((array) $audit->metadata)->toEqual(['wave' => $w['wave']->ulid, 'market' => null, 'ai_kind' => 'usps', 'ai_drafts' => [$one, $two], 'wave_creator' => null, 'script' => null, 'language' => null]);
     expect(AI::waiting())->toBe([$three]);
 });
 

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Ai\Services;
 
+use App\Modules\Ai\Drafting\Asked;
 use App\Modules\Ai\Drafting\Instructions;
+use App\Modules\Ai\Drafting\Place;
 use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Ai\Enums\AiRunState;
 use App\Modules\Ai\Jobs\WriteAiDrafts;
@@ -17,11 +19,10 @@ use App\Modules\Brands\Models\BrandFile;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Services\StrategyGuard;
 use App\Modules\Waves\Models\Wave;
-use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Asking for a draft, and ending a run (PL-9.1, plan §4 and §5). Nothing is sent here: the question is judged, its highest possible cost is
+ * Asking for a draft, and ending a run (PL-9.1 and 9.2, plan §4 and §5). Nothing is sent here: the question is judged, its highest possible cost is
  * set aside and a job is queued. A run that the limits refuse leaves its line in the log and nothing else.
  */
 final class AiRuns
@@ -40,7 +41,7 @@ final class AiRuns
      *
      * @throws AiRefused
      */
-    public function ask(AiKind $kind, Brand $brand, Wave $wave, ?WaveMarket $market, User $actor, ?BrandFile $file = null): array
+    public function ask(AiKind $kind, Brand $brand, Wave $wave, Place $place, Asked $asked, User $actor, ?BrandFile $file = null): array
     {
         StrategyGuard::assertBrandWritable($brand);
         if ($this->provider->unavailable() !== null) {
@@ -50,21 +51,20 @@ final class AiRuns
             self::assertSendable($file);
         }
 
-        $out = DB::transaction(function () use ($kind, $brand, $wave, $market, $actor, $file): array {
+        $out = DB::transaction(function () use ($kind, $brand, $wave, $place, $asked, $actor, $file): array {
             $locked = StrategyGuard::lockWave($wave);
 
-            $going = AiRun::query()->where('wave_id', $locked->id)->where('kind', $kind->value)->whereIn('state', AiRunState::going())
-                ->when($market === null, static fn ($q) => $q->whereNull('market_id'), static fn ($q) => $q->where('market_id', $market?->id))
-                ->first();
+            $going = $place->only(AiRun::query())->where('wave_id', $locked->id)->where('kind', $kind->value)->whereIn('state', AiRunState::going())->first();
             if ($going !== null) {
                 return ['run' => $going, 'started' => false, 'refused' => null];
             }
-            if (AiSections::approved($locked, $kind, $market?->id)) {
-                throw AiRefused::sectionApproved();
+            $closed = AiSections::closed($locked, $kind, $place);
+            if ($closed !== null) {
+                throw $closed;
             }
 
             // Built once to judge its size; the job builds it again from what stands in the database then. The text is not kept.
-            $input = $this->sections->handler($kind)->compose($brand, $locked, $market, null, $file !== null);
+            $input = $this->sections->handler($kind)->compose($brand, $locked, $place, $asked);
             $once = $this->provider->price()->cost($input->request->maxTextTokens(), $input->request->maxOutputTokens);
 
             $refused = null;
@@ -78,19 +78,22 @@ final class AiRuns
             }
 
             $run = AiRun::query()->create([
-                'agency_id' => $locked->agency_id, 'brand_id' => $brand->id, 'wave_id' => $locked->id, 'market_id' => $market?->id, 'kind' => $kind,
+                'agency_id' => $locked->agency_id, 'brand_id' => $brand->id, 'wave_id' => $locked->id, 'concept_id' => $asked->concept?->id, 'kind' => $kind,
                 'state' => $refused === null ? AiRunState::Asked : AiRunState::Refused, 'failure_code' => $refused?->logCode(),
                 'asked_by_user_id' => $actor->id, 'asked_at' => now(), 'finished_at' => $refused === null ? null : now(),
                 'provider' => $this->provider->name(), 'model' => $this->provider->model(), 'instructions_version' => Instructions::VERSION,
-                'brand_file_id' => $file?->id, 'usage_month' => $aside['month'], 'set_aside_micros' => $aside['micros'],
-            ]);
+                'brand_file_id' => $file?->id, 'usage_month' => $aside['month'], 'set_aside_micros' => $aside['micros'], 'place' => $place->key(),
+            ] + $place->columns());
             if ($refused === null) {
                 Audit::log(
                     action: AuditAction::AiRunAsked,
                     actor: $actor,
                     subject: $run,
-                    // Literal keys on purpose (AuditPayloadKeysGuardTest reads them statically): ulids, a word, a flag.
-                    metadata: ['wave' => $locked->ulid, 'market' => $market?->ulid, 'ai_kind' => $kind->value, 'with_file' => $file !== null],
+                    // Literal keys on purpose (AuditPayloadKeysGuardTest reads them statically): ulids, words, a flag.
+                    metadata: [
+                        'wave' => $locked->ulid, 'market' => $place->market?->ulid, 'ai_kind' => $kind->value, 'with_file' => $file !== null,
+                        'wave_creator' => $place->slot?->ulid, 'script' => $place->script?->ulid, 'concept' => $asked->concept?->ulid, 'language' => $place->language,
+                    ],
                     agencyId: $locked->agency_id,
                 );
             }
@@ -102,7 +105,7 @@ final class AiRuns
             throw $out['refused'];   // after the commit, so the line stays
         }
         if ($out['started']) {
-            WriteAiDrafts::dispatch($out['run']->id)->afterCommit();
+            WriteAiDrafts::dispatch($out['run']->id, $asked->product, $asked->speaker, $asked->seconds)->afterCommit();
         }
 
         return ['run' => $out['run'], 'started' => $out['started']];

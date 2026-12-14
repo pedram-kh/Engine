@@ -9,6 +9,7 @@ use App\Modules\Ai\Provider\AiPrice;
 use App\Modules\Ai\Provider\AiProvider;
 use App\Modules\Ai\Provider\AiProviderFailure;
 use App\Modules\Ai\Provider\AiRequest;
+use App\Modules\Strategy\Enums\ShotType;
 use Closure;
 
 /**
@@ -34,6 +35,36 @@ final class FakeAiProvider implements AiProvider
         $this->line = [...$this->line, ...array_values($answers)];
 
         return $this;
+    }
+
+    /**
+     * A sample answer whose FIRST draft carries one mark, for the tests of the screens and for walks: `then(FakeAiProvider::marked('has_code'))`.
+     * Two marks exist only for a translation. "The speaker's gender was not given" needs no answer of its own: ask with `speaker: not_said`.
+     *
+     * @param  'too_long'|'has_code'|'number_missing'|'check_on_screen'  $mark
+     * @return Closure(AiRequest): string
+     */
+    public static function marked(string $mark): Closure
+    {
+        return static function (AiRequest $request) use ($mark): string {
+            $answer = (array) json_decode(self::sample($request), true);
+            $list = (string) array_key_first($answer);
+            $field = ['usps' => 'explainer', 'cells' => 'rationale', 'concepts' => 'hook', 'hooks' => 'audio', 'texts' => 'text'][$list];
+            $at = $list === 'hooks' && $answer['hooks'] === [] ? ['lines', 'text'] : [$list, $field];
+            $screen = array_column(array_filter(self::data($request)['texts'] ?? [], static fn (array $t): bool => $t['kind'] === 'on the screen'), 'n');
+            foreach ($answer[$at[0]] as $i => $item) {
+                $text = (string) $item[$at[1]];
+                $new = match ($mark) {
+                    'too_long' => $i === 0 ? $text.str_repeat(' This sample is too long.', 40) : $text,
+                    'has_code' => $i === 0 ? $text.' U2 leads here.' : $text,
+                    'number_missing' => trim((string) preg_replace(['/\d+(?:[.,:]\d+)*/', '/ {2,}/'], ['', ' '], $text)),
+                    'check_on_screen' => in_array($item['n'] ?? 0, $screen, true) ? 'Sample' : $text,
+                };
+                $answer[$at[0]][$i][$at[1]] = $new;
+            }
+
+            return (string) json_encode($answer, JSON_UNESCAPED_UNICODE);
+        };
     }
 
     public function name(): string
@@ -91,6 +122,47 @@ final class FakeAiProvider implements AiProvider
             return (string) json_encode(['usps' => $usps]);
         }
 
+        if (isset($properties['concepts'])) {
+            preg_match('/exactly (\d+)/', $request->instructions, $m);
+            $data = self::data($request);
+            $personas = array_column($data['personas'] ?? [], 'persona');
+            $usps = array_column($data['usps'] ?? [], 'usp');
+            $concepts = [];
+            for ($i = 1; $i <= max(1, (int) ($m[1] ?? 1)); $i++) {
+                $concepts[] = [
+                    'persona' => $personas[($i - 1) % max(1, count($personas))] ?? 'P1', 'usps' => array_slice($usps, 0, 2), 'title' => "Sample idea {$i}",
+                    'funnel_stage' => ['tofu', 'mofu', 'bofu'][($i - 1) % 3], 'product' => $data['questionnaire.products'][0] ?? null,
+                    'angle' => "A sample angle from the pretend AI, number {$i}", 'primary_message' => "Sample message {$i}", 'hypothesis' => 'A sample reason. Nobody thought about it.',
+                    'hook' => "Sample hook {$i}", 'format_visual' => "Sample pictures {$i}", 'key_points' => ['Sample point one', 'Sample point two', 'Sample point three'],
+                    'payoff' => "Sample ending {$i}", 'cta' => "Sample call {$i}",
+                ];
+            }
+
+            return (string) json_encode(['concepts' => $concepts]);
+        }
+
+        if (isset($properties['hooks'])) {
+            preg_match('/hooks: exactly (\d+)/', $request->instructions, $m);
+            $hooks = [];
+            for ($i = 1; $i <= (int) ($m[1] ?? 0); $i++) {
+                $hooks[] = ['audio' => "Sample opening {$i}, from the pretend AI.", 'overlay' => "Sample words {$i}", 'visual_description' => "Sample picture {$i}", 'shot_type' => ShotType::cases()[$i - 1]->value];
+            }
+            $lines = [];
+            foreach (str_contains($request->instructions, 'lines: an empty list') ? [] : ['first', 'second', 'third', 'last'] as $which) {
+                $lines[] = ['text' => "The {$which} sample line. Nobody thought about it.", 'visual_description' => 'A sample picture', 'shot_type' => ShotType::CreatorToCamera->value, 'cta' => $which === 'last'];
+            }
+
+            return (string) json_encode(['hooks' => $hooks, 'lines' => $lines]);
+        }
+
+        if (isset($properties['texts'])) {
+            // The English behind the name of the language: clearly no translation, and with every number and word of the original.
+            $data = self::data($request);
+            $texts = array_filter($data['texts'] ?? [], static fn (array $t): bool => $t['translate'] === true);
+
+            return (string) json_encode(['texts' => array_values(array_map(static fn (array $t): array => ['n' => $t['n'], 'text' => "{$data['language']}: {$t['text']}"], $texts))], JSON_UNESCAPED_UNICODE);
+        }
+
         if (isset($properties['scripts'])) {
             $scripts = json_decode($request->data, true)['scripts'] ?? [];
 
@@ -101,8 +173,7 @@ final class FakeAiProvider implements AiProvider
         }
 
         $cells = [];
-        preg_match('/<data>(.*)<\/data>/s', $request->data, $m);
-        $data = json_decode($m[1] ?? '', true);
+        $data = self::data($request);
         $open = $data['cells_to_fill'] ?? [];
         // By their titles, as the real model is told to: a mark of ours in a text would be called an internal code.
         $usps = array_column($data['usps'] ?? [], 'title', 'usp');
@@ -117,5 +188,14 @@ final class FakeAiProvider implements AiProvider
         }
 
         return (string) json_encode(['cells' => $cells]);
+    }
+
+    /** @return array<string, mixed> the data block of a request, read back */
+    private static function data(AiRequest $request): array
+    {
+        preg_match('/<data>(.*)<\/data>/s', $request->data, $m);
+        $data = json_decode($m[1] ?? '', true);
+
+        return is_array($data) ? $data : [];
     }
 }

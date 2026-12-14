@@ -7,6 +7,7 @@ namespace Tests\Support;
 use App\Modules\Ai\Enums\AiLimitScope;
 use App\Modules\Ai\Enums\AiRunState;
 use App\Modules\Ai\Features\AiEnabled;
+use App\Modules\Ai\Jobs\WriteAiDrafts;
 use App\Modules\Ai\Models\AiDraft;
 use App\Modules\Ai\Models\AiLimit;
 use App\Modules\Ai\Models\AiRun;
@@ -19,7 +20,11 @@ use App\Modules\Portal\Questionnaire\Models\BrandQuestionnaire;
 use App\Modules\Portal\Questionnaire\Models\BrandQuestionnaireAnswer;
 use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Models\WaveUsp;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Testing\Fakes\QueueFake;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Assert;
@@ -114,7 +119,10 @@ final class Pl91Fixtures
     public static function work(AiRun $run): AiRun
     {
         app()->forgetInstance(AiWriter::class);
-        app(AiWriter::class)->write($run->id);
+        // The queued job itself, as the worker runs it: it also carries what the person who asked said (PL-9.2).
+        $queue = Queue::getFacadeRoot();
+        $job = $queue instanceof QueueFake ? $queue->pushed(WriteAiDrafts::class, static fn (WriteAiDrafts $j): bool => $j->runId === $run->id)->first() : self::stored($run);
+        ($job ?? new WriteAiDrafts($run->id))->handle(app(AiWriter::class));
 
         return AiRun::query()->withoutGlobalScopes()->findOrFail($run->id);
     }
@@ -188,5 +196,18 @@ final class Pl91Fixtures
     public static function cellAnswer(array $cells): string
     {
         return (string) json_encode(['cells' => array_map(static fn (array $c): array => $c + ['persona' => 'P1', 'usp' => 'U1', 'level' => 'priority', 'message_line' => 'A line.', 'rationale' => 'A reason.'], $cells)]);
+    }
+
+    /** The job of this run as it stands in the table `jobs`, decrypted as a worker would. */
+    private static function stored(AiRun $run): ?WriteAiDrafts
+    {
+        foreach (DB::table('jobs')->where('queue', 'ai')->pluck('payload') as $payload) {
+            $job = unserialize(Crypt::decrypt((string) data_get(json_decode((string) $payload, true), 'data.command')));
+            if ($job instanceof WriteAiDrafts && $job->runId === $run->id) {
+                return $job;
+            }
+        }
+
+        return null;
     }
 }

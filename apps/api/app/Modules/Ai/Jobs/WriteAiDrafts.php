@@ -8,6 +8,7 @@ use App\Modules\Ai\Enums\AiRunState;
 use App\Modules\Ai\Services\AiRuns;
 use App\Modules\Ai\Services\AiWriter;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -18,9 +19,10 @@ use Throwable;
  * One AI run in the background (PL-9.1). Connection `database_ai`, queue `ai`, read only by its own worker
  * (`queue:work database_ai --queue=ai --tries=1 --timeout=600`, docs/runbooks/production-queue-worker.md), so a slow answer never holds up
  * mails and an erasure never waits for a draft. One try: {@see AiWriter} does its own single retry inside the money that was set aside.
- * The payload is the run's id, never a text.
+ * The payload is the run's id and, for a script or a translation (PL-9.2), what the person who asked said: one line that names the product, who
+ * speaks, how long the video is. Those are not written on the run's line, so the payload is stored ENCRYPTED, in `jobs` and in `failed_jobs`.
  */
-final class WriteAiDrafts implements ShouldQueue
+final class WriteAiDrafts implements ShouldBeEncrypted, ShouldQueue
 {
     use Dispatchable;
     use InteractsWithQueue;
@@ -39,15 +41,19 @@ final class WriteAiDrafts implements ShouldQueue
 
     public bool $failOnTimeout = true;
 
-    public function __construct(public readonly int $runId)
-    {
+    public function __construct(
+        public readonly int $runId,
+        public readonly ?string $product = null,
+        public readonly ?string $speaker = null,
+        public readonly ?int $seconds = null,
+    ) {
         $this->onConnection(self::CONNECTION);
         $this->onQueue(self::QUEUE);
     }
 
     public function handle(AiWriter $writer): void
     {
-        $writer->write($this->runId);
+        $writer->write($this->runId, $this->product, $this->speaker, $this->seconds);
     }
 
     public function failed(?Throwable $exception): void

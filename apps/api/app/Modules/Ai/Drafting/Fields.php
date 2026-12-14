@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Modules\Ai\Drafting;
 
+use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WavePersona;
+use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
+use BackedEnum;
 use Illuminate\Database\Eloquent\Collection;
 
 /** Reading the live texts a draft is written from, and preparing them for sending. Reads only. */
@@ -48,18 +51,19 @@ final class Fields
     }
 
     /**
-     * The listed fields of one USP or persona, blanked; empty ones are left out. Their characters are added to `$sizes` under `$prefix`.
+     * The listed fields of one USP, persona, concept or script, blanked; empty ones are left out. Their characters are added to `$sizes` under `$prefix`.
      *
      * @param  list<string>  $fields
      * @param  array<string, int>  $sizes
      * @return array<string, mixed>
      */
-    public static function row(WavePersona|WaveUsp $row, array $fields, string $prefix, array &$sizes): array
+    public static function row(WaveConcept|WavePersona|WaveScript|WaveUsp $row, array $fields, string $prefix, array &$sizes): array
     {
         $out = [];
         foreach ($fields as $field) {
             $chars = 0;
-            $value = self::blanked($row->getAttribute($field), $chars);
+            $value = $row->getAttribute($field);
+            $value = self::blanked($value instanceof BackedEnum ? (string) $value->value : $value, $chars);
             if ($chars > 0) {
                 $out[$field] = $value;
                 $sizes[$prefix.'.'.$field] = ($sizes[$prefix.'.'.$field] ?? 0) + $chars;

@@ -38,7 +38,7 @@ it('asked, running, done: the press answers at once, the job writes the drafts, 
     expect($r->json('data.started'))->toBeTrue()->and($r->json('data.run.state'))->toBe('asked')->and($r->json('data.run.asked_by'))->toBe($w['staff']->name);
     $run = AiRun::query()->withoutGlobalScopes()->sole();
     Queue::assertPushed(WriteAiDrafts::class, static fn (WriteAiDrafts $j): bool => $j->runId === $run->id && $j->connection === 'database_ai' && $j->queue === 'ai');
-    expect(AuditLog::query()->where('action', 'ai_run.asked')->sole()->metadata)->toEqual(['wave' => $w['wave']->ulid, 'market' => null, 'ai_kind' => 'usps', 'with_file' => false]);
+    expect(AuditLog::query()->where('action', 'ai_run.asked')->sole()->metadata)->toEqual(['wave' => $w['wave']->ulid, 'market' => null, 'ai_kind' => 'usps', 'with_file' => false, 'wave_creator' => null, 'script' => null, 'concept' => null, 'language' => null]);
 
     $during = null;
     AI::fake()->then(function (AiRequest $q) use (&$during, $run): string {

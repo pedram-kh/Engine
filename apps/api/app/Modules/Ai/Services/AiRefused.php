@@ -103,6 +103,37 @@ final class AiRefused extends RuntimeException
         return new self('ai.cell_written', 'A person wrote in this cell. A draft never replaces it.', 409);
     }
 
+    /** @param  list<string>  $fields  the fields of the draft that have no free place */
+    public static function placeTaken(array $fields): self
+    {
+        return new self('ai.place_taken', 'Somebody changed this script since the draft was written. Empty the marked fields, or ask for a new draft.', 409, ['fields' => $fields]);
+    }
+
+    public static function productNeeded(): self
+    {
+        return new self('ai.product_needed', 'Say in one line what the product is: nothing here names it.', 422);
+    }
+
+    public static function scriptNotDraft(): self
+    {
+        return new self('ai.script_not_draft', 'This script is in review, with the client or approved. Set it back to Draft, or change it by hand.', 409);
+    }
+
+    public static function scriptGone(): self
+    {
+        return new self('ai.script_gone', 'This script was archived or deleted.', 409);
+    }
+
+    public static function languageNotOffered(): self
+    {
+        return new self('ai.language_not_offered', 'AI does not translate into this language yet. Write it by hand.', 422);
+    }
+
+    public static function draftEmpty(): self
+    {
+        return new self('ai.draft_empty', 'There is no text left in this draft.', 422);
+    }
+
     public static function limitNotSet(): self
     {
         return new self('ai.limit_not_set', 'This agency has no amount of its own.', 404);

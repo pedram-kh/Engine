@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Modules\Ai\Services;
 
 use App\Core\Tenancy\TenancyContext;
+use App\Modules\Ai\Drafting\Asked;
 use App\Modules\Ai\Drafting\BadAnswer;
 use App\Modules\Ai\Drafting\DraftInput;
 use App\Modules\Ai\Drafting\DraftKind;
+use App\Modules\Ai\Drafting\Place;
 use App\Modules\Ai\Enums\AiDraftState;
 use App\Modules\Ai\Enums\AiRunState;
-use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Ai\Models\AiDraft;
 use App\Modules\Ai\Models\AiRun;
 use App\Modules\Ai\Provider\AiAnswer;
@@ -23,7 +24,6 @@ use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Strategy\Services\StrategyGuard;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
 use App\Modules\Waves\Models\Wave;
-use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -48,7 +48,8 @@ final class AiWriter
         private readonly TenancyContext $tenancy,
     ) {}
 
-    public function write(int $runId): void
+    /** What the person who asked said is not on the run's line: it comes with the job ({@see Asked}). */
+    public function write(int $runId, ?string $product = null, ?string $speaker = null, ?int $seconds = null): void
     {
         // Only one worker can take it, and only once.
         $taken = AiRun::query()->withoutGlobalScopes()->whereKey($runId)->where('state', AiRunState::Asked->value)
@@ -58,14 +59,15 @@ final class AiWriter
         }
         $run = AiRun::query()->withoutGlobalScopes()->findOrFail($runId);
 
-        $this->tenancy->runAs($run->agency_id, function () use ($run): void {
+        $this->tenancy->runAs($run->agency_id, function () use ($run, $product, $speaker, $seconds): void {
             $spent = new Spent;
             try {
-                $this->attempt($run, $spent);
+                $this->attempt($run, $product, $speaker, $seconds, $spent);
             } catch (AiRefused $e) {
                 $this->runs->end($run->id, AiRunState::Refused, $e->logCode(), $spent->micros);
-            } catch (StrategyRuleViolation) {
-                $this->runs->end($run->id, AiRunState::Refused, 'brand_archived', $spent->micros);
+            } catch (StrategyRuleViolation $e) {
+                $code = $e->errorCode === 'wave_script.language_not_in_market' ? 'language_not_in_market' : 'brand_archived';
+                $this->runs->end($run->id, AiRunState::Refused, $code, $spent->micros);
             } catch (AiProviderFailure $e) {
                 $this->runs->end($run->id, AiRunState::Failed, $e->failureCode, $spent->micros);
             } catch (BadAnswer $e) {
@@ -78,9 +80,9 @@ final class AiWriter
         });
     }
 
-    private function attempt(AiRun $run, Spent $spent): void
+    private function attempt(AiRun $run, ?string $product, ?string $speaker, ?int $seconds, Spent $spent): void
     {
-        if (! AiEnabled::active()) {
+        if (! $run->kind->isOn()) {
             $this->runs->end($run->id, AiRunState::Failed, 'switched_off', 0);
 
             return;
@@ -94,15 +96,19 @@ final class AiWriter
 
         $brand = Brand::query()->withTrashed()->findOrFail($run->brand_id);
         $wave = Wave::query()->findOrFail($run->wave_id);
-        $market = $run->market_id === null ? null : WaveMarket::query()->where('wave_id', $wave->id)->findOrFail($run->market_id);
+        $place = Place::of($run);
+        if ($place->key() !== $run->place) {
+            throw AiRefused::scriptGone();
+        }
         StrategyGuard::assertBrandWritable($brand);
-        if (AiSections::approved($wave, $run->kind, $market?->id)) {
-            throw AiRefused::sectionApproved();
+        $closed = AiSections::closed($wave, $run->kind, $place);
+        if ($closed !== null) {
+            throw $closed;
         }
 
         $pdf = $this->pdf($run, $brand);
         $handler = $this->sections->handler($run->kind);
-        $input = $handler->compose($brand, $wave, $market, $pdf);
+        $input = $handler->compose($brand, $wave, $place, new Asked($run->concept, $product, $speaker, $seconds, $pdf !== null, $pdf));
         $run->update(['sent_fields' => $input->sentFields, 'basis_hash' => $input->basisHash]);
 
         $price = $this->provider->price();
@@ -113,10 +119,10 @@ final class AiWriter
         }
 
         $rows = $this->rows($run, $input, $handler, $once, $spent);
-        $this->save($run, $wave, $market, $rows, $input->checks, $spent);
+        $this->save($run, $wave, $place, $rows, $input->checks, $spent);
     }
 
-    /** @return list<array{content: array<string, string|null>, persona_id?: int, usp_id?: int}> */
+    /** @return list<array{content: array<string, mixed>, persona_id?: int, usp_id?: int}> */
     private function rows(AiRun $run, DraftInput $input, DraftKind $handler, int $once, Spent $spent): array
     {
         $price = $this->provider->price();
@@ -161,40 +167,41 @@ final class AiWriter
     }
 
     /**
-     * @param  list<array{content: array<string, string|null>, persona_id?: int, usp_id?: int}>  $rows
+     * @param  list<array{content: array<string, mixed>, persona_id?: int, usp_id?: int}>  $rows
      * @param  array<string, mixed>  $checks
      */
-    private function save(AiRun $run, Wave $wave, ?WaveMarket $market, array $rows, array $checks, Spent $spent): void
+    private function save(AiRun $run, Wave $wave, Place $place, array $rows, array $checks, Spent $spent): void
     {
-        DB::transaction(function () use ($run, $wave, $market, $rows, $checks, $spent): void {
+        DB::transaction(function () use ($run, $wave, $place, $rows, $checks, $spent): void {
             $locked = StrategyGuard::lockWave($wave);
             $current = AiRun::query()->whereKey($run->id)->lockForUpdate()->firstOrFail();
             if ($current->state !== AiRunState::Running) {
                 return;   // closed by the sweep while the answer was on its way: its cost is counted, its drafts are not wanted
             }
-            if (AiSections::approved($locked, $run->kind, $market?->id)) {
-                throw AiRefused::sectionApproved();
+            $place = $place->again();   // under the wave lock every writer of a script takes: deleted, archived or sent to review since?
+            $closed = AiSections::closed($locked, $run->kind, $place);
+            if ($closed !== null) {
+                throw $closed;
             }
 
             // A USP or a persona deleted while the model was writing: its drafts have no place any more.
             $usps = WaveUsp::query()->where('wave_id', $locked->id)->pluck('id')->all();
             $personas = WavePersona::query()->where('wave_id', $locked->id)->pluck('id')->all();
-            $rows = array_values(array_filter($rows, static fn (array $r): bool => ! isset($r['usp_id'], $r['persona_id'])
-                || (in_array($r['usp_id'], $usps, true) && in_array($r['persona_id'], $personas, true))));
+            $rows = array_values(array_filter($rows, static fn (array $r): bool => (! isset($r['usp_id']) || in_array($r['usp_id'], $usps, true))
+                && (! isset($r['persona_id']) || in_array($r['persona_id'], $personas, true))));
             if ($rows === []) {
                 throw AiRefused::nothingToDraft();
             }
 
             // The new answer takes the place of the drafts nobody decided on.
-            AiDraft::query()->where('wave_id', $locked->id)->where('kind', $run->kind->value)->where('state', AiDraftState::Proposed->value)
-                ->when($market === null, static fn ($q) => $q->whereNull('market_id'), static fn ($q) => $q->where('market_id', $market?->id))
+            $place->only(AiDraft::query())->where('wave_id', $locked->id)->where('kind', $run->kind->value)->where('state', AiDraftState::Proposed->value)
                 ->update(['state' => AiDraftState::Replaced->value, 'decided_at' => now()]);
             foreach ($rows as $i => $row) {
                 AiDraft::query()->create([
-                    'agency_id' => $run->agency_id, 'run_id' => $run->id, 'wave_id' => $locked->id, 'market_id' => $market?->id, 'kind' => $run->kind,
+                    'agency_id' => $run->agency_id, 'run_id' => $run->id, 'wave_id' => $locked->id, 'kind' => $run->kind,
                     'usp_id' => $row['usp_id'] ?? null, 'persona_id' => $row['persona_id'] ?? null, 'position' => $i + 1, 'content' => $row['content'],
                     'checks' => $checks, 'state' => AiDraftState::Proposed,
-                ]);
+                ] + $place->columns());
             }
             $this->ledger->settle($current, $spent->micros, agencyPays: true);
             $current->update(['state' => AiRunState::Done, 'finished_at' => now(), 'cost_micros' => $spent->micros]);

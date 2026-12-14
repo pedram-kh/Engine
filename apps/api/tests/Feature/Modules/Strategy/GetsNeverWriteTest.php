@@ -47,6 +47,7 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
     $concept = ConceptFixtures::make($w, $persona);
     [$slot] = SC::slot($w, 'SK');
     $script = SC::script($slot);
+    SC::languages($w, 'SK', ['sk'])->assertSuccessful();
 
     // Data that arrives with strategy off leaves rows out of line with the real state.
     Feature::deactivate(StrategyEnabled::NAME);
@@ -69,6 +70,7 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
         // PL-7.1: the wave editing spec (`GET .../editing/waves/{waveUlid}/settings`).
         'waveUlid' => $wave->ulid,
         'run' => $run->ulid,
+        'language' => 'sk',   // PL-9.2: the page of one translation
     ];
 
     $gets = collect(Route::getRoutes()->getRoutes())
@@ -108,5 +110,8 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
     expect($answered)->toBe([200, 200, 200, 200, 200, 200]);
     // The same for the AI drafts. The bare wave has neither this market nor this run: 404 there.
     ksort($ai);
-    expect($ai)->toBe(['ai.matrix.show' => [200, 404], 'ai.runs.show' => [200, 404], 'ai.status' => [200, 200], 'ai.usps.show' => [200, 200]]);
+    expect($ai)->toBe([
+        'ai.concepts.show' => [200, 404], 'ai.matrix.show' => [200, 404], 'ai.new-script.show' => [200, 404], 'ai.runs.show' => [200, 404], 'ai.scripts.show' => [200, 404],
+        'ai.status' => [200, 200], 'ai.translation.show' => [200, 404], 'ai.usps.show' => [200, 200],
+    ]);
 });

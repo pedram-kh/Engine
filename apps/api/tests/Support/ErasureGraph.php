@@ -36,6 +36,7 @@ use App\Modules\Notifications\Models\UserPushToken;
 use App\Modules\Strategy\Enums\CreatorDecisionStatus;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveCreatorDecision;
+use App\Modules\Strategy\Models\WavePersona;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptDecision;
 use App\Modules\Strategy\Models\WaveScriptVersion;
@@ -129,6 +130,8 @@ final class ErasureGraph
             // PL-5.1 S12: the subject's two comments with text, and the one on-behalf answer holding typed text.
             'wave_client_comments.creator_text' => 2,
             'wave_client_answers.behalf_text' => 1,
+            // PL-9.2: an AI draft of a new script for the subject's place, and one of a translation of their script; the concept draft beside them is nobody's.
+            'ai_drafts.scripts' => 2,
             // The graph's open assignment; its terminal twin (seeded below) is deliberately not counted.
             'campaign_assignments.cancel' => 1,
             'messages.attachments' => 1,
@@ -297,6 +300,22 @@ final class ErasureGraph
         unset($plAnswer['deleted_at'], $plAnswer['body']);
         foreach ([["phone call {$tag}", "Mr {$tag}"], ['[erased]', null]] as [$reason, $who]) {
             DB::table('wave_client_answers')->insert(['ulid' => (string) Str::ulid(), 'behalf_reason' => $reason, 'behalf_client_name' => $who] + $plAnswer);
+        }
+        // PL-9.2: what the AI proposed for the subject's place and script, and a concept draft of the same run that is nobody's.
+        $plRun = DB::table('ai_runs')->insertGetId([
+            'ulid' => (string) Str::ulid(), 'agency_id' => $script->agency_id, 'brand_id' => $plBrand, 'wave_id' => $script->wave_id, 'kind' => 'scripts', 'state' => 'done', 'asked_at' => now(),
+            'provider' => 'fake', 'model' => 'sample-texts', 'instructions_version' => 1, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $plPersona = WavePersona::factory()->createOne(['wave_id' => $script->wave_id, 'agency_id' => $script->agency_id, 'market_id' => $script->market_id]);
+        foreach ([
+            ['kind' => 'scripts', 'wave_creator_id' => $slot->id],
+            ['kind' => 'translation', 'wave_creator_id' => null, 'script_id' => $script->id, 'language' => 'sk', 'state' => 'accepted'],
+            ['kind' => 'concepts', 'wave_creator_id' => null, 'persona_id' => $plPersona->id],
+        ] as $row) {
+            DB::table('ai_drafts')->insert($row + [
+                'ulid' => (string) Str::ulid(), 'agency_id' => $script->agency_id, 'run_id' => $plRun, 'wave_id' => $script->wave_id, 'market_id' => $script->market_id, 'persona_id' => null,
+                'script_id' => null, 'language' => null, 'position' => 1, 'state' => 'proposed', 'content' => json_encode(['hook_1_audio' => "draft {$tag}"]), 'created_at' => now(), 'updated_at' => now(),
+            ]);
         }
         $ownAttachment = [['s3_path' => "messages/{$thread->ulid}/{$tag}-own.pdf", 'name' => 'file.pdf']];
         $agencyAttachment = [['s3_path' => "messages/{$thread->ulid}/{$tag}-agency.pdf", 'name' => 'brief.pdf']];

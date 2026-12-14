@@ -9,6 +9,7 @@ use App\Core\Tenancy\BelongsToAgency;
 use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Ai\Enums\AiRunState;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Models\WaveConcept;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -24,6 +25,11 @@ use Illuminate\Support\Carbon;
  * @property int $brand_id
  * @property int $wave_id
  * @property int|null $market_id
+ * @property int|null $wave_creator_id
+ * @property int|null $script_id
+ * @property int|null $concept_id
+ * @property string|null $language
+ * @property string|null $place the place in ids, see Place::key()
  * @property AiKind $kind
  * @property AiRunState $state
  * @property string|null $failure_code
@@ -44,6 +50,7 @@ use Illuminate\Support\Carbon;
  * @property int $set_aside_micros
  * @property int $cost_micros
  * @property-read User|null $askedBy
+ * @property-read WaveConcept|null $concept
  */
 final class AiRun extends Model
 {
@@ -54,8 +61,8 @@ final class AiRun extends Model
 
     /** @var list<string> */
     protected $fillable = [
-        'agency_id', 'brand_id', 'wave_id', 'market_id', 'kind', 'state', 'failure_code', 'asked_by_user_id', 'asked_at', 'started_at',
-        'finished_at', 'provider', 'model', 'instructions_version', 'sent_fields', 'brand_file_id', 'basis_hash', 'attempts', 'input_tokens',
+        'agency_id', 'brand_id', 'wave_id', 'market_id', 'wave_creator_id', 'script_id', 'concept_id', 'language', 'kind', 'state', 'failure_code', 'asked_by_user_id', 'asked_at', 'started_at',
+        'finished_at', 'provider', 'model', 'instructions_version', 'sent_fields', 'brand_file_id', 'basis_hash', 'place', 'attempts', 'input_tokens',
         'output_tokens', 'usage_month', 'set_aside_micros', 'cost_micros',
     ];
 
@@ -63,6 +70,18 @@ final class AiRun extends Model
     public function askedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'asked_by_user_id');
+    }
+
+    /** @return BelongsTo<WaveConcept, $this> what a script was written from */
+    public function concept(): BelongsTo
+    {
+        return $this->belongsTo(WaveConcept::class, 'concept_id');
+    }
+
+    /** @return list<int> the USPs a person accepted out of this run */
+    public function acceptedUsps(): array
+    {
+        return array_values($this->drafts()->whereNotNull('became_usp_id')->get()->map(static fn (AiDraft $d): int => (int) $d->became_usp_id)->all());
     }
 
     /** @return HasMany<AiDraft, $this> */

@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Assert;
 use Tests\Support\ConceptFixtures as C;
 use Tests\Support\Pl91Fixtures as AI;
+use Tests\Support\Pl92Fixtures as X;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -31,7 +32,7 @@ function aiInsert(string $table, array $row): ?string
 
         return null;
     } catch (QueryException $e) {
-        return preg_match('/(chk_ai_[a-z_]+|uq_ai_[a-z_]+)/', $e->getMessage(), $m) === 1 ? $m[1] : (str_contains($e->getMessage(), 'UNIQUE constraint failed') ? 'unique' : 'other: '.substr($e->getMessage(), 0, 160));
+        return preg_match('/(chk_ai_[a-z0-9_]+|uq_ai_[a-z_]+)/', $e->getMessage(), $m) === 1 ? $m[1] : (str_contains($e->getMessage(), 'UNIQUE constraint failed') ? 'unique' : 'other: '.substr($e->getMessage(), 0, 160));
     }
 }
 
@@ -80,7 +81,7 @@ it('the words, the amounts and the place of a draft are checked by the database 
         ->and(aiInsert('ai_usage_months', ['month' => '2026-12', 'spent_micros' => -1]))->toBe('chk_ai_usage_months_amounts');
 
     $run = aiRunRow($w);
-    expect(aiInsert('ai_runs', ['kind' => 'script'] + $run))->toBe('chk_ai_runs_kind')->and(aiInsert('ai_runs', ['state' => 'lost'] + $run))->toBe('chk_ai_runs_state')
+    expect(aiInsert('ai_runs', ['kind' => 'script'] + $run))->toBe('chk_ai_runs_kind_v2')->and(aiInsert('ai_runs', ['state' => 'lost'] + $run))->toBe('chk_ai_runs_state')
         ->and(aiInsert('ai_runs', ['cost_micros' => -1] + $run))->toBe('chk_ai_runs_amounts')->and(aiInsert('ai_runs', $run))->toBeNull();
 
     $persona = C::persona($w);
@@ -90,6 +91,30 @@ it('the words, the amounts and the place of a draft are checked by the database 
     expect(aiInsert('ai_drafts', $draft))->toBeNull()->and(aiInsert('ai_drafts', $cell))->toBeNull()   // controls
         ->and(aiInsert('ai_drafts', ['state' => 'approved'] + $draft))->toBe('chk_ai_drafts_state')
         ->and(aiInsert('ai_drafts', ['kind' => 'matrix'] + $draft))->toBe('chk_ai_drafts_cell')->and(aiInsert('ai_drafts', ['persona_id' => null] + $cell))->toBe('chk_ai_drafts_cell');
+});
+
+it('PL-9.2: a run that is going per creator, per script and per language; a draft of each kind needs its place', function (): void {
+    $w = X::world();
+    $script = X::written($w);
+    $isUnique = static fn (?string $r): bool => $r === 'uq_ai_runs_active' || $r === 'unique';
+    $run = ['kind' => 'scripts', 'market_id' => $w['mkid']['SK']] + aiRunRow($w);
+    expect(aiInsert('ai_runs', ['place' => '1:0:-'] + $run))->toBeNull()->and(aiInsert('ai_runs', ['place' => '2:0:-'] + $run))->toBeNull()->and(aiInsert('ai_runs', ['place' => '1:9:-'] + $run))->toBeNull()
+        ->and($isUnique(aiInsert('ai_runs', ['place' => '1:0:-'] + $run)))->toBeTrue()->and(aiInsert('ai_runs', ['place' => '1:0:-', 'kind' => 'translation'] + $run))->toBeNull()
+        ->and(aiInsert('ai_runs', ['kind' => 'concepts'] + $run))->toBeNull()->and($isUnique(aiInsert('ai_runs', ['kind' => 'concepts'] + $run)))->toBeTrue();
+    pgOnly();
+    $draft = ['agency_id' => $w['agency']->id, 'wave_id' => $w['wave']->id, 'run_id' => AiRun::query()->withoutGlobalScopes()->orderBy('id')->firstOrFail()->id, 'state' => 'proposed', 'position' => 0,
+        'content' => '{}', 'market_id' => $w['mkid']['SK'], 'persona_id' => $w['persona']->id, 'wave_creator_id' => $w['slot']->id, 'script_id' => $script->id, 'language' => 'sk'];
+    foreach (['concepts' => ['persona_id', 'market_id'], 'scripts' => ['wave_creator_id'], 'translation' => ['script_id', 'language']] as $kind => $needs) {
+        expect(aiInsert('ai_drafts', ['kind' => $kind] + $draft))->toBeNull();   // control
+        foreach ($needs as $column) {
+            expect(aiInsert('ai_drafts', ['kind' => $kind, $column => null] + $draft))->toBe('chk_ai_drafts_place', "{$kind} without {$column}");
+        }
+    }
+    foreach (['wave_concepts', 'wave_script_hook_texts', 'wave_script_line_texts'] as $table) {
+        $id = DB::table($table)->value('id');
+        expect(DB::transaction(static fn (): int => DB::table($table)->where('id', $id)->update(['origin' => 'ai'])))->toBe(1);
+        expect(fn () => DB::transaction(static fn (): int => DB::table($table)->where('id', $id)->update(['origin' => 'robot'])))->toThrow(QueryException::class, "chk_{$table}_origin_v2");
+    }
 });
 
 it('the run line has no place for a text: every text column is short, and only the list of fields is json', function (): void {
@@ -107,9 +132,9 @@ it('deleting a wave for good takes its runs and drafts; nothing of them is left'
     expect(DB::table('ai_drafts')->count())->toBe(0);
 });
 
-it('the five migrations write no row', function (): void {
-    $files = glob(database_path('migrations/2026_12_13_1008*.php')) ?: [];
-    expect($files)->toHaveCount(5);
+it('the eight migrations write no row', function (): void {
+    $files = [...(glob(database_path('migrations/2026_12_13_1008*.php')) ?: []), ...(glob(database_path('migrations/2026_12_14_10*.php')) ?: [])];
+    expect($files)->toHaveCount(8);
     foreach ($files as $file) {
         $code = (string) file_get_contents($file);
         expect($code)->toContain("SET LOCAL lock_timeout = '5s'");
@@ -117,3 +142,19 @@ it('the five migrations write no row', function (): void {
         expect($code)->not->toMatch('/INSERT INTO|UPDATE\s+\w+\s+SET/i');
     }
 });
+
+it('PL-9.2: a rollback refuses while a row of a new kind, or a text with the mark of the AI, is there, and changes nothing', function (string $file, Closure $row, string $rule): void {
+    pgOnly();
+    $w = X::world();
+    X::written($w);
+    $migration = require database_path("migrations/{$file}.php");
+    $columns = static fn (): array => [Schema::getColumnListing('ai_runs'), Schema::getColumnListing('ai_drafts')];
+    $before = $columns();
+    $row($w);
+    expect(fn () => DB::transaction(fn () => $migration->down()))->toThrow(QueryException::class, $rule);
+    expect($columns())->toBe($before);
+})->with([
+    'a run for concepts' => ['2026_12_14_101000_add_concepts_and_scripts_to_ai_tables', static fn (array $w) => DB::table('ai_runs')->insert(['ulid' => (string) Str::ulid(), 'kind' => 'concepts'] + aiRunRow($w)), 'chk_ai_runs_kind'],
+    'an AI concept' => ['2026_12_14_101001_allow_ai_origin_on_concepts_and_script_texts', static fn (array $w) => DB::table('wave_concepts')->update(['origin' => 'ai']), 'chk_wave_concepts_origin'],
+    'an AI line' => ['2026_12_14_101001_allow_ai_origin_on_concepts_and_script_texts', static fn (array $w) => DB::table('wave_script_line_texts')->update(['origin' => 'ai']), 'chk_wave_script_line_texts_origin'],
+]);

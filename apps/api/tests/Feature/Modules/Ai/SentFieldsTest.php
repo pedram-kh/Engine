@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Ai\Drafting\Asked;
 use App\Modules\Ai\Drafting\BadAnswer;
 use App\Modules\Ai\Drafting\IncomingText;
 use App\Modules\Ai\Drafting\Instructions;
@@ -18,12 +19,14 @@ use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Sleep;
 use Tests\Support\ConceptFixtures as C;
 use Tests\Support\Pl91Fixtures as AI;
+use Tests\Support\Pl92Fixtures as X;
+use Tests\Support\ScriptFixtures as F;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
 /*
- * PL-9.1, plan §6: exactly what leaves for the provider. The lists below are written BY HAND on purpose. Adding a field to the code without
+ * PL-9.1 and 9.2, plan §6: exactly what leaves for the provider. The lists below are written BY HAND on purpose. Adding a field to the code without
  * adding it here fails; so does the reverse. Whoever changes them also changes the table in the review and tells Jordan (privacy text).
  */
 
@@ -42,6 +45,25 @@ const MATRIX_LIST = [
     'personas.title', 'personas.summary', 'personas.core_job', 'personas.need', 'personas.drivers', 'personas.goals', 'personas.self_talk', 'personas.barriers',
     'questionnaire.red_lines',
 ];
+
+const CONCEPT_LIST = [
+    'usps.title', 'usps.explainer', 'usps.creative_angle', 'usps.copy_seed',
+    'personas.title', 'personas.summary', 'personas.core_job', 'personas.need', 'personas.drivers', 'personas.goals', 'personas.self_talk', 'personas.barriers',
+    'matrix.level', 'matrix.message_line',
+    'concepts.title',
+    'questionnaire.products', 'questionnaire.offers', 'questionnaire.red_lines', 'questionnaire.legal_constraints',
+];
+
+const SCRIPT_LIST = [
+    'product.line',
+    'concept.title', 'concept.funnel_stage', 'concept.angle', 'concept.primary_message', 'concept.hook', 'concept.format_visual', 'concept.key_points', 'concept.payoff', 'concept.cta',
+    'personas.title', 'personas.summary', 'personas.core_job', 'personas.need', 'personas.drivers', 'personas.goals', 'personas.self_talk', 'personas.barriers',
+    'usps.title', 'usps.explainer', 'usps.creative_angle', 'usps.copy_seed',
+    'script.angle', 'script.setting', 'script.duration_seconds',
+    'questionnaire.red_lines', 'questionnaire.legal_constraints',
+];
+
+const TRANSLATION_LIST = ['product.line', 'speaker.gender', 'script.language', 'script.hook_audio', 'script.hook_overlay', 'script.line_text', 'questionnaire.products'];
 
 beforeEach(function (): void {
     Queue::fake();
@@ -71,7 +93,8 @@ function marked(string $key, string $type): array
 }
 
 it('the lists of fields are exactly these', function (): void {
-    expect(SentFields::for(AiKind::Usps))->toBe(USP_LIST)->and(SentFields::for(AiKind::Matrix))->toBe(MATRIX_LIST);
+    expect(SentFields::for(AiKind::Usps))->toBe(USP_LIST)->and(SentFields::for(AiKind::Matrix))->toBe(MATRIX_LIST)->and(SentFields::for(AiKind::Concepts))->toBe(CONCEPT_LIST)
+        ->and(SentFields::for(AiKind::Scripts))->toBe(SCRIPT_LIST)->and(SentFields::for(AiKind::Translation))->toBe(TRANSLATION_LIST);
 });
 
 it('a field that is not on the list cannot be sent: it is refused by name', function (): void {
@@ -150,7 +173,7 @@ it('USPs of another wave of the same brand do not go out', function (): void {
 it('a matrix draft: the USPs, the personas without their invented names, the red lines; no reason a person wrote in a cell', function (): void {
     $w = AI::world();
     $persona = C::persona($w);
-    $persona->update(['name' => 'MARK-persona-name', 'code' => 'MARK-persona-code', 'title' => 'MARK-ptitle', 'summary' => 'MARK-summary', 'core_job' => 'MARK-job', 'need' => 'MARK-need',
+    $persona->update(['name' => 'MARK-persona-name', 'code' => 'MARK-cde', 'title' => 'MARK-ptitle', 'summary' => 'MARK-summary', 'core_job' => 'MARK-job', 'need' => 'MARK-need',
         'drivers' => ['MARK-driver'], 'goals' => ['MARK-goal'], 'self_talk' => ['MARK-talk'], 'barriers' => ['MARK-barrier']]);
     $usp = C::usp($w, 'MARK-utitle');
     $usp->update(['explainer' => 'MARK-explainer', 'creative_angle' => 'MARK-angle', 'copy_seed' => 'MARK-seed']);
@@ -168,7 +191,92 @@ it('a matrix draft: the USPs, the personas without their invented names, the red
         ->and(array_keys((array) $run->sent_fields))->toEqualCanonicalizing(MATRIX_LIST);
     $whole = AI::fake()->requests[0]->instructions.AI::fake()->requests[0]->data;
     expect($whole)->toContain('MARK-red');
-    AI::lacks($whole, 'MARK-persona-name', 'MARK-persona-code', 'MARK-internal-reason', 'MARK-cell-line', 'MARK-other-market', 'MARK-pain', 'Example Soap', $persona->ulid, $usp->ulid);
+    AI::lacks($whole, 'MARK-persona-name', 'MARK-cde', 'MARK-internal-reason', 'MARK-cell-line', 'MARK-other-market', 'MARK-pain', 'Example Soap', $persona->ulid, $usp->ulid);
+});
+
+/**
+ * A world in which everything about the brand, the wave, its people and its texts holds a marker, and every question of the questionnaire is answered.
+ *
+ * @return array<string, mixed>
+ */
+function markedWorld(): array
+{
+    $w = X::world();
+    $w['brand']->update(['name' => 'NO-brand-name', 'description' => 'NO-brand-text', 'website_url' => 'https://no-site.example.test']);
+    $w['wave']->update(['name' => 'NO-wave']);
+    $w['agency']->update(['name' => 'NO-agency']);
+    $w['staff']->update(['name' => 'NO-person']);
+    $w['slot']->creator->update(['display_name' => 'NO-creator', 'bio' => 'NO-bio']);
+    $answers = [];
+    foreach (QuestionnaireDefinition::questions() as $q) {
+        $answers[$q->key] = marked($q->key, $q->kind);
+    }
+    AI::answers($w, $answers);
+    foreach (['persona' => ['title', 'summary', 'core_job', 'need']] as $row => $fields) {
+        $w[$row]->update(array_combine($fields, array_map(static fn (string $f): string => "YES-p-{$f}", $fields)) + ['name' => 'NO-persona-name', 'code' => 'NO-code',
+            'drivers' => ['YES-driver'], 'goals' => ['YES-goal'], 'self_talk' => ['YES-talk'], 'barriers' => ['YES-barrier']]);
+    }
+    $w['u1']->update(['title' => 'YES-u-title', 'explainer' => 'YES-u-explainer', 'creative_angle' => 'YES-u-angle', 'copy_seed' => 'YES-u-seed']);
+    $w['persona']->cells()->update(['message_line' => 'CELL-line', 'rationale' => 'NO-internal-reason']);
+    X::concepts()[0]->update(['title' => 'CON-title', 'funnel_stage' => 'mofu', 'funnel_note' => 'NO-funnel-note', 'product' => 'CON-product', 'angle' => 'CON-angle', 'primary_message' => 'CON-message', 'hypothesis' => 'CON-hypothesis',
+        'hook' => 'CON-hook', 'format_visual' => 'CON-visual', 'key_points' => ['CON-point'], 'payoff' => 'CON-payoff', 'cta' => 'CON-cta']);
+    C::persona($w, 'RO')->update(['title' => 'NO-other-market']);
+
+    return $w;
+}
+
+/** What must never be in any request: nobody's name, no id, no internal reason, no other question of the questionnaire. @param array<string, mixed> $w @param list<string> $asked */
+function nothingElse(array $w, array $asked): string
+{
+    $whole = AI::fake()->requests[0]->instructions.AI::fake()->requests[0]->data;
+    AI::lacks($whole, 'NO-', 'no-site', 'secret-link', $w['persona']->ulid, $w['u1']->ulid, $w['slot']->ulid, $w['concept'], $w['wave']->ulid);
+    preg_match_all('/MARK-([a-z_]+)/', $whole, $found);
+    expect(array_values(array_unique($found[1])))->toEqualCanonicalizing($asked);
+
+    return $whole;
+}
+
+it('a concept draft: USPs, personas, the level and message of the matrix, the titles that exist, four questions; never the internal reason', function (): void {
+    $w = markedWorld();
+    $run = AI::ask($w, $w['concepts']);
+    expect(array_keys((array) $run->sent_fields))->toEqualCanonicalizing(CONCEPT_LIST);
+    $whole = nothingElse($w, ['products', 'offers', 'red_lines', 'legal_constraints']);
+    expect($whole)->toContain('YES-u-explainer')->toContain('YES-driver')->toContain('CON-title');
+    AI::lacks($whole, 'CON-product', 'CON-angle', 'CON-message', 'CON-hypothesis', 'CON-hook', 'CON-visual', 'CON-point', 'CON-payoff', 'CON-cta');
+    expect(X::sent()['matrix'])->toBe([['persona' => 'P1', 'usp' => 'U1', 'level' => 'priority', 'message_line' => 'CELL-line']])->and(X::sent()['existing_concepts'])->toBe(['CON-title'])
+        ->and(array_keys(X::sent()['personas'][0]))->toBe(['persona', 'title', 'summary', 'core_job', 'need', 'drivers', 'goals', 'self_talk', 'barriers']);
+});
+
+it('a script draft: the concept, its persona, its USPs, the product line, the length; nothing of the matrix (ruling Q11), of the creator, or of what is written already', function (): void {
+    $w = markedWorld();
+    $script = F::script($w['slot'], ['angle' => 'YES-s-angle', 'setting' => 'YES-s-setting', 'duration_seconds' => 45]);
+    F::text(F::hooksOf($script)[0], 'audio', 'NO-written-hook');
+    $run = AI::ask($w, "scripts/{$script->ulid}", X::from($w));
+    expect(array_keys((array) $run->sent_fields))->toEqualCanonicalizing(SCRIPT_LIST);
+    $whole = nothingElse($w, ['red_lines', 'legal_constraints']);
+    AI::lacks($whole, 'CELL-line', 'CON-hypothesis', 'priority');
+    $data = X::sent();
+    expect($data['product_line'])->toBe('CON-product')->and($data['video'])->toBe(['seconds' => 45, 'angle' => 'YES-s-angle', 'setting' => 'YES-s-setting'])
+        ->and(array_keys($data['the_concept']))->toBe(['title', 'funnel_stage', 'angle', 'primary_message', 'hook', 'format_visual', 'key_points', 'payoff', 'cta'])
+        ->and($data['usps'][0])->toBe(['title' => 'YES-u-title', 'explainer' => 'YES-u-explainer', 'creative_angle' => 'YES-u-angle', 'copy_seed' => 'YES-u-seed'])->and($data['usps'])->toHaveCount(2)
+        ->and(AI::fake()->requests[0]->instructions)->toContain('45 seconds long');
+});
+
+it('a translation: the texts, the language, the product line, who speaks and the product names; nothing else', function (): void {
+    $w = markedWorld();
+    $script = X::written($w);
+    $script->update(['angle' => 'NO-script-angle', 'setting' => 'NO-script-setting']);
+    $run = AI::ask($w, "scripts/{$script->ulid}/languages/sk", ['speaker' => 'man']);
+    expect(array_keys((array) $run->sent_fields))->toEqualCanonicalizing(TRANSLATION_LIST);
+    $whole = nothingElse($w, ['products']);
+    AI::lacks($whole, 'YES-', 'CON-', 'CELL-');
+    expect(array_keys(X::sent()))->toBe(['language', 'product_line', 'speaker', 'texts', 'product_names']);
+});
+
+it('what a person types as the product line is blanked like every other text', function (): void {
+    $w = X::world();
+    AI::ask($w, $w['new'], X::from($w) + ['product' => 'Cup, ask anna@client.example.test']);
+    expect(X::sent()['product_line'])->toBe('Cup, ask [email]');
 });
 
 it('links, e-mail addresses and phone numbers are blanked before sending', function (string $in, string $out): void {
@@ -236,5 +344,9 @@ it('a wrong shape is refused, never repaired', function (): void {
 });
 
 it('our instructions are fixed and numbered: change a word and raise the number', function (): void {
-    expect(Instructions::VERSION)->toBe(3)->and(hash('sha256', Instructions::usps(5, false).Instructions::usps(5, true).Instructions::matrix()))->toBe('987633eb8452782ca942f890c9c7d2c17ca1ad3e3c5dda97f82e011dac627096');
+    expect(Instructions::VERSION)->toBe(4)
+        // The words of PL-9.1 (version 3) did not change.
+        ->and(hash('sha256', Instructions::usps(5, false).Instructions::usps(5, true).Instructions::matrix()))->toBe('987633eb8452782ca942f890c9c7d2c17ca1ad3e3c5dda97f82e011dac627096')
+        ->and(hash('sha256', Instructions::concepts(3).Instructions::script(3, true, 30).Instructions::script(0, true, 30).Instructions::script(1, false, 30)
+            .implode('', array_map(static fn (string $s): string => Instructions::translation('Slovak', $s), Asked::SPEAKERS))))->toBe('caf5199e6bc8e052f66e7e13606b311eddaa6d9b55b922969d4ebabe7a355206');
 });

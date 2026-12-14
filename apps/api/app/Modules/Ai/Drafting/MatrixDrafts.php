@@ -6,6 +6,7 @@ namespace App\Modules\Ai\Drafting;
 
 use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Ai\Models\AiDraft;
+use App\Modules\Ai\Models\AiRun;
 use App\Modules\Ai\Provider\AiRequest;
 use App\Modules\Ai\Services\AiRefused;
 use App\Modules\Brands\Models\Brand;
@@ -17,7 +18,6 @@ use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Strategy\Services\MatrixService;
 use App\Modules\Strategy\Services\StrategyText;
 use App\Modules\Waves\Models\Wave;
-use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -39,9 +39,9 @@ final class MatrixDrafts implements DraftKind
         return AiKind::Matrix;
     }
 
-    public function compose(Brand $brand, Wave $wave, ?WaveMarket $market, ?string $pdf = null, bool $hasFile = false): DraftInput
+    public function compose(Brand $brand, Wave $wave, Place $place, Asked $asked): DraftInput
     {
-        $market ?? throw new LogicException('A matrix draft needs a market.');
+        $market = $place->market ?? throw new LogicException('A matrix draft needs a market.');
         $usps = Fields::usps($wave);
         $personas = Fields::personas($wave, $market);
         if ($usps->isEmpty() || $personas->isEmpty()) {
@@ -84,9 +84,9 @@ final class MatrixDrafts implements DraftKind
         );
     }
 
-    public function basisHash(Wave $wave, ?WaveMarket $market, array $withoutUsps = []): string
+    public function basisNow(Wave $wave, Place $place, AiRun $run): string
     {
-        return Fields::hash(Fields::usps($wave)->whereNotIn('id', $withoutUsps)->values(), $market === null ? null : Fields::personas($wave, $market));
+        return Fields::hash(Fields::usps($wave), $place->market === null ? null : Fields::personas($wave, $place->market));
     }
 
     public function read(string $answer, DraftInput $input): array
@@ -134,19 +134,20 @@ final class MatrixDrafts implements DraftKind
         return ['level' => $data['level'], 'message_line' => $data['message_line'] ?? null, 'rationale' => $data['rationale'] ?? null];
     }
 
-    /** @param  Collection<int, AiDraft>  $drafts */
-    public function accept(Brand $brand, Wave $wave, ?WaveMarket $market, User $actor, Collection $drafts): void
+    /** All of it or nothing: a cell is one text. */
+    public function taken(AiDraft $draft): array
     {
-        $market ?? throw new LogicException('A matrix draft needs a market.');
+        $written = WaveMatrixCell::query()->where('wave_id', $draft->wave_id)->where('persona_id', $draft->persona_id)->where('usp_id', $draft->usp_id)->exists();
+
+        return $written ? self::FIELDS : [];
+    }
+
+    /** @param  Collection<int, AiDraft>  $drafts */
+    public function accept(Brand $brand, Wave $wave, Place $place, User $actor, Collection $drafts): void
+    {
+        $market = $place->market ?? throw new LogicException('A matrix draft needs a market.');
         $personas = WavePersona::query()->whereIn('id', $drafts->pluck('persona_id'))->pluck('ulid', 'id');
         $usps = WaveUsp::query()->whereIn('id', $drafts->pluck('usp_id'))->pluck('ulid', 'id');
-
-        // Under the wave lock every writer of a cell takes: what a person wrote a second ago is seen here.
-        foreach (WaveMatrixCell::query()->where('wave_id', $wave->id)->whereIn('persona_id', $personas->keys())->whereIn('usp_id', $usps->keys())->get() as $cell) {
-            if ($drafts->contains(static fn (AiDraft $d): bool => $d->persona_id === $cell->persona_id && $d->usp_id === $cell->usp_id)) {
-                throw AiRefused::cellWritten();
-            }
-        }
 
         $changes = [];
         foreach ($drafts->values() as $draft) {

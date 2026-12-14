@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| AI drafts (PL-9.1)
+| AI drafts (PL-9.1 and PL-9.2)
 |--------------------------------------------------------------------------
 |
 | Every action starts with the flag (`ai_enabled` and the two it needs: 404 `not_found`). The agency routes are the standard tenant stack,
@@ -27,6 +27,15 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('usps', [AiDraftController::class, 'askUsps'])->middleware('throttle:ai-ask')->name('usps.ask');
         Route::get('matrix/{market}', [AiDraftController::class, 'matrix'])->name('matrix.show');
         Route::post('matrix/{market}', [AiDraftController::class, 'askMatrix'])->middleware('throttle:ai-ask')->name('matrix.ask');
+        Route::get('concepts/{market}', [AiDraftController::class, 'concepts'])->name('concepts.show');
+        Route::post('concepts/{market}', [AiDraftController::class, 'askConcepts'])->middleware('throttle:ai-ask')->name('concepts.ask');
+        // Scripts and their languages need `creators_scripts_enabled` too (404).
+        Route::get('creators/{creator}/script', [AiDraftController::class, 'newScript'])->name('new-script.show');
+        Route::post('creators/{creator}/script', [AiDraftController::class, 'askNewScript'])->middleware('throttle:ai-ask')->name('new-script.ask');
+        Route::get('scripts/{script}', [AiDraftController::class, 'script'])->name('scripts.show');
+        Route::post('scripts/{script}', [AiDraftController::class, 'askScript'])->middleware('throttle:ai-ask')->name('scripts.ask');
+        Route::get('scripts/{script}/languages/{language}', [AiDraftController::class, 'translation'])->name('translation.show');
+        Route::post('scripts/{script}/languages/{language}', [AiDraftController::class, 'askTranslation'])->middleware('throttle:ai-ask')->name('translation.ask');
         Route::get('runs/{run}', [AiDraftController::class, 'run'])->name('runs.show');
         Route::middleware('throttle:ai-write')->group(function (): void {
             Route::post('drafts/accept', [AiDraftController::class, 'accept'])->name('drafts.accept');

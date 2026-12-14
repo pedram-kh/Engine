@@ -6,22 +6,28 @@ namespace App\Modules\Ai\Models;
 
 use App\Core\Concerns\HasUlid;
 use App\Core\Tenancy\BelongsToAgency;
+use App\Modules\Ai\Drafting\AgainstOriginal;
 use App\Modules\Ai\Drafting\InternalCodes;
 use App\Modules\Ai\Enums\AiDraftState;
 use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveMatrixCell;
 use App\Modules\Strategy\Models\WavePersona;
+use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveUsp;
+use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
- * One proposed text that waits for a person (PL-9.1): one USP, or one cell of the matrix. Never in the live tables until a person accepts
- * it, so nothing a client can open reads it. `content`: USP `{title, explainer, creative_angle, copy_seed}`, cell `{level, message_line,
- * rationale}`; NULL once the text was deleted (90 days). `checks`: what its texts are checked against, worked out when the model answered
- * (`own_codes`: codes in the brand's own words); NULL with `content`, and on a draft from before the column.
+ * One proposed text that waits for a person: one USP, one cell of the matrix (PL-9.1), one concept, one script, or one language of a script
+ * (PL-9.2). Never in the live tables until a person accepts it, so nothing a client can open reads it. `content`: field => text, the fields of
+ * its kind ({@see AiKind::lengths()}) and a few that hold no text (a level, a shot type); a script and a translation are flat, one field per hook
+ * or line text. NULL once the text was deleted (90 days). `checks`: what its texts are checked against, worked out when the model answered
+ * (`own_codes`: codes in the brand's own words; `numbers`, `words`, `speaker_not_said`: a translation); NULL with `content`, and on a draft from
+ * before the column.
  *
  * @property int $id
  * @property string $ulid
@@ -32,8 +38,11 @@ use Illuminate\Support\Carbon;
  * @property AiKind $kind
  * @property int|null $usp_id
  * @property int|null $persona_id
+ * @property int|null $wave_creator_id
+ * @property int|null $script_id
+ * @property string|null $language
  * @property int $position
- * @property array<string, string|null>|null $content
+ * @property array<string, mixed>|null $content
  * @property array<string, mixed>|null $checks
  * @property Carbon|null $edited_at
  * @property AiDraftState $state
@@ -41,12 +50,16 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $decided_at
  * @property int|null $became_usp_id
  * @property int|null $became_cell_id
+ * @property int|null $became_concept_id
+ * @property int|null $became_script_id
  * @property Carbon $created_at
  * @property-read AiRun $run
  * @property-read WaveUsp|null $usp
  * @property-read WavePersona|null $persona
  * @property-read WaveUsp|null $becameUsp
  * @property-read WaveMatrixCell|null $becameCell
+ * @property-read WaveConcept|null $becameConcept
+ * @property-read WaveScript|null $becameScript
  * @property-read User|null $decidedBy
  */
 final class AiDraft extends Model
@@ -58,8 +71,8 @@ final class AiDraft extends Model
 
     /** @var list<string> */
     protected $fillable = [
-        'agency_id', 'run_id', 'wave_id', 'market_id', 'kind', 'usp_id', 'persona_id', 'position', 'content', 'checks', 'edited_at', 'state',
-        'decided_by_user_id', 'decided_at', 'became_usp_id', 'became_cell_id',
+        'agency_id', 'run_id', 'wave_id', 'market_id', 'kind', 'usp_id', 'persona_id', 'wave_creator_id', 'script_id', 'language', 'position', 'content', 'checks', 'edited_at', 'state',
+        'decided_by_user_id', 'decided_at', 'became_usp_id', 'became_cell_id', 'became_concept_id', 'became_script_id',
     ];
 
     /** @return BelongsTo<AiRun, $this> */
@@ -92,6 +105,18 @@ final class AiDraft extends Model
         return $this->belongsTo(WaveMatrixCell::class, 'became_cell_id');
     }
 
+    /** @return BelongsTo<WaveConcept, $this> */
+    public function becameConcept(): BelongsTo
+    {
+        return $this->belongsTo(WaveConcept::class, 'became_concept_id');
+    }
+
+    /** @return BelongsTo<WaveScript, $this> the script that was made, or the one that was filled or translated */
+    public function becameScript(): BelongsTo
+    {
+        return $this->belongsTo(WaveScript::class, 'became_script_id');
+    }
+
     /** @return BelongsTo<User, $this> */
     public function decidedBy(): BelongsTo
     {
@@ -101,21 +126,33 @@ final class AiDraft extends Model
     /** @return list<string> the fields whose text does not fit (ruling R2 of 2026-12-14: kept, marked, and refused when accepted) */
     public function tooLong(): array
     {
-        $content = $this->content ?? [];
-
-        return array_keys(array_filter($this->kind->lengths(), static fn (int $max, string $field): bool => mb_strlen((string) ($content[$field] ?? '')) > $max, ARRAY_FILTER_USE_BOTH));
+        return $this->fieldsWhere(fn (string $text, string $field): bool => mb_strlen($text) > $this->kind->lengthOf($field));
     }
 
     /** @return list<string> the fields that name a USP or a persona by a code of ours (fix F6: kept, marked, and refused when accepted) */
     public function internalCodes(): array
     {
         $own = $this->checks['own_codes'] ?? [];
-        $content = $this->content ?? [];
 
-        return array_values(array_filter(
-            array_keys($this->kind->lengths()),
-            static fn (string $field): bool => array_diff(InternalCodes::in($content[$field] ?? null), is_array($own) ? $own : []) !== [],
-        ));
+        return $this->fieldsWhere(static fn (string $text): bool => array_diff(InternalCodes::in($text), is_array($own) ? $own : []) !== []);
+    }
+
+    /** @return list<string> ruling T4: the fields where a number of the original is missing. Only a translation has an original. */
+    public function numbersMissing(): array
+    {
+        return AgainstOriginal::numbersMissing($this->checks, $this->content ?? []);
+    }
+
+    /** @return list<string> ruling T3: the on-screen lines that lost a number or most of their words */
+    public function onScreenToCheck(): array
+    {
+        return AgainstOriginal::onScreenToCheck($this->checks, $this->content ?? []);
+    }
+
+    /** Ruling T1: nobody said whether a woman or a man speaks. */
+    public function speakerNotSaid(): bool
+    {
+        return ($this->checks['speaker_not_said'] ?? false) === true;
     }
 
     /** @return array<string, string> */
@@ -125,5 +162,29 @@ final class AiDraft extends Model
             'kind' => AiKind::class, 'state' => AiDraftState::class, 'content' => 'array', 'checks' => 'array', 'position' => 'integer', 'edited_at' => 'datetime',
             'decided_at' => 'datetime',
         ];
+    }
+
+    /**
+     * The text fields of which one text (a field can hold a list of them) answers yes.
+     *
+     * @param  Closure(string, string): bool  $says
+     * @return list<string>
+     */
+    private function fieldsWhere(Closure $says): array
+    {
+        $out = [];
+        foreach ($this->content ?? [] as $field => $value) {
+            if ($this->kind->lengthOf($field) === null) {
+                continue;
+            }
+            foreach (is_array($value) ? $value : [$value] as $text) {
+                if (is_string($text) && $says($text, $field)) {
+                    $out[] = $field;
+                    break;
+                }
+            }
+        }
+
+        return $out;
     }
 }

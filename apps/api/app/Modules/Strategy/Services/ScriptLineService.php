@@ -8,6 +8,7 @@ use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Enums\ScriptTextOrigin;
 use App\Modules\Strategy\Http\Resources\ScriptPresenter;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptBroll;
@@ -62,11 +63,11 @@ final class ScriptLineService
      *
      * @param  array{texts?: array<string, string|null>, cta?: bool, shot_type?: string|null, visual_description?: string|null, broll?: array<string, array{shot_type?: string|null, description?: string|null}>}  $changes
      */
-    public function update(Brand $brand, Wave $wave, User $actor, string $scriptUlid, string $lineUlid, array $changes, int $revision): WaveScript
+    public function update(Brand $brand, Wave $wave, User $actor, string $scriptUlid, string $lineUlid, array $changes, int $revision, ScriptTextOrigin $origin = ScriptTextOrigin::Manual): WaveScript
     {
         StrategyGuard::assertBrandWritable($brand);
 
-        return ScriptGuard::transaction($wave, function (Wave $locked) use ($actor, $scriptUlid, $lineUlid, $changes, $revision): WaveScript {
+        return ScriptGuard::transaction($wave, function (Wave $locked) use ($actor, $scriptUlid, $lineUlid, $changes, $revision, $origin): WaveScript {
             $script = ScriptGuard::lockedScript($locked, $scriptUlid);
             $line = $this->lockedLine($script, $lineUlid);
 
@@ -128,10 +129,10 @@ final class ScriptLineService
                 } elseif ($text === null) {
                     WaveScriptLineText::query()->create([
                         'agency_id' => $locked->agency_id, 'wave_id' => $locked->id, 'script_id' => $script->id, 'line_id' => $line->id,
-                        'language' => $language, 'body' => $body, 'origin' => 'manual',
+                        'language' => $language, 'body' => $body, 'origin' => $origin->value,
                     ]);
                 } else {
-                    $text->forceFill(['body' => $body])->save();
+                    $text->forceFill(['body' => $body, 'origin' => $origin->value])->save();
                 }
             }
             if ($cta !== null) {

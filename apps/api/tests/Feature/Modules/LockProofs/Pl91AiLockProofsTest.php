@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Modules\Ai\Drafting\Asked;
+use App\Modules\Ai\Drafting\Place;
 use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Ai\Models\AiDraft;
 use App\Modules\Ai\Models\AiRun;
@@ -67,7 +69,7 @@ it('L1 HOLD: a run holds the months; a run of another wave waits for it, then is
     }
 
     $run = L::holdAndRun(
-        fn () => app(AiRuns::class)->ask(AiKind::Usps, $w['brand'], $w['wave'], null, $w['staff']),
+        fn () => app(AiRuns::class)->ask(AiKind::Usps, $w['brand'], $w['wave'], new Place, new Asked, $w['staff']),
         lpAi($w, 'ai_ask', ['wave_id' => $second->id]),
     );
     expect($run['waited'])->toBeTrue('the second run did not wait')->and($run['out']['result'] ?? null)->toBe('ai.budget_used', (string) json_encode($run['out']))

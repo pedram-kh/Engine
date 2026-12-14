@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Modules\Ai\Services;
 
+use App\Modules\Ai\Drafting\DraftKind;
+use App\Modules\Ai\Drafting\Place;
 use App\Modules\Ai\Enums\AiDraftState;
+use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Ai\Models\AiDraft;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
@@ -12,17 +15,18 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Services\StrategyGuard;
 use App\Modules\Waves\Models\Wave;
-use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * What a PERSON does with drafts: change one, accept some, throw some away (PL-9.1, ruling Q3: nothing is ever accepted without a person).
+ * What a PERSON does with drafts: change one, accept some, throw some away (PL-9.1 and 9.2, ruling Q3: nothing is ever accepted without a person).
  * All of it under the wave lock every strategy write takes. Accepting is all or nothing: one draft that cannot be used, and none is.
  */
 final class AiDecisions
 {
+    private const PLACE = ['market_id', 'wave_creator_id', 'script_id', 'language'];
+
     public function __construct(private readonly AiSections $sections) {}
 
     /** @param  array<string, mixed>  $changes  only the fields that were sent */
@@ -34,7 +38,9 @@ final class AiDecisions
             $locked = StrategyGuard::lockWave($wave);
             $draft = $this->waiting($locked, [$draftUlid])->firstOrFail();
             $before = $draft->content ?? [];
-            $after = array_intersect_key($changes, $before) + $before;
+            $after = array_intersect_key($changes, $before);
+            // The USPs of a concept and the length of a script are not written by hand here: they are changed on the real one.
+            $after = array_diff_key($after, array_flip(DraftKind::FIXED)) + $before;
             // One field at a time can be shortened: another that came too long stays as it is. What a person typed must fit.
             $left = array_values(array_filter($draft->tooLong(), static fn (string $field): bool => $after[$field] === $before[$field]));
             $content = $this->sections->handler($draft->kind)->validated($after, $left);
@@ -59,11 +65,13 @@ final class AiDecisions
             $drafts = $this->waiting($locked, $ulids);
             /** @var AiDraft $first */
             $first = $drafts->firstOrFail();
-            if ($drafts->contains(static fn (AiDraft $d): bool => $d->kind !== $first->kind || $d->market_id !== $first->market_id)) {
+            if ($drafts->contains(static fn (AiDraft $d): bool => $d->kind !== $first->kind || $d->only(self::PLACE) !== $first->only(self::PLACE))) {
                 throw AiRefused::draftsMixed();
             }
-            if (AiSections::approved($locked, $first->kind, $first->market_id)) {
-                throw AiRefused::sectionApproved();
+            $place = Place::of($first);
+            $closed = AiSections::closed($locked, $first->kind, $place);
+            if ($closed !== null) {
+                throw $closed;
             }
             if ($drafts->contains(static fn (AiDraft $d): bool => $d->tooLong() !== [])) {
                 throw AiRefused::draftTooLong();
@@ -72,8 +80,15 @@ final class AiDecisions
                 throw AiRefused::draftHasCode();
             }
 
-            $market = $first->market_id === null ? null : WaveMarket::query()->findOrFail($first->market_id);
-            $this->sections->handler($first->kind)->accept($brand, $locked, $market, $actor, $drafts);
+            $handler = $this->sections->handler($first->kind);
+            // Under the wave lock every writer of these texts takes: what a person wrote a second ago is seen here.
+            foreach ($drafts as $draft) {
+                $taken = $handler->taken($draft);
+                if ($taken !== []) {
+                    throw $first->kind === AiKind::Matrix ? AiRefused::cellWritten() : AiRefused::placeTaken($taken);
+                }
+            }
+            $handler->accept($brand, $locked, $place, $actor, $drafts);
             foreach ($drafts as $draft) {
                 $draft->fill([
                     'state' => $draft->edited_at === null ? AiDraftState::Accepted : AiDraftState::AcceptedEdited,
@@ -84,8 +99,11 @@ final class AiDecisions
                 action: AuditAction::AiDraftsAccepted,
                 actor: $actor,
                 subject: $locked,
-                // Literal keys on purpose (AuditPayloadKeysGuardTest reads them statically): ulids, a word, a number. Never a text.
-                metadata: ['wave' => $locked->ulid, 'market' => $market?->ulid, 'ai_kind' => $first->kind->value, 'ai_drafts' => $drafts->pluck('ulid')->all()],
+                // Literal keys on purpose (AuditPayloadKeysGuardTest reads them statically): ulids, words, a number. Never a text.
+                metadata: [
+                    'wave' => $locked->ulid, 'market' => $place->market?->ulid, 'ai_kind' => $first->kind->value, 'ai_drafts' => $drafts->pluck('ulid')->all(),
+                    'wave_creator' => $place->slot?->ulid, 'script' => $place->script?->ulid, 'language' => $place->language,
+                ],
                 agencyId: $locked->agency_id,
             );
 
@@ -130,7 +148,8 @@ final class AiDecisions
         $ulids = array_values(array_unique($ulids));
         $drafts = AiDraft::query()->where('wave_id', $locked->id)->where('agency_id', $locked->agency_id)->whereIn('ulid', $ulids)
             ->orderBy('position')->orderBy('id')->lockForUpdate()->get();
-        if ($drafts->isEmpty() || $drafts->count() !== count($ulids)) {
+        // A kind that is switched off is as if it were not there.
+        if ($drafts->isEmpty() || $drafts->count() !== count($ulids) || $drafts->contains(static fn (AiDraft $d): bool => ! $d->kind->isOn())) {
             throw (new ModelNotFoundException)->setModel(AiDraft::class);
         }
         if ($drafts->contains(static fn (AiDraft $d): bool => $d->state !== AiDraftState::Proposed || $d->content === null)) {

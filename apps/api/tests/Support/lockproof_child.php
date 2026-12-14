@@ -24,6 +24,8 @@ use App\Modules\Agencies\Models\AgencyUserInvitation;
 use App\Modules\Agencies\Services\AgencyInvitationService;
 use App\Modules\Agencies\Services\MemberRemoval;
 use App\Modules\Agencies\Services\MemberRemovalRefused;
+use App\Modules\Ai\Drafting\Asked;
+use App\Modules\Ai\Drafting\Place;
 use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Ai\Services\AiDecisions;
@@ -302,7 +304,7 @@ try {
         case 'ai_ask':
             Feature::activate(AiEnabled::NAME);
             $market = isset($args['market_id']) ? WaveMarket::query()->withoutGlobalScopes()->whereKey($args['market_id'])->firstOrFail() : null;
-            $r = app(AiRuns::class)->ask(AiKind::from((string) $args['kind']), $brand, $wave ?? throw new RuntimeException('wave_id needed'), $market, $actor);
+            $r = app(AiRuns::class)->ask(AiKind::from((string) $args['kind']), $brand, $wave ?? throw new RuntimeException('wave_id needed'), new Place($market), new Asked, $actor);
             $out['run'] = $r['run']->id;
             $out['started'] = $r['started'];
             break;

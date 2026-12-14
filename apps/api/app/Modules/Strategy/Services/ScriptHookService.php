@@ -8,6 +8,7 @@ use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Enums\ScriptTextOrigin;
 use App\Modules\Strategy\Http\Resources\ScriptPresenter;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptHook;
@@ -53,11 +54,11 @@ final class ScriptHookService
      *
      * @param  array{shot_type?: string|null, visual_description?: string|null, texts?: array<string, array<string, string|null>>}  $changes
      */
-    public function update(Brand $brand, Wave $wave, User $actor, string $scriptUlid, string $hookUlid, array $changes, int $revision): WaveScript
+    public function update(Brand $brand, Wave $wave, User $actor, string $scriptUlid, string $hookUlid, array $changes, int $revision, ScriptTextOrigin $origin = ScriptTextOrigin::Manual): WaveScript
     {
         StrategyGuard::assertBrandWritable($brand);
 
-        return ScriptGuard::transaction($wave, function (Wave $locked) use ($actor, $scriptUlid, $hookUlid, $changes, $revision): WaveScript {
+        return ScriptGuard::transaction($wave, function (Wave $locked) use ($actor, $scriptUlid, $hookUlid, $changes, $revision, $origin): WaveScript {
             $script = ScriptGuard::lockedScript($locked, $scriptUlid);
             $hook = $this->lockedHook($script, $hookUlid);
 
@@ -115,10 +116,10 @@ final class ScriptHookService
                 } elseif ($row === null) {
                     WaveScriptHookText::query()->create([
                         'agency_id' => $locked->agency_id, 'wave_id' => $locked->id, 'script_id' => $script->id, 'hook_id' => $hook->id,
-                        'field' => $field, 'language' => $language, 'body' => $body, 'origin' => 'manual',
+                        'field' => $field, 'language' => $language, 'body' => $body, 'origin' => $origin->value,
                     ]);
                 } else {
-                    $row->forceFill(['body' => $body])->save();
+                    $row->forceFill(['body' => $body, 'origin' => $origin->value])->save();
                 }
             }
             $hook->revision++;
