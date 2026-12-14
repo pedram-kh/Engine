@@ -52,6 +52,6 @@ it('builds one invented brand with a rich questionnaire and five waves, and sets
 });
 
 it('refuses to run outside local and testing', function (): void {
-    $this->app['env'] = 'production';
+    app()->detectEnvironment(fn (): string => 'production');
     expect(fn () => (new Pl91WalkSeeder)->run())->toThrow(RuntimeException::class, 'only allowed in local and testing');
 });

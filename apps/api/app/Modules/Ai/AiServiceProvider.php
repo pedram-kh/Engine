@@ -7,6 +7,7 @@ namespace App\Modules\Ai;
 use App\Modules\Ai\Console\CheckAiProvider;
 use App\Modules\Ai\Console\PruneAiTexts;
 use App\Modules\Ai\Console\SweepAiRuns;
+use App\Modules\Ai\Console\TranslateSampleScripts;
 use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Ai\Provider\AiProvider;
 use App\Modules\Ai\Providers\Anthropic\AnthropicAiProvider;
@@ -56,7 +57,7 @@ final class AiServiceProvider extends ServiceProvider
         RateLimiter::for('ai-write', static fn (Request $r): Limit => Limit::perMinute(60)->by('ai-write:'.$who($r)));
 
         if ($this->app->runningInConsole()) {
-            $this->commands([SweepAiRuns::class, PruneAiTexts::class, CheckAiProvider::class]);
+            $this->commands([SweepAiRuns::class, PruneAiTexts::class, CheckAiProvider::class, TranslateSampleScripts::class]);
         }
         if ($this->app instanceof CachesRoutes && $this->app->routesAreCached()) {
             return;

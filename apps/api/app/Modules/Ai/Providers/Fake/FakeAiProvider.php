@@ -91,6 +91,15 @@ final class FakeAiProvider implements AiProvider
             return (string) json_encode(['usps' => $usps]);
         }
 
+        if (isset($properties['scripts'])) {
+            $scripts = json_decode($request->data, true)['scripts'] ?? [];
+
+            return (string) json_encode(['scripts' => array_map(static fn (array $s): array => [
+                'number' => $s['number'], 'hook' => "Sample hook {$s['number']}", 'overlay' => "Sample overlay {$s['number']}",
+                'lines' => array_map(static fn (int $n): string => "Sample line {$n}", range(1, count($s['lines']))),
+            ], is_array($scripts) ? $scripts : [])]);
+        }
+
         $cells = [];
         preg_match('/<data>(.*)<\/data>/s', $request->data, $m);
         $open = json_decode($m[1] ?? '', true)['cells_to_fill'] ?? [];

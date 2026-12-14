@@ -19,6 +19,9 @@ const [api, ...apps] = pl8.webServer as Array<{ env?: Record<string, string> }>
 const env = {
   ...api?.env,
   ...AI,
+  // As in the PL-8 stack, written out: `PortalMailerConfigTest` wants every configuration that starts the API to name its catcher.
+  MAIL_MAILER: 'smtp',
+  MAIL_HOST: '127.0.0.1',
   FRONTEND_ADMIN_URL: 'http://127.0.0.1:5174',
   SANCTUM_STATEFUL_DOMAINS: `${ORIGINS},portal.localhost:5175`,
 }
