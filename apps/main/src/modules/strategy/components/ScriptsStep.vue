@@ -17,10 +17,13 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { strategyApi } from '../api/strategy.api'
+import { useAiScriptsOn } from '../composables/useAiDrafts'
 import { useStrategyContext } from '../composables/useStrategyContext'
 import { languageListLabel } from '../scriptsLogic'
+import { provideSpeakerMemory } from '../speakerMemory'
 import { strategyErrorMessage } from '../strategyErrors'
 import { provideMarkets } from '../useMarkets'
+import AiNewScript from './AiNewScript.vue'
 import ArchivedScriptsDialog from './ArchivedScriptsDialog.vue'
 import MarketTabs from './MarketTabs.vue'
 import NotesPanel from './NotesPanel.vue'
@@ -60,7 +63,17 @@ const rail = computed(() => {
 const max = computed(() => overview.value?.limits.scripts_per_creator ?? 3)
 const hooksMax = computed(() => overview.value?.limits.hooks_per_script ?? 6)
 const allScripts = computed(() => rail.value?.creators.flatMap((c) => c.scripts) ?? [])
+// PL-9.2: an AI draft of a new script for one creator (`?draft=<the creator's place>`) stands where the editor stands. A list of zero or
+// one, so that the page gains no node while the flags are off.
+const aiOn = useAiScriptsOn()
+provideSpeakerMemory()
+const draftSlots = computed(() => {
+  const q = route.query.draft
+  if (!aiOn.value || typeof q !== 'string') return []
+  return rail.value?.creators.filter((c) => c.id === q) ?? []
+})
 const selectedId = computed<string | null>(() => {
+  if (draftSlots.value.length > 0) return null
   const q = route.query.script
   if (typeof q === 'string' && allScripts.value.some((s) => s.id === q)) return q
   return allScripts.value[0]?.id ?? null
@@ -161,6 +174,20 @@ function selectMarket(code: string): void {
 function selectScript(id: string): void {
   if (id === selectedId.value) return
   void router.replace({ query: { market: market.value, script: id } })
+}
+
+function openDraft(slot: string): void {
+  if (route.query.draft === slot) return
+  void router.replace({ query: { market: market.value, draft: slot } })
+}
+function closeDraft(): void {
+  void router.replace({ query: { market: market.value } })
+}
+async function onDraftAccepted(script: string | null): Promise<void> {
+  await reload()
+  await router.replace({
+    query: script === null ? { market: market.value } : { market: market.value, script },
+  })
 }
 
 async function addScript(slot: string): Promise<void> {
@@ -369,7 +396,10 @@ watch(notesSheet, async (open, was) => {
           :archived-count="archivedCount"
           :busy-slot="busySlot"
           :max="max"
+          :ai="aiOn"
+          :draft-slot="draftSlots[0]?.id ?? null"
           @select="selectScript"
+          @draft="openDraft"
           @add="addScript"
           @archived="archivedOpen = true"
         />
@@ -396,6 +426,15 @@ watch(notesSheet, async (open, was) => {
               >{{ t('app.strategy.scripts.review.notes.open', { count: scriptNoteCount }) }}</v-btn
             >
           </div>
+          <AiNewScript
+            v-for="c in scope === null ? [] : draftSlots"
+            :key="`draft:${c.id}`"
+            :scope="scope!"
+            :slot-of="c"
+            :market-id="market"
+            @accepted="onDraftAccepted"
+            @back="closeDraft"
+          />
           <ScriptEditor
             v-if="selectedId !== null && scope !== null"
             :key="selectedId"
@@ -410,7 +449,7 @@ watch(notesSheet, async (open, was) => {
             @reviewed="reload"
           />
           <CEmptyState
-            v-else
+            v-else-if="draftSlots.length === 0"
             class="agency-card"
             data-test="scripts-none"
             title-tag="h3"

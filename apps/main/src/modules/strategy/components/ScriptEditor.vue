@@ -14,6 +14,7 @@ import { useI18n } from 'vue-i18n'
 import { creatorLabel } from '@/core/creators/creatorLabel'
 import { brandColorVar } from '@/modules/agency/composables/brandColor'
 import { strategyApi, type WaveScope } from '../api/strategy.api'
+import { useAiScriptsOn } from '../composables/useAiDrafts'
 import { useBlockDrag } from '../composables/useBlockDrag'
 import { useReorder } from '../composables/useReorder'
 import { provideSaveRegistry } from '../composables/useSaveRegistry'
@@ -29,6 +30,7 @@ import {
 import { approvedEdited, nextVersion } from '../scriptReviewLogic'
 import { isGone, strategyErrorMessage } from '../strategyErrors'
 import { useStrategyContext } from '../composables/useStrategyContext'
+import AiScriptSection from './AiScriptSection.vue'
 import ScriptBrief from './ScriptBrief.vue'
 import ScriptDecisionDialog from './ScriptDecisionDialog.vue'
 import ScriptHookCard from './ScriptHookCard.vue'
@@ -66,6 +68,9 @@ const { canDecide } = useStrategyContext()
 
 const registry = provideSaveRegistry()
 const clientOn = useClientFeatures()
+const aiOn = useAiScriptsOn()
+/** Zero or one: with the flags off the editor gains no node. */
+const aiItems = computed(() => (aiOn.value ? [1] : []))
 const script = ref<WaveScript | null>(null)
 /** PL-5.1 (B): one comment store for the script: the panel, the badges on its hooks, lines and pictures, and the numbers all read it. */
 const commentParts = computed<CommentPart[]>(() => {
@@ -590,6 +595,15 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
         :angle-max="SCRIPT_TEXT_LIMITS.angle"
         :debounce-ms="debounceMs"
         @saved="onBriefSaved"
+      />
+      <AiScriptSection
+        v-for="n in aiItems"
+        :key="`ai${n}`"
+        :scope="scope"
+        :script="script"
+        :view="view"
+        :flush="registry.flushAll"
+        @accepted="refresh"
       />
 
       <div class="sed__section">

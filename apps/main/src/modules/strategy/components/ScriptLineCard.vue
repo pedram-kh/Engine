@@ -26,6 +26,7 @@ import {
   type LanguageView,
   type LineValue,
 } from '../scriptsLogic'
+import { untouchedAi } from '../scriptDraftLogic'
 import AutoGrowTextarea from './AutoGrowTextarea.vue'
 import BlockConflict from './BlockConflict.vue'
 import BlockGone from './BlockGone.vue'
@@ -205,6 +206,7 @@ async function brollAction(call: () => Promise<string | null>): Promise<void> {
 
 // Texts as the columns read them.
 const texts = computed<Record<string, string>>(() => ({ ...d.value.texts }))
+const aiTexts = computed(() => untouchedAi(props.line.ai_texts, '', props.line.texts, texts.value))
 const summary = computed(() => quoteOf(texts.value, props.languages))
 
 // Delete: a line with anything in it asks first and says what goes with it; an empty one goes at once.
@@ -448,6 +450,7 @@ const commentStore = useCommentStore()
         <ScriptTextColumns
           :languages="columns"
           :texts="texts"
+          :ai="aiTexts"
           :max="textMax"
           :placeholder="t('app.strategy.scripts.lines.scriptPlaceholder')"
           :label="t('app.strategy.scripts.lines.script')"

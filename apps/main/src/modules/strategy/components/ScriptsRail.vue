@@ -6,22 +6,33 @@
  * editor and scroll sideways. Names are text interpolations only.
  */
 import type { ScriptRail } from '@catalyst/api-client'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { creatorLabel } from '@/core/creators/creatorLabel'
 import { brandColorVar } from '@/modules/agency/composables/brandColor'
 import { statusTone } from '../scriptReviewLogic'
 
-defineProps<{
+const props = defineProps<{
   rail: ScriptRail
   marketName: string
   selectedId: string | null
   archivedCount: number
   busySlot: string | null
   max: number
+  /** PL-9.2: the entry to an AI draft of a new script, and the creator whose draft is open. */
+  ai?: boolean
+  draftSlot?: string | null
 }>()
-const emit = defineEmits<{ select: [id: string]; add: [slot: string]; archived: [] }>()
+const emit = defineEmits<{
+  select: [id: string]
+  add: [slot: string]
+  archived: []
+  draft: [slot: string]
+}>()
 const { t } = useI18n()
+/** Zero or one: with the flag off the cards gain no node. */
+const aiItems = computed(() => (props.ai === true ? [1] : []))
 </script>
 
 <template>
@@ -116,6 +127,20 @@ const { t } = useI18n()
               ? t('app.strategy.scripts.rail.add', { n: c.scripts.length, max })
               : t('app.strategy.scripts.rail.limit', { max })
           }}
+        </button>
+        <button
+          v-for="n in aiItems"
+          :key="`ai${n}`"
+          type="button"
+          class="srail__ai"
+          :class="{ 'srail__ai--on': draftSlot === c.id }"
+          :aria-current="draftSlot === c.id ? 'true' : undefined"
+          :aria-label="`${t('app.strategy.ai.button')} · ${creatorLabel(c.creator, t, t('app.strategy.creators.card.unnamed'))}`"
+          :data-test="`rail-ai-${c.id}`"
+          @click="emit('draft', c.id)"
+        >
+          <v-icon icon="mdi-creation-outline" size="13" aria-hidden="true" />
+          {{ t('app.strategy.ai.button') }}
         </button>
       </div>
 
@@ -292,6 +317,30 @@ const { t } = useI18n()
 .srail__add:disabled {
   cursor: default;
   opacity: 0.7;
+}
+/* "Generate first script" of frame 13:3352: 10 % violet, radius 6, padding 7 / 8, gap 6, 12 / 500. */
+.srail__ai {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--agency-brand-violet) 10%, transparent);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: normal;
+  color: var(--agency-brand-violet);
+  cursor: pointer;
+  text-align: left;
+}
+.srail__ai:hover {
+  background: color-mix(in srgb, var(--agency-brand-violet) 18%, transparent);
+}
+.srail__ai--on {
+  border-color: color-mix(in srgb, var(--agency-brand-violet) 50%, transparent);
 }
 .srail__foot {
   margin: 0;

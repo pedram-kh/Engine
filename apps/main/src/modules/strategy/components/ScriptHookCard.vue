@@ -26,6 +26,7 @@ import {
   type HookValue,
   type LanguageView,
 } from '../scriptsLogic'
+import { untouchedAi } from '../scriptDraftLogic'
 import AutoGrowTextarea from './AutoGrowTextarea.vue'
 import BlockConflict from './BlockConflict.vue'
 import BlockGone from './BlockGone.vue'
@@ -147,6 +148,12 @@ const overlayTexts = computed<Record<string, string>>(() => ({
   [EN]: d.value.overlay,
   ...d.value.local.overlay,
 }))
+const aiAudio = computed(() =>
+  untouchedAi(props.hook.ai_texts, 'audio:', props.hook.texts.audio, audioTexts.value),
+)
+const aiOverlay = computed(() =>
+  untouchedAi(props.hook.ai_texts, 'overlay:', props.hook.texts.overlay, overlayTexts.value),
+)
 const hasOverlay = computed(() => Object.values(overlayTexts.value).some((x) => x !== ''))
 const overlayShown = ref(Object.values(overlayTexts.value).some((x) => x !== ''))
 async function showOverlay(): Promise<void> {
@@ -376,6 +383,7 @@ const commentStore = useCommentStore()
         <ScriptTextColumns
           :languages="columns"
           :texts="audioTexts"
+          :ai="aiAudio"
           :max="limits.audio"
           :placeholder="t('app.strategy.scripts.hooks.audioPlaceholder')"
           :label="t('app.strategy.scripts.hooks.audio')"
@@ -453,6 +461,7 @@ const commentStore = useCommentStore()
           v-if="overlayShown || hasOverlay"
           :languages="columns"
           :texts="overlayTexts"
+          :ai="aiOverlay"
           :max="limits.overlay"
           :box-id="`hook-overlay-${hook.id}`"
           :placeholder="t('app.strategy.scripts.hooks.overlayPlaceholder')"

@@ -6,6 +6,7 @@
  * column. Every box is an auto-growing text box; the counter shows near the limit only. Plain text only.
  */
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { EN } from '../scriptsLogic'
 import AutoGrowTextarea from './AutoGrowTextarea.vue'
@@ -22,14 +23,19 @@ const props = defineProps<{
   testId: string
   /** The id of the English box (the "Add overlay" button focuses it). */
   boxId?: string
+  /** PL-9.2: the languages whose text came from an AI draft and nobody has changed since. */
+  ai?: string[]
 }>()
 const emit = defineEmits<{ edit: [language: string, value: string] }>()
+const { t } = useI18n()
 
 const columns = computed(() =>
   props.languages.map((code) => ({
     code,
     label: code.toUpperCase(),
     text: props.texts[code] ?? '',
+    // Zero or one, so that a column without the mark has the nodes it always had.
+    ai: props.ai?.includes(code) === true ? [1] : [],
   })),
 )
 function counter(len: number): boolean {
@@ -47,7 +53,17 @@ function counter(len: number): boolean {
       :lang="c.code"
       :data-language="c.code"
     >
-      <span class="tcols__lang">{{ c.label }}</span>
+      <span class="tcols__lang"
+        >{{ c.label
+        }}<span
+          v-for="n in c.ai"
+          :key="n"
+          class="tcols__ai"
+          :title="t('app.strategy.ai.fromDraftHint')"
+          :data-test="`${testId}-${c.code}-ai`"
+          >{{ t('app.strategy.ai.fromDraft') }}</span
+        ></span
+      >
       <AutoGrowTextarea
         :id="c.code === EN ? boxId : undefined"
         :model-value="c.text"
@@ -91,6 +107,12 @@ function counter(len: number): boolean {
   font-weight: 700;
   line-height: normal;
   color: rgb(var(--v-theme-text-tertiary, var(--v-theme-on-surface-variant)));
+}
+/* Where frame 13:3484 says "Auto-translated · review": 10 / 400, gap 6. Violet, the AI's own colour; amber means "look here". */
+.tcols__ai {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--agency-brand-violet);
 }
 .tcols__input {
   margin: 0;
