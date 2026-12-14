@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Http\Resources;
 
+use App\Modules\Ai\Features\AiEnabled;
+use App\Modules\Strategy\Enums\ConceptOrigin;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptDecision;
 use App\Modules\Strategy\Models\WaveConceptImage;
@@ -71,7 +73,8 @@ final class ConceptPresenter
                 ],
                 'created_at' => $concept->created_at->toIso8601String(),
                 'updated_at' => $concept->updated_at->toIso8601String(),
-            ],
+                // PL-9.2: the idea came from an AI draft. For the agency only (no client and no creator is ever given this shape), and only with the flag.
+            ] + (AiEnabled::active() ? ['from_ai' => $concept->origin === ConceptOrigin::Ai] : []),
         ];
     }
 

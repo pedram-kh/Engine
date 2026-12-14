@@ -27,7 +27,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
 
 /**
- * The translation of ONE script into ONE language of its market (PL-9.2), for the texts that are still empty in that language. Sent are the English
+ * The translation of ONE script into ONE language of its market (PL-9.2), for the texts that are still empty in that language and, when the person
+ * asks for "translate again" (ruling D2), for AI text that nobody touched. A text a person wrote or edited is never asked for. Sent are the English
  * texts, the language, one line that says what the product is (ruling T2), who speaks (T1) and the product names that stay as they are. The answer is
  * checked against the English: numbers (T4) and the lines on the screen (T3). NOBODY here says that a native speaker read it (T5): it is a draft
  * like every other, and a person accepts it.
@@ -65,7 +66,8 @@ final class TranslationDrafts implements DraftKind
         if ($english === []) {
             throw AiRefused::nothingToGoOn();
         }
-        $written = self::texts($script, $code);
+        $open = self::openFields($script, $code);
+        $wanted = array_flip([...$open['empty'], ...($asked->again ? $open['again'] : [])]);
         $sizes = [];
         $texts = [];
         $fields = [];
@@ -75,7 +77,7 @@ final class TranslationDrafts implements DraftKind
             $chars = 0;
             $sent = (string) Fields::blanked($text, $chars);
             $sizes[self::SENT_AS[$kind]] = ($sizes[self::SENT_AS[$kind]] ?? 0) + $chars;
-            $row = ['n' => count($texts) + 1, 'kind' => $kind, 'text' => $sent, 'translate' => ! isset($written[$field])];
+            $row = ['n' => count($texts) + 1, 'kind' => $kind, 'text' => $sent, 'translate' => isset($wanted[$field])];
             if ($row['translate']) {
                 $fields[$row['n']] = $field;
                 $originals[$field] = $sent;
@@ -104,7 +106,7 @@ final class TranslationDrafts implements DraftKind
             sentFields: SentFields::only($this->kind(), $sizes),
             basisHash: self::basis($script),
             maxItems: count($fields),
-            checks: ['own_codes' => InternalCodes::own($data), 'speaker_not_said' => $speaker === Asked::NOT_SAID] + AgainstOriginal::checks($originals),
+            checks: ['own_codes' => InternalCodes::own($data), 'speaker_not_said' => $speaker === Asked::NOT_SAID, 'replaces' => array_values(array_intersect($open['again'], $fields))] + AgainstOriginal::checks($originals),
             fields: $fields,
         );
     }
@@ -154,9 +156,30 @@ final class TranslationDrafts implements DraftKind
             return $mine;
         }
         $written = self::texts($script, (string) $draft->language);
+        $untouched = self::texts($script, (string) $draft->language, ScriptTextOrigin::Ai);
+        $mayReplace = array_flip($draft->replacesAiText());
         $there = array_flip([...self::blocks($script)['hook'], ...self::blocks($script)['line']]);
 
-        return array_values(array_filter($mine, static fn (string $field): bool => isset($written[$field]) || ! isset($there[self::ulidOf($field)])));
+        return array_values(array_filter($mine, static fn (string $field): bool => ! isset($there[self::ulidOf($field)])
+            || (isset($written[$field]) && ! (isset($mayReplace[$field]) && isset($untouched[$field])))));
+    }
+
+    /**
+     * The fields with English text that a draft may be asked for: the empty ones, and (`again`, ruling D2) those with AI text that nobody touched.
+     * What a person wrote or edited is in neither.
+     *
+     * @return array{empty: list<string>, again: list<string>}
+     */
+    public static function openFields(WaveScript $script, string $language): array
+    {
+        $english = array_keys(self::texts($script, ScriptLanguages::ENGLISH));
+        $written = self::texts($script, $language);
+        $untouched = self::texts($script, $language, ScriptTextOrigin::Ai);
+
+        return [
+            'empty' => array_values(array_filter($english, static fn (string $field): bool => ! isset($written[$field]))),
+            'again' => array_values(array_filter($english, static fn (string $field): bool => isset($untouched[$field]))),
+        ];
     }
 
     /** @param  Collection<int, AiDraft>  $drafts */
@@ -169,20 +192,28 @@ final class TranslationDrafts implements DraftKind
             if ($texts === []) {
                 throw AiRefused::draftEmpty();
             }
+            $byPerson = $draft->changedByPerson();   // a text a person changed in the draft is that person's, and never translated again
             foreach (WaveScriptHook::query()->where('script_id', $script->id)->orderBy('position')->orderBy('id')->get() as $hook) {
                 $changes = [];
+                $own = [];
                 foreach ([WaveScriptHookText::AUDIO, WaveScriptHookText::OVERLAY] as $field) {
-                    if (isset($texts["hook_{$hook->ulid}_{$field}"])) {
-                        $changes[$field] = [$language => $texts["hook_{$hook->ulid}_{$field}"]];
+                    $name = "hook_{$hook->ulid}_{$field}";
+                    if (isset($texts[$name])) {
+                        $changes[$field] = [$language => $texts[$name]];
+                        if (in_array($name, $byPerson, true)) {
+                            $own[] = $field;
+                        }
                     }
                 }
                 if ($changes !== []) {
-                    $this->hooks->update($brand, $wave, $actor, $script->ulid, $hook->ulid, ['texts' => $changes], $hook->revision, ScriptTextOrigin::Ai);
+                    $this->hooks->update($brand, $wave, $actor, $script->ulid, $hook->ulid, ['texts' => $changes], $hook->revision, ScriptTextOrigin::Ai, $own);
                 }
             }
             foreach (WaveScriptLine::query()->where('script_id', $script->id)->orderBy('position')->orderBy('id')->get() as $line) {
-                if (isset($texts["line_{$line->ulid}_text"])) {
-                    $this->lines->update($brand, $wave, $actor, $script->ulid, $line->ulid, ['texts' => [$language => $texts["line_{$line->ulid}_text"]]], $line->revision, ScriptTextOrigin::Ai);
+                $name = "line_{$line->ulid}_text";
+                if (isset($texts[$name])) {
+                    $origin = in_array($name, $byPerson, true) ? ScriptTextOrigin::Manual : ScriptTextOrigin::Ai;
+                    $this->lines->update($brand, $wave, $actor, $script->ulid, $line->ulid, ['texts' => [$language => $texts[$name]]], $line->revision, $origin);
                 }
             }
             $draft->became_script_id = $script->id;
@@ -190,15 +221,16 @@ final class TranslationDrafts implements DraftKind
     }
 
     /**
-     * The texts of a script in one language, in its order: field => text.
+     * The texts of a script in one language, in its order: field => text. With an origin: only those with that mark.
      *
      * @return array<string, string>
      */
-    private static function texts(WaveScript $script, string $language): array
+    private static function texts(WaveScript $script, string $language, ?ScriptTextOrigin $origin = null): array
     {
         $blocks = self::blocks($script);
-        $hooks = WaveScriptHookText::query()->where('script_id', $script->id)->where('language', $language)->get()->groupBy('hook_id');
-        $lines = WaveScriptLineText::query()->where('script_id', $script->id)->where('language', $language)->get()->keyBy('line_id');
+        $only = ['script_id' => $script->id, 'language' => $language] + ($origin === null ? [] : ['origin' => $origin->value]);
+        $hooks = WaveScriptHookText::query()->where($only)->get()->groupBy('hook_id');
+        $lines = WaveScriptLineText::query()->where($only)->get()->keyBy('line_id');
         $out = [];
         foreach ($blocks['hook'] as $id => $ulid) {
             foreach ([WaveScriptHookText::AUDIO, WaveScriptHookText::OVERLAY] as $field) {

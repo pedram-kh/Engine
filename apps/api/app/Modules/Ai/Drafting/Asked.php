@@ -28,6 +28,7 @@ final readonly class Asked
      * @param  string|null  $product  scripts and translations (ruling T2): one line that names the product; null: the one the brand gives
      * @param  string|null  $speaker  translations (ruling T1): one of {@see self::SPEAKERS}
      * @param  int|null  $seconds  a new script: how long the video is
+     * @param  bool  $again  translations (ruling D2): not only what is empty, but also the AI text that nobody touched
      * @param  bool  $hasFile  USPs: a file was picked (its bytes are read only by the job)
      * @param  string|null  $pdf  USPs: the bytes of that file
      */
@@ -38,6 +39,7 @@ final readonly class Asked
         public ?int $seconds = null,
         public bool $hasFile = false,
         public ?string $pdf = null,
+        public bool $again = false,
     ) {}
 
     /** @throws ValidationException when a run that needs it was asked without a speaker: the person has to pick, nothing is guessed */

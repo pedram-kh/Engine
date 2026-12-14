@@ -49,7 +49,7 @@ final class AiWriter
     ) {}
 
     /** What the person who asked said is not on the run's line: it comes with the job ({@see Asked}). */
-    public function write(int $runId, ?string $product = null, ?string $speaker = null, ?int $seconds = null): void
+    public function write(int $runId, ?string $product = null, ?string $speaker = null, ?int $seconds = null, bool $again = false): void
     {
         // Only one worker can take it, and only once.
         $taken = AiRun::query()->withoutGlobalScopes()->whereKey($runId)->where('state', AiRunState::Asked->value)
@@ -59,10 +59,10 @@ final class AiWriter
         }
         $run = AiRun::query()->withoutGlobalScopes()->findOrFail($runId);
 
-        $this->tenancy->runAs($run->agency_id, function () use ($run, $product, $speaker, $seconds): void {
+        $this->tenancy->runAs($run->agency_id, function () use ($run, $product, $speaker, $seconds, $again): void {
             $spent = new Spent;
             try {
-                $this->attempt($run, $product, $speaker, $seconds, $spent);
+                $this->attempt($run, $product, $speaker, $seconds, $again, $spent);
             } catch (AiRefused $e) {
                 $this->runs->end($run->id, AiRunState::Refused, $e->logCode(), $spent->micros);
             } catch (StrategyRuleViolation $e) {
@@ -80,7 +80,7 @@ final class AiWriter
         });
     }
 
-    private function attempt(AiRun $run, ?string $product, ?string $speaker, ?int $seconds, Spent $spent): void
+    private function attempt(AiRun $run, ?string $product, ?string $speaker, ?int $seconds, bool $again, Spent $spent): void
     {
         if (! $run->kind->isOn()) {
             $this->runs->end($run->id, AiRunState::Failed, 'switched_off', 0);
@@ -108,7 +108,7 @@ final class AiWriter
 
         $pdf = $this->pdf($run, $brand);
         $handler = $this->sections->handler($run->kind);
-        $input = $handler->compose($brand, $wave, $place, new Asked($run->concept, $product, $speaker, $seconds, $pdf !== null, $pdf));
+        $input = $handler->compose($brand, $wave, $place, new Asked($run->concept, $product, $speaker, $seconds, $pdf !== null, $pdf, $again));
         $run->update(['sent_fields' => $input->sentFields, 'basis_hash' => $input->basisHash]);
 
         $price = $this->provider->price();

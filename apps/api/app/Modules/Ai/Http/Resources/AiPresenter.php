@@ -55,6 +55,8 @@ final class AiPresenter
             'number_missing' => $draft->numbersMissing(),
             'check_on_screen' => $draft->onScreenToCheck(),
             'speaker_not_said' => $draft->speakerNotSaid(),
+            // Only a translation asked for again (ruling D2): the fields where accepting replaces AI text that nobody touched.
+            'replaces' => $draft->replacesAiText(),
             'became' => ($draft->becameUsp ?? $draft->becameCell ?? $draft->becameConcept ?? $draft->becameScript)?->ulid,
         ];
     }

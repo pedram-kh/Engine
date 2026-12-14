@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Http\Resources;
 
+use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Strategy\Enums\ScriptTextOrigin;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WavePersona;
 use App\Modules\Strategy\Models\WaveScript;
@@ -176,7 +178,7 @@ final class ScriptPresenter
             foreach ($hookTexts->get($hook->id, []) as $t) {
                 $byField[$t->field][$t->language] = $t->body;
             }
-            $hookRows[] = self::hook($hook, $byField, self::images($hookImages->get($hook->id, []), $base, $refs));
+            $hookRows[] = self::hook($hook, $byField, self::images($hookImages->get($hook->id, []), $base, $refs), self::aiTexts($hookTexts->get($hook->id, [])));
             $audio[] = ScriptLanguages::pick($byField[WaveScriptHookText::AUDIO] ?? [], $local);
         }
 
@@ -190,7 +192,7 @@ final class ScriptPresenter
             foreach ($lineTexts->get($line->id, []) as $t) {
                 $byLanguage[$t->language] = $t->body;
             }
-            $lineRows[] = self::line($line, $byLanguage, $broll->get($line->id, []), self::images($lineImages->get($line->id, []), $base, $refs));
+            $lineRows[] = self::line($line, $byLanguage, $broll->get($line->id, []), self::images($lineImages->get($line->id, []), $base, $refs), self::aiTexts($lineTexts->get($line->id, [])));
             $lineSpoken[] = ScriptLanguages::pick($byLanguage, $local);
         }
 
@@ -229,12 +231,13 @@ final class ScriptPresenter
     {
         $languages = ScriptLanguages::allOf($script->market_id);
         $byLanguage = [];
-        foreach (WaveScriptLineText::query()->where('line_id', $line->id)->whereIn('language', $languages)->get() as $t) {
+        $rows = WaveScriptLineText::query()->where('line_id', $line->id)->whereIn('language', $languages)->get();
+        foreach ($rows as $t) {
             $byLanguage[$t->language] = $t->body;
         }
         $images = WaveScriptImage::query()->where('line_id', $line->id)->where('status', WaveScriptImage::READY)->orderBy('position')->orderBy('id')->get();
 
-        return self::line($line, $byLanguage, WaveScriptBroll::query()->where('line_id', $line->id)->orderBy('position')->orderBy('id')->get(), self::images($images, self::scriptBase($script)));
+        return self::line($line, $byLanguage, WaveScriptBroll::query()->where('line_id', $line->id)->orderBy('position')->orderBy('id')->get(), self::images($images, self::scriptBase($script)), self::aiTexts($rows));
     }
 
     /**
@@ -246,12 +249,13 @@ final class ScriptPresenter
     {
         $languages = ScriptLanguages::allOf($script->market_id);
         $byField = [];
-        foreach (WaveScriptHookText::query()->where('hook_id', $hook->id)->whereIn('language', $languages)->get() as $t) {
+        $rows = WaveScriptHookText::query()->where('hook_id', $hook->id)->whereIn('language', $languages)->get();
+        foreach ($rows as $t) {
             $byField[$t->field][$t->language] = $t->body;
         }
         $images = WaveScriptImage::query()->where('hook_id', $hook->id)->where('status', WaveScriptImage::READY)->orderBy('position')->orderBy('id')->get();
 
-        return self::hook($hook, $byField, self::images($images, self::scriptBase($script)));
+        return self::hook($hook, $byField, self::images($images, self::scriptBase($script)), self::aiTexts($rows));
     }
 
     /**
@@ -260,9 +264,10 @@ final class ScriptPresenter
      * @param  array<string, string>  $texts
      * @param  iterable<WaveScriptBroll>  $broll  the line's rows in order
      * @param  list<array<string, mixed>>  $images
+     * @param  list<string>|null  $aiTexts  {@see self::aiTexts()}
      * @return array<string, mixed>
      */
-    public static function line(WaveScriptLine $line, array $texts, iterable $broll, array $images): array
+    public static function line(WaveScriptLine $line, array $texts, iterable $broll, array $images, ?array $aiTexts = null): array
     {
         $rows = [];
         foreach ($broll as $row) {
@@ -286,7 +291,7 @@ final class ScriptPresenter
             'broll' => $rows,
             'images' => $images,
             'revision' => $line->revision,
-        ];
+        ] + ($aiTexts === null ? [] : ['ai_texts' => $aiTexts]);
     }
 
     /**
@@ -336,9 +341,10 @@ final class ScriptPresenter
      *
      * @param  array<string, array<string, string>>  $texts
      * @param  list<array<string, mixed>>  $images
+     * @param  list<string>|null  $aiTexts  {@see self::aiTexts()}
      * @return array<string, mixed>
      */
-    public static function hook(WaveScriptHook $hook, array $texts, array $images = []): array
+    public static function hook(WaveScriptHook $hook, array $texts, array $images = [], ?array $aiTexts = null): array
     {
         return [
             'id' => $hook->ulid,
@@ -352,7 +358,7 @@ final class ScriptPresenter
             ],
             'images' => $images,
             'revision' => $hook->revision,
-        ];
+        ] + ($aiTexts === null ? [] : ['ai_texts' => $aiTexts]);
     }
 
     /**
@@ -412,6 +418,28 @@ final class ScriptPresenter
             ->where('waves.id', $script->wave_id)->first(['agencies.ulid as agency', 'brands.ulid as brand', 'waves.ulid as wave']);
 
         return '/api/v1/agencies/'.($ids->agency ?? '').'/brands/'.($ids->brand ?? '').'/waves/'.($ids->wave ?? '').'/strategy/scripts/'.$script->ulid;
+    }
+
+    /**
+     * PL-9.2: which texts of a block came from an accepted AI draft and were changed by nobody: a hook `audio:en`, a line `sk`. For the agency only
+     * (no client and no creator is ever given this shape); null, and so no key at all, while `ai_enabled` is off.
+     *
+     * @param  iterable<WaveScriptHookText|WaveScriptLineText>  $texts
+     * @return list<string>|null
+     */
+    private static function aiTexts(iterable $texts): ?array
+    {
+        if (! AiEnabled::active()) {
+            return null;
+        }
+        $out = [];
+        foreach ($texts as $t) {
+            if ($t->origin === ScriptTextOrigin::Ai->value) {
+                $out[] = $t instanceof WaveScriptHookText ? $t->field.':'.$t->language : $t->language;
+            }
+        }
+
+        return $out;
     }
 
     /**

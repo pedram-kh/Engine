@@ -61,6 +61,8 @@ final class SentFields
                 ...array_map(static fn (string $f): string => 'personas.'.$f, self::PERSONAS),
                 ...array_map(static fn (string $f): string => 'usps.'.$f, self::USPS),
                 'script.angle', 'script.setting', 'script.duration_seconds',
+                // What stands in the script already, so that the new parts fit it (ruling D1 of 2026-12-14).
+                'script.hook_audio', 'script.hook_overlay', 'script.hook_visual', 'script.line_text', 'script.line_visual',
                 'questionnaire.red_lines', 'questionnaire.legal_constraints',
             ],
             // The one thing about the creator that goes out: whether a woman or a man speaks, as the person who asked said it (ruling T1).

@@ -12,6 +12,7 @@ use App\Modules\Ai\Providers\Fake\FakeAiProvider;
 use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Strategy\Enums\ScriptStatus;
 use App\Modules\Strategy\Models\WaveScriptHookText;
+use App\Modules\Strategy\Models\WaveScriptLine;
 use App\Modules\Strategy\StrategyLimits;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -102,6 +103,96 @@ it('only what is empty in that language is translated; the rest goes along so th
     expect(array_keys(X::draft()->content ?? []))->toBe(["hook_{$w['hooks'][0]}_overlay", "hook_{$w['hooks'][1]}_audio", "line_{$w['lines'][0]}_text", "line_{$w['lines'][1]}_text"]);
     AI::call($w, 'POST', 'drafts/accept', ['drafts' => AI::waiting()])->assertOk();
     expect(X::texts($w['script'], 'sk')[0])->toBe(['hook_1_audio', 'Napísal to človek', 'manual']);
+});
+
+/** GOOD is accepted into the Slovak script, then a person changes hook A's spoken text and wrote nothing else. @return array<string, mixed> */
+function translatedWorld(): array
+{
+    $w = slovakDraft(GOOD);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$w['draft']]])->assertOk();
+    $hook = F::hooksOf($w['script'])[0];
+    S::call($w['staff'], 'PUT', F::url($w, "{$w['script']->ulid}/hooks/{$hook->ulid}"), ['texts' => ['audio' => ['sk' => 'Upravil to človek']], 'revision' => $hook->revision])->assertOk();
+
+    return $w;
+}
+
+const AGAIN = SAID + ['again' => true];
+
+it('ruling D2: "translate again" asks for the AI texts nobody touched, and accepting replaces them; a text a person edited is neither offered nor replaced', function (): void {
+    $w = translatedWorld();
+    [$a, $b] = $w['hooks'];
+    [$l1, $l2] = $w['lines'];
+    $untouched = ["hook_{$a}_overlay", "hook_{$b}_audio", "line_{$l1}_text", "line_{$l2}_text"];
+    expect(AI::call($w, 'GET', $w['sk'])->json('data.open'))->toBe(['empty' => [], 'again' => $untouched]);
+    AI::call($w, 'POST', $w['sk'], SAID)->assertStatus(409)->assertJsonPath('errors.0.code', 'ai.nothing_to_draft');   // it has to be asked for
+    AI::call($w, 'POST', $w['sk'], SAID + ['again' => 'yes'])->assertStatus(422);
+
+    AI::ask($w, $w['sk'], AGAIN);
+    expect(array_column(X::sent(1)['texts'], 'translate'))->toBe([false, true, true, true, true]);
+    AI::lacks(AI::fake()->requests[1]->data, 'Upravil', 'Raňajky');   // the Slovak that is there does not go out
+    $draft = AI::call($w, 'GET', $w['sk'])->json('data.drafts.0');
+    expect(array_keys($draft['content']))->toBe($untouched)->and($draft['replaces'])->toBe($untouched)->and($draft['place_taken'])->toBe([]);
+    expect(array_column(X::texts($w['script'], 'sk'), 1))->toBe(['Upravil to človek', GOOD[1], GOOD[2], GOOD[3], GOOD[4]]);   // nothing before a person accepts
+
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => AI::waiting()])->assertOk();
+    expect(X::texts($w['script'], 'sk'))->toBe([
+        ['hook_1_audio', 'Upravil to človek', 'manual'], ['hook_1_overlay', 'Slovak: Breakfast in 90 seconds flat', 'ai'], ['hook_2_audio', 'Slovak: This is my whole breakfast.', 'ai'],
+        ['line_1', 'Slovak: It has 14 g of protein and 2.5 g of sugar.', 'ai'], ['line_2', 'Slovak: Pour, wait, eat. Try the Oat Cup.', 'ai'],
+    ]);
+});
+
+it('ruling D2: a text that a person edits while the new draft is written, or while it waits, is not replaced', function (string $when): void {
+    $w = translatedWorld();
+    $line = static fn (): WaveScriptLine => WaveScriptLine::query()->withoutGlobalScopes()->where('ulid', $w['lines'][0])->sole();
+    $byHand = static fn () => S::call($w['staff'], 'PUT', F::url($w, "{$w['script']->ulid}/lines/{$w['lines'][0]}"), ['texts' => ['sk' => 'Ručne'], 'revision' => $line()->revision])->assertOk();
+    $field = "line_{$w['lines'][0]}_text";
+    if ($when === 'before the job') {
+        AI::call($w, 'POST', $w['sk'], AGAIN)->assertStatus(202);
+        $byHand();
+        expect(AI::work(X::run())->state->value)->toBe('done')->and(X::draft()->content)->not->toHaveKey($field);
+    } else {
+        if ($when === 'while the model writes') {
+            AI::fake()->then(function () use ($byHand): string {
+                $byHand();
+
+                return (string) json_encode(['texts' => array_map(static fn (int $n): array => ['n' => $n, 'text' => "Nové {$n}"], [2, 3, 4, 5])], JSON_UNESCAPED_UNICODE);
+            });
+            AI::ask($w, $w['sk'], AGAIN);
+        } else {
+            AI::ask($w, $w['sk'], AGAIN);
+            $byHand();
+        }
+        expect(AI::call($w, 'GET', $w['sk'])->json('data.drafts.0.place_taken'))->toBe([$field]);
+        AI::call($w, 'POST', 'drafts/accept', ['drafts' => AI::waiting()])->assertStatus(409)->assertJsonPath('errors.0.code', 'ai.place_taken')->assertJsonPath('errors.0.meta.fields', [$field]);
+        AI::call($w, 'PATCH', 'drafts/'.AI::waiting()[0], [$field => null])->assertOk();
+    }
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => AI::waiting()])->assertOk();
+    expect(X::texts($w['script'], 'sk')[3])->toBe(['line_1', 'Ručne', 'manual'])->and(X::texts($w['script'], 'sk')[4][2])->toBe('ai');
+})->with(['before the job', 'while the model writes', 'while it waits']);
+
+it('ruling D2: a text a person changed in the DRAFT before accepting is a person\'s text and is never offered again', function (): void {
+    $w = slovakDraft(GOOD);
+    $field = "line_{$w['lines'][1]}_text";
+    AI::call($w, 'PATCH', "drafts/{$w['draft']}", [$field => 'Skús to', "hook_{$w['hooks'][0]}_overlay" => 'Za 90 sekúnd'])->assertOk();
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$w['draft']]])->assertOk();
+    expect(array_column(X::texts($w['script'], 'sk'), 2))->toBe(['ai', 'manual', 'ai', 'ai', 'manual'])
+        ->and(AI::call($w, 'GET', $w['sk'])->json('data.open.again'))->toBe(["hook_{$w['hooks'][0]}_audio", "hook_{$w['hooks'][1]}_audio", "line_{$w['lines'][0]}_text"]);
+});
+
+it('ruling D2: with only texts of people there is nothing to translate again, and a draft for empty texts never replaces AI text', function (): void {
+    $w = translatedWorld();
+    foreach (['wave_script_hook_texts', 'wave_script_line_texts'] as $table) {
+        DB::table($table)->where('language', 'sk')->update(['origin' => 'manual']);
+    }
+    expect(AI::call($w, 'GET', $w['sk'])->json('data.open'))->toBe(['empty' => [], 'again' => []]);
+    AI::call($w, 'POST', $w['sk'], AGAIN)->assertStatus(409)->assertJsonPath('errors.0.code', 'ai.nothing_to_draft');
+
+    DB::table('wave_script_line_texts')->where('language', 'sk')->delete();
+    AI::ask($w, $w['sk'], SAID);
+    expect(X::draft()->replacesAiText())->toBe([]);
+    $line = WaveScriptLine::query()->withoutGlobalScopes()->where('ulid', $w['lines'][0])->sole();
+    F::lineText($line, 'Iný návrh', 'sk')->forceFill(['origin' => 'ai'])->save();   // AI text that came there another way: not asked for, so it stays
+    expect(AI::call($w, 'GET', $w['sk'])->json('data.drafts.0.place_taken'))->toBe(["line_{$w['lines'][0]}_text"]);
 });
 
 it('T1: who speaks must be said; the model is told, the run and the draft do not keep it, and "not said" is on the draft', function (string $speaker, string $told, bool $mark): void {

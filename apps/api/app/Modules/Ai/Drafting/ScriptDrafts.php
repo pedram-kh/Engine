@@ -41,8 +41,12 @@ use Illuminate\Validation\Rule;
  * the creator, and never a matrix cell (ruling Q11). Accepting goes through the same services as typing: {@see ScriptService::create()},
  * {@see ScriptHookService::update()}, {@see ScriptLineService::update()}.
  *
- * "Empty" is a whole hook (nothing said and nothing on the screen, in any language), and all the lines together: one new line between lines that a
- * person wrote would not fit them. What a person wrote is not sent and not shown to the model.
+ * "Empty" is a whole hook, or a whole line: no word in any language. A script in which no line has a word gets all its lines, as many as the model
+ * finds right; one that has some gets a text for each EMPTY line that is there, in its place, and no line more. Since ruling D1 of 2026-12-14 the
+ * texts that stand in the script already go along, so that the new parts fit them. They are never given back and never changed.
+ *
+ * The fields of a draft: `hook_<number>_…` by the number of the hook; `line_<number>_…` for lines that are all new; `line_<ulid>_…` for an empty
+ * line that is there, so that a new order of the lines moves no text to another place.
  */
 final class ScriptDrafts implements DraftKind
 {
@@ -72,7 +76,8 @@ final class ScriptDrafts implements DraftKind
         if ($script === null && $place->slot !== null && ScriptArchive::numberFor(1, ScriptArchive::liveNumbers($wave, $place->slot->creator_id)) === null) {
             throw AiRefused::nothingToDraft();
         }
-        if ($free['hooks'] === [] && ! $free['lines']) {
+        $gaps = $free['lines'] ? [] : $free['gaps'];
+        if ($free['hooks'] === [] && ! $free['lines'] && $gaps === []) {
             throw AiRefused::nothingToDraft();
         }
 
@@ -103,6 +108,10 @@ final class ScriptDrafts implements DraftKind
             })->all()),
             'video' => $video,
         ];
+        $written = $script === null ? [] : self::written($script, $free, $sizes);
+        if ($written !== []) {
+            $data['script_so_far'] = $written;
+        }
         $answers = [];
         foreach (UspDrafts::answers($brand, ['red_lines', 'legal_constraints']) as $key => $value) {
             $answers['questionnaire.'.$key] = $value;
@@ -111,12 +120,16 @@ final class ScriptDrafts implements DraftKind
         $data += $fromBrand;
 
         return new DraftInput(
-            request: new AiRequest(Instructions::script(count($free['hooks']), $free['lines'], $seconds), OutgoingText::block($data), self::schema(), self::MAX_OUTPUT),
+            request: new AiRequest(Instructions::script(count($free['hooks']), $free['lines'], $seconds, count($gaps), $written !== []), OutgoingText::block($data), self::schema(), self::MAX_OUTPUT),
             sentFields: SentFields::only($this->kind(), $sizes + $lineSize + $brandSizes),
             basisHash: self::basis($concept, $script),
-            maxItems: self::MOST_LINES,
+            maxItems: $free['lines'] ? self::MOST_LINES : count($gaps),
             checks: ['own_codes' => InternalCodes::own($data)],
-            words: [...array_map(static fn (int $n): string => 'hook_'.$n, $free['hooks']), ...($free['lines'] ? ['lines'] : []), ...($script === null ? ['seconds_'.$seconds] : [])],
+            words: [
+                ...array_map(static fn (int $n): string => 'hook_'.$n, $free['hooks']),
+                ...($free['lines'] ? ['lines'] : array_map(static fn (string $ulid): string => 'line_'.$ulid, $gaps)),
+                ...($script === null ? ['seconds_'.$seconds] : []),
+            ],
         );
     }
 
@@ -151,12 +164,17 @@ final class ScriptDrafts implements DraftKind
         }
 
         $wanted = in_array('lines', $input->words, true);
-        if (! $wanted && $body['lines'] !== []) {
+        $gaps = array_values(array_filter($input->words, static fn (string $w): bool => str_starts_with($w, 'line_')));
+        if (! $wanted && $gaps === [] && $body['lines'] !== []) {
             throw new BadAnswer('lines_not_asked');
         }
-        foreach ($wanted ? IncomingText::items($body['lines'], $input->maxItems) : [] as $i => $item) {
+        $answered = $wanted || $gaps !== [] ? IncomingText::items($body['lines'], $input->maxItems) : [];
+        if (! $wanted && count($answered) !== count($gaps)) {
+            throw new BadAnswer('wrong_number_of_lines');
+        }
+        foreach ($answered as $i => $item) {
             $line = IncomingText::object($item, ['text', 'visual_description', 'shot_type', 'cta']);
-            $name = 'line_'.($i + 1);
+            $name = $gaps[$i] ?? 'line_'.($i + 1);
             $content[$name.'_text'] = IncomingText::text($line['text']) ?? throw new BadAnswer('no_line');
             $content[$name.'_visual'] = IncomingText::text($line['visual_description']);
             $content[$name.'_shot'] = self::shot($line['shot_type']);
@@ -197,8 +215,13 @@ final class ScriptDrafts implements DraftKind
             if ($value === null || $draft->kind->lengthOf($field) === null) {
                 continue;
             }
-            $number = (int) explode('_', $field)[1];
-            if (str_starts_with($field, 'hook_') ? ! in_array($number, $free['hooks'], true) : ! $free['lines']) {
+            $which = explode('_', $field)[1];
+            $there = match (true) {
+                str_starts_with($field, 'hook_') => in_array((int) $which, $free['hooks'], true),
+                self::isUlid($which) => in_array($which, $free['gaps'], true),
+                default => $free['lines'],
+            };
+            if (! $there) {
                 $out[] = $field;
             }
         }
@@ -218,10 +241,24 @@ final class ScriptDrafts implements DraftKind
             }
 
             $script = $place->script ?? $this->newScript($brand, $wave, $place, $actor, $text);
-            $this->fillHooks($brand, $wave, $actor, $script, $hooks);
-            $this->fillLines($brand, $wave, $actor, $script, $lines);
+            $byPerson = $draft->changedByPerson();
+            $this->fillHooks($brand, $wave, $actor, $script, $hooks, $byPerson);
+            $this->fillLines($brand, $wave, $actor, $script, $lines, $byPerson);
             $draft->became_script_id = $script->id;
         }
+    }
+
+    /**
+     * What can be drafted in this script: the numbers of its empty hooks, whether all its lines are (no line has a word), and the ulids of its
+     * empty lines. For the page, so that it offers only what the server would take.
+     *
+     * @return array{hooks: list<int>, lines: bool, gaps: list<string>}
+     */
+    public static function openPlaces(?WaveScript $script): array
+    {
+        $free = self::free($script);
+
+        return ['gaps' => $free['lines'] ? [] : $free['gaps']] + $free;
     }
 
     /** @param  array<string, mixed>  $text */
@@ -236,35 +273,57 @@ final class ScriptDrafts implements DraftKind
             : $script;
     }
 
-    /** @param  array<int, array<string, mixed>>  $hooks  the hook's number => its fields */
-    private function fillHooks(Brand $brand, Wave $wave, User $actor, WaveScript $script, array $hooks): void
+    /**
+     * @param  array<int|string, array<string, mixed>>  $hooks  the hook's number => its fields
+     * @param  list<string>  $byPerson  the fields a person changed in the draft: their words, so without the mark of the AI
+     */
+    private function fillHooks(Brand $brand, Wave $wave, User $actor, WaveScript $script, array $hooks, array $byPerson): void
     {
         $there = WaveScriptHook::query()->where('script_id', $script->id)->orderBy('position')->orderBy('id')->get()->values();
         foreach ($hooks as $number => $fields) {
-            $hook = $there->get($number - 1) ?? throw AiRefused::placeTaken(["hook_{$number}_audio"]);
+            $hook = $there->get((int) $number - 1) ?? throw AiRefused::placeTaken(["hook_{$number}_audio"]);
             $changes = ['texts' => []];
+            $own = [];
             foreach ([WaveScriptHookText::AUDIO, WaveScriptHookText::OVERLAY] as $field) {
                 if (is_string($fields[$field] ?? null)) {
                     $changes['texts'][$field] = [ScriptLanguages::ENGLISH => $fields[$field]];
+                    if (in_array("hook_{$number}_{$field}", $byPerson, true)) {
+                        $own[] = $field;
+                    }
                 }
             }
-            $this->hooks->update($brand, $wave, $actor, $script->ulid, $hook->ulid, $changes + self::pictures($hook, $fields), $hook->revision, ScriptTextOrigin::Ai);
+            $this->hooks->update($brand, $wave, $actor, $script->ulid, $hook->ulid, $changes + self::pictures($hook, $fields), $hook->revision, ScriptTextOrigin::Ai, $own);
         }
     }
 
-    /** Empty lines that are there are used first, then new ones are added at the end. @param  array<int, array<string, mixed>>  $lines */
-    private function fillLines(Brand $brand, Wave $wave, User $actor, WaveScript $script, array $lines): void
+    /**
+     * An empty line that is named by its ulid is filled where it is. Lines that are all new use the empty ones that are there first, then new ones
+     * are added at the end.
+     *
+     * @param  array<int|string, array<string, mixed>>  $lines
+     * @param  list<string>  $byPerson  as in {@see self::fillHooks()}
+     */
+    private function fillLines(Brand $brand, Wave $wave, User $actor, WaveScript $script, array $lines, array $byPerson): void
     {
         $read = static fn () => WaveScriptLine::query()->where('script_id', $script->id)->orderBy('position')->orderBy('id')->get()->values();
         $there = $read();
-        foreach (array_values($lines) as $i => $fields) {
-            if (! $there->has($i)) {
-                $this->lines->add($brand, $wave, $actor, $script->ulid);
-                $there = $read();
+        $next = 0;
+        foreach ($lines as $which => $fields) {
+            $cta = (bool) ($fields['cta'] ?? false);
+            if (self::isUlid((string) $which)) {
+                $line = $there->firstWhere('ulid', $which) ?? throw AiRefused::placeTaken(["line_{$which}_text"]);
+                $cta = $cta || $line->cta;   // a person who set it on the empty line keeps it
+            } else {
+                if (! $there->has($next)) {
+                    $this->lines->add($brand, $wave, $actor, $script->ulid);
+                    $there = $read();
+                }
+                $line = $there->get($next) ?? throw AiRefused::scriptGone();
+                $next++;
             }
-            $line = $there->get($i) ?? throw AiRefused::scriptGone();
-            $changes = ['texts' => [ScriptLanguages::ENGLISH => (string) $fields['text']], 'cta' => (bool) ($fields['cta'] ?? false)];
-            $this->lines->update($brand, $wave, $actor, $script->ulid, $line->ulid, $changes + self::pictures($line, $fields), $line->revision, ScriptTextOrigin::Ai);
+            $changes = ['texts' => [ScriptLanguages::ENGLISH => (string) $fields['text']], 'cta' => $cta];
+            $origin = in_array("line_{$which}_text", $byPerson, true) ? ScriptTextOrigin::Manual : ScriptTextOrigin::Ai;
+            $this->lines->update($brand, $wave, $actor, $script->ulid, $line->ulid, $changes + self::pictures($line, $fields), $line->revision, $origin);
         }
     }
 
@@ -288,33 +347,82 @@ final class ScriptDrafts implements DraftKind
     }
 
     /**
-     * The fields of the hooks, or of the lines, by their number. One with no words left is not there: a picture alone fills nothing.
+     * The fields of the hooks, or of the lines, by their number or ulid. One with no words left is not there: a picture alone fills nothing.
      *
      * @param  array<string, mixed>  $text
      * @param  list<string>  $words  the fields that hold its words
-     * @return array<int, array<string, mixed>>
+     * @return array<int|string, array<string, mixed>>
      */
     private static function group(array $text, string $block, array $words): array
     {
         $out = [];
         foreach ($text as $field => $value) {
-            if (preg_match('/^'.$block.'_(\d+)_(\w+)$/', $field, $m) === 1) {
-                $out[(int) $m[1]][$m[2]] = $value;
+            if (preg_match('/^'.$block.'_([0-9A-Za-z]+)_(\w+)$/', $field, $m) === 1) {
+                $out[$m[1]][$m[2]] = $value;
             }
         }
 
         return array_filter($out, static fn (array $fields): bool => array_filter(array_intersect_key($fields, array_flip($words)), 'is_string') !== []);
     }
 
+    private static function isUlid(string $which): bool
+    {
+        return strlen($which) === 26;
+    }
+
     /**
-     * What is empty: the numbers (from 1) of the hooks without a word in any language, and whether no line has one.
+     * The words a script has already (ruling D1): what is said, on the screen and seen, of each hook and line in its place; a place that is to be
+     * written is marked, with the picture a person described for it. English; where a text has none, the first language of the market that has one.
+     * B-roll, pictures and notes are not sent.
      *
-     * @return array{hooks: list<int>, lines: bool}
+     * @param  array{hooks: list<int>, lines: bool, gaps: list<string>}  $free
+     * @param  array<string, int>  $sizes
+     * @return array<string, list<array<string, mixed>>> empty when the script has no words yet
+     */
+    private static function written(WaveScript $script, array $free, array &$sizes): array
+    {
+        $local = ScriptLanguages::localOf($script->market_id);
+        $hookTexts = WaveScriptHookText::query()->where('script_id', $script->id)->whereIn('language', [ScriptLanguages::ENGLISH, ...$local])->get()->groupBy('hook_id');
+        $lineTexts = WaveScriptLineText::query()->where('script_id', $script->id)->whereIn('language', [ScriptLanguages::ENGLISH, ...$local])->get()->groupBy('line_id');
+        $put = static function (array &$row, string $name, string $sentAs, ?string $text) use (&$sizes): void {
+            $chars = 0;
+            $clean = Fields::blanked($text, $chars);
+            if ($chars > 0) {
+                $row[$name] = $clean;
+                $sizes[$sentAs] = ($sizes[$sentAs] ?? 0) + $chars;
+            }
+        };
+        $pick = static fn (mixed $texts): string => ScriptLanguages::pick($texts?->pluck('body', 'language')->all() ?? [], $local);
+
+        $hooks = [];
+        foreach (WaveScriptHook::query()->where('script_id', $script->id)->orderBy('position')->orderBy('id')->get()->values() as $i => $hook) {
+            $row = ['place' => $i + 1, 'write' => in_array($i + 1, $free['hooks'], true)];
+            $put($row, 'audio', 'script.hook_audio', $pick($hookTexts->get($hook->id)?->where('field', WaveScriptHookText::AUDIO)));
+            $put($row, 'overlay', 'script.hook_overlay', $pick($hookTexts->get($hook->id)?->where('field', WaveScriptHookText::OVERLAY)));
+            $put($row, 'visual_description', 'script.hook_visual', $hook->visual_description);
+            $hooks[] = $row;
+        }
+        $lines = [];
+        foreach (WaveScriptLine::query()->where('script_id', $script->id)->orderBy('position')->orderBy('id')->get()->values() as $i => $line) {
+            $row = ['place' => $i + 1, 'write' => in_array($line->ulid, $free['gaps'], true), 'cta' => $line->cta];
+            $put($row, 'text', 'script.line_text', $pick($lineTexts->get($line->id)));
+            $put($row, 'visual_description', 'script.line_visual', $line->visual_description);
+            $lines[] = $row;
+        }
+        $hasWords = static fn (array $row): bool => isset($row['audio']) || isset($row['overlay']) || isset($row['text']) || isset($row['visual_description']);
+
+        return array_filter([...$hooks, ...$lines], $hasWords) === [] ? [] : ['hooks' => $hooks, 'lines' => $lines];
+    }
+
+    /**
+     * What is empty: the numbers (from 1) of the hooks without a word in any language, whether no line has one, and the ulids of the lines without.
+     *
+     * @return array{hooks: list<int>, lines: bool, gaps: list<string>}
      */
     private static function free(?WaveScript $script): array
     {
         if ($script === null) {
-            return ['hooks' => range(1, StrategyLimits::HOOKS_ON_CREATE), 'lines' => true];
+            return ['hooks' => range(1, StrategyLimits::HOOKS_ON_CREATE), 'lines' => true, 'gaps' => []];
         }
         $written = WaveScriptHookText::query()->where('script_id', $script->id)->pluck('hook_id')->flip();
         $hooks = [];
@@ -324,7 +432,15 @@ final class ScriptDrafts implements DraftKind
             }
         }
 
-        return ['hooks' => $hooks, 'lines' => WaveScriptLineText::query()->where('script_id', $script->id)->doesntExist()];
+        $spoken = WaveScriptLineText::query()->where('script_id', $script->id)->pluck('line_id')->flip();
+        $gaps = [];
+        foreach (WaveScriptLine::query()->where('script_id', $script->id)->orderBy('position')->orderBy('id')->get() as $line) {
+            if (! $spoken->has($line->id)) {
+                $gaps[] = $line->ulid;
+            }
+        }
+
+        return ['hooks' => $hooks, 'lines' => $spoken->isEmpty(), 'gaps' => $gaps];
     }
 
     /** @return Collection<int, WaveUsp> the USPs of the concept, in its order */
@@ -340,8 +456,10 @@ final class ScriptDrafts implements DraftKind
     {
         $persona = WavePersona::query()->find($concept->persona_id);
         $of = static fn (?object $row, array $fields): array => array_map(static fn (string $f): mixed => $row?->{$f}, $fields);
+        $sizes = [];
 
         return hash('sha256', (string) json_encode([
+            $script === null ? [] : self::written($script, self::free($script), $sizes),
             $of($concept, [...SentFields::CONCEPT, 'product']),
             $of($persona, SentFields::PERSONAS),
             self::uspsOf($concept)->map(static fn (WaveUsp $u): array => $of($u, SentFields::USPS))->all(),

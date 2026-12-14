@@ -26,8 +26,8 @@ use Illuminate\Support\Carbon;
  * (PL-9.2). Never in the live tables until a person accepts it, so nothing a client can open reads it. `content`: field => text, the fields of
  * its kind ({@see AiKind::lengths()}) and a few that hold no text (a level, a shot type); a script and a translation are flat, one field per hook
  * or line text. NULL once the text was deleted (90 days). `checks`: what its texts are checked against, worked out when the model answered
- * (`own_codes`: codes in the brand's own words; `numbers`, `words`, `speaker_not_said`: a translation); NULL with `content`, and on a draft from
- * before the column.
+ * (`own_codes`: codes in the brand's own words; `numbers`, `words`, `speaker_not_said`, `replaces`: a translation), and `by_person`: the names of the
+ * fields a person changed in it; NULL with `content`, and on a draft from before the column.
  *
  * @property int $id
  * @property string $ulid
@@ -149,6 +149,18 @@ final class AiDraft extends Model
         return AgainstOriginal::onScreenToCheck($this->checks, $this->content ?? []);
     }
 
+    /** @return list<string> the fields whose text a person changed in the draft: accepted, they are that person's words and carry no mark of the AI */
+    public function changedByPerson(): array
+    {
+        return $this->listInChecks('by_person');
+    }
+
+    /** @return list<string> ruling D2, a translation: the fields that were asked for although AI text that nobody touched stands there */
+    public function replacesAiText(): array
+    {
+        return $this->listInChecks('replaces');
+    }
+
     /** Ruling T1: nobody said whether a woman or a man speaks. */
     public function speakerNotSaid(): bool
     {
@@ -162,6 +174,14 @@ final class AiDraft extends Model
             'kind' => AiKind::class, 'state' => AiDraftState::class, 'content' => 'array', 'checks' => 'array', 'position' => 'integer', 'edited_at' => 'datetime',
             'decided_at' => 'datetime',
         ];
+    }
+
+    /** @return list<string> */
+    private function listInChecks(string $key): array
+    {
+        $list = $this->checks[$key] ?? [];
+
+        return is_array($list) ? array_values(array_filter($list, 'is_string')) : [];
     }
 
     /**

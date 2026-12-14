@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Ai\Models\AiDraft;
 use App\Modules\Ai\Models\AiRun;
 use App\Modules\Audit\Models\AuditLog;
@@ -13,6 +14,7 @@ use App\Modules\Strategy\StrategyLimits;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Sleep;
+use Laravel\Pennant\Feature;
 use Tests\Support\ConceptFixtures as C;
 use Tests\Support\Pl91Fixtures as AI;
 use Tests\Support\Pl92Fixtures as X;
@@ -66,6 +68,27 @@ it('a concept from a draft is changed like any other, and keeps its mark', funct
     $made = X::concepts()[1];
     S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$made->ulid}"), ['title' => 'By a person'])->assertOk();
     expect(X::concepts()[1]->title)->toBe('By a person')->and(X::concepts()[1]->origin)->toBe(ConceptOrigin::Ai);
+});
+
+it('the agency is told which concept came from a draft, also after a person changed it; with the flag off no concept has the key', function (): void {
+    $w = X::world();
+    AI::fake()->then(X::conceptAnswer([['title' => 'Draft']]));
+    AI::ask($w, $w['concepts']);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => AI::waiting()])->assertOk();
+    $made = X::concepts()[1];
+    $marks = static function () use ($w): array {
+        $out = [];
+        foreach (S::call($w['staff'], 'GET', S::u($w, 'concepts?market='.$w['mk']['SK']))->assertOk()->json('data') as $c) {
+            $out[$c['attributes']['title']] = array_key_exists('from_ai', $c['attributes']) ? $c['attributes']['from_ai'] : 'no key';
+        }
+
+        return $out;
+    };
+    expect($marks())->toBe(['One cup, one lift' => false, 'Draft' => true]);
+    S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$made->ulid}"), ['title' => 'By a person'])->assertOk()->assertJsonPath('data.attributes.from_ai', true);
+    expect($marks())->toBe(['One cup, one lift' => false, 'By a person' => true]);
+    Feature::deactivate(AiEnabled::NAME);
+    expect($marks())->toBe(['One cup, one lift' => 'no key', 'By a person' => 'no key']);
 });
 
 it('a draft is edited one field at a time with the rules of a concept; its USPs are not changed there', function (): void {

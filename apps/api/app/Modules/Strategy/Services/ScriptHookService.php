@@ -53,12 +53,13 @@ final class ScriptHookService
      * null or blank removes the row). A save that changes nothing writes nothing. A stale `$revision` with a real change is a 409.
      *
      * @param  array{shot_type?: string|null, visual_description?: string|null, texts?: array<string, array<string, string|null>>}  $changes
+     * @param  list<string>  $byPerson  an accepted AI draft: the texts (`audio`, `overlay`) a person changed in it before accepting. They are that person's
      */
-    public function update(Brand $brand, Wave $wave, User $actor, string $scriptUlid, string $hookUlid, array $changes, int $revision, ScriptTextOrigin $origin = ScriptTextOrigin::Manual): WaveScript
+    public function update(Brand $brand, Wave $wave, User $actor, string $scriptUlid, string $hookUlid, array $changes, int $revision, ScriptTextOrigin $origin = ScriptTextOrigin::Manual, array $byPerson = []): WaveScript
     {
         StrategyGuard::assertBrandWritable($brand);
 
-        return ScriptGuard::transaction($wave, function (Wave $locked) use ($actor, $scriptUlid, $hookUlid, $changes, $revision, $origin): WaveScript {
+        return ScriptGuard::transaction($wave, function (Wave $locked) use ($actor, $scriptUlid, $hookUlid, $changes, $revision, $origin, $byPerson): WaveScript {
             $script = ScriptGuard::lockedScript($locked, $scriptUlid);
             $hook = $this->lockedHook($script, $hookUlid);
 
@@ -110,16 +111,17 @@ final class ScriptHookService
             }
             foreach ($bodies as $key => $body) {
                 [$field, $language] = explode(':', $key, 2);
+                $mark = in_array($field, $byPerson, true) ? ScriptTextOrigin::Manual : $origin;
                 $row = $existing->get($key);
                 if ($body === null) {
                     $row?->delete();
                 } elseif ($row === null) {
                     WaveScriptHookText::query()->create([
                         'agency_id' => $locked->agency_id, 'wave_id' => $locked->id, 'script_id' => $script->id, 'hook_id' => $hook->id,
-                        'field' => $field, 'language' => $language, 'body' => $body, 'origin' => $origin->value,
+                        'field' => $field, 'language' => $language, 'body' => $body, 'origin' => $mark->value,
                     ]);
                 } else {
-                    $row->forceFill(['body' => $body, 'origin' => $origin->value])->save();
+                    $row->forceFill(['body' => $body, 'origin' => $mark->value])->save();
                 }
             }
             $hook->revision++;

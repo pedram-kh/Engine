@@ -148,7 +148,12 @@ final class FakeAiProvider implements AiProvider
                 $hooks[] = ['audio' => "Sample opening {$i}, from the pretend AI.", 'overlay' => "Sample words {$i}", 'visual_description' => "Sample picture {$i}", 'shot_type' => ShotType::cases()[$i - 1]->value];
             }
             $lines = [];
-            foreach (str_contains($request->instructions, 'lines: an empty list') ? [] : ['first', 'second', 'third', 'last'] as $which) {
+            $names = match (true) {
+                str_contains($request->instructions, 'lines: an empty list') => [],
+                preg_match('/lines: exactly (\d+)/', $request->instructions, $m) === 1 => array_map(static fn (int $i): string => "missing (number {$i})", range(1, (int) $m[1])),
+                default => ['first', 'second', 'third', 'last'],
+            };
+            foreach ($names as $which) {
                 $lines[] = ['text' => "The {$which} sample line. Nobody thought about it.", 'visual_description' => 'A sample picture', 'shot_type' => ShotType::CreatorToCamera->value, 'cta' => $which === 'last'];
             }
 

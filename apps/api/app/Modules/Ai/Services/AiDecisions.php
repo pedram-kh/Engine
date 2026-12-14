@@ -40,12 +40,16 @@ final class AiDecisions
             $before = $draft->content ?? [];
             $after = array_intersect_key($changes, $before);
             // The USPs of a concept and the length of a script are not written by hand here: they are changed on the real one.
-            $after = array_diff_key($after, array_flip(DraftKind::FIXED)) + $before;
+            // In the order of the draft: the lines of a new script are written in that order.
+            $after = array_replace($before, array_diff_key($after, array_flip(DraftKind::FIXED)));
             // One field at a time can be shortened: another that came too long stays as it is. What a person typed must fit.
             $left = array_values(array_filter($draft->tooLong(), static fn (string $field): bool => $after[$field] === $before[$field]));
             $content = $this->sections->handler($draft->kind)->validated($after, $left);
             if ($content !== $before) {
-                $draft->update(['content' => $content, 'edited_at' => now()]);
+                // Which fields are a person's words from now on: put back by hand, they stay so (ruling D2: what a person edited is never replaced).
+                $changed = array_keys(array_filter($content, static fn (mixed $value, string $field): bool => $value !== ($before[$field] ?? null), ARRAY_FILTER_USE_BOTH));
+                $byPerson = array_values(array_unique([...$draft->changedByPerson(), ...$changed]));
+                $draft->update(['content' => $content, 'checks' => ['by_person' => $byPerson] + ($draft->checks ?? []), 'edited_at' => now()]);
             }
 
             return $draft;

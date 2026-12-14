@@ -17,12 +17,16 @@ use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveUsp;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Feature;
+use Tests\Support\Pl61Current;
+use Tests\Support\Pl62Fixtures as F;
 use Tests\Support\Pl91Fixtures as AI;
 use Tests\Support\Pl92Fixtures as X;
 use Tests\Support\PortalWorld;
+use Tests\Support\StrategyFixtures as S;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -173,9 +177,42 @@ it('the client is not told that a concept or a script came from the AI either: w
     $page = "waves/{$w['wave']->ulid}/markets/{$w['sk']}";
     $script = "{$page}/creators/".array_values($w['creator'])[0].'/scripts/'.array_values($w['script'])[0];
     $read = static fn (): array => [$w['anna']->get($script)->assertOk()->json('data'), $w['anna']->get("{$page}/concepts")->assertOk()->json('data')];
+    Feature::activate(AiEnabled::NAME);   // the agency's own answers carry the marks only with the flag on: it is on here
     $before = $read();
     foreach (['wave_concepts', 'wave_script_hook_texts', 'wave_script_line_texts'] as $table) {
         expect(DB::table($table)->update(['origin' => 'ai']))->toBeGreaterThan(0, $table);
     }
-    expect($read())->toBe($before)->and(json_encode($before))->not->toContain('"origin"');
+    $after = $read();
+    expect($after)->toBe($before);
+    foreach (['"origin"', '"ai_texts"', '"from_ai"'] as $mark) {
+        expect(str_contains((string) json_encode($after), $mark))->toBeFalse("the client was given {$mark}");
+    }
+});
+
+it('a creator is not told that a text came from the AI: the sent brief looks the same with the mark; the agency is told (control)', function (): void {
+    Mail::fake();
+    $w = F::ready();
+    $english = 'A spoken sentence of the draft';
+    F::newApprovedVersion($w, $w['script'], $english);
+    F::as($w['admin'])->postJson(F::url($w, $w['slot']), [])->assertCreated();
+    $creator = User::query()->whereKey($w['creator']->user_id)->firstOrFail();
+    $read = static function () use ($w, $creator): array {
+        F::as($creator);
+        Feature::activate(AiEnabled::NAME);
+        $base = '/api/v1/creators/me/assignments';
+        $test = Pl61Current::test();
+
+        return [$test->getJson($base)->assertOk()->json('data'), $test->getJson("{$base}/{$w['assignment']->ulid}")->assertOk()->json('data'), $test->getJson("{$base}/{$w['assignment']->ulid}/brief")->assertOk()->json('data')];
+    };
+    $before = $read();
+    expect(json_encode($before))->toContain($english);   // control: the script is in what was read
+    expect(DB::table('wave_script_hook_texts')->update(['origin' => 'ai']))->toBeGreaterThan(0);
+    $after = $read();
+    expect($after)->toBe($before);
+    foreach (['"origin"', '"ai_texts"', '"from_ai"', 'ai_enabled'] as $mark) {
+        expect(str_contains((string) json_encode($after), $mark))->toBeFalse("the creator was given {$mark}");
+    }
+    F::as($w['admin']);
+    Feature::activate(AiEnabled::NAME);
+    expect((string) S::call($w['admin'], 'GET', S::u($w, "scripts/{$w['script']->ulid}"))->assertOk()->getContent())->toContain('"ai_texts":["audio:en"]');
 });

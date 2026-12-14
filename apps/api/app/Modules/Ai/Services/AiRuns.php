@@ -105,7 +105,7 @@ final class AiRuns
             throw $out['refused'];   // after the commit, so the line stays
         }
         if ($out['started']) {
-            WriteAiDrafts::dispatch($out['run']->id, $asked->product, $asked->speaker, $asked->seconds)->afterCommit();
+            WriteAiDrafts::dispatch($out['run']->id, $asked->product, $asked->speaker, $asked->seconds, $asked->again)->afterCommit();
         }
 
         return ['run' => $out['run'], 'started' => $out['started']];

@@ -11,6 +11,8 @@ use App\Modules\Ai\Drafting\Asked;
 use App\Modules\Ai\Drafting\Languages;
 use App\Modules\Ai\Drafting\Place;
 use App\Modules\Ai\Drafting\ProductLine;
+use App\Modules\Ai\Drafting\ScriptDrafts;
+use App\Modules\Ai\Drafting\TranslationDrafts;
 use App\Modules\Ai\Enums\AiDraftState;
 use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Ai\Features\AiEnabled;
@@ -138,9 +140,12 @@ final class AiDraftController
     /** The empty parts of a script that exists. */
     public function script(Request $request, Agency $agency, Brand $brand, string $wave, string $script): JsonResponse
     {
-        return $this->guarded($request, $agency, $brand, $wave, 'view', fn (Wave $w): JsonResponse => $this->page(
-            AiKind::Scripts, $w, $this->scriptPlace($w, $script), ['product' => ProductLine::ofBrand($brand)],
-        ), AiKind::Scripts);
+        return $this->guarded($request, $agency, $brand, $wave, 'view', function (Wave $w) use ($brand, $script): JsonResponse {
+            $place = $this->scriptPlace($w, $script);
+
+            // `open`: the empty hooks and lines a draft can be asked for, so that the page offers what the server takes.
+            return $this->page(AiKind::Scripts, $w, $place, ['product' => ProductLine::ofBrand($brand), 'open' => ScriptDrafts::openPlaces($place->script)]);
+        }, AiKind::Scripts);
     }
 
     public function askScript(Request $request, Agency $agency, Brand $brand, string $wave, string $script): JsonResponse
@@ -156,10 +161,16 @@ final class AiDraftController
 
     public function translation(Request $request, Agency $agency, Brand $brand, string $wave, string $script, string $language): JsonResponse
     {
-        return $this->guarded($request, $agency, $brand, $wave, 'view', fn (Wave $w): JsonResponse => $this->page(
-            AiKind::Translation, $w, $this->scriptPlace($w, $script, $language),
-            ['product' => ProductLine::ofBrand($brand), 'language' => ['code' => $language, 'offered' => Languages::offers($language), 'weak' => in_array($language, Languages::WEAK, true)]],
-        ), AiKind::Translation);
+        return $this->guarded($request, $agency, $brand, $wave, 'view', function (Wave $w) use ($brand, $script, $language): JsonResponse {
+            $place = $this->scriptPlace($w, $script, $language);
+
+            return $this->page(AiKind::Translation, $w, $place, [
+                'product' => ProductLine::ofBrand($brand),
+                'language' => ['code' => $language, 'offered' => Languages::offers($language), 'weak' => in_array($language, Languages::WEAK, true)],
+                // `empty`: what "AI draft" is asked for; `again` (ruling D2): AI text nobody touched. What a person wrote is in neither.
+                'open' => $place->script === null ? ['empty' => [], 'again' => []] : TranslationDrafts::openFields($place->script, $language),
+            ]);
+        }, AiKind::Translation);
     }
 
     public function askTranslation(Request $request, Agency $agency, Brand $brand, string $wave, string $script, string $language): JsonResponse
@@ -167,10 +178,13 @@ final class AiDraftController
         return $this->guarded($request, $agency, $brand, $wave, 'create', function (Wave $w) use ($request, $brand, $script, $language): JsonResponse {
             $place = $this->scriptPlace($w, $script, $language);
             // Ruling T1: the creator's profile holds no gender, so the person who asks always says it, or says that it is not said.
-            /** @var array{speaker: string, product?: string|null} $data */
-            $data = Validator::make($request->all(), ['speaker' => ['required', 'string', Rule::in(Asked::SPEAKERS)], 'product' => self::SCRIPT_RULES['product']])->validate();
+            /** @var array{speaker: string, product?: string|null, again?: bool} $data */
+            $data = Validator::make($request->all(), [
+                'speaker' => ['required', 'string', Rule::in(Asked::SPEAKERS)], 'product' => self::SCRIPT_RULES['product'], 'again' => ['sometimes', 'boolean:strict'],
+            ])->validate();
+            $asked = new Asked(product: $data['product'] ?? null, speaker: $data['speaker'], again: $data['again'] ?? false);
 
-            return $this->asked($this->runs->ask(AiKind::Translation, $brand, $w, $place, new Asked(product: $data['product'] ?? null, speaker: $data['speaker']), $this->actor($request)));
+            return $this->asked($this->runs->ask(AiKind::Translation, $brand, $w, $place, $asked, $this->actor($request)));
         }, AiKind::Translation);
     }
 

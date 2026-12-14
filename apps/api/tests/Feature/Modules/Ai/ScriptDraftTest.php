@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Ai\Models\AiDraft;
 use App\Modules\Ai\Models\AiRun;
 use App\Modules\Audit\Models\AuditLog;
@@ -15,6 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Sleep;
+use Laravel\Pennant\Feature;
 use Tests\Support\ConceptFixtures as C;
 use Tests\Support\Pl91Fixtures as AI;
 use Tests\Support\Pl92Fixtures as X;
@@ -81,8 +83,7 @@ it('a script that exists: only its empty hooks and, when no line has a word, its
 
     AI::fake()->then(X::scriptAnswer(['For hook C'], ['Line one', 'Line two']));
     AI::ask($w, "scripts/{$script->ulid}", X::from($w));
-    expect(AI::fake()->requests[0]->instructions)->toContain('hooks: exactly 1,');
-    AI::lacks(AI::fake()->requests[0]->data, 'A person wrote hook A', 'Iba po slovensky', 'A person saw this');
+    expect(AI::fake()->requests[0]->instructions)->toContain('hooks: exactly 1,')->and(AI::fake()->requests[0]->data)->toContain('A person wrote hook A');   // ruling D1
     expect(array_keys(AI::call($w, 'GET', "scripts/{$script->ulid}")->json('data.drafts.0.content')))->toBe([...array_map(static fn (string $f): string => 'hook_3_'.$f, ['audio', 'overlay', 'visual', 'shot']), ...array_map(static fn (string $f): string => 'line_1_'.$f, ['text', 'visual', 'shot', 'cta']),
         ...array_map(static fn (string $f): string => 'line_2_'.$f, ['text', 'visual', 'shot', 'cta'])]);
 
@@ -107,6 +108,74 @@ it('with lines in the script only hooks are asked for, with every hook written o
     DB::table('wave_script_line_texts')->delete();
     AI::ask($w, "scripts/{$script->ulid}", X::from($w));
     expect(AI::fake()->requests[1]->instructions)->toContain('hooks: an empty list')->toContain('lines: three to eight');
+});
+
+/** Hooks A and B written; line 1 and 3 written by a person, 2 and 4 empty. @return array<string, mixed> with `script`, `url` and `lines` (ulids) */
+function gapWorld(): array
+{
+    $w = X::world();
+    $script = F::script($w['slot']);
+    [$a, $b] = F::hooksOf($script);
+    F::text($a, 'audio', 'Hook A by hand');
+    F::text($b, 'audio', 'Hook B by hand');
+    $lines = [F::line($script, 0, 'Line 1 by hand'), F::line($script, 1), F::line($script, 2, 'Line 3 by hand'), F::line($script, 3, cta: true)];
+
+    return $w + ['script' => $script, 'url' => "scripts/{$script->ulid}", 'lines' => array_map(static fn (WaveScriptLine $l): string => $l->ulid, $lines)];
+}
+
+it('ruling D1: with some lines written, each EMPTY line gets a text in its own place and no line is added; what stands there goes along and stays', function (): void {
+    $w = gapWorld();
+    [$l1, $l2, $l3, $l4] = $w['lines'];
+    expect(AI::call($w, 'GET', $w['url'])->json('data.open'))->toBe(['gaps' => [$l2, $l4], 'hooks' => [3], 'lines' => false]);
+    AI::fake()->then(X::scriptAnswer(['For hook C'], ['For line 2', 'For line 4']));
+    AI::ask($w, $w['url'], X::from($w));
+    expect(AI::fake()->requests[0]->instructions)->toContain('lines: exactly 2, one for each line')->toContain('hooks: exactly 1,')
+        ->and(array_column(X::sent()['script_so_far']['lines'], 'write'))->toBe([false, true, false, true]);
+    $content = (array) AI::call($w, 'GET', $w['url'])->json('data.drafts.0.content');
+    expect(array_keys($content))->toBe([
+        'hook_3_audio', 'hook_3_overlay', 'hook_3_visual', 'hook_3_shot', "line_{$l2}_text", "line_{$l2}_visual", "line_{$l2}_shot", "line_{$l2}_cta", "line_{$l4}_text", "line_{$l4}_visual", "line_{$l4}_shot", "line_{$l4}_cta",
+    ])->and($content["line_{$l2}_text"])->toBe('For line 2')->and($content["line_{$l4}_text"])->toBe('For line 4');
+
+    // Somebody moves the lines meanwhile: a text stays with its own line.
+    WaveScriptLine::query()->withoutGlobalScopes()->where('ulid', $l4)->update(['position' => 9]);
+    AI::call($w, 'PATCH', 'drafts/'.AI::waiting()[0], ["line_{$l4}_cta" => false])->assertOk();
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => AI::waiting()])->assertOk();
+    expect(X::texts($w['script']))->toBe([
+        ['hook_1_audio', 'Hook A by hand', 'manual'], ['hook_2_audio', 'Hook B by hand', 'manual'], ['hook_3_audio', 'For hook C', 'ai'], ['hook_3_overlay', 'On: For hook C', 'ai'],
+        ['line_1', 'Line 1 by hand', 'manual'], ['line_2', 'For line 2', 'ai'], ['line_3', 'Line 3 by hand', 'manual'], ['line_4', 'For line 4', 'ai'],
+    ])->and(WaveScriptLine::query()->withoutGlobalScopes()->count())->toBe(4);
+    expect(WaveScriptLine::query()->withoutGlobalScopes()->where('ulid', $l4)->sole()->cta)->toBeTrue();   // set by a person on the empty line
+    AI::call($w, 'POST', $w['url'], X::from($w))->assertStatus(409)->assertJsonPath('errors.0.code', 'ai.nothing_to_draft');
+});
+
+it('ruling D1: a gap somebody filled, or deleted, while the draft waited is named and refused; the other gap can be accepted', function (): void {
+    $w = gapWorld();
+    [, $l2, , $l4] = $w['lines'];
+    AI::ask($w, $w['url'], X::from($w));
+    F::lineText(WaveScriptLine::query()->withoutGlobalScopes()->where('ulid', $l2)->sole(), 'A person was faster');
+    $taken = ["line_{$l2}_text", "line_{$l2}_visual"];
+    expect(AI::call($w, 'GET', $w['url'])->json('data.drafts.0.place_taken'))->toBe($taken);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => AI::waiting()])->assertStatus(409)->assertJsonPath('errors.0.meta.fields', $taken);
+    WaveScriptLine::query()->withoutGlobalScopes()->where('ulid', $l4)->delete();
+    expect(AI::call($w, 'GET', $w['url'])->json('data.drafts.0.place_taken'))->toBe([...$taken, "line_{$l4}_text", "line_{$l4}_visual"]);
+    AI::call($w, 'PATCH', 'drafts/'.AI::waiting()[0], array_fill_keys([...$taken, "line_{$l4}_text", "line_{$l4}_visual"], null))->assertOk();
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => AI::waiting()])->assertOk();
+    expect(array_column(array_slice(X::texts($w['script']), 4), 1))->toBe(['Line 1 by hand', 'A person was faster', 'Line 3 by hand']);
+});
+
+it('ruling D1: the wrong number of lines for the gaps is a bad answer', function (array $lines): void {
+    $w = gapWorld();
+    $bad = X::scriptAnswer(['For hook C'], $lines);
+    AI::fake()->then($bad, $bad);
+    expect(AI::ask($w, $w['url'], X::from($w))->failure_code)->toBe('bad_answer')->and(AI::waiting())->toBe([]);
+})->with([[['One']], [['One', 'Two', 'Three']], [[]]]);
+
+it('the page says that the script changed when a text that was sent changes, or another one is written', function (): void {
+    $w = gapWorld();
+    AI::ask($w, $w['url'], X::from($w));
+    expect(AI::call($w, 'GET', $w['url'])->json('data.changed_since'))->toBeFalse();
+    DB::table('wave_script_line_texts')->where('body', 'Line 1 by hand')->update(['body' => 'Line 1 changed']);
+    expect(AI::call($w, 'GET', $w['url'])->json('data.changed_since'))->toBeTrue();
 });
 
 it('a place somebody wrote in while the draft waited is named, refused, and free again when the person empties it in the draft', function (): void {
@@ -270,7 +339,33 @@ it('a draft is edited with the rules of a script; its length is not changed ther
     expect(WaveScript::query()->withoutGlobalScopes()->count())->toBe(0);
     $edit(['line_1_text' => 'Only this'])->assertOk();
     AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$w['draft']]])->assertOk();
-    expect(X::texts(WaveScript::query()->withoutGlobalScopes()->sole()))->toBe([['line_1', 'Only this', 'ai']]);
+    expect(X::texts(WaveScript::query()->withoutGlobalScopes()->sole()))->toBe([['line_1', 'Only this', 'manual']]);   // a person's words: no mark
+});
+
+it('a text a person changed in the draft is theirs when it is accepted, also when they put the old words back; the rest keeps the mark', function (): void {
+    $w = scriptWorld();
+    $edit = static fn (array $body) => AI::call($w, 'PATCH', "drafts/{$w['draft']}", $body)->assertOk();
+    $edit(['hook_1_audio' => 'Mine', 'line_2_text' => 'Also mine']);
+    $edit(['hook_2_overlay' => 'Tried']);
+    $edit(['hook_2_overlay' => 'On: Hook two']);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$w['draft']]])->assertOk();
+    expect(array_column(X::texts(WaveScript::query()->withoutGlobalScopes()->sole()), 2, 0))->toBe([
+        'hook_1_audio' => 'manual', 'hook_1_overlay' => 'ai', 'hook_2_audio' => 'ai', 'hook_2_overlay' => 'manual', 'hook_3_audio' => 'ai', 'hook_3_overlay' => 'ai',
+        'line_1' => 'ai', 'line_2' => 'manual',
+    ]);
+    // Changing line 2 in the draft does not make it line 1.
+    expect(array_slice(array_column(X::texts(WaveScript::query()->withoutGlobalScopes()->sole()), 1), 6))->toBe(['Line one', 'Also mine']);
+});
+
+it('the agency reads which texts came from a draft; with the flag off the key is not there', function (): void {
+    $w = scriptWorld();
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$w['draft']]])->assertOk();
+    $script = WaveScript::query()->withoutGlobalScopes()->sole();
+    F::text(F::hooksOf($script)[0], 'audio', 'Slovensky', 'sk');
+    $read = static fn (): mixed => S::call($w['staff'], 'GET', F::url($w, $script->ulid))->assertOk();
+    expect($read()->json('data.hooks.0.ai_texts'))->toEqualCanonicalizing(['audio:en', 'overlay:en'])->and($read()->json('data.lines.0.ai_texts'))->toBe(['en']);
+    Feature::deactivate(AiEnabled::NAME);
+    expect($read()->json('data.hooks.0'))->not->toHaveKey('ai_texts')->and($read()->json('data.lines.0'))->not->toHaveKey('ai_texts');
 });
 
 it('a hook or a line that a person changes afterwards is a person\'s text again', function (): void {

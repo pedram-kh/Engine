@@ -12,6 +12,7 @@ use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Ai\Models\AiDraft;
 use App\Modules\Portal\Questionnaire\QuestionnaireDefinition;
 use App\Modules\Strategy\Enums\MatrixLevel;
+use App\Modules\Strategy\Models\WaveScriptBroll;
 use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Waves\Models\Wave;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -60,6 +61,7 @@ const SCRIPT_LIST = [
     'personas.title', 'personas.summary', 'personas.core_job', 'personas.need', 'personas.drivers', 'personas.goals', 'personas.self_talk', 'personas.barriers',
     'usps.title', 'usps.explainer', 'usps.creative_angle', 'usps.copy_seed',
     'script.angle', 'script.setting', 'script.duration_seconds',
+    'script.hook_audio', 'script.hook_overlay', 'script.hook_visual', 'script.line_text', 'script.line_visual',
     'questionnaire.red_lines', 'questionnaire.legal_constraints',
 ];
 
@@ -247,11 +249,30 @@ it('a concept draft: USPs, personas, the level and message of the matrix, the ti
         ->and(array_keys(X::sent()['personas'][0]))->toBe(['persona', 'title', 'summary', 'core_job', 'need', 'drivers', 'goals', 'self_talk', 'barriers']);
 });
 
-it('a script draft: the concept, its persona, its USPs, the product line, the length; nothing of the matrix (ruling Q11), of the creator, or of what is written already', function (): void {
+it('a script draft: the concept, its persona, its USPs, the product line, the length and what is written already (ruling D1); nothing of the matrix (ruling Q11) or of the creator', function (): void {
     $w = markedWorld();
     $script = F::script($w['slot'], ['angle' => 'YES-s-angle', 'setting' => 'YES-s-setting', 'duration_seconds' => 45]);
-    F::text(F::hooksOf($script)[0], 'audio', 'NO-written-hook');
+    [$a, $b, $c] = F::hooksOf($script);
+    F::text($a, 'audio', 'SCR-hook, ask anna@client.example.test');
+    F::text($a, 'overlay', 'SCR-overlay');
+    F::text($a, 'overlay', 'NO-second-language', 'sk');   // it has its English
+    F::text($b, 'audio', 'SCR-only-slovak', 'sk');        // it has none: the market's first language that has words
+    F::text($b, 'audio', 'NO-language-of-another-market', 'ro');
+    $a->update(['visual_description' => 'SCR-hook-seen', 'shot_type' => 'close_up']);
+    $c->update(['visual_description' => 'SCR-wanted-picture']);
+    $one = F::line($script, 0, 'SCR-line');
+    $one->update(['visual_description' => 'SCR-line-seen']);
+    F::line($script, 1);
+    WaveScriptBroll::query()->create(['agency_id' => $script->agency_id, 'wave_id' => $script->wave_id, 'script_id' => $script->id, 'line_id' => $one->id, 'position' => 0, 'description' => 'NO-broll']);
     $run = AI::ask($w, "scripts/{$script->ulid}", X::from($w));
+    expect(X::sent()['script_so_far'])->toBe([
+        'hooks' => [
+            ['place' => 1, 'write' => false, 'audio' => 'SCR-hook, ask [email]', 'overlay' => 'SCR-overlay', 'visual_description' => 'SCR-hook-seen'],
+            ['place' => 2, 'write' => false, 'audio' => 'SCR-only-slovak'],
+            ['place' => 3, 'write' => true, 'visual_description' => 'SCR-wanted-picture'],
+        ],
+        'lines' => [['place' => 1, 'write' => false, 'cta' => false, 'text' => 'SCR-line', 'visual_description' => 'SCR-line-seen'], ['place' => 2, 'write' => true, 'cta' => false]],
+    ]);
     expect(array_keys((array) $run->sent_fields))->toEqualCanonicalizing(SCRIPT_LIST);
     $whole = nothingElse($w, ['red_lines', 'legal_constraints']);
     AI::lacks($whole, 'CELL-line', 'CON-hypothesis', 'priority');
@@ -260,6 +281,20 @@ it('a script draft: the concept, its persona, its USPs, the product line, the le
         ->and(array_keys($data['the_concept']))->toBe(['title', 'funnel_stage', 'angle', 'primary_message', 'hook', 'format_visual', 'key_points', 'payoff', 'cta'])
         ->and($data['usps'][0])->toBe(['title' => 'YES-u-title', 'explainer' => 'YES-u-explainer', 'creative_angle' => 'YES-u-angle', 'copy_seed' => 'YES-u-seed'])->and($data['usps'])->toHaveCount(2)
         ->and(AI::fake()->requests[0]->instructions)->toContain('45 seconds long');
+});
+
+it('a new script, and one without a word, send no script_so_far', function (): void {
+    $w = X::world();
+    AI::ask($w, $w['new'], X::from($w));
+    $script = F::script($w['slot']);
+    F::line($script, 0);
+    AI::ask($w, "scripts/{$script->ulid}", X::from($w));
+    foreach ([0, 1] as $i) {
+        expect(X::sent($i))->not->toHaveKey('script_so_far')->and(AI::fake()->requests[$i]->instructions)->not->toContain('script_so_far');
+    }
+    F::text(F::hooksOf($script)[0], 'audio', 'A word');   // control
+    AI::ask($w, "scripts/{$script->ulid}", X::from($w));
+    expect(X::sent(2))->toHaveKey('script_so_far')->and(AI::fake()->requests[2]->instructions)->toContain('script_so_far');
 });
 
 it('a translation: the texts, the language, the product line, who speaks and the product names; nothing else', function (): void {
@@ -344,9 +379,11 @@ it('a wrong shape is refused, never repaired', function (): void {
 });
 
 it('our instructions are fixed and numbered: change a word and raise the number', function (): void {
-    expect(Instructions::VERSION)->toBe(4)
+    expect(Instructions::VERSION)->toBe(5)
         // The words of PL-9.1 (version 3) did not change.
         ->and(hash('sha256', Instructions::usps(5, false).Instructions::usps(5, true).Instructions::matrix()))->toBe('987633eb8452782ca942f890c9c7d2c17ca1ad3e3c5dda97f82e011dac627096')
+        // Version 5 (ruling D1) added words only for a script that has words already. The line after it is as it was in version 4.
+        ->and(hash('sha256', Instructions::script(0, false, 30, 2, true).Instructions::script(2, false, 30, 0, true)))->toBe('d7e81e21cb88e16fd20a6f02f79b834ad4b3b4abcf76cc5a862bc33af3d64fa9')
         ->and(hash('sha256', Instructions::concepts(3).Instructions::script(3, true, 30).Instructions::script(0, true, 30).Instructions::script(1, false, 30)
             .implode('', array_map(static fn (string $s): string => Instructions::translation('Slovak', $s), Asked::SPEAKERS))))->toBe('caf5199e6bc8e052f66e7e13606b311eddaa6d9b55b922969d4ebabe7a355206');
 });

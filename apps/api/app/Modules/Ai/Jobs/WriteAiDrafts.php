@@ -20,7 +20,7 @@ use Throwable;
  * (`queue:work database_ai --queue=ai --tries=1 --timeout=600`, docs/runbooks/production-queue-worker.md), so a slow answer never holds up
  * mails and an erasure never waits for a draft. One try: {@see AiWriter} does its own single retry inside the money that was set aside.
  * The payload is the run's id and, for a script or a translation (PL-9.2), what the person who asked said: one line that names the product, who
- * speaks, how long the video is. Those are not written on the run's line, so the payload is stored ENCRYPTED, in `jobs` and in `failed_jobs`.
+ * speaks, how long the video is, whether to translate again. Those are not written on the run's line, so the payload is stored ENCRYPTED, in `jobs` and in `failed_jobs`.
  */
 final class WriteAiDrafts implements ShouldBeEncrypted, ShouldQueue
 {
@@ -46,6 +46,7 @@ final class WriteAiDrafts implements ShouldBeEncrypted, ShouldQueue
         public readonly ?string $product = null,
         public readonly ?string $speaker = null,
         public readonly ?int $seconds = null,
+        public readonly bool $again = false,
     ) {
         $this->onConnection(self::CONNECTION);
         $this->onQueue(self::QUEUE);
@@ -53,7 +54,7 @@ final class WriteAiDrafts implements ShouldBeEncrypted, ShouldQueue
 
     public function handle(AiWriter $writer): void
     {
-        $writer->write($this->runId, $this->product, $this->speaker, $this->seconds);
+        $writer->write($this->runId, $this->product, $this->speaker, $this->seconds, $this->again);
     }
 
     public function failed(?Throwable $exception): void

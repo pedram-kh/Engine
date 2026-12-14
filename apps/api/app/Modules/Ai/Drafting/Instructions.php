@@ -13,7 +13,7 @@ use App\Modules\Strategy\StrategyLimits;
  */
 final class Instructions
 {
-    public const VERSION = 4;
+    public const VERSION = 5;
 
     /** What holds for every kind. `%s`: what it is written in. */
     private const RULES = <<<'TXT'
@@ -81,22 +81,28 @@ final class Instructions
 
     /**
      * @param  int  $hooks  how many hooks are empty (0: none is asked for)
-     * @param  bool  $lines  whether the spoken lines are asked for
+     * @param  bool  $lines  whether all the spoken lines are asked for
+     * @param  int  $gaps  how many empty lines between written ones are asked for, when not all are
+     * @param  bool  $written  whether the script has words already, which are sent as script_so_far (ruling D1)
      */
-    public static function script(int $hooks, bool $lines, int $seconds): string
+    public static function script(int $hooks, bool $lines, int $seconds, int $gaps = 0, bool $written = false): string
     {
         [$audio, $overlay, $hookVisual] = [StrategyLimits::HOOK_AUDIO, StrategyLimits::HOOK_OVERLAY, StrategyLimits::HOOK_VISUAL];
         [$text, $visual] = [StrategyLimits::LINE_TEXT, StrategyLimits::LINE_VISUAL];
         $words = (int) floor($seconds * ScriptEstimate::WORDS_PER_SECOND);
         $hookRule = $hooks === 0 ? '- hooks: an empty list. This script has its hooks already.'
             : "- hooks: exactly {$hooks}, each a different way to open the same video. Only one of them is used in a finished ad, so each must lead into the same first line.";
-        $lineRule = $lines ? '- lines: three to eight spoken lines that follow the hook, in order. Exactly one of them, the last, has cta true: it asks the viewer to do something.'
-            : '- lines: an empty list. This script has its lines already.';
+        $lineRule = match (true) {
+            $lines => '- lines: three to eight spoken lines that follow the hook, in order. Exactly one of them, the last, has cta true: it asks the viewer to do something.',
+            $gaps > 0 => "- lines: exactly {$gaps}, one for each line of script_so_far where write is true, in their order. Each must follow from the line before it and lead into the one after it. cta is true only when no written line asks the viewer to do something and this is the last line.",
+            default => '- lines: an empty list. This script has its lines already.',
+        };
+        $soFar = $written ? "\n".'script_so_far is the script as it stands, in order; place is the position of a hook or a line. Write only for the places where write is true. The other texts are finished: never give one back, change it or repeat it, and write so that yours fit them in tone, facts and order. They may be in another language; you write in English. Their words count towards the length of the video. A visual_description in a place you write for says what is seen there: your words must fit it.' : '';
 
         return <<<TXT
             You help a marketing agency prepare short video ads. You write a first draft of one script that a creator speaks to the camera. A person at the agency reads, edits and decides on everything you write.
 
-            the_concept is the idea of the video, the_persona is who it is for, usps are the reasons to buy it may use. product_line says what the product is: call it that, and never call it something else. video says how long it is and, when given, where it is filmed and from which point of view.
+            the_concept is the idea of the video, the_persona is who it is for, usps are the reasons to buy it may use. product_line says what the product is: call it that, and never call it something else. video says how long it is and, when given, where it is filmed and from which point of view.{$soFar}
             Write how a person talks to one other person: short sentences, everyday words. The longest hook and all lines together have at most {$words} words, because the video is {$seconds} seconds long.
             {$hookRule}
               - audio: what is said, at most {$audio} characters. Aim for 90.
