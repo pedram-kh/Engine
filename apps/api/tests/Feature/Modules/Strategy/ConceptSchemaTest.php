@@ -135,7 +135,7 @@ it('CS7: PostgreSQL: the CHECKs refuse an unknown status, funnel stage, MIME typ
     $concept = fn (array $o) => failing(fn () => DB::table('wave_concepts')->where('id', $c->id)->update($o));
     expect($concept(['status' => 'declined']))->toThrow(QueryException::class);
     expect($concept(['funnel_stage' => 'middle']))->toThrow(QueryException::class);
-    expect($concept(['origin' => 'ai']))->toThrow(QueryException::class);
+    expect($concept(['origin' => 'robot']))->toThrow(QueryException::class);   // `ai` is a word since PL-9.2 (AiSchemaTest)
 
     $image = fn (array $o) => failing(fn () => DB::table('wave_concept_images')->insert(conceptRow($c) + $o + ['storage_key' => 'k'.random_int(1, 99999), 'original_filename' => 'a', 'declared_bytes' => 1, 'status' => 'pending', 'position' => 1]));
     expect($image(['mime_type' => 'image/gif']))->toThrow(QueryException::class);

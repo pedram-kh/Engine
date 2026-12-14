@@ -244,7 +244,7 @@ it('G5: a script points at a slot of its own wave, market AND creator; the archi
         'field' => 'audio', 'language' => 'en', 'body' => 'x', 'origin' => 'manual', 'created_at' => now(), 'updated_at' => now(),
     ]));
     expect(fn () => $text(['field' => 'voiceover']))->toThrow(QueryException::class);
-    expect(fn () => $text(['origin' => 'ai']))->toThrow(QueryException::class);
+    expect(fn () => $text(['origin' => 'robot']))->toThrow(QueryException::class);
     expect(fn () => $text(['body' => '   ']))->toThrow(QueryException::class);
     expect($text([]))->toBeTrue();
     expect(fn () => $text([]))->toThrow(QueryException::class);   // unique (hook, field, language)
@@ -324,7 +324,7 @@ it('P1: the CHECKs and composite keys of the lines, B-roll, texts, images and ma
     $text = $common + ['line_id' => $line->id, 'language' => 'sk', 'body' => 'x', 'origin' => 'manual'];
     expect($insert('wave_script_line_texts', ['language' => 'SK'] + $text))->toThrow(QueryException::class);
     expect($insert('wave_script_line_texts', ['language' => 'eng'] + $text))->toThrow(QueryException::class);
-    expect($insert('wave_script_line_texts', ['origin' => 'ai'] + $text))->toThrow(QueryException::class);
+    expect($insert('wave_script_line_texts', ['origin' => 'robot'] + $text))->toThrow(QueryException::class);
     expect($insert('wave_script_line_texts', ['body' => '  '] + $text))->toThrow(QueryException::class);
     expect($insert('wave_script_line_texts', ['line_id' => $otherLine->id] + $text))->toThrow(QueryException::class);
     expect($insert('wave_script_line_texts', $text)())->toBeTrue();
