@@ -3085,6 +3085,7 @@
           "choose": "Choose the draft “{title}”",
           "edited": "Edited",
           "tooLong": "Too long: shorten before accepting",
+          "hasCode": "Has an internal code: edit before accepting",
           "accept": "Accept",
           "throwAway": "Throw away"
         },
@@ -3092,6 +3093,7 @@
           "all": "Choose all",
           "chosen": "Chosen: {count}",
           "tooLong": "One of them is too long.",
+          "hasCode": "One of them has an internal code.",
           "accept": "Accept chosen",
           "throwAway": "Throw away chosen",
           "confirmTitle": "Throw away the chosen drafts?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "AI was switched off or changed while this was being written. Ask again.",
           "draftDecided": "Somebody already decided on one of these drafts. The list is up to date now.",
           "draftTooLong": "This draft is too long. Shorten it before accepting.",
+          "draftHasCode": "This draft has an internal code in its text. Edit it before accepting.",
           "cellWritten": "Somebody filled this cell in the meantime. Nothing was changed.",
           "tooMany": "Too many requests in a short time. Wait a minute and try again."
         }

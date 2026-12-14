@@ -3085,6 +3085,7 @@
           "choose": "Wybierz szkic „{title}”",
           "edited": "Edytowany",
           "tooLong": "Za długi: skróć przed zaakceptowaniem",
+          "hasCode": "Zawiera wewnętrzny kod: popraw przed akceptacją",
           "accept": "Zaakceptuj",
           "throwAway": "Odrzuć"
         },
@@ -3092,6 +3093,7 @@
           "all": "Wybierz wszystkie",
           "chosen": "Wybrane: {count}",
           "tooLong": "Jeden z nich jest za długi.",
+          "hasCode": "Jeden z nich zawiera wewnętrzny kod.",
           "accept": "Zaakceptuj wybrane",
           "throwAway": "Odrzuć wybrane",
           "confirmTitle": "Odrzucić wybrane szkice?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "AI zostało wyłączone lub zmienione w trakcie pisania. Poproś ponownie.",
           "draftDecided": "Ktoś już zdecydował o jednym z tych szkiców. Lista jest teraz aktualna.",
           "draftTooLong": "Ten szkic jest za długi. Skróć go przed zaakceptowaniem.",
+          "draftHasCode": "Tekst tego szkicu zawiera wewnętrzny kod. Popraw go przed akceptacją.",
           "cellWritten": "Ktoś w międzyczasie wypełnił tę komórkę. Nic nie zostało zmienione.",
           "tooMany": "Za dużo żądań w krótkim czasie. Poczekaj minutę i spróbuj ponownie."
         }

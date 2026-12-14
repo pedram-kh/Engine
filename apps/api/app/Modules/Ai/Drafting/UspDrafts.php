@@ -68,6 +68,7 @@ final class UspDrafts implements DraftKind
             sentFields: SentFields::only($this->kind(), $sizes),
             basisHash: Fields::hash($usps),
             maxItems: $room,
+            checks: ['own_codes' => InternalCodes::own($data)],
         );
     }
 

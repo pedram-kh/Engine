@@ -3085,6 +3085,7 @@
           "choose": "Escolher o rascunho «{title}»",
           "edited": "Editado",
           "tooLong": "Demasiado longo: encurte antes de aceitar",
+          "hasCode": "Contém um código interno: edite antes de aceitar",
           "accept": "Aceitar",
           "throwAway": "Descartar"
         },
@@ -3092,6 +3093,7 @@
           "all": "Escolher todos",
           "chosen": "Escolhidos: {count}",
           "tooLong": "Um deles é demasiado longo.",
+          "hasCode": "Um deles contém um código interno.",
           "accept": "Aceitar escolhidos",
           "throwAway": "Descartar escolhidos",
           "confirmTitle": "Descartar os rascunhos escolhidos?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "A IA foi desligada ou alterada enquanto isto era escrito. Peça de novo.",
           "draftDecided": "Alguém já decidiu sobre um destes rascunhos. A lista está agora atualizada.",
           "draftTooLong": "Este rascunho é demasiado longo. Encurte-o antes de aceitar.",
+          "draftHasCode": "O texto deste rascunho contém um código interno. Edite-o antes de aceitar.",
           "cellWritten": "Alguém preencheu esta célula entretanto. Nada foi alterado.",
           "tooMany": "Demasiados pedidos em pouco tempo. Aguarde um minuto e tente de novo."
         }

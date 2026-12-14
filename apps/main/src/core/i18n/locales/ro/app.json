@@ -3085,6 +3085,7 @@
           "choose": "Alege propunerea „{title}”",
           "edited": "Editată",
           "tooLong": "Prea lungă: scurteaz-o înainte de a accepta",
+          "hasCode": "Conține un cod intern: editează înainte de acceptare",
           "accept": "Acceptă",
           "throwAway": "Elimină"
         },
@@ -3092,6 +3093,7 @@
           "all": "Alege tot",
           "chosen": "Alese: {count}",
           "tooLong": "Una dintre ele este prea lungă.",
+          "hasCode": "Unul dintre ele conține un cod intern.",
           "accept": "Acceptă cele alese",
           "throwAway": "Elimină cele alese",
           "confirmTitle": "Elimini propunerile alese?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "AI a fost oprit sau modificat cât timp se scria. Cere din nou.",
           "draftDecided": "Cineva a decis deja asupra uneia dintre aceste propuneri. Lista este acum actualizată.",
           "draftTooLong": "Această propunere este prea lungă. Scurteaz-o înainte de a accepta.",
+          "draftHasCode": "Textul acestei ciorne conține un cod intern. Editeaz-o înainte de acceptare.",
           "cellWritten": "Între timp, cineva a completat această celulă. Nu s-a schimbat nimic.",
           "tooMany": "Prea multe cereri într-un timp scurt. Așteaptă un minut și încearcă din nou."
         }

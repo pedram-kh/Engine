@@ -3085,6 +3085,7 @@
           "choose": "Kies het concept “{title}”",
           "edited": "Bewerkt",
           "tooLong": "Te lang: kort in voordat je accepteert",
+          "hasCode": "Bevat een interne code: bewerk voor je accepteert",
           "accept": "Accepteren",
           "throwAway": "Weggooien"
         },
@@ -3092,6 +3093,7 @@
           "all": "Alles kiezen",
           "chosen": "Gekozen: {count}",
           "tooLong": "Een ervan is te lang.",
+          "hasCode": "Eén ervan bevat een interne code.",
           "accept": "Gekozen concepten accepteren",
           "throwAway": "Gekozen concepten weggooien",
           "confirmTitle": "De gekozen concepten weggooien?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "AI is uitgezet of gewijzigd terwijl dit werd geschreven. Vraag opnieuw.",
           "draftDecided": "Iemand heeft al over een van deze concepten beslist. De lijst is nu bijgewerkt.",
           "draftTooLong": "Dit concept is te lang. Kort het in voordat je accepteert.",
+          "draftHasCode": "De tekst van dit concept bevat een interne code. Bewerk het voor je het accepteert.",
           "cellWritten": "Iemand heeft deze cel ondertussen ingevuld. Er is niets gewijzigd.",
           "tooMany": "Te veel verzoeken in korte tijd. Wacht een minuut en probeer het opnieuw."
         }

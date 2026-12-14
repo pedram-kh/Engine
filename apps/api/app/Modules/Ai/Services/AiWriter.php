@@ -113,7 +113,7 @@ final class AiWriter
         }
 
         $rows = $this->rows($run, $input, $handler, $once, $spent);
-        $this->save($run, $wave, $market, $rows, $spent);
+        $this->save($run, $wave, $market, $rows, $input->checks, $spent);
     }
 
     /** @return list<array{content: array<string, string|null>, persona_id?: int, usp_id?: int}> */
@@ -160,10 +160,13 @@ final class AiWriter
         return $run->attempts < 2 && $spent->micros + $once <= $run->set_aside_micros;
     }
 
-    /** @param  list<array{content: array<string, string|null>, persona_id?: int, usp_id?: int}>  $rows */
-    private function save(AiRun $run, Wave $wave, ?WaveMarket $market, array $rows, Spent $spent): void
+    /**
+     * @param  list<array{content: array<string, string|null>, persona_id?: int, usp_id?: int}>  $rows
+     * @param  array<string, mixed>  $checks
+     */
+    private function save(AiRun $run, Wave $wave, ?WaveMarket $market, array $rows, array $checks, Spent $spent): void
     {
-        DB::transaction(function () use ($run, $wave, $market, $rows, $spent): void {
+        DB::transaction(function () use ($run, $wave, $market, $rows, $checks, $spent): void {
             $locked = StrategyGuard::lockWave($wave);
             $current = AiRun::query()->whereKey($run->id)->lockForUpdate()->firstOrFail();
             if ($current->state !== AiRunState::Running) {
@@ -190,7 +193,7 @@ final class AiWriter
                 AiDraft::query()->create([
                     'agency_id' => $run->agency_id, 'run_id' => $run->id, 'wave_id' => $locked->id, 'market_id' => $market?->id, 'kind' => $run->kind,
                     'usp_id' => $row['usp_id'] ?? null, 'persona_id' => $row['persona_id'] ?? null, 'position' => $i + 1, 'content' => $row['content'],
-                    'state' => AiDraftState::Proposed,
+                    'checks' => $checks, 'state' => AiDraftState::Proposed,
                 ]);
             }
             $this->ledger->settle($current, $spent->micros, agencyPays: true);

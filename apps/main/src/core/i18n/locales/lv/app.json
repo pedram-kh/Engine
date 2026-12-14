@@ -3085,6 +3085,7 @@
           "choose": "Izvēlēties melnrakstu „{title}“",
           "edited": "Rediģēts",
           "tooLong": "Pārāk garš: saīsiniet pirms pieņemšanas",
+          "hasCode": "Satur iekšēju kodu: rediģējiet pirms pieņemšanas",
           "accept": "Pieņemt",
           "throwAway": "Izmest"
         },
@@ -3092,6 +3093,7 @@
           "all": "Izvēlēties visus",
           "chosen": "Izvēlēts: {count}",
           "tooLong": "Viens no tiem ir pārāk garš.",
+          "hasCode": "Viens no tiem satur iekšēju kodu.",
           "accept": "Pieņemt izvēlētos",
           "throwAway": "Izmest izvēlētos",
           "confirmTitle": "Vai izmest izvēlētos melnrakstus?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "MI tika izslēgts vai mainīts, kamēr tas tika rakstīts. Pieprasiet vēlreiz.",
           "draftDecided": "Kāds jau ir izlēmis par vienu no šiem melnrakstiem. Saraksts tagad ir atjaunināts.",
           "draftTooLong": "Šis melnraksts ir pārāk garš. Saīsiniet to pirms pieņemšanas.",
+          "draftHasCode": "Šī melnraksta tekstā ir iekšējs kods. Rediģējiet to pirms pieņemšanas.",
           "cellWritten": "Kāds šajā laikā ir aizpildījis šo šūnu. Nekas netika mainīts.",
           "tooMany": "Pārāk daudz pieprasījumu īsā laikā. Uzgaidiet minūti un mēģiniet vēlreiz."
         }

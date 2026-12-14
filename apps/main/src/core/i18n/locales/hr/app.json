@@ -3085,6 +3085,7 @@
           "choose": "Odaberi skicu „{title}”",
           "edited": "Uređeno",
           "tooLong": "Predugo: skratite prije prihvaćanja",
+          "hasCode": "Sadrži interni kod: uredite prije prihvaćanja",
           "accept": "Prihvati",
           "throwAway": "Odbaci"
         },
@@ -3092,6 +3093,7 @@
           "all": "Odaberi sve",
           "chosen": "Odabrano: {count}",
           "tooLong": "Jedna od njih je preduga.",
+          "hasCode": "Jedan od njih sadrži interni kod.",
           "accept": "Prihvati odabrane",
           "throwAway": "Odbaci odabrane",
           "confirmTitle": "Odbaciti odabrane skice?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "AI je isključen ili promijenjen dok se ovo pisalo. Zatražite ponovno.",
           "draftDecided": "Netko je već odlučio o jednoj od ovih skica. Popis je sada ažuran.",
           "draftTooLong": "Ova je skica preduga. Skratite je prije prihvaćanja.",
+          "draftHasCode": "Tekst ovog nacrta sadrži interni kod. Uredite ga prije prihvaćanja.",
           "cellWritten": "Netko je u međuvremenu ispunio ovu ćeliju. Ništa nije promijenjeno.",
           "tooMany": "Previše zahtjeva u kratkom vremenu. Pričekajte minutu i pokušajte ponovno."
         }

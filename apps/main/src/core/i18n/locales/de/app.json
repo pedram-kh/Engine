@@ -3085,6 +3085,7 @@
           "choose": "Den Entwurf „{title}“ auswählen",
           "edited": "Bearbeitet",
           "tooLong": "Zu lang: vor dem Annehmen kürzen",
+          "hasCode": "Enthält einen internen Code: vor dem Annehmen bearbeiten",
           "accept": "Annehmen",
           "throwAway": "Verwerfen"
         },
@@ -3092,6 +3093,7 @@
           "all": "Alle auswählen",
           "chosen": "Ausgewählt: {count}",
           "tooLong": "Einer davon ist zu lang.",
+          "hasCode": "Einer davon enthält einen internen Code.",
           "accept": "Ausgewählte annehmen",
           "throwAway": "Ausgewählte verwerfen",
           "confirmTitle": "Die ausgewählten Entwürfe verwerfen?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "Die KI wurde ausgeschaltet oder geändert, während geschrieben wurde. Frage erneut an.",
           "draftDecided": "Jemand hat bereits über einen dieser Entwürfe entschieden. Die Liste ist jetzt aktuell.",
           "draftTooLong": "Dieser Entwurf ist zu lang. Kürze ihn vor dem Annehmen.",
+          "draftHasCode": "Im Text dieses Entwurfs steht ein interner Code. Bearbeiten Sie ihn vor dem Annehmen.",
           "cellWritten": "Jemand hat diese Zelle in der Zwischenzeit ausgefüllt. Es wurde nichts geändert.",
           "tooMany": "Zu viele Anfragen in kurzer Zeit. Warte eine Minute und versuche es erneut."
         }

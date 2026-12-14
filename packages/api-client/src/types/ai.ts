@@ -45,6 +45,8 @@ export interface AiDraft {
   edited: boolean
   /** The fields that are longer than the place they are for: it cannot be accepted until they are shortened. */
   too_long: string[]
+  /** The fields that name a USP or a persona by a code of ours ("U2"): the same rule. */
+  has_code: string[]
   /** The ULID of the USP or cell it became. */
   became: string | null
 }

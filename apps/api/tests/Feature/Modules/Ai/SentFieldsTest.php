@@ -39,7 +39,7 @@ const USP_LIST = [
 
 const MATRIX_LIST = [
     'usps.title', 'usps.explainer', 'usps.creative_angle', 'usps.copy_seed',
-    'personas.code', 'personas.title', 'personas.summary', 'personas.core_job', 'personas.need', 'personas.drivers', 'personas.goals', 'personas.self_talk', 'personas.barriers',
+    'personas.title', 'personas.summary', 'personas.core_job', 'personas.need', 'personas.drivers', 'personas.goals', 'personas.self_talk', 'personas.barriers',
     'questionnaire.red_lines',
 ];
 
@@ -150,7 +150,7 @@ it('USPs of another wave of the same brand do not go out', function (): void {
 it('a matrix draft: the USPs, the personas without their invented names, the red lines; no reason a person wrote in a cell', function (): void {
     $w = AI::world();
     $persona = C::persona($w);
-    $persona->update(['name' => 'MARK-persona-name', 'code' => 'SK1', 'title' => 'MARK-ptitle', 'summary' => 'MARK-summary', 'core_job' => 'MARK-job', 'need' => 'MARK-need',
+    $persona->update(['name' => 'MARK-persona-name', 'code' => 'MARK-persona-code', 'title' => 'MARK-ptitle', 'summary' => 'MARK-summary', 'core_job' => 'MARK-job', 'need' => 'MARK-need',
         'drivers' => ['MARK-driver'], 'goals' => ['MARK-goal'], 'self_talk' => ['MARK-talk'], 'barriers' => ['MARK-barrier']]);
     $usp = C::usp($w, 'MARK-utitle');
     $usp->update(['explainer' => 'MARK-explainer', 'creative_angle' => 'MARK-angle', 'copy_seed' => 'MARK-seed']);
@@ -164,11 +164,11 @@ it('a matrix draft: the USPs, the personas without their invented names, the red
     $data = sentData();
     expect(array_keys($data))->toEqualCanonicalizing(['usps', 'personas', 'questionnaire.red_lines', 'cells_to_fill'])
         ->and(array_keys($data['usps'][0]))->toBe(['usp', 'title', 'explainer', 'creative_angle', 'copy_seed'])
-        ->and(array_keys($data['personas'][0]))->toBe(['persona', 'code', 'title', 'summary', 'core_job', 'need', 'drivers', 'goals', 'self_talk', 'barriers'])
+        ->and(array_keys($data['personas'][0]))->toBe(['persona', 'title', 'summary', 'core_job', 'need', 'drivers', 'goals', 'self_talk', 'barriers'])
         ->and(array_keys((array) $run->sent_fields))->toEqualCanonicalizing(MATRIX_LIST);
     $whole = AI::fake()->requests[0]->instructions.AI::fake()->requests[0]->data;
     expect($whole)->toContain('MARK-red');
-    AI::lacks($whole, 'MARK-persona-name', 'MARK-internal-reason', 'MARK-cell-line', 'MARK-other-market', 'MARK-pain', 'Example Soap', $persona->ulid, $usp->ulid);
+    AI::lacks($whole, 'MARK-persona-name', 'MARK-persona-code', 'MARK-internal-reason', 'MARK-cell-line', 'MARK-other-market', 'MARK-pain', 'Example Soap', $persona->ulid, $usp->ulid);
 });
 
 it('links, e-mail addresses and phone numbers are blanked before sending', function (string $in, string $out): void {
@@ -236,5 +236,5 @@ it('a wrong shape is refused, never repaired', function (): void {
 });
 
 it('our instructions are fixed and numbered: change a word and raise the number', function (): void {
-    expect(Instructions::VERSION)->toBe(2)->and(hash('sha256', Instructions::usps(5, false).Instructions::usps(5, true).Instructions::matrix()))->toBe('9ecbfa2aaf299582e131956fd70ef70b2fc94ca072b93b118f5b9a5f825137a2');
+    expect(Instructions::VERSION)->toBe(3)->and(hash('sha256', Instructions::usps(5, false).Instructions::usps(5, true).Instructions::matrix()))->toBe('987633eb8452782ca942f890c9c7d2c17ca1ad3e3c5dda97f82e011dac627096');
 });

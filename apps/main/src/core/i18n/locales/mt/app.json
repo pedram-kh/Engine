@@ -3085,6 +3085,7 @@
           "choose": "Agħżel l-abbozz “{title}”",
           "edited": "Editjat",
           "tooLong": "Twil wisq: qassru qabel taċċetta",
+          "hasCode": "Fih kodiċi intern: editja qabel taċċetta",
           "accept": "Aċċetta",
           "throwAway": "Armi"
         },
@@ -3092,6 +3093,7 @@
           "all": "Agħżel kollha",
           "chosen": "Magħżulin: {count}",
           "tooLong": "Wieħed minnhom huwa twil wisq.",
+          "hasCode": "Wieħed minnhom fih kodiċi intern.",
           "accept": "Aċċetta l-magħżulin",
           "throwAway": "Armi l-magħżulin",
           "confirmTitle": "Tarmi l-abbozzi magħżulin?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "L-AI ġiet mitfija jew inbidlet waqt li kien qed jinkiteb. Itlob mill-ġdid.",
           "draftDecided": "Xi ħadd diġà ddeċieda dwar wieħed minn dawn l-abbozzi. Il-lista issa hija aġġornata.",
           "draftTooLong": "Dan l-abbozz huwa twil wisq. Qassru qabel taċċetta.",
+          "draftHasCode": "It-test ta' dan l-abbozz fih kodiċi intern. Editjah qabel taċċettah.",
           "cellWritten": "Xi ħadd imla din iċ-ċellola sadanittant. Ma nbidel xejn.",
           "tooMany": "Wisq talbiet f'ħin qasir. Stenna minuta u erġa' pprova."
         }

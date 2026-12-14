@@ -3085,6 +3085,7 @@
           "choose": "Vælg udkastet »{title}«",
           "edited": "Redigeret",
           "tooLong": "For langt: forkort, før du accepterer",
+          "hasCode": "Indeholder en intern kode: rediger før accept",
           "accept": "Accepter",
           "throwAway": "Kassér"
         },
@@ -3092,6 +3093,7 @@
           "all": "Vælg alle",
           "chosen": "Valgt: {count}",
           "tooLong": "Et af dem er for langt.",
+          "hasCode": "Et af dem indeholder en intern kode.",
           "accept": "Accepter valgte",
           "throwAway": "Kassér valgte",
           "confirmTitle": "Vil du kassere de valgte udkast?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "AI blev slået fra eller ændret, mens det blev skrevet. Bed om igen.",
           "draftDecided": "En anden har allerede taget stilling til et af disse udkast. Listen er nu opdateret.",
           "draftTooLong": "Dette udkast er for langt. Forkort det, før du accepterer.",
+          "draftHasCode": "Der er en intern kode i teksten til dette udkast. Rediger det før accept.",
           "cellWritten": "En anden har udfyldt denne celle i mellemtiden. Intet blev ændret.",
           "tooMany": "For mange forespørgsler på kort tid. Vent et minut, og prøv igen."
         }

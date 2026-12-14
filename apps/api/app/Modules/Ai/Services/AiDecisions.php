@@ -68,6 +68,9 @@ final class AiDecisions
             if ($drafts->contains(static fn (AiDraft $d): bool => $d->tooLong() !== [])) {
                 throw AiRefused::draftTooLong();
             }
+            if ($drafts->contains(static fn (AiDraft $d): bool => $d->internalCodes() !== [])) {
+                throw AiRefused::draftHasCode();
+            }
 
             $market = $first->market_id === null ? null : WaveMarket::query()->findOrFail($first->market_id);
             $this->sections->handler($first->kind)->accept($brand, $locked, $market, $actor, $drafts);

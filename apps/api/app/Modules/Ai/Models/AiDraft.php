@@ -6,6 +6,7 @@ namespace App\Modules\Ai\Models;
 
 use App\Core\Concerns\HasUlid;
 use App\Core\Tenancy\BelongsToAgency;
+use App\Modules\Ai\Drafting\InternalCodes;
 use App\Modules\Ai\Enums\AiDraftState;
 use App\Modules\Ai\Enums\AiKind;
 use App\Modules\Identity\Models\User;
@@ -19,7 +20,8 @@ use Illuminate\Support\Carbon;
 /**
  * One proposed text that waits for a person (PL-9.1): one USP, or one cell of the matrix. Never in the live tables until a person accepts
  * it, so nothing a client can open reads it. `content`: USP `{title, explainer, creative_angle, copy_seed}`, cell `{level, message_line,
- * rationale}`; NULL once the text was deleted (90 days).
+ * rationale}`; NULL once the text was deleted (90 days). `checks`: what its texts are checked against, worked out when the model answered
+ * (`own_codes`: codes in the brand's own words); NULL with `content`, and on a draft from before the column.
  *
  * @property int $id
  * @property string $ulid
@@ -32,6 +34,7 @@ use Illuminate\Support\Carbon;
  * @property int|null $persona_id
  * @property int $position
  * @property array<string, string|null>|null $content
+ * @property array<string, mixed>|null $checks
  * @property Carbon|null $edited_at
  * @property AiDraftState $state
  * @property int|null $decided_by_user_id
@@ -55,7 +58,7 @@ final class AiDraft extends Model
 
     /** @var list<string> */
     protected $fillable = [
-        'agency_id', 'run_id', 'wave_id', 'market_id', 'kind', 'usp_id', 'persona_id', 'position', 'content', 'edited_at', 'state',
+        'agency_id', 'run_id', 'wave_id', 'market_id', 'kind', 'usp_id', 'persona_id', 'position', 'content', 'checks', 'edited_at', 'state',
         'decided_by_user_id', 'decided_at', 'became_usp_id', 'became_cell_id',
     ];
 
@@ -103,11 +106,23 @@ final class AiDraft extends Model
         return array_keys(array_filter($this->kind->lengths(), static fn (int $max, string $field): bool => mb_strlen((string) ($content[$field] ?? '')) > $max, ARRAY_FILTER_USE_BOTH));
     }
 
+    /** @return list<string> the fields that name a USP or a persona by a code of ours (fix F6: kept, marked, and refused when accepted) */
+    public function internalCodes(): array
+    {
+        $own = $this->checks['own_codes'] ?? [];
+        $content = $this->content ?? [];
+
+        return array_values(array_filter(
+            array_keys($this->kind->lengths()),
+            static fn (string $field): bool => array_diff(InternalCodes::in($content[$field] ?? null), is_array($own) ? $own : []) !== [],
+        ));
+    }
+
     /** @return array<string, string> */
     protected function casts(): array
     {
         return [
-            'kind' => AiKind::class, 'state' => AiDraftState::class, 'content' => 'array', 'position' => 'integer', 'edited_at' => 'datetime',
+            'kind' => AiKind::class, 'state' => AiDraftState::class, 'content' => 'array', 'checks' => 'array', 'position' => 'integer', 'edited_at' => 'datetime',
             'decided_at' => 'datetime',
         ];
     }

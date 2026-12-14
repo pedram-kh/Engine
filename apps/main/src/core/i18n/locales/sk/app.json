@@ -3085,6 +3085,7 @@
           "choose": "Vybrať návrh „{title}“",
           "edited": "Upravené",
           "tooLong": "Príliš dlhé: pred prijatím skráťte",
+          "hasCode": "Obsahuje interný kód: pred prijatím upravte",
           "accept": "Prijať",
           "throwAway": "Zahodiť"
         },
@@ -3092,6 +3093,7 @@
           "all": "Vybrať všetko",
           "chosen": "Vybrané: {count}",
           "tooLong": "Jeden z nich je príliš dlhý.",
+          "hasCode": "Jeden z nich obsahuje interný kód.",
           "accept": "Prijať vybrané",
           "throwAway": "Zahodiť vybrané",
           "confirmTitle": "Zahodiť vybrané návrhy?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "AI sa počas písania vypla alebo zmenila. Požiadajte znova.",
           "draftDecided": "Niekto už o jednom z týchto návrhov rozhodol. Zoznam je teraz aktuálny.",
           "draftTooLong": "Tento návrh je príliš dlhý. Pred prijatím ho skráťte.",
+          "draftHasCode": "V texte tohto návrhu je interný kód. Pred prijatím ho upravte.",
           "cellWritten": "Niekto túto bunku medzitým vyplnil. Nič sa nezmenilo.",
           "tooMany": "Príliš veľa žiadostí v krátkom čase. Počkajte minútu a skúste to znova."
         }

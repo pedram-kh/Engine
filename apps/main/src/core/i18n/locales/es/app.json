@@ -3085,6 +3085,7 @@
           "choose": "Elegir el borrador «{title}»",
           "edited": "Editado",
           "tooLong": "Demasiado largo: acórtalo antes de aceptar",
+          "hasCode": "Contiene un código interno: edítalo antes de aceptar",
           "accept": "Aceptar",
           "throwAway": "Desechar"
         },
@@ -3092,6 +3093,7 @@
           "all": "Elegir todos",
           "chosen": "Elegidos: {count}",
           "tooLong": "Uno de ellos es demasiado largo.",
+          "hasCode": "Uno de ellos contiene un código interno.",
           "accept": "Aceptar los elegidos",
           "throwAway": "Desechar los elegidos",
           "confirmTitle": "¿Desechar los borradores elegidos?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "La IA se desactivó o se cambió mientras se escribía. Pide de nuevo.",
           "draftDecided": "Alguien ya ha decidido sobre uno de estos borradores. La lista ya está actualizada.",
           "draftTooLong": "Este borrador es demasiado largo. Acórtalo antes de aceptar.",
+          "draftHasCode": "El texto de este borrador contiene un código interno. Edítalo antes de aceptarlo.",
           "cellWritten": "Alguien rellenó esta celda mientras tanto. No se cambió nada.",
           "tooMany": "Demasiadas solicitudes en poco tiempo. Espera un minuto e inténtalo de nuevo."
         }

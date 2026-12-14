@@ -475,6 +475,7 @@ final class ErasureRegistry
             ]),
             'ai_drafts' => new TableRule(Disposition::NotApplicable, 'A text proposed by the AI for a USP or a cell of the messaging matrix, waiting for a person (PL-9.1), and who decided. The text is deleted 90 days after the decision (`ai:prune`).', ['decided_by_user_id'], [], null, [
                 'content' => 'A proposed marketing text written by a model from the brand\'s answers, possibly changed by an agency member. Not about a creator; could repeat a name a client typed in an answer. Deleted after 90 days. Tech-debt 48.',
+                'checks' => 'What the text is checked against: codes such as "P2" that stand in the brand\'s own texts. Deleted with the text.',
             ]),
             'wave_creators' => new TableRule(null, 'Agency-authored (§3.7); the structure of a wave\'s creator slots (PL-3.1): which creator sits in which slot of which market. The creator row is anonymised in place and never deleted, so `creator_id` stays and the slot shows "Deleted creator" (Q6). No free text here.', ['creator_id', 'added_by_user_id'], [
                 ...self::keep('id,ulid,agency_id,wave_id,market_id,creator_id,persona_id,slot,slot_code,added_by_user_id,created_at,updated_at', 'Structure: the slot, its code and the creator reference; the creator row itself is anonymised (Q6).'),

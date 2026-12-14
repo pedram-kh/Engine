@@ -3085,6 +3085,7 @@
           "choose": "Roghnaigh an dréacht “{title}”",
           "edited": "Curtha in eagar",
           "tooLong": "Rófhada: giorraigh é sula nglacfaidh tú leis",
+          "hasCode": "Tá cód inmheánach ann: cuir in eagar é sula nglacann tú leis",
           "accept": "Glac leis",
           "throwAway": "Caith amach"
         },
@@ -3092,6 +3093,7 @@
           "all": "Roghnaigh gach ceann",
           "chosen": "Roghnaithe: {count}",
           "tooLong": "Tá ceann acu rófhada.",
+          "hasCode": "Tá cód inmheánach i gceann acu.",
           "accept": "Glac leis na cinn roghnaithe",
           "throwAway": "Caith amach na cinn roghnaithe",
           "confirmTitle": "An gcaithfear na dréachtaí roghnaithe amach?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "Cuireadh an IS as nó athraíodh é agus é seo á scríobh. Iarr arís.",
           "draftDecided": "Tá cinneadh déanta ag duine éigin faoi cheann de na dréachtaí seo cheana. Tá an liosta cothrom le dáta anois.",
           "draftTooLong": "Tá an dréacht seo rófhada. Giorraigh é sula nglacfaidh tú leis.",
+          "draftHasCode": "Tá cód inmheánach i dtéacs an dréachta seo. Cuir in eagar é sula nglacann tú leis.",
           "cellWritten": "Líon duine éigin an chill seo idir an dá linn. Níor athraíodh aon rud.",
           "tooMany": "An iomarca iarratas in achar gearr. Fan nóiméad agus bain triail eile as."
         }

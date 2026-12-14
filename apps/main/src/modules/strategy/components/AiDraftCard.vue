@@ -4,7 +4,9 @@
  * model and is drawn with `{{ }}` interpolation, never as HTML.
  *
  * A draft that came too long says so and cannot be accepted until it was shortened. What a person types must fit; another field that came
- * too long may wait (the server has the same rule).
+ * too long may wait (the server has the same rule). The same holds for a text with a code of ours in it ("U2 leads", PL-9.1 walk F6).
+ *
+ * `compact`: in the matrix (walk F7) the row and the column already say the USP and the persona, so the card is as low as it can be.
  */
 import type { AiDraft, AiDraftContent, StrategyLimits } from '@catalyst/api-client'
 import { computed, ref } from 'vue'
@@ -19,6 +21,7 @@ const props = defineProps<{
   /** The persona of a matrix cell (code and title); null for a USP. */
   place: string | null
   selected: boolean
+  compact?: boolean
   /** A decision of this box is on its way. */
   busy: boolean
   /** The client approved the section: nothing can be accepted. */
@@ -105,7 +108,8 @@ const shown = computed(() =>
     .filter((f) => f.text !== ''),
 )
 const tooLong = computed(() => props.draft.too_long.length > 0)
-const acceptOff = computed(() => props.busy || props.approved || tooLong.value)
+const hasCode = computed(() => props.draft.has_code.length > 0)
+const acceptOff = computed(() => props.busy || props.approved || tooLong.value || hasCode.value)
 
 // Changing it ------------------------------------------------------------------------------------------------
 const editing = ref(false)
@@ -160,6 +164,9 @@ function problem(f: FieldDef): string | null {
 function errorsOf(f: FieldDef): string[] {
   if (length(texts.value[f.key]) > f.max)
     return [t('app.strategy.validation.tooLong', { max: f.max })]
+  // A code is pointed out where it stands; it stops the accepting, not the saving.
+  if (props.draft.has_code.includes(f.key) && !changed(f.key))
+    return [t('app.strategy.ai.draft.hasCode')]
   const p = tried.value ? problem(f) : null
   return p === null ? [] : [p]
 }
@@ -195,7 +202,7 @@ async function submit(): Promise<void> {
 <template>
   <article
     class="ai-card"
-    :class="{ 'ai-card--chosen': selected }"
+    :class="{ 'ai-card--chosen': selected, 'ai-card--compact': compact }"
     data-test="ai-draft"
     :data-draft-id="draft.id"
   >
@@ -210,14 +217,24 @@ async function submit(): Promise<void> {
         data-test="ai-draft-choose"
         @update:model-value="(v: boolean) => emit('select', v)"
       />
-      <h4 class="ai-card__title" data-test="ai-draft-title">{{ heading }}</h4>
+      <h4 class="ai-card__title" :class="{ 'd-sr-only': compact }" data-test="ai-draft-title">
+        {{ heading }}
+      </h4>
+      <span
+        v-if="compact && level && !editing"
+        class="ai-card__level"
+        :class="`ai-card__level--${level}`"
+        data-test="ai-draft-level"
+        >{{ t(`app.strategy.matrix.level.${level}`) }}</span
+      >
+      <span v-if="compact" class="ai-card__space" />
       <span class="ai-card__tag" data-test="ai-draft-tag">
         <v-icon icon="mdi-creation-outline" size="12" aria-hidden="true" />
         {{ t('app.strategy.ai.label') }}
       </span>
     </header>
 
-    <div v-if="draft.edited || tooLong" class="ai-card__marks">
+    <div v-if="draft.edited || tooLong || hasCode" class="ai-card__marks">
       <span v-if="draft.edited" class="ai-card__mark" data-test="ai-draft-edited">
         <v-icon icon="mdi-pencil-outline" size="11" aria-hidden="true" />
         {{ t('app.strategy.ai.draft.edited') }}
@@ -225,6 +242,10 @@ async function submit(): Promise<void> {
       <span v-if="tooLong" class="ai-card__mark ai-card__mark--long" data-test="ai-draft-too-long">
         <v-icon icon="mdi-alert-outline" size="12" aria-hidden="true" />
         {{ t('app.strategy.ai.draft.tooLong') }}
+      </span>
+      <span v-if="hasCode" class="ai-card__mark ai-card__mark--long" data-test="ai-draft-has-code">
+        <v-icon icon="mdi-alert-outline" size="12" aria-hidden="true" />
+        {{ t('app.strategy.ai.draft.hasCode') }}
       </span>
     </div>
 
@@ -281,17 +302,20 @@ async function submit(): Promise<void> {
     </form>
     <template v-else>
       <span
-        v-if="level"
+        v-if="level && !compact"
         class="ai-card__level"
         :class="`ai-card__level--${level}`"
         data-test="ai-draft-level"
         >{{ t(`app.strategy.matrix.level.${level}`) }}</span
       >
       <div v-for="f in shown" :key="f.key" class="ai-card__block">
-        <p class="ai-card__label">{{ f.label }}</p>
+        <p class="ai-card__label" :class="{ 'd-sr-only': compact }">{{ f.label }}</p>
         <p
           class="ai-card__text"
-          :class="{ 'ai-card__text--long': draft.too_long.includes(f.key) }"
+          :class="{
+            'ai-card__text--long': draft.too_long.includes(f.key) || draft.has_code.includes(f.key),
+            'ai-card__text--lead': compact && f.key === 'message_line',
+          }"
           :data-test="`ai-draft-${f.key}`"
         >
           {{ f.text }}
@@ -446,6 +470,41 @@ async function submit(): Promise<void> {
 .ai-card__level--support {
   color: var(--mx-support);
   background: var(--mx-support-fill);
+}
+.ai-card__text--lead {
+  font-weight: 600;
+  color: rgb(var(--v-theme-on-surface));
+}
+.ai-card__space {
+  flex: 1 1 auto;
+}
+.ai-card--compact {
+  gap: 8px;
+  padding: 10px;
+}
+.ai-card--compact .ai-card__head {
+  align-items: center;
+  gap: 6px;
+}
+.ai-card--compact .ai-card__check {
+  margin: -4px 0 -4px -6px;
+}
+.ai-card--compact .ai-card__level {
+  align-self: center;
+  padding: 3px 8px;
+  font-size: 10px;
+}
+.ai-card--compact .ai-card__text {
+  line-height: 18px;
+}
+.ai-card--compact .ai-card__actions {
+  gap: 4px;
+}
+.ai-card--compact .ai-card__actions--foot {
+  padding-top: 8px;
+}
+.ai-card--compact .ai-card__actions :deep(.v-btn) {
+  padding-inline: 10px;
 }
 .ai-card__form {
   display: flex;

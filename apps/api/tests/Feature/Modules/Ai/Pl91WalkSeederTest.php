@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Ai\Drafting\SentFields;
 use App\Modules\Ai\Features\AiEnabled;
+use App\Modules\Ai\Models\AiDraft;
 use App\Modules\Ai\Models\AiLimit;
 use App\Modules\Ai\Models\AiRun;
 use App\Modules\Brands\Models\Brand;
@@ -22,10 +23,10 @@ use Tests\TestCase;
 uses(TestCase::class, RefreshDatabase::class);
 
 /*
- * PL-9.1: the AI waves of the walk and of the browser spec. Built by the product's own calls; no limit and no run, so that the admin sets the
+ * PL-9.1: the AI waves of the walk and of the browser spec. Built by the product's own calls; no limit and no cost, so that the admin sets the
  * first amounts by hand and the first draft is asked for by a person.
  */
-it('builds one invented brand with a rich questionnaire and five waves, and sets no limit', function (): void {
+it('builds one invented brand with a rich questionnaire and six waves, and sets no limit', function (): void {
     config(['mail.default' => 'array', 'queue.default' => 'null']);
     $this->seed(Pl32WalkSeeder::class);
     $this->seed(Pl91WalkSeeder::class);
@@ -44,7 +45,11 @@ it('builds one invented brand with a rich questionnaire and five waves, and sets
     expect(array_values(array_diff(SentFields::USP_QUESTIONS, $answered)))->toBe([]);
 
     expect(Feature::active(AiEnabled::NAME))->toBeTrue()
-        ->and(AiLimit::query()->count())->toBe(0)->and(AiRun::query()->withoutGlobalScopes()->count())->toBe(0);
+        ->and(AiLimit::query()->count())->toBe(0)->and(AiRun::query()->withoutGlobalScopes()->sole()->cost_micros)->toBe(0);
+    // "Oat 6": drafts that wait, one with each mark.
+    $drafts = AiDraft::query()->withoutGlobalScopes()->where('wave_id', $wave(Pl91WalkSeeder::MARKED))->orderBy('position')->get();
+    expect($drafts->map(static fn (AiDraft $d): array => [$d->internalCodes(), $d->tooLong()])->all())
+        ->toBe([[[], []], [['rationale'], []], [[], []], [[], ['message_line']], [[], []], [[], []], [[], []]]);
 
     // A second time changes nothing.
     $this->seed(Pl91WalkSeeder::class);

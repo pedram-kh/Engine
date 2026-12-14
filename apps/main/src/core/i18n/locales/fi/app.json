@@ -3085,6 +3085,7 @@
           "choose": "Valitse luonnos ”{title}”",
           "edited": "Muokattu",
           "tooLong": "Liian pitkä: lyhennä ennen hyväksymistä",
+          "hasCode": "Sisältää sisäisen koodin: muokkaa ennen hyväksymistä",
           "accept": "Hyväksy",
           "throwAway": "Hylkää"
         },
@@ -3092,6 +3093,7 @@
           "all": "Valitse kaikki",
           "chosen": "Valittu: {count}",
           "tooLong": "Yksi niistä on liian pitkä.",
+          "hasCode": "Yksi niistä sisältää sisäisen koodin.",
           "accept": "Hyväksy valitut",
           "throwAway": "Hylkää valitut",
           "confirmTitle": "Hylätäänkö valitut luonnokset?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "Tekoäly kytkettiin pois tai sitä muutettiin luonnoksen kirjoittamisen aikana. Pyydä uudelleen.",
           "draftDecided": "Joku on jo päättänyt jostakin näistä luonnoksista. Luettelo on nyt ajan tasalla.",
           "draftTooLong": "Tämä luonnos on liian pitkä. Lyhennä sitä ennen hyväksymistä.",
+          "draftHasCode": "Tämän luonnoksen tekstissä on sisäinen koodi. Muokkaa sitä ennen hyväksymistä.",
           "cellWritten": "Joku täytti tämän solun välillä. Mitään ei muutettu.",
           "tooMany": "Liian monta pyyntöä lyhyessä ajassa. Odota minuutti ja yritä uudelleen."
         }

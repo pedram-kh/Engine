@@ -6,7 +6,14 @@ namespace Database\Seeders;
 
 use App\Core\Tenancy\TenancyContext;
 use App\Modules\Agencies\Models\Agency;
+use App\Modules\Ai\Drafting\Fields;
+use App\Modules\Ai\Drafting\Instructions;
+use App\Modules\Ai\Enums\AiDraftState;
+use App\Modules\Ai\Enums\AiKind;
+use App\Modules\Ai\Enums\AiRunState;
 use App\Modules\Ai\Features\AiEnabled;
+use App\Modules\Ai\Models\AiDraft;
+use App\Modules\Ai\Models\AiRun;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Identity\Models\User;
@@ -49,6 +56,8 @@ final class Pl91WalkSeeder extends Seeder
 
     public const string LIVE = 'Oat 5 · shared with the client';
 
+    public const string MARKED = 'Oat 6 · drafts with marks';
+
     /** title, explainer, creative angle, copy seed */
     private const array USPS = [
         ['Warm in ninety seconds', 'Pour hot water into the cup, wait a minute and a half, stir, eat. No pan, no milk, nothing to wash.', 'The kettle is still boiling and breakfast is already being eaten', 'Done before the kettle clicks off.'],
@@ -70,6 +79,17 @@ final class Pl91WalkSeeder extends Seeder
         [1, 1, 'priority', 'It is still with you at the first break.', 'Five hours is a long way on a coffee.'],
         [1, 2, 'low', null, 'The list of ingredients is not why this person chooses.'],
         [2, 0, 'support', 'The office kettle is all you need.', 'There is no kitchen at the desk.'],
+    ];
+
+    /** persona, USP, level, message line, why: seven drafts for the nine cells of "Oat 6" */
+    private const array DRAFTS = [
+        [0, 0, 'priority', 'Breakfast, and the shoes are on.', 'Ninety seconds is what this morning has.'],
+        [0, 1, 'support', 'You eat once, and it holds till lunch.', 'A parent feels the gap too, but time is the bigger problem, so U1 leads.'],
+        [0, 2, 'low', null, 'The list of ingredients does not decide a school morning.'],
+        [1, 1, 'priority', 'Five in the morning to the first long break, on one cup and without thinking of the machine in the corridor once. It holds that long, and then some more.', 'Keeping until the break is the whole job of this breakfast.'],
+        [1, 0, 'support', 'Hot water is all the corridor has. It is enough.', 'There is a tap and no kitchen.'],
+        [2, 0, 'priority', 'The office kettle makes breakfast.', 'It works without leaving the desk.'],
+        [2, 2, 'support', 'Seven ingredients, read on the way to the desk.', 'Reads labels when there is time for it.'],
     ];
 
     /** The answers of the questionnaire, key => value. The contact, the target and the account are there to be seen NOT being sent. */
@@ -158,8 +178,10 @@ final class Pl91WalkSeeder extends Seeder
         $this->usps($live, 1);
         $this->shareUsps($live);
 
+        $this->marked($this->wave(self::MARKED));
+
         $this->flagOn();
-        $this->say('PL-9.1 walk data: the brand "'.self::BRAND.'" (invented) with an answered questionnaire and five waves, Oat 1 to Oat 5. AI drafts are on in this database only; NO spending limit is set.');
+        $this->say('PL-9.1 walk data: the brand "'.self::BRAND.'" (invented) with an answered questionnaire and six waves, Oat 1 to Oat 6. AI drafts are on in this database only; NO spending limit is set.');
     }
 
     private function questionnaire(): void
@@ -217,6 +239,33 @@ final class Pl91WalkSeeder extends Seeder
             static fn (array $c): array => ['persona' => $personas[$c[0]], 'usp' => $usps[$c[1]], 'level' => $c[2], 'message_line' => $c[3], 'rationale' => $c[4]],
             self::CELLS,
         )]);
+    }
+
+    /**
+     * Drafts of a matrix that wait for a person, as if the model had answered (fixes F6 and F7 of the walk of 2026-12-14): seven of the nine
+     * cells, one with an internal code in its reason, one with a line that is too long. Written here, not by a provider; no amount is used.
+     */
+    private function marked(Wave $wave): void
+    {
+        $this->usps($wave, 3);
+        $this->personas($wave, 3);
+        $market = WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->firstOrFail();
+        app(TenancyContext::class)->runAs($this->agency->id, function () use ($wave, $market): void {
+            $usps = Fields::usps($wave);
+            $personas = Fields::personas($wave, $market);
+            $run = AiRun::query()->create([
+                'agency_id' => $this->agency->id, 'brand_id' => $this->brand->id, 'wave_id' => $wave->id, 'market_id' => $market->id, 'kind' => AiKind::Matrix,
+                'state' => AiRunState::Done, 'asked_by_user_id' => $this->admin->id, 'asked_at' => now(), 'finished_at' => now(), 'provider' => 'fake',
+                'model' => 'sample-texts', 'instructions_version' => Instructions::VERSION, 'basis_hash' => Fields::hash($usps, $personas),
+            ]);
+            foreach (self::DRAFTS as $i => [$persona, $usp, $level, $line, $why]) {
+                AiDraft::query()->create([
+                    'agency_id' => $this->agency->id, 'run_id' => $run->id, 'wave_id' => $wave->id, 'market_id' => $market->id, 'kind' => AiKind::Matrix,
+                    'usp_id' => $usps[$usp]?->id, 'persona_id' => $personas[$persona]?->id, 'position' => $i + 1, 'state' => AiDraftState::Proposed,
+                    'content' => ['level' => $level, 'message_line' => $line, 'rationale' => $why], 'checks' => ['own_codes' => []],
+                ]);
+            }
+        });
     }
 
     private function shareUsps(Wave $wave): void

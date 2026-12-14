@@ -81,6 +81,7 @@ function uspDraft(n: number, over: Partial<AiDraft> = {}): AiDraft {
     },
     edited: false,
     too_long: [],
+    has_code: [],
     became: null,
     ...over,
   }
@@ -214,7 +215,7 @@ describe('flag off: the pages are what they were', () => {
     const on = await open(true)
     await flushPromises()
     expect(aiApi.page).toHaveBeenCalledWith(SCOPE, 'matrix', 'SK')
-    expect(on.findAll('[data-test="ai-ask"]')).toHaveLength(1)
+    expect(on.findAll('[data-test="ai-offer-ask"]')).toHaveLength(1)
     on.unmount()
   })
 })
@@ -605,6 +606,44 @@ describe('deciding', () => {
     approved.unmount()
   })
 
+  it('F6: a draft with an internal code says so and cannot be accepted, alone or with others, until it was edited', async () => {
+    const coded = uspDraft(1, {
+      content: {
+        title: 'Fast',
+        explainer: 'Better than U2.',
+        creative_angle: null,
+        copy_seed: null,
+      },
+      has_code: ['explainer'],
+    })
+    vi.mocked(aiApi.page).mockResolvedValue({ data: page({ drafts: [coded, uspDraft(2)] }) })
+    const w = await mountUsps({ ai: true })
+    expect(w.findAll('[data-test="ai-draft-has-code"]').map((x) => x.text())).toEqual([
+      'Has an internal code: edit before accepting',
+    ])
+    const accept = () => w.findAll('[data-test="ai-draft-accept"]')
+    expect(accept()[0]!.attributes('disabled')).toBeDefined()
+    expect(accept()[1]!.attributes('disabled')).toBeUndefined()
+    await w.get('[data-test="ai-choose-all"] input').setValue(true)
+    expect(w.get('[data-test="ai-accept-chosen"]').attributes('disabled')).toBeDefined()
+    expect(w.get('[data-test="ai-chosen-has-code"]').text()).toBe(
+      'One of them has an internal code.',
+    )
+    expect(w.find('[data-test="ai-chosen-too-long"]').exists()).toBe(false)
+
+    await w.get('[data-test="ai-draft-edit"]').trigger('click')
+    expect(w.get('[data-test="ai-field-explainer"]').text()).toContain('Has an internal code')
+    await w.get('[data-test="ai-field-explainer"] textarea').setValue('Better than most.')
+    const fixed = { ...coded, content: { ...coded.content, explainer: 'Better than most.' } }
+    vi.mocked(aiApi.edit).mockResolvedValue({ data: { ...fixed, edited: true, has_code: [] } })
+    await w.get('[data-test="ai-draft-form"]').trigger('submit')
+    await flushPromises()
+    expect(aiApi.edit).toHaveBeenCalledWith(SCOPE, coded.id, { explainer: 'Better than most.' })
+    expect(accept()[0]!.attributes('disabled')).toBeUndefined()
+    expect(w.find('[data-test="ai-draft-has-code"]').exists()).toBe(false)
+    w.unmount()
+  })
+
   it('a refused decision says why and reads the list again', async () => {
     vi.mocked(aiApi.page).mockResolvedValue({ data: page({ drafts: [uspDraft(1)] }) })
     const w = await mountUsps({ ai: true })
@@ -646,6 +685,9 @@ describe('the matrix', () => {
   it('offers to begin while nothing is filled, and not when something is', async () => {
     const empty = await mountMatrix([])
     expect(empty.get('[data-test="ai-offer"]').text()).toContain('Let AI draft this matrix')
+    // Walk F8: the offer has the button; the one on top comes back when there is no offer.
+    expect(empty.findAll('button').filter((b) => b.text() === 'AI draft')).toHaveLength(1)
+    expect(empty.find('[data-test="ai-ask"]').exists()).toBe(false)
     await empty.get('[data-test="ai-offer-ask"]').trigger('click')
     await flushPromises()
     expect(overlay('[data-test="ai-ask-file"]')).toBeNull()
@@ -653,15 +695,36 @@ describe('the matrix', () => {
     empty.unmount()
     const some = await mountMatrix()
     expect(some.find('[data-test="ai-offer"]').exists()).toBe(false)
+    expect(some.findAll('[data-test="ai-ask"]')).toHaveLength(1)
     some.unmount()
+
+    vi.mocked(aiApi.page).mockResolvedValue({ data: page({ drafts: [cellDraft(1, 0)] }) })
+    const waiting = await mountMatrix([])
+    expect(waiting.find('[data-test="ai-offer"]').exists()).toBe(false)
+    expect(waiting.findAll('[data-test="ai-ask"]')).toHaveLength(1)
+    waiting.unmount()
   })
 
-  it('the drafts are grouped by USP, name the persona, and say what accepting does to the angles', async () => {
+  it('F7: the drafts stand where their cells are, and say what accepting does to the angles', async () => {
     vi.mocked(aiApi.page).mockResolvedValue({
       data: page({ drafts: [cellDraft(1, 0), cellDraft(2, 1)] }),
     })
     const w = await mountMatrix()
-    expect(w.findAll('[data-test="ai-group"]')).toHaveLength(2)
+    // Personas as columns, USPs as rows, every cell there; those without a draft hold nothing.
+    expect(w.findAll('[data-test="ai-matrix-persona"]').map((x) => x.text())).toEqual(
+      [p1, p2].map((p) => `${p.attributes.code}${p.attributes.title}`),
+    )
+    expect(w.findAll('[data-test="ai-matrix-usp"]').map((x) => x.text())).toEqual(
+      usps.map((u) => u.attributes.title),
+    )
+    const cells = w.findAll('[data-test="ai-matrix-cell"]').map((c) => ({
+      at: [c.attributes('data-persona-id'), c.attributes('data-usp-id')],
+      text: c.text(),
+    }))
+    expect(cells.map((c) => c.at)).toEqual(usps.flatMap((u) => [p1, p2].map((p) => [p.id, u.id])))
+    expect([cells[0]?.text, cells[2]?.text]).toEqual(['', ''])
+    expect(cells[1]?.text).toContain('Line 1')
+    expect(cells[3]?.text).toContain('Line 2')
     expect(w.get('[data-test="ai-draft-title"]').text()).toBe(
       `${p2.attributes.code} · ${p2.attributes.title}`,
     )

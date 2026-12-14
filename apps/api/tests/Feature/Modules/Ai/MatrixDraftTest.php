@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Ai\Drafting\InternalCodes;
 use App\Modules\Ai\Models\AiDraft;
 use App\Modules\Strategy\Enums\MatrixLevel;
 use App\Modules\Strategy\Models\WaveMatrixCell;
@@ -109,6 +110,46 @@ it('a line or a reason that is too long is kept and marked, and refused until it
     AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$fits, $over]])->assertOk();
     expect(WaveMatrixCell::query()->withoutGlobalScopes()->count())->toBe(2);
 })->with(['message_line', 'rationale']);
+
+it('a line or a reason that names a USP or a persona by a code is kept and marked, and refused until a person wrote it out (walk fix F6)', function (string $field, string $text): void {
+    $w = matrixWorld();
+    [$clean, $coded] = matrixDrafts($w, [['usp' => 'U1'], ['usp' => 'U2', $field => $text]]);
+    $page = AI::call($w, 'GET', $w['sk'])->assertOk();
+    expect(array_column($page->json('data.drafts'), 'has_code'))->toBe([[], [$field]])->and($page->json('data.drafts.1.content.'.$field))->toBe($text);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$clean, $coded]])->assertStatus(422)->assertJsonPath('errors.0.code', 'ai.draft_has_code');
+    expect(WaveMatrixCell::query()->withoutGlobalScopes()->count())->toBe(0);
+    // Another field changed: the code still stands there.
+    AI::call($w, 'PATCH', "drafts/{$coded}", ['level' => 'support'])->assertOk()->assertJsonPath('data.has_code', [$field]);
+    AI::call($w, 'PATCH', "drafts/{$coded}", [$field => 'She cooks at night, so Full until lunch leads'])->assertOk()->assertJsonPath('data.has_code', []);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$clean, $coded]])->assertOk();
+    expect(WaveMatrixCell::query()->withoutGlobalScopes()->count())->toBe(2);
+})->with([
+    'the one Pedram saw' => ['rationale', 'She cooks at night, so U2 leads'], 'in the line' => ['message_line', 'Made for P1'],
+    'by its place' => ['rationale', 'Weaker than the second USP'], 'by its number' => ['rationale', 'Goes with USP 2 for persona #1'],
+]);
+
+it('a code that stands in the brand\'s own words is no mistake; the next one is', function (): void {
+    $w = matrixWorld();
+    $w['u2']->update(['explainer' => 'The P3 pot keeps it warm.']);
+    $drafts = matrixDrafts($w, [['usp' => 'U1', 'message_line' => 'The P3 pot, warm till noon'], ['usp' => 'U2', 'message_line' => 'The P4 pot']]);
+    expect(array_column(AI::call($w, 'GET', $w['sk'])->json('data.drafts'), 'has_code'))->toBe([[], ['message_line']]);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$drafts[0]]])->assertOk();
+});
+
+it('a draft from before the checks were kept is judged without them', function (): void {
+    $w = matrixWorld();
+    matrixDrafts($w, [['usp' => 'U1', 'rationale' => 'U2 is weaker']]);
+    AiDraft::query()->withoutGlobalScopes()->update(['checks' => null]);
+    expect(AI::call($w, 'GET', $w['sk'])->json('data.drafts.0.has_code'))->toBe(['rationale']);
+});
+
+it('what is and what is not a code of ours', function (string $text, array $codes): void {
+    expect(InternalCodes::in($text))->toBe($codes);
+})->with([
+    ['so U2 leads', ['U2']], ["U2's reason, then P1.", ['U2', 'P1']], ['(U12)', ['U12']], ['usp_3 and USP no. 4', ['USP_3', 'USP NO. 4']], ['Persona 1', ['PERSONA 1']],
+    ['the First persona', ['FIRST PERSONA']], ['For a persona 35 to 50', []], ['The P20 phone', []], ['Vitamin B12', []], ['a P2P loan', []], ['Use it 2 times', []],
+    ['Two USPs', []], ['', []], ['UP2 you', []],
+]);
 
 it('an approved matrix refuses the draft and the accepting, for its own market only', function (): void {
     $w = matrixWorld();

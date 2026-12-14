@@ -231,7 +231,7 @@ it('the clean-up deletes draft texts after 90 days and run lines after 24 months
     $this->artisan('ai:prune --dry-run')->assertSuccessful();
     expect(AiDraft::query()->withoutGlobalScopes()->whereNotNull('content')->count())->toBe(2);
     $this->artisan('ai:prune')->assertSuccessful();
-    expect(AiDraft::query()->withoutGlobalScopes()->whereNotNull('content')->count())->toBe(0)
+    expect(AiDraft::query()->withoutGlobalScopes()->whereNotNull('content')->count())->toBe(0)->and(AiDraft::query()->withoutGlobalScopes()->whereNotNull('checks')->count())->toBe(0)
         ->and(AiDraft::query()->withoutGlobalScopes()->orderBy('position')->pluck('state')->map->value->all())->toBe(['thrown_away', 'expired']);
     $this->travel(22)->months();
     $this->artisan('ai:prune')->assertSuccessful();

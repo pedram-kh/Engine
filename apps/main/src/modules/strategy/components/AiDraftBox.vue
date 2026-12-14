@@ -10,10 +10,10 @@ import type { AiDraft, AiDraftContent, StrategyLimits } from '@catalyst/api-clie
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { brandColorVar } from '@/modules/agency/composables/brandColor'
-import { aiErrorMessage, askedText, reasonText } from '../aiLogic'
+import { aiErrorMessage, askedText, offersToBegin, reasonText } from '../aiLogic'
 import type { AiDrafts } from '../composables/useAiDrafts'
 import AiDraftCard from './AiDraftCard.vue'
+import AiDraftMatrix from './AiDraftMatrix.vue'
 import AiRunning from './AiRunning.vue'
 
 interface UspRef {
@@ -50,17 +50,6 @@ const matrix = ai.kind === 'matrix'
 const drafts = computed(() => ai.drafts.value)
 const personaOf = computed(() => new Map((props.personas ?? []).map((p) => [p.id, p] as const)))
 
-/** The matrix: one group per USP in the order of the table. The USPs: one group without a heading. */
-const groups = computed(() => {
-  const list = matrix
-    ? (props.usps ?? []).map((usp) => ({
-        key: usp.id,
-        usp: usp as UspRef | null,
-        drafts: drafts.value.filter((d) => d.usp === usp.id),
-      }))
-    : [{ key: 'all', usp: null as UspRef | null, drafts: drafts.value }]
-  return list.filter((g) => g.drafts.length > 0)
-})
 function placeOf(d: AiDraft): string | null {
   const p = d.persona === null ? undefined : personaOf.value.get(d.persona)
   return p === undefined ? null : `${p.code} · ${p.title}`
@@ -73,9 +62,10 @@ watch(drafts, (now) => {
   chosen.value = chosen.value.filter((id) => ids.has(id))
 })
 const all = computed(() => drafts.value.length > 0 && chosen.value.length === drafts.value.length)
-const chosenTooLong = computed(() =>
-  drafts.value.some((d) => chosen.value.includes(d.id) && d.too_long.length > 0),
-)
+const anyChosen = (wrong: (d: AiDraft) => boolean): boolean =>
+  drafts.value.some((d) => chosen.value.includes(d.id) && wrong(d))
+const chosenTooLong = computed(() => anyChosen((d) => d.too_long.length > 0))
+const chosenHasCode = computed(() => anyChosen((d) => d.has_code.length > 0))
 function choose(id: string, on: boolean): void {
   chosen.value = on ? [...chosen.value, id] : chosen.value.filter((x) => x !== id)
 }
@@ -107,6 +97,21 @@ async function throwChosen(): Promise<void> {
   confirming.value = false
   await decide('throwAway', [...chosen.value])
 }
+/** What every card gets, in the list of the USPs and in the table of the matrix. */
+function cardOf(d: AiDraft) {
+  return {
+    draft: d,
+    limits: props.limits,
+    place: placeOf(d),
+    selected: chosen.value.includes(d.id),
+    busy: busy.value,
+    approved: ai.approved.value,
+    save: saver(d.id),
+    onSelect: (on: boolean) => choose(d.id, on),
+    onAccept: () => void decide('accept', [d.id]),
+    onThrowAway: () => void decide('throwAway', [d.id]),
+  }
+}
 function saver(id: string): (body: AiDraftContent) => Promise<void> {
   return (body) => ai.edit(id, body)
 }
@@ -126,14 +131,7 @@ watch(
     changedHidden.value = false
   },
 )
-const showOffer = computed(
-  () =>
-    typeof props.offer === 'string' &&
-    ai.loaded.value &&
-    !ai.going.value &&
-    !ai.approved.value &&
-    drafts.value.length === 0,
-)
+const showOffer = computed(() => typeof props.offer === 'string' && offersToBegin(ai))
 const visible = computed(
   () =>
     ai.failedLoad.value ||
@@ -277,6 +275,9 @@ const visible = computed(
         <span v-if="chosenTooLong" class="ai-bulk__long" data-test="ai-chosen-too-long">{{
           t('app.strategy.ai.bulk.tooLong')
         }}</span>
+        <span v-if="chosenHasCode" class="ai-bulk__long" data-test="ai-chosen-has-code">{{
+          t('app.strategy.ai.bulk.hasCode')
+        }}</span>
         <span class="ai-bulk__space" />
         <v-btn
           size="small"
@@ -292,7 +293,7 @@ const visible = computed(
           color="primary"
           variant="flat"
           :loading="busy"
-          :disabled="chosen.length === 0 || chosenTooLong || ai.approved.value"
+          :disabled="chosen.length === 0 || chosenTooLong || chosenHasCode || ai.approved.value"
           data-test="ai-accept-chosen"
           @click="decide('accept', [...chosen])"
         >
@@ -305,26 +306,17 @@ const visible = computed(
       <span class="ai-line__text">{{ error }}</span>
     </p>
 
-    <div v-for="g in groups" :key="g.key" class="ai-group" data-test="ai-group">
-      <p v-if="g.usp" class="ai-group__usp" :style="{ '--dot': brandColorVar(g.usp.color_key) }">
-        <span class="ai-group__dot" aria-hidden="true" />{{ g.usp.title }}
-      </p>
-      <div class="ai-grid">
-        <AiDraftCard
-          v-for="d in g.drafts"
-          :key="d.id"
-          :draft="d"
-          :limits="limits"
-          :place="placeOf(d)"
-          :selected="chosen.includes(d.id)"
-          :busy="busy"
-          :approved="ai.approved.value"
-          :save="saver(d.id)"
-          @select="choose(d.id, $event)"
-          @accept="decide('accept', [d.id])"
-          @throw-away="decide('throwAway', [d.id])"
-        />
-      </div>
+    <AiDraftMatrix
+      v-if="matrix && drafts.length > 0"
+      v-slot="{ draft }"
+      :usps="usps ?? []"
+      :personas="personas ?? []"
+      :drafts="drafts"
+    >
+      <AiDraftCard v-bind="cardOf(draft)" compact />
+    </AiDraftMatrix>
+    <div v-else-if="drafts.length > 0" class="ai-grid">
+      <AiDraftCard v-for="d in drafts" :key="d.id" v-bind="cardOf(d)" />
     </div>
 
     <v-dialog v-model="confirming" max-width="440" data-test="ai-throw-dialog">
@@ -542,26 +534,6 @@ const visible = computed(
 .ai-box :deep(.v-btn) {
   text-transform: none;
   letter-spacing: normal;
-}
-.ai-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.ai-group__usp {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: rgb(var(--v-theme-on-surface));
-}
-.ai-group__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: var(--dot);
 }
 .ai-grid {
   display: grid;

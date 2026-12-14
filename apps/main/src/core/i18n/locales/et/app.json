@@ -3085,6 +3085,7 @@
           "choose": "Vali mustand „{title}“",
           "edited": "Muudetud",
           "tooLong": "Liiga pikk: lühenda enne vastuvõtmist",
+          "hasCode": "Sisaldab sisemist koodi: muuda enne vastuvõtmist",
           "accept": "Võta vastu",
           "throwAway": "Viska ära"
         },
@@ -3092,6 +3093,7 @@
           "all": "Vali kõik",
           "chosen": "Valitud: {count}",
           "tooLong": "Üks neist on liiga pikk.",
+          "hasCode": "Üks neist sisaldab sisemist koodi.",
           "accept": "Võta valitud vastu",
           "throwAway": "Viska valitud ära",
           "confirmTitle": "Kas visata valitud mustandid ära?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "TI lülitati välja või muudeti selle kirjutamise ajal. Küsi uuesti.",
           "draftDecided": "Keegi on ühe neist mustanditest juba otsustanud. Loend on nüüd ajakohane.",
           "draftTooLong": "See mustand on liiga pikk. Lühenda seda enne vastuvõtmist.",
+          "draftHasCode": "Selle mustandi tekstis on sisemine kood. Muuda seda enne vastuvõtmist.",
           "cellWritten": "Keegi täitis selle lahtri vahepeal. Midagi ei muudetud.",
           "tooMany": "Liiga palju päringuid lühikese ajaga. Oota minut ja proovi uuesti."
         }

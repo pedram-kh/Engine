@@ -35,8 +35,8 @@ final class PruneAiTexts extends Command
         $runs = AiRun::query()->withoutGlobalScopes()->whereNotIn('state', AiRunState::going())->where('asked_at', '<', now()->subMonths(self::RUN_MONTHS));
 
         $counts = [
-            'expired' => $dry ? $waiting->count() : $waiting->update(['state' => AiDraftState::Expired->value, 'content' => null, 'decided_at' => now()]),
-            'texts' => $dry ? $decided->count() : $decided->update(['content' => null]),
+            'expired' => $dry ? $waiting->count() : $waiting->update(['state' => AiDraftState::Expired->value, 'content' => null, 'checks' => null, 'decided_at' => now()]),
+            'texts' => $dry ? $decided->count() : $decided->update(['content' => null, 'checks' => null]),
             'runs' => $dry ? $runs->count() : $runs->delete(),
         ];
         $this->info("AI drafts expired: {$counts['expired']}, texts deleted: {$counts['texts']}, run lines deleted: {$counts['runs']}".($dry ? ' (dry run).' : '.'));

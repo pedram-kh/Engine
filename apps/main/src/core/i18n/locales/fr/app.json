@@ -3085,6 +3085,7 @@
           "choose": "Choisir le brouillon « {title} »",
           "edited": "Modifié",
           "tooLong": "Trop long : raccourcissez avant d'accepter",
+          "hasCode": "Contient un code interne : à modifier avant d'accepter",
           "accept": "Accepter",
           "throwAway": "Jeter"
         },
@@ -3092,6 +3093,7 @@
           "all": "Tout choisir",
           "chosen": "Choisis : {count}",
           "tooLong": "L'un d'eux est trop long.",
+          "hasCode": "L'un d'eux contient un code interne.",
           "accept": "Accepter les choisis",
           "throwAway": "Jeter les choisis",
           "confirmTitle": "Jeter les brouillons choisis ?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "L'IA a été désactivée ou modifiée pendant la rédaction. Demandez à nouveau.",
           "draftDecided": "Quelqu'un a déjà statué sur l'un de ces brouillons. La liste est maintenant à jour.",
           "draftTooLong": "Ce brouillon est trop long. Raccourcissez-le avant de l'accepter.",
+          "draftHasCode": "Le texte de ce brouillon contient un code interne. Modifiez-le avant de l'accepter.",
           "cellWritten": "Quelqu'un a rempli cette cellule entre-temps. Rien n'a été modifié.",
           "tooMany": "Trop de demandes en peu de temps. Attendez une minute et réessayez."
         }

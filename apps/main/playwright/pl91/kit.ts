@@ -37,8 +37,8 @@ export interface Ids {
   brand: string
   silent: string
   silentWave: string
-  /** Oat 1 to Oat 5, in that order. */
-  waves: [string, string, string, string, string]
+  /** Oat 1 to Oat 6, in that order. */
+  waves: [string, string, string, string, string, string]
   key: string
 }
 export const ids = (): Ids => JSON.parse(readFileSync(IDS, 'utf8')) as Ids
@@ -136,7 +136,10 @@ export const matrixPath = (wave: number): string =>
 /** Opens a step and waits until it is drawn and the AI button knows what stands. */
 export async function openStep(page: Page, path: string): Promise<void> {
   await page.goto(path)
-  await expect(page.locator(T('ai-ask'))).toBeVisible({ timeout: 30_000 })
+  // One of the two, never both (PL-9.1 walk F8): the button on top, or the offer's on an empty matrix.
+  await expect(page.locator(`${T('ai-ask')}, ${T('ai-offer-ask')}`)).toHaveCount(1, {
+    timeout: 30_000,
+  })
 }
 /** The dialog; `ready` waits until it has read the budget. */
 export async function openDialog(page: Page): Promise<Locator> {

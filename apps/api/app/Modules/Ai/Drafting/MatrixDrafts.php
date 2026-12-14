@@ -80,6 +80,7 @@ final class MatrixDrafts implements DraftKind
             basisHash: Fields::hash($usps, $personas),
             maxItems: count($open),
             places: $places,
+            checks: ['own_codes' => InternalCodes::own($data)],
         );
     }
 

@@ -3085,6 +3085,7 @@
           "choose": "Pasirinkti juodraštį „{title}“",
           "edited": "Redaguota",
           "tooLong": "Per ilgas: sutrumpinkite prieš priimdami",
+          "hasCode": "Yra vidinis kodas: pataisykite prieš priimdami",
           "accept": "Priimti",
           "throwAway": "Išmesti"
         },
@@ -3092,6 +3093,7 @@
           "all": "Pasirinkti visus",
           "chosen": "Pasirinkta: {count}",
           "tooLong": "Vienas iš jų per ilgas.",
+          "hasCode": "Viename iš jų yra vidinis kodas.",
           "accept": "Priimti pasirinktus",
           "throwAway": "Išmesti pasirinktus",
           "confirmTitle": "Išmesti pasirinktus juodraščius?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "DI buvo išjungtas arba pakeistas, kol tai buvo rašoma. Paprašykite dar kartą.",
           "draftDecided": "Kažkas jau nusprendė dėl vieno iš šių juodraščių. Sąrašas dabar atnaujintas.",
           "draftTooLong": "Šis juodraštis per ilgas. Sutrumpinkite prieš priimdami.",
+          "draftHasCode": "Šio juodraščio tekste yra vidinis kodas. Pataisykite prieš priimdami.",
           "cellWritten": "Kažkas tuo metu užpildė šį langelį. Niekas nebuvo pakeista.",
           "tooMany": "Per daug užklausų per trumpą laiką. Palaukite minutę ir bandykite dar kartą."
         }

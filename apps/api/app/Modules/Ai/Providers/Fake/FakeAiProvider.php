@@ -83,7 +83,7 @@ final class FakeAiProvider implements AiProvider
             $usps = [];
             for ($i = 1; $i <= max(1, (int) ($m[1] ?? 1)); $i++) {
                 $usps[] = [
-                    'title' => "Sample USP {$i}", 'explainer' => "A sample text from the pretend AI, number {$i}. It was not written from the answers.",
+                    'title' => "Sample reason {$i}", 'explainer' => "A sample text from the pretend AI, number {$i}. It was not written from the answers.",
                     'creative_angle' => "Sample angle {$i}", 'copy_seed' => "Sample line {$i}",
                 ];
             }
@@ -102,13 +102,17 @@ final class FakeAiProvider implements AiProvider
 
         $cells = [];
         preg_match('/<data>(.*)<\/data>/s', $request->data, $m);
-        $open = json_decode($m[1] ?? '', true)['cells_to_fill'] ?? [];
+        $data = json_decode($m[1] ?? '', true);
+        $open = $data['cells_to_fill'] ?? [];
+        // By their titles, as the real model is told to: a mark of ours in a text would be called an internal code.
+        $usps = array_column($data['usps'] ?? [], 'title', 'usp');
+        $personas = array_column($data['personas'] ?? [], 'title', 'persona');
         $levels = ['priority', 'support', 'low'];
         foreach (is_array($open) ? array_values($open) : [] as $i => $cell) {
             $level = $levels[$i % 3];
             $cells[] = [
                 'persona' => $cell['persona'], 'usp' => $cell['usp'], 'level' => $level,
-                'message_line' => $level === 'low' ? null : "Sample message {$cell['persona']} {$cell['usp']}", 'rationale' => 'A sample reason from the pretend AI.',
+                'message_line' => $level === 'low' ? null : "Sample: {$usps[$cell['usp']]}, said for {$personas[$cell['persona']]}", 'rationale' => 'A sample reason from the pretend AI.',
             ];
         }
 

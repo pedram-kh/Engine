@@ -4,6 +4,7 @@
  */
 import { ApiError, type AiRun, type AiStatus } from '@catalyst/api-client'
 
+import type { AiDrafts } from './composables/useAiDrafts'
 import { strategyErrorMessage } from './strategyErrors'
 
 type Translate = (key: string, named?: Record<string, unknown>, plural?: number) => string
@@ -44,6 +45,7 @@ const REASONS: Record<string, string> = {
   drafts_mixed: 'app.strategy.errors.saveFailed',
   draft_decided: `${P}.draftDecided`,
   draft_too_long: `${P}.draftTooLong`,
+  draft_has_code: `${P}.draftHasCode`,
   cell_written: `${P}.cellWritten`,
 }
 
@@ -78,6 +80,11 @@ export function aiErrorMessage(err: unknown, t: Translate, locale: string): stri
 
 export function isGoing(run: AiRun | null): boolean {
   return run !== null && (run.state === 'asked' || run.state === 'running')
+}
+
+/** Nothing runs, waits or is approved: where nothing is filled in either, the box offers to begin (frame 13:1845). */
+export function offersToBegin(ai: AiDrafts): boolean {
+  return ai.loaded.value && !ai.going.value && !ai.approved.value && ai.drafts.value.length === 0
 }
 
 /** What is already known to stop an ask before anybody presses the button, as a reason code; null when it may be asked. */

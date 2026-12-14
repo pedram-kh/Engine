@@ -7,7 +7,7 @@ import { API_DIR, DB, IDS, apiEnv, php } from './kit'
 /**
  * PL-9.1, global setup. THROWAWAY DATABASE ONLY: it refuses the databases named `catalyst` and `catalyst_demo`, prints the name it works
  * in, then runs `migrate:fresh` and `walk:seed-pl8 --without-batch --ai-waves` there: the PL-8 world, and the invented brand "Oatvane" with
- * its five waves, plus one brand that told us nothing. No limit is set and no run is made. The ids go to /tmp/pl91/ids.json.
+ * its six waves, plus one brand that told us nothing. No limit is set and no run is made. The ids go to /tmp/pl91/ids.json.
  */
 export default async function globalSetup(): Promise<void> {
   if (!process.env.TEST_HELPERS_TOKEN)
@@ -38,7 +38,7 @@ echo 'OUT='.json_encode(['agency' => $a->ulid, 'brand' => $b->ulid, 'silent' => 
     'key' => app(\\App\\Modules\\Portal\\Services\\BrandPortalAddress::class)->find($b)?->public_key]).PHP_EOL;
 `),
   ) as { waves: string[] }
-  if (got.waves.length !== 5)
-    throw new Error(`expected the five AI waves, found ${got.waves.length}`)
+  if (got.waves.length !== 6)
+    throw new Error(`expected the six AI waves, found ${got.waves.length}`)
   writeFileSync(IDS, JSON.stringify(got))
 }

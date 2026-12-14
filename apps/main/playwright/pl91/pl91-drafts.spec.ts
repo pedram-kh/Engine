@@ -25,7 +25,7 @@ import {
 /**
  * PL-9.1 — the AI drafts of the USPs and the matrix in a real browser, against the real API and the PRETEND provider: asking, waiting
  * (two people, one run), editing, accepting, throwing away, the PDF, every refusal, the matrix with cells a person wrote, and the
- * client's portal showing nothing of it. The world is the walk's brand "Oatvane" (invented) with its five waves.
+ * client's portal showing nothing of it. The world is the walk's brand "Oatvane" (invented) with its six waves.
  * Run ALONE: `DB_DATABASE=<throwaway> pnpm exec playwright test --config playwright.pl91.config.ts playwright/pl91/pl91-drafts.spec.ts`.
  */
 const PDF = fileURLToPath(
@@ -182,7 +182,7 @@ test('asking, waiting and the same run for a second person; the drafts come with
 $ai->then(function (AiRequest $r) use ($hold, $sample) {
   $hold();
   $all = $sample($r);
-  $all['usps'][1]['title'] = 'Sample USP 2 with a title that is much longer than forty characters';
+  $all['usps'][1]['title'] = 'Sample reason 2 with a title that is much longer than forty characters';
   return json_encode($all);
 });`)
   await expect(ada.locator(T('ai-running'))).toHaveAttribute('data-state', 'running', {
@@ -207,7 +207,7 @@ $ai->then(function (AiRequest $r) use ($hold, $sample) {
 })
 
 test('a draft that is too long says so and waits until it is shorter; an edited draft says so', async () => {
-  const long = draft(ada, 'Sample USP 2')
+  const long = draft(ada, 'Sample reason 2')
   await expect(long.locator(T('ai-draft-too-long'))).toHaveText(
     /Too long: shorten before accepting/,
   )
@@ -241,9 +241,9 @@ test('a draft that is too long says so and waits until it is shorter; an edited 
 })
 
 test('throwing one away, accepting two together, throwing the rest away after a question', async () => {
-  await draft(ada, 'Sample USP 1').locator(T('ai-draft-throw-away')).click()
+  await draft(ada, 'Sample reason 1').locator(T('ai-draft-throw-away')).click()
   await expect(ada.locator(T('ai-draft'))).toHaveCount(4)
-  for (const title of ['Sample USP 3', 'Sample USP 4'])
+  for (const title of ['Sample reason 3', 'Sample reason 4'])
     await draft(ada, title)
       .locator(`${T('ai-draft-choose')} input`)
       .check()
@@ -252,7 +252,7 @@ test('throwing one away, accepting two together, throwing the rest away after a 
   await ada.locator(T('ai-accept-chosen')).click()
   await expect
     .poll(() => uspTitles(ada))
-    .toEqual(['Ready before the bus', 'Sample USP 3', 'Sample USP 4'])
+    .toEqual(['Ready before the bus', 'Sample reason 3', 'Sample reason 4'])
   // Accepting drafts of the same set is not "the USPs changed".
   await expect(ada.locator(T('ai-changed-since'))).toHaveCount(0)
 
@@ -379,7 +379,7 @@ test('the matrix: drafts only for the four empty cells, beside the five a person
 
   // A person fills one of those four by hand: its draft is not offered any more.
   const gone = php(`
-$d = \\Illuminate\\Support\\Facades\\DB::table('ai_drafts')->where('kind', 'matrix')->orderBy('id')->first();
+$d = \\Illuminate\\Support\\Facades\\DB::table('ai_drafts')->where('wave_id', \\Illuminate\\Support\\Facades\\DB::table('waves')->where('ulid', '${ids().waves[3]}')->value('id'))->orderBy('id')->first();
 $x = (new ReflectionClass(\\Database\\Seeders\\Pl73WalkSeeder::class))->newInstance();
 $w = \\Illuminate\\Support\\Facades\\DB::table('waves')->where('id', $d->wave_id)->value('ulid');
 $f = fn ($t, $id) => \\Illuminate\\Support\\Facades\\DB::table($t)->where('id', $id)->value('ulid');
@@ -415,10 +415,55 @@ echo 'OUT='.$d->ulid.PHP_EOL;`)
 test('an empty matrix offers to begin', async () => {
   await openStep(ada, matrixPath(2))
   await expect(ada.locator(T('ai-offer'))).toBeVisible({ timeout: 30_000 })
+  // F8: one button, the offer's own.
+  await expect(ada.getByRole('button', { name: 'AI draft' })).toHaveCount(1)
   await shot(ada, '31-matrix-offer')
   await ada.locator(T('ai-offer-ask')).click()
   await expect(ada.locator(T('ai-ask-title'))).toContainText('Slovakia')
   await cancel(ada)
+})
+
+test('F6, F7: the matrix drafts stand in their cells; one with an internal code waits until it was edited', async () => {
+  await openStep(ada, matrixPath(6))
+  const cards = ada.locator(T('ai-draft'))
+  await expect(cards).toHaveCount(7, { timeout: 30_000 })
+  await expect(ada.locator(T('ai-matrix-cell'))).toHaveCount(9)
+  for (const [width, name] of [
+    [1600, '31b-matrix-marks'],
+    [1280, '31c-matrix-marks-laptop'],
+  ] as const) {
+    await ada.setViewportSize({ width, height: 1000 })
+    await noSidewaysScroll(ada)
+    // Every card is inside the cell of its own persona and USP, under that persona's heading and beside that USP.
+    const wrong = await ada.locator(T('ai-matrix')).evaluate((box) => {
+      const x = (e: Element) => Math.round(e.getBoundingClientRect().left)
+      const heads = [...box.querySelectorAll('[data-test="ai-matrix-persona"]')].map(x)
+      const cells = [...box.querySelectorAll('[data-test="ai-matrix-cell"]')]
+      return cells.filter((c, i) => Math.abs(x(c) - (heads[i % heads.length] ?? -1)) > 1).length
+    })
+    expect(wrong).toBe(0)
+    await shot(ada, name)
+  }
+  await ada.setViewportSize({ width: 1600, height: 1000 })
+
+  const coded = cards.filter({ has: ada.locator(T('ai-draft-has-code')) })
+  await expect(coded).toHaveCount(1)
+  await expect(coded).toContainText('so U1 leads')
+  await expect(coded.locator(T('ai-draft-accept'))).toBeDisabled()
+  const id = await coded.getAttribute('data-draft-id')
+  const card = ada.locator(`[data-draft-id="${id}"]`)
+  await card.locator(T('ai-draft-edit')).click()
+  await card
+    .locator(`${T('ai-field-rationale')} textarea`)
+    .first()
+    .fill('Time is the bigger problem, so Warm in ninety seconds leads.')
+  await card.locator(T('ai-draft-save')).click()
+  await expect(card.locator(T('ai-draft-has-code'))).toHaveCount(0)
+  await card.locator(T('ai-draft-accept')).click()
+  await expect(cards).toHaveCount(6, { timeout: 15_000 })
+  await expect(ada.locator(T('matrix-table'))).toContainText(
+    'You eat once, and it holds till lunch.',
+  )
 })
 
 test('the client sees the section: accepting says so first; the portal shows nothing of AI before, and only a USP after', async () => {
@@ -452,13 +497,13 @@ test('the client sees the section: accepting says so first; the portal shows not
     /Accepting shows this to the client at once\./,
   )
   await shot(ada, '32-client-sees')
-  expect(await portal('33-portal-before')).not.toContain('Sample USP')
+  expect(await portal('33-portal-before')).not.toContain('Sample reason')
 
-  await draft(ada, 'Sample USP 1').locator(T('ai-draft-accept')).click()
+  await draft(ada, 'Sample reason 1').locator(T('ai-draft-accept')).click()
   await expect(ada.locator(T('ai-draft'))).toHaveCount(4)
   const after = await portal('34-portal-after')
-  expect(after).toContain('Sample USP 1')
-  expect(after).not.toContain('Sample USP 2')
+  expect(after).toContain('Sample reason 1')
+  expect(after).not.toContain('Sample reason 2')
   expect(calls).toEqual([])
   expect(words).toHaveLength(2)
 })

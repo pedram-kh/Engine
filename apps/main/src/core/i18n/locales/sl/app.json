@@ -3085,6 +3085,7 @@
           "choose": "Izberi osnutek „{title}“",
           "edited": "Urejeno",
           "tooLong": "Predolgo: pred sprejemom skrajšajte",
+          "hasCode": "Vsebuje interno kodo: uredite pred sprejetjem",
           "accept": "Sprejmi",
           "throwAway": "Zavrži"
         },
@@ -3092,6 +3093,7 @@
           "all": "Izberi vse",
           "chosen": "Izbrano: {count}",
           "tooLong": "Eden od njih je predolg.",
+          "hasCode": "Eden od njih vsebuje interno kodo.",
           "accept": "Sprejmi izbrane",
           "throwAway": "Zavrži izbrane",
           "confirmTitle": "Zavržem izbrane osnutke?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "UI je bil med pisanjem izklopljen ali spremenjen. Zahtevajte znova.",
           "draftDecided": "Nekdo je že odločil o enem od teh osnutkov. Seznam je zdaj posodobljen.",
           "draftTooLong": "Ta osnutek je predolg. Pred sprejemom ga skrajšajte.",
+          "draftHasCode": "V besedilu tega osnutka je interna koda. Uredite ga pred sprejetjem.",
           "cellWritten": "Nekdo je to celico medtem izpolnil. Nič ni bilo spremenjeno.",
           "tooMany": "Preveč zahtev v kratkem času. Počakajte minuto in poskusite znova."
         }

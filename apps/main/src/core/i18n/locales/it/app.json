@@ -3085,6 +3085,7 @@
           "choose": "Scegli la bozza «{title}»",
           "edited": "Modificata",
           "tooLong": "Troppo lunga: accorciala prima di accettare",
+          "hasCode": "Contiene un codice interno: modifica prima di accettare",
           "accept": "Accetta",
           "throwAway": "Scarta"
         },
@@ -3092,6 +3093,7 @@
           "all": "Scegli tutte",
           "chosen": "Scelte: {count}",
           "tooLong": "Una di queste è troppo lunga.",
+          "hasCode": "Uno di questi contiene un codice interno.",
           "accept": "Accetta le scelte",
           "throwAway": "Scarta le scelte",
           "confirmTitle": "Scartare le bozze scelte?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "L'IA è stata disattivata o cambiata mentre veniva scritta. Chiedi di nuovo.",
           "draftDecided": "Qualcuno ha già deciso su una di queste bozze. L'elenco ora è aggiornato.",
           "draftTooLong": "Questa bozza è troppo lunga. Accorciala prima di accettare.",
+          "draftHasCode": "Il testo di questa bozza contiene un codice interno. Modificalo prima di accettare.",
           "cellWritten": "Nel frattempo qualcuno ha compilato questa cella. Non è stato cambiato nulla.",
           "tooMany": "Troppe richieste in poco tempo. Aspetta un minuto e riprova."
         }

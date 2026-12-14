@@ -13,7 +13,7 @@ use LogicException;
  * fails when one of the two changes alone.
  *
  * Never here, on purpose: the contact, sign-off and finance people, ad account ids, access links, targets and spend, client comments, internal
- * notes, decisions, creators, agency people, a persona's invented name, anything about a video.
+ * notes, decisions, creators, agency people, a persona's invented name or its code (a code in the data came back in a text: fix F6), anything about a video.
  */
 final class SentFields
 {
@@ -25,7 +25,7 @@ final class SentFields
 
     public const USPS = ['title', 'explainer', 'creative_angle', 'copy_seed'];
 
-    public const PERSONAS = ['code', 'title', 'summary', 'core_job', 'need', 'drivers', 'goals', 'self_talk', 'barriers'];
+    public const PERSONAS = ['title', 'summary', 'core_job', 'need', 'drivers', 'goals', 'self_talk', 'barriers'];
 
     /** @return list<string> */
     public static function for(AiKind $kind): array

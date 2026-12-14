@@ -3085,6 +3085,7 @@
           "choose": "Välj utkastet ”{title}”",
           "edited": "Ändrat",
           "tooLong": "För långt: korta ned innan du godkänner",
+          "hasCode": "Innehåller en intern kod: redigera innan du godkänner",
           "accept": "Godkänn",
           "throwAway": "Kasta"
         },
@@ -3092,6 +3093,7 @@
           "all": "Välj alla",
           "chosen": "Valda: {count}",
           "tooLong": "Ett av dem är för långt.",
+          "hasCode": "En av dem innehåller en intern kod.",
           "accept": "Godkänn valda",
           "throwAway": "Kasta valda",
           "confirmTitle": "Kasta de valda utkasten?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "AI stängdes av eller ändrades medan det här skrevs. Begär igen.",
           "draftDecided": "Någon har redan tagit ställning till ett av de här utkasten. Listan är nu uppdaterad.",
           "draftTooLong": "Det här utkastet är för långt. Korta ned det innan du godkänner.",
+          "draftHasCode": "Texten i det här utkastet innehåller en intern kod. Redigera det innan du godkänner.",
           "cellWritten": "Någon fyllde i den här cellen under tiden. Inget ändrades.",
           "tooMany": "För många förfrågningar på kort tid. Vänta en minut och försök igen."
         }

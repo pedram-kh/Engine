@@ -27,6 +27,7 @@ import MarketTabs from './MarketTabs.vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import '../matrixColors.css'
+import { offersToBegin } from '../aiLogic'
 import { strategyApi } from '../api/strategy.api'
 import { useAiDrafts } from '../composables/useAiDrafts'
 import { useStrategyContext } from '../composables/useStrategyContext'
@@ -278,6 +279,12 @@ const aiItems = computed(() => (ai.on.value ? [1] : []))
 const aiAsk = ref(false)
 /** The market's name while not one cell is filled: the box then offers to begin. */
 const aiOffer = computed(() => (cells.value.size === 0 ? marketName.value : null))
+/** Walk F8: the offer has the button, so the one on top is not there while the offer is shown, or while it is not known yet. */
+const aiButton = computed(() => {
+  const unknown = !ai.loaded.value && !ai.failedLoad.value
+  const offered = aiOffer.value !== null && (unknown || offersToBegin(ai))
+  return ai.on.value && !offered ? [1] : []
+})
 watch(
   () => props.summary,
   () => void ai.refresh(),
@@ -315,7 +322,7 @@ async function onAiAccepted(): Promise<void> {
         </h2>
         <p class="step-head__sub">{{ t('app.strategy.matrix.subtitle') }}</p>
       </div>
-      <AiAskButton v-for="n in aiItems" :key="`ai${n}`" :ai="ai" @ask="aiAsk = true" />
+      <AiAskButton v-for="n in aiButton" :key="`ai${n}`" :ai="ai" @ask="aiAsk = true" />
     </div>
 
     <AiDraftBox

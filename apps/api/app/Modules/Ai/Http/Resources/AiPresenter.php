@@ -40,6 +40,8 @@ final class AiPresenter
             'edited' => $draft->edited_at !== null,
             // The fields that are longer than the field they are for: it cannot be accepted until a person shortened them (ruling R2).
             'too_long' => $draft->tooLong(),
+            // The fields that name a USP or a persona by a code ("U2"): the same rule (fix F6 of the PL-9.1 walk).
+            'has_code' => $draft->internalCodes(),
             'became' => ($draft->becameUsp ?? $draft->becameCell)?->ulid,
         ];
     }

@@ -3085,6 +3085,7 @@
           "choose": "A(z) „{title}” vázlat kiválasztása",
           "edited": "Szerkesztve",
           "tooLong": "Túl hosszú: elfogadás előtt rövidítsd",
+          "hasCode": "Belső kódot tartalmaz: elfogadás előtt szerkessze",
           "accept": "Elfogadás",
           "throwAway": "Eldobás"
         },
@@ -3092,6 +3093,7 @@
           "all": "Összes kiválasztása",
           "chosen": "Kiválasztva: {count}",
           "tooLong": "Az egyik túl hosszú.",
+          "hasCode": "Az egyikük belső kódot tartalmaz.",
           "accept": "A kiválasztottak elfogadása",
           "throwAway": "A kiválasztottak eldobása",
           "confirmTitle": "Eldobod a kiválasztott vázlatokat?",
@@ -3117,6 +3119,7 @@
           "settingsChanged": "Az MI-t kikapcsolták vagy módosították írás közben. Kérj újra.",
           "draftDecided": "Valaki már döntött az egyik vázlatról. A lista most naprakész.",
           "draftTooLong": "Ez a vázlat túl hosszú. Elfogadás előtt rövidítsd.",
+          "draftHasCode": "A vázlat szövege belső kódot tartalmaz. Elfogadás előtt szerkessze.",
           "cellWritten": "Valaki közben kitöltötte ezt a cellát. Semmi sem változott.",
           "tooMany": "Túl sok kérés rövid idő alatt. Várj egy percet, és próbáld újra."
         }
