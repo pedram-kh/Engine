@@ -320,6 +320,35 @@ describe('the empty parts of a Draft script', () => {
     w.unmount()
   })
 
+  it('accepting what somebody else wrote over: said once, and the script is read again so that their text is seen', async () => {
+    const draft = aiDraft({ content: { hook_2_audio: 'Two' } })
+    pages[GAPS_PLACE] = { run: aiRun({ kind: 'scripts' }), drafts: [draft] }
+    const w = await open({ ai: true })
+    const reads = vi.mocked(strategyApi.script).mock.calls.length
+    vi.mocked(aiApi.accept).mockRejectedValue(refusal('ai.place_taken'))
+    pages[GAPS_PLACE] = {
+      run: aiRun({ kind: 'scripts' }),
+      drafts: [{ ...draft, place_taken: ['hook_2_audio'] }],
+    }
+    await w.get('[data-test="ai-draft-accept"]').trigger('click')
+    await flushPromises()
+    expect(w.get('[data-test="ai-draft-place-taken"]').text()).toContain('Nothing was changed.')
+    expect(w.find('[data-test="ai-error"]').exists()).toBe(false)
+    expect(vi.mocked(strategyApi.script).mock.calls.length).toBe(reads + 1)
+    w.unmount()
+
+    // The control: any other refusal stands above the draft, and the script is not read again for it.
+    vi.mocked(aiApi.accept).mockRejectedValue(refusal('ai.draft_empty'))
+    pages[GAPS_PLACE] = { run: aiRun({ kind: 'scripts' }), drafts: [draft] }
+    const again = await open({ ai: true })
+    const before = vi.mocked(strategyApi.script).mock.calls.length
+    await again.get('[data-test="ai-draft-accept"]').trigger('click')
+    await flushPromises()
+    expect(again.get('[data-test="ai-error"]').text()).toContain('has no text left to accept')
+    expect(vi.mocked(strategyApi.script).mock.calls.length).toBe(before)
+    again.unmount()
+  })
+
   it('a script that is not a Draft says so once, where the buttons would be', async () => {
     pages[GAPS_PLACE] = { closed: 'ai.script_not_draft', open: { hooks: [1], lines: true } }
     pages[SK_PLACE] = { closed: 'ai.script_not_draft', open: { empty: ['x'], again: [] } }

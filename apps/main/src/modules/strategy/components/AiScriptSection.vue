@@ -32,10 +32,14 @@ const props = defineProps<{
   flush: () => Promise<boolean>
 }>()
 const emit = defineEmits<{
-  /** Texts were added to the script: the editor reads it again. */
+  /** Texts were added to the script, by the accepting or by a colleague: the editor reads it again. */
   accepted: []
 }>()
 const { t, locale } = useI18n()
+/** A colleague wrote in a place of the draft: what is being typed here is saved, then the script is read again. */
+async function stale(): Promise<void> {
+  if (await props.flush()) emit('accepted')
+}
 
 const scope = computed(() => props.scope)
 /** The local language on the screen; null while only English is shown. */
@@ -163,6 +167,7 @@ function askTexts(): void {
       data-kind="scripts"
       @ask="openAsk('parts')"
       @accepted="emit('accepted')"
+      @stale="stale"
     >
       <template #draft="{ card }">
         <AiScriptDraft
@@ -183,6 +188,7 @@ function askTexts(): void {
       data-kind="translation"
       @ask="askTexts"
       @accepted="emit('accepted')"
+      @stale="stale"
     >
       <template #draft="{ card }">
         <AiTranslationDraft

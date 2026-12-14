@@ -9,7 +9,12 @@
  * PL-9.2: a page with a draft of another shape (a concept, a script, a translation) gives its own card in the slot `draft`. A script and a
  * translation have one draft at a time, so there is nothing to choose among.
  */
-import type { AiDraft, AiDraftContent, StrategyLimits } from '@catalyst/api-client'
+import {
+  ApiError,
+  type AiDraft,
+  type AiDraftContent,
+  type StrategyLimits,
+} from '@catalyst/api-client'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -45,6 +50,8 @@ const emit = defineEmits<{
   /** Something became real (`became` of each): the page reads its own data again. */
   accepted: [drafts: AiDraft[]]
   ask: []
+  /** Accepting was refused because somebody wrote there meanwhile: the page reads its own data again, so that their text is seen. */
+  stale: []
 }>()
 
 const { t, locale } = useI18n()
@@ -96,6 +103,11 @@ async function decide(what: 'accept' | 'throwAway', ids: string[]): Promise<void
     error.value = aiErrorMessage(err, t, locale.value, ai.kind)
     // Somebody else may have decided, or a cell was filled: show what stands now, under the reason.
     await ai.refresh()
+    if (err instanceof ApiError && err.code === 'ai.place_taken') {
+      emit('stale')
+      // The draft names the places and says the same sentence: once is enough.
+      if (drafts.value.some((d) => (d.place_taken ?? []).length > 0)) error.value = null
+    }
   } finally {
     busy.value = false
   }
