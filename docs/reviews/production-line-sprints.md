@@ -2044,3 +2044,19 @@ creator. Behind `ai_enabled`, and `creators_scripts_enabled` for scripts. No rea
 - Migrations `2026_12_14_100900`, `2026_12_14_101000`, `2026_12_14_101001` (additive, schema only). The last one widens the rule on `origin` of three tables with live rows; it changes no row.
 - No new flag, setting, worker or scheduled job. No new text in the apps.
 - The privacy text says that one word about the speaker goes out (tech-debt 213).
+
+### PL-9.2 Stage 2 (screens) built on branch `pl` (2026-12-14; not merged, not deployed; pushed before the walk by Pedram's word)
+
+**Agency:** "AI draft" on the concepts page, per market; under a creator, for a new script from one concept; on a Draft script, for its empty hooks and lines; and per language, for the empty texts of a translation, or "Translate
+again" for AI texts nobody changed (ruling D2). The drafts stand apart, a translation beside its English. Who speaks is asked each time and stored nowhere (D4). What a person wrote in a script goes along when its gaps are
+filled (D1). Accepted text carries "From an AI draft" until a person changes it. **Client, creator, editor:** nothing.
+
+Behind `ai_enabled`, and `creators_scripts_enabled` for scripts; both off means the pages from before. No real model was asked yet; Pedram's walk is the first. Review: `pl-9-2-screens-review.md`; break-reverts:
+`pl-9-2-screens-break-reverts.md`. Tech-debt 210 and 211 closed; 214, 215 and 216 opened.
+
+**Merge checklist, added by PL-9.2 Stage 2:**
+
+- No migration, flag, setting, worker or scheduled job.
+- CI runs the two PL-9.2 browser specs, with the pretend provider; the limit of "E2E main" is 60 minutes, it was 50 (tech-debt 194).
+- New texts in 24 languages, 23 of them machine-written by script and not read by a native speaker.
+- The staging list, complete from `d710c0cf`: `pl-9-2-screens-review.md`, "FOR THE STAGING DEPLOY".

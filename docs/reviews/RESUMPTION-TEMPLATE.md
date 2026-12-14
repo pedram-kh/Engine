@@ -118,6 +118,14 @@ discipline in §7.
 
 ## Part 2 — CURRENT STATE ⟵ refresh this block at each session close
 
+### CURRENT STATE, refreshed 2026-12-14, later the same day (PL-9.2 Stage 2, the screens)
+
+Where this block and the next differ, this one wins.
+
+- **Branch `pl`:** PL-9 is built: AI drafts of USPs, matrix, concepts, scripts and translations, with their screens (`pl-9-2-screens-review.md`; `docs/runbooks/deploy-log.md`, "WHERE WE ARE"). `ai_enabled` is off.
+- **Next:** the CI run of the push; Pedram's walk with the real provider ("RE-CHECK OF 2026-12-14" first, then "AI DRAFTS 2 (PL-9.2)" in `~/pl8-walk/WALK.txt`); his findings; the reviewer's word on "Decided here".
+- **The staging deploy** needs CI green. The complete list, `d710c0cf` to the tip, is in `pl-9-2-screens-review.md`, "FOR THE STAGING DEPLOY"; it replaces the older lists.
+
 ### CURRENT STATE, refreshed 2026-12-14 (PL-9.1 walked and fixed, PL-9.2 Stage 1)
 
 Where this block and the next differ, this one wins.
