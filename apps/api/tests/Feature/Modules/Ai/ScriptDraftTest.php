@@ -148,6 +148,23 @@ it('ruling D1: with some lines written, each EMPTY line gets a text in its own p
     AI::call($w, 'POST', $w['url'], X::from($w))->assertStatus(409)->assertJsonPath('errors.0.code', 'ai.nothing_to_draft');
 });
 
+it('ruling D1: English is sent where there is some; a hook or a line written only in a language of the market is sent in that one, and is no gap', function (): void {
+    $w = X::world();
+    $script = F::script($w['slot']);
+    [$a, $b] = F::hooksOf($script);
+    F::text($a, 'audio', 'Hook A in English');
+    F::text($a, 'audio', 'Háčik A po slovensky', 'sk');
+    F::text($b, 'audio', 'Háčik B po slovensky', 'sk');
+    F::lineText(F::line($script, 0, 'Line 1 in English'), 'Riadok 1 po slovensky', 'sk');
+    F::lineText(F::line($script, 1), 'Riadok 2 po slovensky', 'sk');
+    F::line($script, 2);
+    AI::fake()->then(X::scriptAnswer(['For hook C'], ['For line 3']));
+    AI::ask($w, "scripts/{$script->ulid}", X::from($w));
+    $sent = X::sent()['script_so_far'];
+    expect(array_map(static fn (array $h): array => [$h['write'], $h['audio'] ?? null], $sent['hooks']))->toBe([[false, 'Hook A in English'], [false, 'Háčik B po slovensky'], [true, null]])
+        ->and(array_map(static fn (array $l): array => [$l['write'], $l['text'] ?? null], $sent['lines']))->toBe([[false, 'Line 1 in English'], [false, 'Riadok 2 po slovensky'], [true, null]]);
+});
+
 it('ruling D1: a gap somebody filled, or deleted, while the draft waited is named and refused; the other gap can be accepted', function (): void {
     $w = gapWorld();
     [, $l2, , $l4] = $w['lines'];
