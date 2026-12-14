@@ -188,15 +188,16 @@ final class Pl73WalkSeeder extends Seeder
      * A new wave of the brand with its own campaign, its spec and its script languages, and no creator yet (PL-8X: the Progress walk
      * puts creators in it at different points).
      *
+     * @param  array{name: string, code: string, languages: list<string>}  $market
      * @return array{campaign: Campaign, wave: Wave}
      */
-    public function emptyWave(Agency $agency, Brand $brand, User $admin, string $base, string $waveName, string $campaignName): array
+    public function emptyWave(Agency $agency, Brand $brand, User $admin, string $base, string $waveName, string $campaignName, array $market = ['name' => 'Slovakia', 'code' => 'SK', 'languages' => ['sk', 'hu']]): array
     {
         $campaign = Campaign::factory()->active()->create([
             'agency_id' => $agency->id, 'brand_id' => $brand->id, 'created_by_user_id' => $admin->id, 'name' => $campaignName,
         ]);
         $wave = Wave::factory()->forBrand($agency->id, $brand->id)->linkedTo($campaign->id)
-            ->withMarkets([['name' => 'Slovakia', 'code' => 'SK', 'countries' => ['SK']]])
+            ->withMarkets([['name' => $market['name'], 'code' => $market['code'], 'countries' => [$market['code']]]])
             ->create(['name' => $waveName, 'go_live_on' => CarbonImmutable::today()->addDays(70)->toDateString(), 'created_by_user_id' => $admin->id]);
         $this->flagsOn();
         $spec = $this->request($admin, 'GET', "{$base}/waves/{$wave->ulid}/settings");
@@ -205,9 +206,9 @@ final class Pl73WalkSeeder extends Seeder
             'edits_due_days_before_go_live' => 7, 'revision' => (int) ($spec['data']['revision'] ?? 0),
         ]);
 
-        $sk = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid');
+        $sk = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', $market['code'])->value('ulid');
         // The market writes Slovak and Hungarian, as Scripts Wave 1's does (the admin's own call).
-        $this->request($admin, 'PUT', "/api/v1/agencies/{$agency->ulid}/brands/{$brand->ulid}/waves/{$wave->ulid}/strategy/markets/{$sk}/script-languages", ['languages' => ['sk', 'hu']]);
+        $this->request($admin, 'PUT', "/api/v1/agencies/{$agency->ulid}/brands/{$brand->ulid}/waves/{$wave->ulid}/strategy/markets/{$sk}/script-languages", ['languages' => $market['languages']]);
 
         return ['campaign' => $campaign, 'wave' => $wave];
     }
@@ -234,14 +235,14 @@ final class Pl73WalkSeeder extends Seeder
      *
      * @return array{wave: Wave, job: EditingJob|null, slot: WaveCreator, script: WaveScript|null, creator: Creator, user: User, assignment: string}
      */
-    public function creatorUpTo(string $stage, Agency $agency, Brand $brand, User $admin, User $edna, string $base, Campaign $campaign, Wave $wave, string $local, string $name): array
+    public function creatorUpTo(string $stage, Agency $agency, Brand $brand, User $admin, User $edna, string $base, Campaign $campaign, Wave $wave, string $local, string $name, string $country = 'SK'): array
     {
         $to = array_search($stage, self::STAGES, true);
         if ($to === false) {
             throw new RuntimeException("Pl73WalkSeeder: no stage \"{$stage}\".");
         }
-        $sk = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid');
-        $creator = (new Pl32WalkSeeder)->creator($agency, $admin, $local, $name, 'SK', ['lifestyle']);
+        $sk = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', $country)->value('ulid');
+        $creator = (new Pl32WalkSeeder)->creator($agency, $admin, $local, $name, $country, ['lifestyle']);
         $this->flagsOn();
         $this->request($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/campaigns/{$campaign->ulid}/assignments", ['creator_id' => $creator->ulid, 'agreed_fee_minor_units' => 90_000, 'agreed_fee_currency' => 'EUR']);
         app(WaveCreatorService::class)->add($brand, $wave, $admin, $sk, [$creator->ulid], null);

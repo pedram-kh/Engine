@@ -59,14 +59,14 @@ final class Pl91WalkSeeder extends Seeder
     public const string MARKED = 'Oat 6 · drafts with marks';
 
     /** title, explainer, creative angle, copy seed */
-    private const array USPS = [
+    public const array USPS = [
         ['Warm in ninety seconds', 'Pour hot water into the cup, wait a minute and a half, stir, eat. No pan, no milk, nothing to wash.', 'The kettle is still boiling and breakfast is already being eaten', 'Done before the kettle clicks off.'],
         ['Full until lunch', 'Every cup has 14 grams of protein from oats and peas, so the eleven o\'clock hunger does not come.', 'A meeting that runs late, and nobody looks at the biscuits', 'Eleven o\'clock came. Hunger did not.'],
         ['Nothing to hide in it', 'Seven ingredients, all on the front of the cup. No sweetener and no flavouring.', 'Reading the whole list in one breath', 'Seven things. You can say them all.'],
     ];
 
     /** title, invented first name, pronoun, summary, core job */
-    private const array PERSONAS = [
+    public const array PERSONAS = [
         ['The parent out of the door', 'Katka', 'she', 'Two school runs before eight. Feeds everybody and eats standing up.', 'Get something warm inside before the day starts'],
         ['The early shift worker', 'Milo', 'he', 'Starts at five, eats at the machine in the corridor and regrets it.', 'A breakfast that keeps until the first long break'],
         ['The desk starter', 'Sona', 'she', 'Skips breakfast at home and is hungry at her desk by ten.', 'Eat properly without leaving the desk'],

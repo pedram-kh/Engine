@@ -8,6 +8,7 @@ use App\Modules\Agencies\Enums\AgencyRole;
 use Database\Seeders\Pl71WalkSeeder;
 use Database\Seeders\Pl8WalkSeeder;
 use Database\Seeders\Pl91WalkSeeder;
+use Database\Seeders\Pl92WalkSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -18,7 +19,7 @@ use Illuminate\Support\Facades\Hash;
  */
 final class SeedWalkPl8 extends Command
 {
-    protected $signature = 'walk:seed-pl8 {password : The password for every walk agency, editor and creator account (at least 12 characters)} {--addresses= : Write the table of sign-ins (no password) to this file} {--without-batch : Build everything but the sent batch (the agency browser spec sends it)} {--progress-wave : With --without-batch: also "Progress Wave", in the agency\'s first review (the Progress browser spec)} {--walk-states : Also build the walk states a to r of Pedram\'s walk (never used by the browser specs)} {--ai-waves : Also build the brand "Oatvane" with the AI drafts\' five waves (PL-9.1); sets no spending limit}';
+    protected $signature = 'walk:seed-pl8 {password : The password for every walk agency, editor and creator account (at least 12 characters)} {--addresses= : Write the table of sign-ins (no password) to this file} {--without-batch : Build everything but the sent batch (the agency browser spec sends it)} {--progress-wave : With --without-batch: also "Progress Wave", in the agency\'s first review (the Progress browser spec)} {--walk-states : Also build the walk states a to r of Pedram\'s walk (never used by the browser specs)} {--ai-waves : Also build the brand "Oatvane" with the AI drafts\' five waves (PL-9.1); sets no spending limit} {--ai-scripts : With --ai-waves: also Oatvane\'s waves Oat 7 to Oat 12 for the AI drafts of concepts, scripts and translations (PL-9.2)}';
 
     protected $description = 'Build the PL-8 walk data on a throwaway local database and print who signs in how.';
 
@@ -56,6 +57,9 @@ final class SeedWalkPl8 extends Command
         }
         if ($this->option('ai-waves')) {
             $this->call('db:seed', ['--class' => Pl91WalkSeeder::class, '--force' => true]);
+            if ($this->option('ai-scripts')) {
+                $this->call('db:seed', ['--class' => Pl92WalkSeeder::class, '--force' => true]);
+            }
         }
         // As in the PL-7.3 walk: the typed password goes on every account of this throwaway database. Only the count is printed.
         $all = DB::table('users')->update(['password' => Hash::make($password)]);

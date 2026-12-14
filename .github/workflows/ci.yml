@@ -296,7 +296,8 @@ jobs:
     name: E2E — main SPA (Playwright)
     runs-on: ubuntu-24.04
     # A hang fails in a known time: about twice the normal length of this job.
-    timeout-minutes: 50
+    # 42 min 37 s of 50 in run 49232914732 (2026-12-14), before the two PL-9.2 specs.
+    timeout-minutes: 60
     needs: [frontend, backend-quick]
     services:
       postgres:
@@ -655,6 +656,44 @@ jobs:
           AWS_ENDPOINT_URL: http://127.0.0.1:9000
           AWS_USE_PATH_STYLE_ENDPOINT: 'true'
         run: pnpm exec playwright test --config playwright.pl91.config.ts playwright/pl91/pl91-limits.spec.ts
+
+      - name: Create the throwaway database for the PL-9.2 suite (AI concepts)
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl92_concepts_e2e"
+
+      - name: Migrate the PL-9.2 throwaway database (AI concepts)
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl92_concepts_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-9.2 AI concepts)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl92_concepts_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl92.config.ts playwright/pl92/pl92-concepts.spec.ts
+
+      - name: Create the throwaway database for the PL-9.2 suite (AI scripts and translations)
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl92_scripts_e2e"
+
+      - name: Migrate the PL-9.2 throwaway database (AI scripts and translations)
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl92_scripts_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-9.2 AI scripts and translations)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl92_scripts_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl92.config.ts playwright/pl92/pl92-scripts.spec.ts
 
       - name: Upload Playwright report
         # `always()` (instead of `failure()`) so traces from
