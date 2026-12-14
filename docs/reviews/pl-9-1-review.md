@@ -211,3 +211,9 @@ set a request says "No spending limit is set yet."; one run with INVENTED data w
 1. **Who accepted Anthropic's terms, and when?** Our own rule wants it in the register before the first key is set anywhere, on Pedram's Mac as well.
 2. Should the existing USPs be sent with a USP draft, so that it does not repeat them? It is one more line on the list of what goes out, so it is a ruling.
 3. The route for production (Q1) stays open.
+
+## Addendum, 2026-12-14 (Stage 2; `pl-9-1-screens-review.md`)
+
+- **What is sent out, for a USP draft, has one line more (ruling R1):** the USPs the wave already has: title, explainer, creative angle and copy line of each. Point 2 of "For the reviewer" and open question 2 are settled by it.
+- **One text that is too long no longer makes the whole answer unusable (ruling R2).** It is kept, marked, and cannot be accepted before it fits. A draft on the API has one field more: `too_long`, the names of the fields.
+- Matrix drafts are written for empty cells only. `features.ai` is also told to platform admins. The branch in `ScriptBrief.vue` is gone.

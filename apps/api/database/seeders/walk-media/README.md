@@ -49,3 +49,11 @@ Made on 2026-12-09 with the same image (`jrottenberg/ffmpeg:6.1-alpine`, run wit
       -c:v libx264 -preset veryfast -crf 38 -pix_fmt yuv420p -c:a aac -b:a 24k -shortest -movflags +faststart pl73-ad-portrait-v2-20s.mp4
 
 Checked with that image's ffprobe: H.264 180x320 and AAC, 20.0 s.
+
+## An invented brief (PL-9.1)
+
+| file                     | what it is                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `pl91-oatvane-brief.pdf` | A short brief of the invented brand "Oatvane", for the PDF picker of the AI drafts. No real person or company |
+
+Made on 2026-12-14 by a small script on the developer's Mac, with invented text only.
