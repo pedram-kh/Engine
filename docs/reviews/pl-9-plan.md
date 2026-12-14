@@ -66,6 +66,30 @@ times); it used the wrong gender for a product the script never names; short on-
 - **F6, for every kind of draft.** No text names a USP or a persona by one of our codes ("so U2 leads") or by its place in a list. The model is told so, the persona's code is no
   longer sent, and a draft that still has one is kept, marked "has an internal code: edit before accepting", and refused until it was edited.
 
+### 0.3 Rulings of 2026-12-14, for the screens of PL-9.2 (Pedram and the reviewer, on the six decisions and the open questions of `pl-9-2-review.md`)
+
+- **D1, changed.** When the empty hooks or lines of a script that exists are drafted, the script's own texts that a person already wrote **are sent**, so that the new parts fit them. They
+  are on the list of what is sent, in the hand-kept list of the test and in the review's table. With this, lines may also be asked for in a script that already has a line with words; the
+  review says whether that was opened, and why.
+- **D2, changed. "Translate again":** a translation may also replace AI text that nobody touched (mark `ai`, never edited). It arrives as a draft and a person accepts it, as always. Text a
+  person wrote or edited is never replaced and never offered for replacing. (§5.3 had it so; the narrowing of Stage 1 is taken back for translations, not for the matrix.)
+- **D3, confirmed.** The concept's hypothesis is not sent for a script.
+- **D4, confirmed.** Who speaks is asked every time and is stored nowhere. One comfort on the screen: within the same visit the last pick is pre-selected, held in the page's memory only (no
+  storage, no cookie, no request).
+- **D5, confirmed.** Three to six concepts per ask.
+- **D6, confirmed.** "A number is missing", "check the on-screen line" and "the speaker's gender was not given" warn and do not stop accepting. "Too long", "has an internal code" and "place
+  taken" do.
+- **D7.** Tech debt, not built now: the number check sees digits only; "ninety" is not checked.
+- **D8, for the privacy text (Q6, Jordan, before production).** The word "a woman", "a man" or "not said" about a creator is sent to the AI service with a translation. It is the first fact
+  about a creator that leaves the platform. It is on the list of §0.4.
+
+### 0.4 What the privacy text has to say (the list for Q6, Jordan; nothing here is written by a lawyer)
+
+1. Which texts of a brand go to the AI service, per kind of draft: the table "What is sent out" of the newest PL-9 review.
+2. Names of people in free text cannot be found reliably and can go out (tech-debt 203). Since D1 this holds for the texts of a script too, also when its gaps are filled.
+3. **A creator (D8): with every translation one word goes out, "a woman", "a man" or "not said".** It is said by the agency person who asks, is not kept by us, and no name goes with it.
+4. Where the service processes and how long it keeps what it gets: open until the route for production is ruled (Q1).
+
 ---
 
 ## 1. What is built
