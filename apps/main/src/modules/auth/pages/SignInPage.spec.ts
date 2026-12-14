@@ -82,6 +82,15 @@ function pendingError(via?: 'totp' | 'recovery_code'): ApiError {
   })
 }
 
+const EDITOR_USER = {
+  ...USER,
+  relationships: {
+    agency_memberships: {
+      data: [{ agency_id: '01HA', agency_name: 'Acme', role: 'agency_editor' as const }],
+    },
+  },
+}
+
 describe('SignInPage', () => {
   let teardown: (() => void) | null = null
 
@@ -344,6 +353,27 @@ describe('SignInPage', () => {
     await flushPromises()
     expect(pushSpy).toHaveBeenCalledWith('/dashboard?x=1')
   })
+
+  it.each([
+    ['/brands', '/'],
+    ['/editor/revisions', '/editor/revisions'],
+  ])(
+    'an editor with ?redirect=%s goes to %s (walk fix F1: only their own pages are kept)',
+    async (redirect, target) => {
+      vi.mocked(authApi.login).mockResolvedValue(EDITOR_USER as never)
+      const h = await mountAuthPage(SignInPage, {
+        initialRoute: { path: '/sign-in', query: { redirect } },
+      })
+      teardown = h.unmount
+      await flushPromises()
+      const pushSpy = vi.spyOn(h.router, 'push')
+      await h.wrapper.find('input[type="email"]').setValue('a@b.c')
+      await h.wrapper.find('input[type="password"]').setValue('Pa$$w0rd!12')
+      await h.wrapper.find('form').trigger('submit')
+      await flushPromises()
+      expect(pushSpy).toHaveBeenCalledWith(target)
+    },
+  )
 
   it('happy path: creator with a wizard ?redirect= honors the redirect (session-expired flow)', async () => {
     vi.mocked(authApi.login).mockResolvedValue(CREATOR_USER)

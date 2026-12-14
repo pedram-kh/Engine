@@ -126,12 +126,28 @@ describe('creator-shell routes — requireAuth registration (AH-056, C3)', () =>
     }
   })
 
-  it('the Security route is flag-gated: requireAuth THEN requireAccountDeletionEnabled (AH-104b-del B4)', async () => {
+  // PL-9.1 walk fix F1: `requireAuth` alone let any signed-in person in; an editor saw "Your application, 0% complete".
+  it('every creator-shell route declares requireCreatorPages, right after requireAuth', async () => {
+    const creatorShell = (await parseRoutes(CREATOR_ROUTES)).filter((r) => r.layout === 'creator')
+    expect(creatorShell.length).toBeGreaterThanOrEqual(12)
+    for (const r of creatorShell) {
+      expect(r.guards.slice(0, 2), `creator-shell route ${r.name}`).toEqual([
+        'requireAuth',
+        'requireCreatorPages',
+      ])
+    }
+  })
+
+  it('the Security route is flag-gated: requireAccountDeletionEnabled comes last (AH-104b-del B4)', async () => {
     const routes = await parseRoutes(CREATOR_ROUTES)
     const security = routes.find((r) => r.name === 'creator.security')
 
     expect(security, 'creator.security must exist').toBeDefined()
-    expect(security?.guards).toEqual(['requireAuth', 'requireAccountDeletionEnabled'])
+    expect(security?.guards).toEqual([
+      'requireAuth',
+      'requireCreatorPages',
+      'requireAccountDeletionEnabled',
+    ])
   })
 
   it('declares NO creator-shell route outside the creators module', async () => {

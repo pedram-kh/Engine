@@ -440,6 +440,31 @@ export async function requireEditor(ctx: GuardContext): Promise<GuardResult> {
 }
 
 /**
+ * PL-9.1 walk fix (F1) — a creator's own pages (every `layout: 'creator'` route), after `requireAuth`. Until now they carried
+ * `requireAuth` alone, so an agency person who came to one saw the creator's shell and "Your application, 0% complete". The usual way
+ * there: somebody's creator page was open when the session ended, sign-in kept that address, and the next person signed in on it.
+ *
+ *   - An editor goes to My jobs, whatever kind of account they have.
+ *   - Any other account that is not a creator's goes to the agency home.
+ *   - A creator passes, also one who belongs to an agency as well (they have both).
+ *
+ * The API gives an agency person nothing here either (`creators/me` is a 404 without a creator profile); this keeps the pages from
+ * rendering. Pinned onto every creator route by `creator-routes-guard.spec.ts`.
+ */
+export async function requireCreatorPages(ctx: GuardContext): Promise<GuardResult> {
+  if (ctx.store.user === null) {
+    return { name: 'auth.sign-in' }
+  }
+  if (useAgencyStore().currentRole === 'agency_editor') {
+    return { name: 'editor.jobs' }
+  }
+  if (ctx.store.user.attributes.user_type !== 'creator') {
+    return { name: 'app.dashboard' }
+  }
+  return null
+}
+
+/**
  * PL-7.1 walk fix (A1) — the "no workspace" page is only for a person with no workspace. Anyone who has one (a member again after
  * a new invitation, a creator) is sent to their home, so the page never sticks after access returns.
  */
@@ -467,7 +492,8 @@ export const guards: Record<
   | 'requireAccountDeletionEnabled'
   | 'requireAgencyMember'
   | 'requireEditor'
-  | 'requireNoWorkspace',
+  | 'requireNoWorkspace'
+  | 'requireCreatorPages',
   (ctx: GuardContext) => Promise<GuardResult>
 > = {
   requireAuth,
@@ -481,4 +507,5 @@ export const guards: Record<
   requireAgencyMember,
   requireEditor,
   requireNoWorkspace,
+  requireCreatorPages,
 }

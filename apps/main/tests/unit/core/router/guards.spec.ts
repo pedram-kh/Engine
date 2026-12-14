@@ -49,6 +49,7 @@ import {
   requireAgencyMember,
   requireEditor,
   requireNoWorkspace,
+  requireCreatorPages,
   hasNoWorkspace,
   guards,
   type AuthStore,
@@ -728,6 +729,55 @@ describe('requireAgencyMember', () => {
 
   it('is registered in the guards registry', () => {
     expect(guards.requireAgencyMember).toBe(requireAgencyMember)
+  })
+})
+
+describe('requireCreatorPages (PL-9.1 walk fix F1)', () => {
+  const at = (store: AuthStore) =>
+    requireCreatorPages(makeCtx(store, makeRoute('creator.dashboard', '/creator/dashboard')))
+  function asRole(role: string | null): void {
+    vi.mocked(useAgencyStore).mockReturnValue({
+      isAdmin: role === 'agency_admin',
+      currentRole: role,
+      memberships: role === null ? [] : [{ agency_id: '01HQ', agency_name: 'Acme', role }],
+    } as unknown as ReturnType<typeof useAgencyStore>)
+  }
+
+  it.each(['agency_user', 'creator'] as const)(
+    'sends an editor to My jobs (account type %s)',
+    async (user_type) => {
+      asRole('agency_editor')
+      expect(await at(makeStore({ user: makeUser({ user_type }) }))).toEqual({
+        name: 'editor.jobs',
+      })
+    },
+  )
+
+  it.each(['agency_admin', 'agency_manager', 'agency_staff'])(
+    'sends a %s to the agency home',
+    async (role) => {
+      asRole(role)
+      expect(await at(makeStore({ user: makeUser({ user_type: 'agency_user' }) }))).toEqual({
+        name: 'app.dashboard',
+      })
+    },
+  )
+
+  it.each([null, 'agency_staff'])(
+    'lets a creator in (agency role: %s), as before',
+    async (role) => {
+      asRole(role)
+      expect(await at(makeStore({ user: makeUser({ user_type: 'creator' }) }))).toBeNull()
+    },
+  )
+
+  it('falls through to sign-in when no user is signed in (defensive)', async () => {
+    asRole(null)
+    expect(await at(makeStore({ user: null }))).toEqual({ name: 'auth.sign-in' })
+  })
+
+  it('is registered in the guards registry', () => {
+    expect(guards.requireCreatorPages).toBe(requireCreatorPages)
   })
 })
 

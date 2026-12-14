@@ -1,7 +1,18 @@
+import type { Page } from '@playwright/test'
+
 import { expect, test } from '../fixtures/test'
 import { neutralizeThrottle, restoreThrottle } from '../fixtures/test-helpers'
 
-import { EDNA, ELI, STAFF, agencyAddresses, ids, signInMain } from './kit'
+import {
+  E2E_PASSWORD,
+  EDNA,
+  ELI,
+  STAFF,
+  agencyAddresses,
+  creatorAddresses,
+  ids,
+  signInMain,
+} from './kit'
 
 /**
  * PL-7.1 — the video editor's side in a real browser, against the real API and the seeded walk world (database `pl71_e2e`):
@@ -29,6 +40,62 @@ test('an editor signs in and lands on My jobs', async ({ page }) => {
   await expect(page).toHaveURL(/\/editor\/jobs$/)
   await expect(page.locator('[data-test="editor-jobs-page"]')).toBeVisible()
   await expect(page.locator('[data-test="editor-layout"]')).toBeVisible()
+})
+
+/** PL-9.1 walk fix F1: the sign-in page keeps the address somebody else had open; the next person signs in on it. */
+async function signInOn(page: Page, address: string, email: string): Promise<void> {
+  await page.goto(address)
+  await expect(page).toHaveURL(/\/sign-in\?redirect=/)
+  await page.locator('[data-test="sign-in-email"] input').fill(email)
+  await page.locator('[data-test="sign-in-password"] input').fill(E2E_PASSWORD)
+  await page.locator('[data-test="sign-in-submit"]').click()
+  await page.waitForURL((u) => !u.pathname.startsWith('/sign-in'), { timeout: 30_000 })
+}
+
+for (const left of ['/creator/dashboard', '/creator/messages', '/onboarding', '/brands']) {
+  test(`an editor who signs in where somebody else left ${left} open lands on My jobs`, async ({
+    page,
+  }) => {
+    await signInOn(page, left, EDNA)
+    await expect(page.locator('[data-test="editor-jobs-page"]')).toBeVisible()
+    await expect(page).toHaveURL(/\/editor\/jobs$/)
+    await expect(page.locator('[data-test="creator-layout"]')).toHaveCount(0)
+  })
+}
+
+test('an editor who signs in on an address of their own still gets it (control)', async ({
+  page,
+}) => {
+  await signInOn(page, '/editor/revisions', EDNA)
+  await expect(page).toHaveURL(/\/editor\/revisions$/)
+})
+
+test('no creator page opens for an editor or for staff; a creator opens them (control)', async ({
+  page,
+  browser,
+}) => {
+  const addresses = creatorAddresses()
+  expect(addresses.length).toBeGreaterThanOrEqual(12)
+
+  await signInMain(page, EDNA)
+  for (const address of addresses) {
+    await page.goto(address)
+    await expect(page.locator('[data-test="editor-jobs-page"]'), address).toBeVisible()
+    await expect(page.locator('[data-test="creator-layout"]'), address).toHaveCount(0)
+  }
+
+  const staff = await (await browser.newContext()).newPage()
+  await signInMain(staff, STAFF)
+  await staff.goto('/creator/dashboard')
+  await expect(staff.locator('[data-test="agency-layout"]')).toBeVisible()
+  await expect(staff.locator('[data-test="creator-layout"]')).toHaveCount(0)
+  await staff.context().close()
+
+  const creator = await (await browser.newContext()).newPage()
+  await signInOn(creator, '/creator/dashboard', 'filip@pl32-walk.local')
+  await expect(creator).toHaveURL(/\/creator\/dashboard$/)
+  await expect(creator.locator('[data-test="creator-layout"]')).toBeVisible()
+  await creator.context().close()
 })
 
 test('every agency address shows "not available" to an editor (the root opens My jobs); staff open them (control)', async ({

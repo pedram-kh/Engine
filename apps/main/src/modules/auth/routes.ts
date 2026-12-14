@@ -47,6 +47,7 @@ export type GuardName =
   | 'requireAgencyMember'
   | 'requireEditor'
   | 'requireNoWorkspace'
+  | 'requireCreatorPages'
 
 declare module 'vue-router' {
   interface RouteMeta {

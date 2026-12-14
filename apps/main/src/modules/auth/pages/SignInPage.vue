@@ -48,6 +48,7 @@ import { isNativePlatform } from '@/core/platform/isNativePlatform'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { resolveErrorMessage } from '@/modules/auth/composables/useErrorMessage'
 import { useMfaCodeInput } from '@/modules/auth/composables/useMfaCodeInput'
+import { isNotForThisEditor } from '@/modules/auth/internal/leftoverAddress'
 import { loadMetaPixel } from '@/modules/auth/internal/metaPixel'
 import nativeMark from '@/modules/auth/assets/native-sign-in-mark.svg'
 
@@ -228,7 +229,8 @@ const submitLabel = computed(() => {
  *      `/onboarding/profile`) before bouncing through sign-in —
  *      `requireOnboardingAccess` on the destination still validates
  *      the user_type + status, so a stale wizard redirect against an
- *      agency user (or vice-versa) is still safely bounced.
+ *      agency user (or vice-versa) is still safely bounced. An editor's
+ *      is dropped when it is not an editor's page (PL-9.1 walk fix F1).
  *   2. Otherwise dispatch by `user_type`: creators land on the wizard's
  *      Welcome-Back page (which itself routes onward to the right
  *      step or to the creator dashboard); every other user_type lands
@@ -243,7 +245,7 @@ const submitLabel = computed(() => {
  */
 function postLoginTarget(): RouteLocationRaw {
   const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
-  if (redirect.length > 0 && redirect !== '/') {
+  if (redirect.length > 0 && redirect !== '/' && !isNotForThisEditor(router, redirect)) {
     return redirect
   }
   if (userType.value === 'creator') {

@@ -17,6 +17,7 @@ import { useRoute, useRouter, type RouteLocationRaw } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
+import { isNotForThisEditor } from '@/modules/auth/internal/leftoverAddress'
 import { resolveErrorMessage } from '@/modules/auth/composables/useErrorMessage'
 
 const { t, te } = useI18n()
@@ -38,7 +39,7 @@ const errorValues = ref<Record<string, string | number>>({})
  */
 function postLoginTarget(): RouteLocationRaw {
   const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
-  if (redirect.length > 0 && redirect !== '/') {
+  if (redirect.length > 0 && redirect !== '/' && !isNotForThisEditor(router, redirect)) {
     return redirect
   }
   if (userType.value === 'creator') {

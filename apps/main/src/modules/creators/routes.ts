@@ -11,6 +11,9 @@
  * (agency users hit `/` for their dashboard; creators hit
  * `/creator/dashboard`). The distinct path keeps the layout-switcher
  * logic in App.vue clean — no user.type-based dispatch needed.
+ *
+ * Every route carries `requireCreatorPages` after `requireAuth` (PL-9.1 walk fix F1): an agency person, an editor first of all, never
+ * sees a creator's page, whichever address sign-in had kept.
  */
 
 import type { RouteRecordRaw } from 'vue-router'
@@ -22,7 +25,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('./pages/CreatorDashboardPage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth'],
+      guards: ['requireAuth', 'requireCreatorPages'],
     },
   },
   {
@@ -35,7 +38,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('./pages/CreatorProfilePage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth'],
+      guards: ['requireAuth', 'requireCreatorPages'],
     },
   },
   {
@@ -45,7 +48,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('./availability/pages/AvailabilityPage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth'],
+      guards: ['requireAuth', 'requireCreatorPages'],
     },
   },
   {
@@ -56,7 +59,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('./pages/CreatorAssignmentsPage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth'],
+      guards: ['requireAuth', 'requireCreatorPages'],
     },
   },
   {
@@ -68,7 +71,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('./pages/CreatorAssignmentDetailPage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth'],
+      guards: ['requireAuth', 'requireCreatorPages'],
     },
   },
   {
@@ -79,7 +82,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('./pages/CreatorBriefPage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth'],
+      guards: ['requireAuth', 'requireCreatorPages'],
     },
   },
   {
@@ -95,7 +98,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('./pages/CreatorJobsPage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth'],
+      guards: ['requireAuth', 'requireCreatorPages'],
     },
   },
   {
@@ -107,7 +110,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('./pages/CreatorJobDetailPage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth'],
+      guards: ['requireAuth', 'requireCreatorPages'],
     },
   },
   {
@@ -122,7 +125,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/notifications/pages/CreatorNotificationsPage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth'],
+      guards: ['requireAuth', 'requireCreatorPages'],
     },
   },
   {
@@ -135,7 +138,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/notifications/pages/NotificationPreferencesPage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth'],
+      guards: ['requireAuth', 'requireCreatorPages'],
     },
   },
   {
@@ -147,7 +150,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('./pages/SecurityPage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth', 'requireAccountDeletionEnabled'],
+      guards: ['requireAuth', 'requireCreatorPages', 'requireAccountDeletionEnabled'],
     },
   },
   {
@@ -161,7 +164,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/messaging/pages/CreatorMessagesPage.vue'),
     meta: {
       layout: 'creator',
-      guards: ['requireAuth'],
+      guards: ['requireAuth', 'requireCreatorPages'],
       // AH-013 — the two-pane chat fills the viewport (WhatsApp Web), so this
       // page opts out of the layout's 960px reading column. Merged onto the
       // nested thread route too, so it holds while a conversation is open.
@@ -175,7 +178,7 @@ export const creatorsRoutes: RouteRecordRaw[] = [
         component: () => import('@/modules/messaging/pages/CreatorRelationshipThreadPage.vue'),
         meta: {
           layout: 'creator',
-          guards: ['requireAuth'],
+          guards: ['requireAuth', 'requireCreatorPages'],
         },
       },
     ],

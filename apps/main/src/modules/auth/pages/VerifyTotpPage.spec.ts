@@ -53,6 +53,15 @@ const CREATOR_USER = {
   attributes: { ...USER.attributes, user_type: 'creator' as const },
 }
 
+const EDITOR_USER = {
+  ...USER,
+  relationships: {
+    agency_memberships: {
+      data: [{ agency_id: '01HA', agency_name: 'Acme', role: 'agency_editor' as const }],
+    },
+  },
+}
+
 describe('VerifyTotpPage', () => {
   let teardown: (() => void) | null = null
 
@@ -135,6 +144,23 @@ describe('VerifyTotpPage', () => {
     await h.wrapper.find('form').trigger('submit')
     await flushPromises()
     expect(pushSpy).toHaveBeenCalledWith('/dashboard')
+  })
+
+  it("an editor: somebody else's agency page in ?redirect is dropped (walk fix F1)", async () => {
+    vi.mocked(authApi.login).mockResolvedValue(EDITOR_USER as never)
+    const h = await mountAuthPage(VerifyTotpPage, {
+      initialRoute: {
+        path: '/auth/2fa/verify',
+        query: { email: 'a@b.c', password: 'Pa$$w0rd!12', redirect: '/brands' },
+      },
+    })
+    teardown = h.unmount
+    await flushPromises()
+    const pushSpy = vi.spyOn(h.router, 'push')
+    await h.wrapper.find('[data-test="verify-totp-code"] input').setValue('123456')
+    await h.wrapper.find('form').trigger('submit')
+    await flushPromises()
+    expect(pushSpy).toHaveBeenCalledWith('/')
   })
 
   it('renders missing-token error when email or password is absent from the route', async () => {

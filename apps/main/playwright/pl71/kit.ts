@@ -205,11 +205,13 @@ export function editorAddresses(): string[] {
   return addressesCarrying('requireEditor')
 }
 
-function addressesCarrying(guard: string): string[] {
-  const source = readFileSync(
-    fileURLToPath(new URL('../../src/modules/auth/routes.ts', import.meta.url)),
-    'utf8',
-  )
+/** Every address of a creator's own pages, read from their router file, so a new creator page is covered without editing this spec. */
+export function creatorAddresses(): string[] {
+  return addressesCarrying('requireAuth', '../../src/modules/creators/routes.ts')
+}
+
+function addressesCarrying(guard: string, file = '../../src/modules/auth/routes.ts'): string[] {
+  const source = readFileSync(fileURLToPath(new URL(file, import.meta.url)), 'utf8')
   const out: string[] = []
   let parent = ''
   const re = /path: '([^']*)'/g
