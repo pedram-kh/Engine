@@ -55,6 +55,8 @@ import {
   overlay,
   WAVE_ULID,
 } from '../strategyTestKit'
+import { provideSpeakerMemory } from '../speakerMemory'
+import AiScriptSection from './AiScriptSection.vue'
 import ScriptsStep from './ScriptsStep.vue'
 
 const ROUTE = `/brands/${BRAND_ULID}/waves/${WAVE_ULID}/strategy/scripts`
@@ -438,6 +440,102 @@ describe('a translation', () => {
     await flushPromises()
     expect(overlay('[data-test="ai-ask-submit"]')?.hasAttribute('disabled')).toBe(true)
     next.unmount()
+  })
+
+  it('says everything that is sent, the one word about the creator included', async () => {
+    const w = await open({ ai: true, script: bilingual() })
+    await w.get('[data-test="ai-texts-ask"]').trigger('click')
+    await flushPromises()
+    const said = [...(overlay('[data-test="ai-ask-sent"]')?.querySelectorAll('li') ?? [])]
+    expect(said.map((li) => li.textContent?.trim())).toEqual([
+      'The English texts of this script, and the language to translate into',
+      'The product line below',
+      'The products the client named, so that their names stay as they are',
+      'Who speaks: the one word you pick above',
+    ])
+    w.unmount()
+  })
+
+  describe('the section of one script', () => {
+    const flush = vi.fn<() => Promise<boolean>>()
+    /** The page keeps the memory; the script on it changes. */
+    const Section = defineComponent({
+      props: { script: { type: Object, required: true } },
+      setup(props) {
+        provideSpeakerMemory()
+        return () =>
+          h(VLayout, null, () =>
+            h(AiScriptSection, {
+              key: (props.script as WaveScript).id,
+              scope: { agencyId: 'a', brandId: BRAND_ULID, waveId: WAVE_ULID },
+              script: props.script as WaveScript,
+              view: { mode: 'side', local: 'sk' },
+              flush,
+            }),
+          )
+      },
+    })
+    const mountOne = async (script: WaveScript) => {
+      const w = await mountStrategy(
+        Section,
+        { script },
+        { route: ROUTE, creatorsScripts: true, ai: true },
+      )
+      await flushPromises()
+      return w
+    }
+    const checked = (): string[] =>
+      ['woman', 'man', 'not_said'].filter(
+        (who) =>
+          (overlay(`[data-test="ai-ask-speaker-${who}"] input`) as HTMLInputElement | null)
+            ?.checked === true,
+      )
+
+    it('what was picked for one creator is never suggested for another', async () => {
+      flush.mockResolvedValue(true)
+      const first = bilingual()
+      const second = bilingual({
+        id: SCRIPT_ID(2),
+        creator: { ...first.creator, id: '01CREATOR00000000000000099' },
+      })
+      pages[`scripts/${SCRIPT_ID(2)}/languages/sk`] = pages[SK_PLACE]!
+      const w = await mountOne(first)
+      const ask = async (): Promise<void> => {
+        await w.get('[data-test="ai-texts-ask"]').trigger('click')
+        await flushPromises()
+      }
+      await ask()
+      await pick('woman')
+      await press('[data-test="ai-ask-cancel"]')
+      await w.setProps({ script: second })
+      await flushPromises()
+      document.body.querySelectorAll('.v-overlay-container').forEach((o) => (o.innerHTML = ''))
+      await ask()
+      expect(checked()).toEqual([])
+      await press('[data-test="ai-ask-cancel"]')
+      // The control: back at the first creator the pick is there.
+      await w.setProps({ script: first })
+      await flushPromises()
+      document.body.querySelectorAll('.v-overlay-container').forEach((o) => (o.innerHTML = ''))
+      await ask()
+      expect(checked()).toEqual(['woman'])
+      w.unmount()
+    })
+
+    it('what is being typed is saved first; when it cannot be saved, nothing is asked', async () => {
+      flush.mockResolvedValue(false)
+      const w = await mountOne(bilingual())
+      await w.get('[data-test="ai-texts-ask"]').trigger('click')
+      await flushPromises()
+      expect(flush).toHaveBeenCalledTimes(1)
+      expect(overlay('[data-test="ai-ask-submit"]')).toBeNull()
+      // The control: once it is saved the question opens.
+      flush.mockResolvedValue(true)
+      await w.get('[data-test="ai-texts-ask"]').trigger('click')
+      await flushPromises()
+      expect(overlay('[data-test="ai-ask-submit"]')).not.toBeNull()
+      w.unmount()
+    })
   })
 
   it('stands beside its English; every mark is a sentence on its own field and only the stopping ones stop', async () => {
