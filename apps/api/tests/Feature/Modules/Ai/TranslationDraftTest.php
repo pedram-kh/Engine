@@ -117,7 +117,7 @@ it('T1: who speaks must be said; the model is told, the run and the draft do not
     expect(AI::call($w, 'GET', $w['sk'])->json('data.drafts.0.speaker_not_said'))->toBe($mark);
     $kept = (string) json_encode([$run->getAttributes(), X::draft()->getAttributes(), AuditLog::query()->pluck('metadata')]);
     expect($kept)->toContain('speaker.gender');
-    expect($run->sent_fields['speaker.gender'])->toBe(1);   // the same for all three: the length of the word would tell which one it was
+    expect(($run->sent_fields ?? [])['speaker.gender'] ?? null)->toBe(1);   // the same for all three: the length of the word would tell which one it was
     AI::lacks($kept, 'woman', '"man"', '\\"man\\"');
     AI::call($w, 'POST', 'drafts/accept', ['drafts' => AI::waiting()])->assertOk();   // the mark refuses nothing
 })->with([['woman', 'A woman speaks.', false], ['man', 'A man speaks.', false], ['not_said', 'Nobody said whether a woman or a man speaks.', true]]);
