@@ -115,6 +115,8 @@ describe('AI drafts of concepts', () => {
     const off = await open(false)
     for (const call of Object.values(aiApi)) expect(call).not.toHaveBeenCalled()
     expect(nodesOf(off.element)).toEqual(before)
+    // The comments a `v-if` leaves, counted on this page as it was before PL-9.2 (`0b5ababc`): not one more.
+    expect(before.filter((n) => n.startsWith('#'))).toHaveLength(50)
     expect(off.html()).not.toContain('data-test="ai-')
     off.unmount()
 

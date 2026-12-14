@@ -1,3 +1,4 @@
+/* eslint-disable vue/one-component-per-file -- tiny host components that only mount the step or the section */
 /**
  * PL-9.2 Stage 2 — AI drafts on the scripts step: with either flag off nothing (no node, no request); a new script from a concept; the
  * empty parts of a Draft script; "place taken" by name; the marks on accepted text until a person changes it; a translation beside its
@@ -147,12 +148,16 @@ describe('with a flag off the scripts page is what it was', () => {
     const off = await open({ ...flags, script: plain, query: `?draft=${RAIL_SLOT(1)}` })
     for (const call of Object.values(aiApi)) expect(call).not.toHaveBeenCalled()
     expect(nodesOf(off.element)).toEqual(before)
+    // The comments a `v-if` leaves, counted on this page as it was before PL-9.2 (`0b5ababc`): not one more.
+    expect(before.filter((n) => n.startsWith('#'))).toHaveLength(129)
+    expect(off.html()).not.toContain('data-test="rail-ai-')
     expect(off.html()).not.toContain('data-test="ai-')
     expect(off.find('[data-test="script-editor"]').exists()).toBe(true)
     off.unmount()
 
     const on = await open({ ai: true, script: plain })
     expect(on.findAll('[data-test="ai-script-section"]')).toHaveLength(1)
+    expect(on.html()).toContain('data-test="rail-ai-')
     expect(nodesOf(on.element).length).toBeGreaterThan(before.length)
     on.unmount()
   })
