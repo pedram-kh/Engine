@@ -136,7 +136,8 @@ it('THE CANARY: no reading route of the portal returns a draft, a run or a limit
     AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$toAccept]])->assertOk();
 
     $ulid = '01HZZZZZZZZZZZZZZZZZZZZZZZ';
-    $params = ['wave' => $w['wave']->ulid, 'market' => $w['sk'], 'creator' => array_values($w['creator'])[0] ?? $ulid, 'script' => array_values($w['script'])[0] ?? $ulid, 'concept' => array_values($w['concept'])[0] ?? $ulid];
+    // A creator and a script of the SAME creator, by name: "the first of each" is a pair only in one order of the rows.
+    $params = ['wave' => $w['wave']->ulid, 'market' => $w['sk'], 'creator' => $w['creator']['Lucia Horváthová'], 'script' => $w['script']['Lucia Horváthová 1'], 'concept' => array_values($w['concept'])[0] ?? $ulid];
     $said = [];
     $ok = [];
     foreach (Route::getRoutes()->getRoutes() as $r) {
@@ -175,7 +176,7 @@ it('the client is not told that a text came from the AI: an accepted cell looks 
 it('the client is not told that a concept or a script came from the AI either: what is sent looks the same with the mark', function (): void {
     $w = PortalWorld::build();
     $page = "waves/{$w['wave']->ulid}/markets/{$w['sk']}";
-    $script = "{$page}/creators/".array_values($w['creator'])[0].'/scripts/'.array_values($w['script'])[0];
+    $script = "{$page}/creators/{$w['creator']['Lucia Horváthová']}/scripts/{$w['script']['Lucia Horváthová 1']}";
     $read = static fn (): array => [$w['anna']->get($script)->assertOk()->json('data'), $w['anna']->get("{$page}/concepts")->assertOk()->json('data')];
     Feature::activate(AiEnabled::NAME);   // the agency's own answers carry the marks only with the flag on: it is on here
     $before = $read();

@@ -44,13 +44,13 @@ final class PortalWorld
         $key = (string) app(BrandPortalAddress::class)->ensure($brand)->public_key;
 
         $creator = [];
-        foreach (WaveClientCreator::withoutGlobalScopes()->where('wave_id', $wave->id)->get() as $tick) {
+        foreach (WaveClientCreator::withoutGlobalScopes()->where('wave_id', $wave->id)->orderBy('id')->get() as $tick) {
             $name = (string) Creator::query()->whereKey($tick->creator_id)->value('display_name');
             $creator[$name] = $tick->ulid;
         }
-        $concept = WaveConcept::withoutGlobalScopes()->where('wave_id', $wave->id)->pluck('ulid', 'title')->all();
+        $concept = WaveConcept::withoutGlobalScopes()->where('wave_id', $wave->id)->orderBy('id')->pluck('ulid', 'title')->all();
         $script = [];
-        foreach (WaveScript::withoutGlobalScopes()->where('wave_id', $wave->id)->whereNull('archived_at')->orderBy('number')->get() as $s) {
+        foreach (WaveScript::withoutGlobalScopes()->where('wave_id', $wave->id)->whereNull('archived_at')->orderBy('number')->orderBy('id')->get() as $s) {
             $script[Creator::query()->whereKey($s->creator_id)->value('display_name').' '.$s->number] = $s->ulid;
         }
 
