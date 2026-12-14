@@ -92,7 +92,8 @@ final class TranslationDrafts implements DraftKind
         if ($names !== []) {
             $data['product_names'] = $names['questionnaire.products'];
         }
-        $sizes += ['script.language' => mb_strlen($language), 'speaker.gender' => strlen($speaker)] + $lineSize + $namesSize;
+        // The log keeps the length of what was sent. "man" and "woman" have different lengths, so of this one only THAT it was sent.
+        $sizes += ['script.language' => mb_strlen($language), 'speaker.gender' => 1] + $lineSize + $namesSize;
 
         return new DraftInput(
             request: new AiRequest(
