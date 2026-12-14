@@ -3823,6 +3823,7 @@
         "fixed": "Nouvelle version envoyée",
         "sentBack": "Renvoyée",
         "commentsOn": "Les commentaires portent sur V{v}, la version renvoyée. Passez-y pour les voir sur l’image.",
+        "yourComments": "Vos commentaires sur cette version",
         "approvedLocked": "Approuvée. Cette pub est verrouillée : pas de nouvelle version.",
         "noteFrom": "Note de {name}",
         "replyClosed": "Les réponses se ferment dès qu’une nouvelle version est envoyée.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Ensuite :",
           "also": "En attente aussi :",
+          "more": "+ {n} de plus",
           "staff": "C’est à un admin ou un manager de le faire.",
           "send_to_editor": "le client a demandé des modifications sur {count} pub. Envoyez-la au monteur. | le client a demandé des modifications sur {count} pubs. Envoyez-les au monteur.",
           "review_client_fixes": "{count} pub à modifier pour le client a une nouvelle version. Vérifiez-la. | {count} pubs à modifier pour le client ont de nouvelles versions. Vérifiez-les.",

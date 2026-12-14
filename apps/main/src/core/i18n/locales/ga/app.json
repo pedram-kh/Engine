@@ -3823,6 +3823,7 @@
         "fixed": "Leagan nua uaslódáilte",
         "sentBack": "Seolta ar ais",
         "commentsOn": "Baineann na tráchtanna le V{v}, an leagan a seoladh ar ais. Athraigh chuige chun iad a fheiceáil ar an bpictiúr.",
+        "yourComments": "Do chuid nótaí tráchta ar an leagan seo",
         "approvedLocked": "Ceadaithe. Tá an fógra seo faoi ghlas: gan leagan nua.",
         "noteFrom": "Nóta ó {name}",
         "replyClosed": "Dúntar freagraí nuair a uaslódáiltear leagan nua.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Ar aghaidh:",
           "also": "Ag fanacht freisin:",
+          "more": "+ {n} eile",
           "staff": "Déanann riarthóir nó bainisteoir é seo.",
           "send_to_editor": "d’iarr an cliant athruithe. Seol na fógraí chuig an eagarthóir: {count}. | d’iarr an cliant athruithe. Seol na fógraí chuig an eagarthóir: {count}.",
           "review_client_fixes": "tá leagan nua ag na fógraí a d’iarr an cliant a athrú. Le hathbhreithniú: {count}. | tá leagan nua ag na fógraí a d’iarr an cliant a athrú. Le hathbhreithniú: {count}.",

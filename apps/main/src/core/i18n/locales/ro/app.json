@@ -3823,6 +3823,7 @@
         "fixed": "Versiune nouă încărcată",
         "sentBack": "Trimisă înapoi",
         "commentsOn": "Comentariile sunt pe V{v}, versiunea trimisă înapoi. Comută pe ea ca să le vezi pe imagine.",
+        "yourComments": "Comentariile tale la această versiune",
         "approvedLocked": "Aprobată. Această reclamă este blocată: fără versiune nouă.",
         "noteFrom": "Notă de la {name}",
         "replyClosed": "Răspunsurile se închid după ce se încarcă o versiune nouă.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Urmează:",
           "also": "Așteaptă și:",
+          "more": "+ încă {n}",
           "staff": "Asta o face un admin sau un manager.",
           "send_to_editor": "clientul a cerut modificări. Trimiteți reclamele editorului: {count}. | clientul a cerut modificări. Trimiteți reclamele editorului: {count}.",
           "review_client_fixes": "reclamele cu modificări de la client au o versiune nouă. De verificat: {count}. | reclamele cu modificări de la client au o versiune nouă. De verificat: {count}.",

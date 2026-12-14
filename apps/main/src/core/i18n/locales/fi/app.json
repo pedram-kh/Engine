@@ -3823,6 +3823,7 @@
         "fixed": "Uusi versio ladattu",
         "sentBack": "Palautettu",
         "commentsOn": "Kommentit koskevat versiota V{v}, joka palautettiin. Vaihda siihen nähdäksesi ne kuvassa.",
+        "yourComments": "Kommenttisi tähän versioon",
         "approvedLocked": "Hyväksytty. Tämä mainos on lukittu: ei uutta versiota.",
         "noteFrom": "Huomautus: {name}",
         "replyClosed": "Vastaukset sulkeutuvat, kun uusi versio on ladattu.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Seuraavaksi:",
           "also": "Odottaa myös:",
+          "more": "+ {n} lisää",
           "staff": "Tämän tekee ylläpitäjä tai esihenkilö.",
           "send_to_editor": "asiakas pyysi muutoksia {count} mainokseen. Lähetä se editoijalle. | asiakas pyysi muutoksia {count} mainokseen. Lähetä ne editoijalle.",
           "review_client_fixes": "{count} mainoksesta, johon asiakas halusi muutoksia, on uusi versio. Tarkista se. | {count} mainoksesta, joihin asiakas halusi muutoksia, on uudet versiot. Tarkista ne.",

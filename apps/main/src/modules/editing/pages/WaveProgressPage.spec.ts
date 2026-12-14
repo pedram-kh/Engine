@@ -554,7 +554,7 @@ describe('WaveProgressPage', () => {
       expect(el('progress-next-staff').exists()).toBe(false)
     })
 
-    it("R.X.17: everything else stands below in the server's order, however much it is", async () => {
+    it("R.X.17: everything else stands below in the server's order, three at most; F5: '+ N more' opens the rest", async () => {
       const codes = ['review_ads', 'open_strategy', 'send_again', 'review_ads']
       await open(
         sketch({
@@ -564,8 +564,19 @@ describe('WaveProgressPage', () => {
           },
         }),
       )
-      expect(el('progress-next-also').findAll('a')).toHaveLength(4)
-      expect(el('progress-next-also').findAll('a')[3]!.text()).toContain('4 ads')
+      const lines = (): string[] =>
+        el('progress-next-also')
+          .findAll('a')
+          .map((a) => a.text())
+      const all = ['1 ad', 'strategy', 'client again', '4 ads']
+      const first = lines()
+      expect(first).toHaveLength(3)
+      first.forEach((l, i) => expect(l).toContain(all[i]))
+      expect(el('progress-next-more').text()).toBe('+ 1 more')
+      await el('progress-next-more').trigger('click')
+      expect(lines()).toHaveLength(4)
+      expect(lines()[3]).toContain('4 ads')
+      expect(el('progress-next-more').exists()).toBe(false)
     })
 
     it('other work stands below as links; none, no such row', async () => {
@@ -589,6 +600,7 @@ describe('WaveProgressPage', () => {
         `/brands/${BRAND}/waves/${WAVE}/editing/jobs/JOB1/review`,
         `/brands/${BRAND}/waves/${WAVE}/strategy`,
       ])
+      expect(el('progress-next-more').exists()).toBe(false)
       expect(links[0]!.text()).toBe("3 ads are waiting for the agency's review. (Ana)")
       wrapper.unmount()
       await open()

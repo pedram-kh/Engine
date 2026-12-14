@@ -19,14 +19,14 @@ function messages(locale: string): Record<string, unknown> {
   return hit[1].default
 }
 
-function render(locale: string, n: number): string {
+function render(locale: string, n: number, key = KEY): string {
   const i18n = createI18n({
     legacy: false,
     locale,
     messages: { [locale]: messages(locale) } as never,
     pluralRules: buildPluralRules(),
   }) as unknown as { global: { t: (k: string, named: object, plural: number) => string } }
-  return i18n.global.t(KEY, { count: n }, n)
+  return i18n.global.t(key, { count: n }, n)
 }
 
 describe('walk C4: the creator count in every language', () => {
@@ -50,5 +50,12 @@ describe('walk C4: the creator count in every language', () => {
     expect(render('lv', 10)).toBe('veidotāji: 10')
     expect(render('lv', 21)).toBe('veidotāji: 21')
     expect(render('ga', 3)).toBe('cruthaitheoirí: 3')
+  })
+})
+
+describe('PL-9.1 walk F2: a batch with no name in "Preview as client", in every language', () => {
+  it.each([...EU_LANGUAGES])('%s: words in brackets, no bars and no key', (locale) => {
+    const s = render(locale, 1, 'app.editing.client.preview.noName')
+    expect(s).toMatch(/^\([^|{}@.]{6,}\)$/)
   })
 })

@@ -460,6 +460,17 @@ test('R.6.5 c and d: the Deliverables card offers "Send again"; with no free job
     timeout: 30_000,
   })
   await expect(ada.locator(T0('client-batch-again-'))).toBeEnabled()
+  // PL-9.1 walk F4: the button stands inside the border of its batch's card, not loose under it.
+  const inside = await ada.locator(T0('client-batch-again-')).evaluate((b) => {
+    let e = b.closest('li')
+    const name = e?.querySelector('.cbr__name') ?? null
+    while (e && getComputedStyle(e).borderTopWidth === '0px') e = e.parentElement
+    const [card, btn] = [e?.getBoundingClientRect(), b.getBoundingClientRect()]
+    if (!card || !e?.matches('.cbr__card') || !e.contains(name)) return null
+    return [btn.left - card.left, card.right - btn.right, card.bottom - btn.bottom]
+  })
+  expect(inside).not.toBeNull()
+  for (const gap of inside!) expect(gap).toBeGreaterThanOrEqual(8)
   await expect(ada.locator(T('send-to-client-open'))).toBeDisabled()
   await expect(ada.locator(T('send-to-client-all-held'))).toHaveText(
     'Every approved job is already in a batch',

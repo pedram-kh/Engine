@@ -3823,6 +3823,7 @@
         "fixed": "Įkelta nauja versija",
         "sentBack": "Grąžinta",
         "commentsOn": "Komentarai priklauso V{v}, grąžintai versijai. Persijunk į ją, kad matytum juos vaizde.",
+        "yourComments": "Jūsų komentarai apie šią versiją",
         "approvedLocked": "Patvirtinta. Ši reklama užrakinta: naujos versijos nebus.",
         "noteFrom": "Pastaba nuo {name}",
         "replyClosed": "Atsakymai uždaromi įkėlus naują versiją.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Toliau:",
           "also": "Taip pat laukia:",
+          "more": "+ dar {n}",
           "staff": "Tai daro administratorius arba vadovas.",
           "send_to_editor": "klientas paprašė pakeitimų. Išsiųskite reklamas montuotojui: {count}. | klientas paprašė pakeitimų. Išsiųskite reklamas montuotojui: {count}.",
           "review_client_fixes": "reklamos su kliento pakeitimais turi naują versiją. Peržiūrėti: {count}. | reklamos su kliento pakeitimais turi naują versiją. Peržiūrėti: {count}.",

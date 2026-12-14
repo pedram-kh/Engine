@@ -3823,6 +3823,7 @@
         "fixed": "Ny version uppladdad",
         "sentBack": "Skickad tillbaka",
         "commentsOn": "Kommentarerna gäller V{v}, versionen som skickades tillbaka. Byt till den för att se dem i bilden.",
+        "yourComments": "Dina kommentarer på den här versionen",
         "approvedLocked": "Godkänd. Den här annonsen är låst: ingen ny version.",
         "noteFrom": "Anteckning från {name}",
         "replyClosed": "Svar stängs när en ny version har laddats upp.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Nästa:",
           "also": "Väntar också:",
+          "more": "+ {n} till",
           "staff": "Det gör en admin eller manager.",
           "send_to_editor": "kunden bad om ändringar i {count} annons. Skicka den till klipparen. | kunden bad om ändringar i {count} annonser. Skicka dem till klipparen.",
           "review_client_fixes": "{count} annons som kunden ville ändra har en ny version. Granska den. | {count} annonser som kunden ville ändra har nya versioner. Granska dem.",

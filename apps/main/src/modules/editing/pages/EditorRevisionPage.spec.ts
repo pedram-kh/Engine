@@ -202,6 +202,33 @@ describe('EditorRevisionPage', () => {
     expect(wrapper.find('[data-test="review-filter-all"]').text()).toContain('1')
   })
 
+  it('F3 (2026-12-14): no comment on this version, no empty "Comments" block; own comments are called so', async () => {
+    const withComments = (comments: ReturnType<typeof reviewComment>[]) =>
+      vi
+        .mocked(editingApi.revisions)
+        .mockResolvedValue(revisions({ ads: [revisionAd({ comments })] }))
+    withComments([])
+    const empty = await mountEditing(EditorRevisionPage, { path: PATH })
+    expect(empty.wrapper.find('[data-test="editor-revision-note"]').exists()).toBe(true)
+    expect(empty.wrapper.find('[data-test="review-comments"]').exists()).toBe(false)
+    expect(empty.wrapper.text()).not.toContain('No comments on this version yet')
+    empty.wrapper.unmount()
+
+    withComments([reviewComment({ id: 'C1', mine: true })])
+    const own = await mountEditing(EditorRevisionPage, { path: PATH })
+    expect(own.wrapper.find('.comment-list__title').text()).toBe('Your comments on this version')
+    own.wrapper.unmount()
+
+    // The reviewer's comments are the work of the round: still shown, and never called the editor's own.
+    withComments([
+      reviewComment({ id: 'C1', mine: true }),
+      reviewComment({ id: 'C2', mine: false }),
+    ])
+    const both = await mountEditing(EditorRevisionPage, { path: PATH })
+    expect(both.wrapper.find('[data-test="review-comment-C2"]').exists()).toBe(true)
+    expect(both.wrapper.find('.comment-list__title').text()).toBe('Comments')
+  })
+
   it('C1: no Reply where the server closed replies (control of the test above)', async () => {
     const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
     expect(wrapper.find('[data-test="review-reply-open-C1"]').exists()).toBe(false)

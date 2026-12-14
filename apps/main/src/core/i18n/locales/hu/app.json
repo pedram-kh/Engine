@@ -3823,6 +3823,7 @@
         "fixed": "Új verzió feltöltve",
         "sentBack": "Visszaküldve",
         "commentsOn": "A megjegyzések a V{v} verzióhoz tartoznak, amelyet visszaküldtek. Válts rá, hogy a képen lásd őket.",
+        "yourComments": "Az Ön megjegyzései ehhez a verzióhoz",
         "approvedLocked": "Jóváhagyva. Ez a hirdetés zárolva: nincs új verzió.",
         "noteFrom": "Megjegyzés tőle: {name}",
         "replyClosed": "A válaszok lezárulnak, amint új verzió kerül feltöltésre.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Következő:",
           "also": "Ez is vár:",
+          "more": "+ még {n}",
           "staff": "Ezt egy admin vagy menedzser végzi.",
           "send_to_editor": "az ügyfél {count} hirdetésen kért módosítást. Küldje el a vágónak. | az ügyfél {count} hirdetésen kért módosítást. Küldje el a vágónak.",
           "review_client_fixes": "{count} hirdetésnek, amelyen az ügyfél módosítást kért, új verziója van. Ellenőrizze. | {count} hirdetésnek, amelyen az ügyfél módosítást kért, új verziója van. Ellenőrizze.",

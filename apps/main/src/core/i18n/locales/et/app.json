@@ -3823,6 +3823,7 @@
         "fixed": "Uus versioon üles laaditud",
         "sentBack": "Tagasi saadetud",
         "commentsOn": "Kommentaarid kuuluvad versioonile V{v}, mis saadeti tagasi. Lülitu sellele, et neid pildil näha.",
+        "yourComments": "Sinu kommentaarid sellele versioonile",
         "approvedLocked": "Kinnitatud. See reklaam on lukus: uut versiooni ei saa.",
         "noteFrom": "Märkus: {name}",
         "replyClosed": "Vastused suletakse, kui uus versioon on üles laaditud.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Järgmiseks:",
           "also": "Ootab ka:",
+          "more": "+ veel {n}",
           "staff": "Seda teeb administraator või juht.",
           "send_to_editor": "klient palus muudatusi {count} reklaamis. Saada see monteerijale. | klient palus muudatusi {count} reklaamis. Saada need monteerijale.",
           "review_client_fixes": "{count} reklaamil, mida klient soovis muuta, on uus versioon. Vaata see üle. | {count} reklaamil, mida klient soovis muuta, on uued versioonid. Vaata need üle.",

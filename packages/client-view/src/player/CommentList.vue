@@ -26,6 +26,8 @@ const props = defineProps<{
   readonly?: boolean
   /** The prefix of every `data-test` (two lists can be on one page). */
   testPrefix?: string
+  /** Another title for the list (the editor's own comments, PL-9.1 walk F3). Translated by the page. */
+  title?: string
   /** Hide the header (title and filter): the earlier version's fold draws its own. */
   bare?: boolean
   /** Other words on every comment's Reply button and its box (the agency's reply to the brand, R.X.19). Translated by the page. */
@@ -89,7 +91,7 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
 <template>
   <div class="comment-list" :data-test="`${p}-comments`">
     <div v-if="bare !== true" class="comment-list__head">
-      <span class="comment-list__title">{{ t('cv.player.comments.all') }}</span>
+      <span class="comment-list__title">{{ title ?? t('cv.player.comments.all') }}</span>
       <div class="comment-list__filter" role="group" :aria-label="t('cv.player.comments.filter')">
         <button
           v-for="f in ['all', 'open', 'done'] as const"

@@ -168,24 +168,25 @@ onMounted(load)
           </template>
         </router-link>
         <template v-for="d in details[b.id] ? [details[b.id]!] : []" :key="`again-${d.id}`">
-          <v-btn
-            v-if="canSend && canSendAgain(d)"
-            color="primary"
-            variant="flat"
-            size="small"
-            block
-            class="text-none mt-2"
-            prepend-icon="mdi-send-outline"
-            :loading="sendingAgain === d.id"
-            :disabled="sendingAgain !== null"
-            :data-test="`client-batch-again-${b.id}`"
-            @click="sendAgain(d)"
-            >{{ t('app.editing.client.batch.sendAgain') }}</v-btn
-          >
+          <div v-if="canSend && canSendAgain(d)" class="cbr__act">
+            <v-btn
+              color="primary"
+              variant="flat"
+              size="small"
+              block
+              class="text-none"
+              prepend-icon="mdi-send-outline"
+              :loading="sendingAgain === d.id"
+              :disabled="sendingAgain !== null"
+              :data-test="`client-batch-again-${b.id}`"
+              @click="sendAgain(d)"
+              >{{ t('app.editing.client.batch.sendAgain') }}</v-btn
+            >
+          </div>
         </template>
         <p
           v-if="failure?.batch === b.id"
-          class="text-error text-caption mt-1 mb-0"
+          class="text-error text-caption cbr__act mb-0"
           role="alert"
           :data-test="`client-batch-again-error-${b.id}`"
         >
@@ -218,6 +219,14 @@ onMounted(load)
   display: grid;
   gap: 8px;
 }
+/* PL-9.1 walk F4: the border is the card's, so "Send again" stands inside it with the batch it belongs to. */
+.cbr__card {
+  border-radius: 8px;
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+}
+.cbr__act {
+  padding: 0 12px 12px;
+}
 .cbr__row {
   display: flex;
   flex-wrap: wrap;
@@ -225,7 +234,6 @@ onMounted(load)
   align-items: center;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
   color: inherit;
   text-decoration: none;
 }

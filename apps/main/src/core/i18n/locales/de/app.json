@@ -3823,6 +3823,7 @@
         "fixed": "Neue Version hochgeladen",
         "sentBack": "Zurückgeschickt",
         "commentsOn": "Die Kommentare gehören zu V{v}, der zurückgeschickten Version. Wechsle zu ihr, um sie im Bild zu sehen.",
+        "yourComments": "Ihre Kommentare zu dieser Version",
         "approvedLocked": "Freigegeben. Diese Ad ist gesperrt: keine neue Version.",
         "noteFrom": "Notiz von {name}",
         "replyClosed": "Antworten schließen, sobald eine neue Version hochgeladen ist.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Als Nächstes:",
           "also": "Wartet auch:",
+          "more": "+ {n} weitere",
           "staff": "Das macht ein Admin oder Manager.",
           "send_to_editor": "der Kunde möchte Änderungen an {count} Ad. Sende sie an den Cutter. | der Kunde möchte Änderungen an {count} Ads. Sende sie an den Cutter.",
           "review_client_fixes": "{count} Ad mit Kundenänderungen hat eine neue Version. Prüfe sie. | {count} Ads mit Kundenänderungen haben neue Versionen. Prüfe sie.",

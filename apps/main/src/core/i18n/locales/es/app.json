@@ -3823,6 +3823,7 @@
         "fixed": "Nueva versión subida",
         "sentBack": "Devuelto",
         "commentsOn": "Los comentarios son de la V{v}, la versión devuelta. Cambia a ella para verlos en la imagen.",
+        "yourComments": "Tus comentarios sobre esta versión",
         "approvedLocked": "Aprobado. Este anuncio está bloqueado: sin nueva versión.",
         "noteFrom": "Nota de {name}",
         "replyClosed": "Las respuestas se cierran cuando se sube una nueva versión.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Siguiente:",
           "also": "También espera:",
+          "more": "+ {n} más",
           "staff": "Esto lo hace un administrador o un gestor.",
           "send_to_editor": "el cliente pidió cambios en {count} anuncio. Envíalo al editor. | el cliente pidió cambios en {count} anuncios. Envíalos al editor.",
           "review_client_fixes": "{count} anuncio que el cliente quería cambiar tiene una nueva versión. Revísala. | {count} anuncios que el cliente quería cambiar tienen nuevas versiones. Revísalas.",

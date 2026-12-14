@@ -3823,6 +3823,7 @@
         "fixed": "Nová verze nahrána",
         "sentBack": "Vráceno",
         "commentsOn": "Komentáře patří k V{v}, vrácené verzi. Přepněte na ni, abyste je viděli v obraze.",
+        "yourComments": "Vaše komentáře k této verzi",
         "approvedLocked": "Schváleno. Tato reklama je uzamčena: žádná nová verze.",
         "noteFrom": "Poznámka od {name}",
         "replyClosed": "Odpovědi se uzavřou po nahrání nové verze.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Další krok:",
           "also": "Čeká také:",
+          "more": "+ {n} dalších",
           "staff": "Tohle dělá admin nebo manažer.",
           "send_to_editor": "klient požádal o změny. Odešlete reklamy střihači: {count}. | klient požádal o změny. Odešlete reklamy střihači: {count}.",
           "review_client_fixes": "reklamy se změnami pro klienta mají novou verzi. Ke kontrole: {count}. | reklamy se změnami pro klienta mají novou verzi. Ke kontrole: {count}.",

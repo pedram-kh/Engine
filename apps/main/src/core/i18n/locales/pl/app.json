@@ -3823,6 +3823,7 @@
         "fixed": "Przesłano nową wersję",
         "sentBack": "Odesłana",
         "commentsOn": "Komentarze dotyczą V{v}, wersji odesłanej. Przełącz się na nią, aby zobaczyć je na obrazie.",
+        "yourComments": "Twoje komentarze do tej wersji",
         "approvedLocked": "Zatwierdzona. Ta reklama jest zablokowana: bez nowej wersji.",
         "noteFrom": "Notatka od {name}",
         "replyClosed": "Odpowiedzi zamykają się po przesłaniu nowej wersji.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Następny krok:",
           "also": "Czeka też:",
+          "more": "+ jeszcze {n}",
           "staff": "To robi admin lub manager.",
           "send_to_editor": "klient poprosił o zmiany. Wyślij reklamy do montażysty: {count}. | klient poprosił o zmiany. Wyślij reklamy do montażysty: {count}.",
           "review_client_fixes": "reklamy ze zmianami dla klienta mają nową wersję. Do sprawdzenia: {count}. | reklamy ze zmianami dla klienta mają nową wersję. Do sprawdzenia: {count}.",

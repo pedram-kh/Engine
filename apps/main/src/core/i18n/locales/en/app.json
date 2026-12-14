@@ -3823,6 +3823,7 @@
         "fixed": "New version uploaded",
         "sentBack": "Sent back",
         "commentsOn": "The comments are on V{v}, the version that was sent back. Switch to it to see them on the picture.",
+        "yourComments": "Your comments on this version",
         "approvedLocked": "Approved. This ad is locked: no new version.",
         "noteFrom": "Note from {name}",
         "replyClosed": "Replies close once a new version is uploaded.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Next:",
           "also": "Also waiting:",
+          "more": "+ {n} more",
           "staff": "An admin or a manager does this.",
           "send_to_editor": "the client asked for changes on {count} ad. Send it to the editor. | the client asked for changes on {count} ads. Send them to the editor.",
           "review_client_fixes": "{count} ad the client wanted changed has a new version. Review it. | {count} ads the client wanted changed have new versions. Review them.",

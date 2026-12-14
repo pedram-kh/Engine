@@ -3,8 +3,9 @@
  * PL-8X — the Next bar at the top of the wave Progress view: what comes next and whose turn it is (the server's words), one button that
  * opens the page where the action is taken (ruling R6: it does not act). Ruling R.X.17: it leads with the action at the amber step; all
  * the rest stands under "Also waiting" as plain links, the newest work last.
+ * PL-9.1 walk F5: at most three of those lines; "+ N more" opens the rest.
  */
-import { computed } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { WaveProgressPicture } from '@/modules/editing/api/progress.api'
@@ -23,6 +24,19 @@ const also = computed(() =>
     to: itemRoute(i, props.brandId, props.waveId),
   })),
 )
+
+const SHOWN = 3
+const open = ref(false)
+const list = ref<HTMLElement | null>(null)
+const shown = computed(() => (open.value ? also.value : also.value.slice(0, SHOWN)))
+const hidden = computed(() => also.value.length - shown.value.length)
+
+/** The button goes away with the click, so the keyboard goes on at the first line it opened. */
+async function openRest(): Promise<void> {
+  open.value = true
+  await nextTick()
+  list.value?.children[SHOWN]?.querySelector('a')?.focus()
+}
 </script>
 
 <template>
@@ -55,11 +69,21 @@ const also = computed(() =>
     </div>
     <div v-if="also.length > 0" class="next-bar__also" data-test="progress-next-also">
       <span>{{ t('app.editing.progress.next.also') }}</span>
-      <ul>
-        <li v-for="(a, i) in also" :key="i">
+      <ul ref="list">
+        <li v-for="(a, i) in shown" :key="i">
           <component :is="a.to ? 'router-link' : 'span'" v-bind="a.to ? { to: a.to } : {}">
             {{ a.words }}<template v-if="a.names"> ({{ a.names }})</template>
           </component>
+        </li>
+        <li v-if="hidden > 0">
+          <button
+            type="button"
+            class="next-bar__more"
+            data-test="progress-next-more"
+            @click="openRest"
+          >
+            {{ t('app.editing.progress.next.more', { n: hidden }) }}
+          </button>
         </li>
       </ul>
     </div>
@@ -117,6 +141,18 @@ const also = computed(() =>
   list-style: none;
   margin: 0;
   padding: 0;
+}
+.next-bar__more {
+  padding: 2px 0;
+  font: inherit;
+  font-weight: 600;
+  color: rgb(var(--v-theme-on-surface));
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.next-bar__more:hover {
+  text-decoration: underline;
 }
 .next-bar__also a {
   color: rgb(var(--v-theme-on-surface));

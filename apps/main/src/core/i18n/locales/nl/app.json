@@ -3823,6 +3823,7 @@
         "fixed": "Nieuwe versie geüpload",
         "sentBack": "Teruggestuurd",
         "commentsOn": "De opmerkingen staan bij V{v}, de teruggestuurde versie. Schakel ernaar om ze in beeld te zien.",
+        "yourComments": "Jouw opmerkingen bij deze versie",
         "approvedLocked": "Goedgekeurd. Deze ad is vergrendeld: geen nieuwe versie.",
         "noteFrom": "Notitie van {name}",
         "replyClosed": "Antwoorden sluiten zodra een nieuwe versie is geüpload.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Volgende stap:",
           "also": "Wacht ook:",
+          "more": "+ nog {n}",
           "staff": "Dit doet een admin of manager.",
           "send_to_editor": "de klant vroeg om wijzigingen aan {count} ad. Stuur die naar de editor. | de klant vroeg om wijzigingen aan {count} ads. Stuur ze naar de editor.",
           "review_client_fixes": "{count} ad met klantwijzigingen heeft een nieuwe versie. Beoordeel die. | {count} ads met klantwijzigingen hebben nieuwe versies. Beoordeel ze.",

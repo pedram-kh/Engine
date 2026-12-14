@@ -3823,6 +3823,7 @@
         "fixed": "Verżjoni ġdida mtellgħa",
         "sentBack": "Mibgħut lura",
         "commentsOn": "Il-kummenti huma fuq V{v}, il-verżjoni mibgħuta lura. Aqleb għaliha biex tarahom fuq l-istampa.",
+        "yourComments": "Il-kummenti tiegħek dwar din il-verżjoni",
         "approvedLocked": "Approvat. Dan ir-reklam huwa msakkar: l-ebda verżjoni ġdida.",
         "noteFrom": "Nota minn {name}",
         "replyClosed": "It-tweġibiet jingħalqu ladarba titella’ verżjoni ġdida.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Li jmiss:",
           "also": "Qed jistenna wkoll:",
+          "more": "+ {n} oħra",
           "staff": "Dan jagħmlu admin jew manager.",
           "send_to_editor": "il-klijent talab bidliet. Ibgħat ir-reklami lill-editur: {count}. | il-klijent talab bidliet. Ibgħat ir-reklami lill-editur: {count}.",
           "review_client_fixes": "ir-reklami bil-bidliet tal-klijent għandhom verżjoni ġdida. Biex tirrevedi: {count}. | ir-reklami bil-bidliet tal-klijent għandhom verżjoni ġdida. Biex tirrevedi: {count}.",

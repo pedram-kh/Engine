@@ -3823,6 +3823,7 @@
         "fixed": "Nova različica naložena",
         "sentBack": "Vrnjeno",
         "commentsOn": "Komentarji se nanašajo na V{v}, vrnjeno različico. Preklopi nanjo, da jih vidiš na sliki.",
+        "yourComments": "Vaši komentarji k tej različici",
         "approvedLocked": "Odobreno. Ta oglas je zaklenjen: brez nove različice.",
         "noteFrom": "Opomba od {name}",
         "replyClosed": "Odgovori se zaprejo, ko je naložena nova različica.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Naslednje:",
           "also": "Čaka tudi:",
+          "more": "+ še {n}",
           "staff": "To naredi skrbnik ali vodja.",
           "send_to_editor": "stranka je prosila za spremembe. Pošljite oglase montažerju: {count}. | stranka je prosila za spremembe. Pošljite oglase montažerju: {count}.",
           "review_client_fixes": "oglasi s spremembami za stranko imajo novo različico. Za pregled: {count}. | oglasi s spremembami za stranko imajo novo različico. Za pregled: {count}.",

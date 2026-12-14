@@ -130,6 +130,14 @@ const shownComments = computed(() =>
   showingSentBack.value ? comments.value : currentComments.value,
 )
 /**
+ * PL-9.1 walk F3: with no comment on the version shown there is no list: an empty "Comments: All 0" under the client's comments
+ * contradicted them. The list also carries the reviewer's comments the editor ticks off, so it says "Your comments" only when every
+ * comment in it is the editor's own.
+ */
+const listTitle = computed(() =>
+  shownComments.value.every((c) => c.mine) ? t('app.editing.revisions.yourComments') : undefined,
+)
+/**
  * PL-8 walk R.6.3 (F3): the brand's comments on the version shown, as the player reads a comment, so they get a marker on the timeline
  * and their drawing on the picture. The author is the word "Client", never a name (the server sends none).
  */
@@ -827,8 +835,10 @@ onMounted(() => void playerStrings.then(() => load()))
             {{ t('app.editing.review.replies.closed') }}
           </p>
           <CommentList
+            v-if="shownComments.length > 0"
             v-model:filter="filter"
             :comments="shownComments"
+            :title="listTitle"
             :active-id="activeId"
             :busy-id="busyId"
             :api="playerApi"

@@ -3823,6 +3823,7 @@
         "fixed": "Nuova versione caricata",
         "sentBack": "Rimandato",
         "commentsOn": "I commenti sono sulla V{v}, la versione rimandata. Passa a quella per vederli sull’immagine.",
+        "yourComments": "I tuoi commenti su questa versione",
         "approvedLocked": "Approvato. Questo annuncio è bloccato: nessuna nuova versione.",
         "noteFrom": "Nota di {name}",
         "replyClosed": "Le risposte si chiudono quando viene caricata una nuova versione.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Prossimo passo:",
           "also": "In attesa anche:",
+          "more": "+ altri {n}",
           "staff": "Lo fa un admin o un manager.",
           "send_to_editor": "il cliente ha chiesto modifiche a {count} annuncio. Invialo al montatore. | il cliente ha chiesto modifiche a {count} annunci. Inviali al montatore.",
           "review_client_fixes": "{count} annuncio che il cliente voleva cambiare ha una nuova versione. Rivedila. | {count} annunci che il cliente voleva cambiare hanno nuove versioni. Rivedile.",

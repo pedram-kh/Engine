@@ -3823,6 +3823,7 @@
         "fixed": "Jauna versija augšupielādēta",
         "sentBack": "Atsūtīta atpakaļ",
         "commentsOn": "Komentāri attiecas uz V{v}, atpakaļ atsūtīto versiju. Pārslēdzies uz to, lai tos redzētu attēlā.",
+        "yourComments": "Jūsu komentāri par šo versiju",
         "approvedLocked": "Apstiprināta. Šī reklāma ir bloķēta: jaunas versijas nav.",
         "noteFrom": "Piezīme no {name}",
         "replyClosed": "Atbildes tiek slēgtas, kad augšupielādēta jauna versija.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Tālāk:",
           "also": "Gaida arī:",
+          "more": "+ vēl {n}",
           "staff": "To dara administrators vai menedžeris.",
           "send_to_editor": "klients lūdza izmaiņas. Nosūtiet reklāmas montētājam: {count}. | klients lūdza izmaiņas. Nosūtiet reklāmas montētājam: {count}.",
           "review_client_fixes": "reklāmām ar klienta izmaiņām ir jauna versija. Jāpārskata: {count}. | reklāmām ar klienta izmaiņām ir jauna versija. Jāpārskata: {count}.",

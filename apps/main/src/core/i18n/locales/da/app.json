@@ -3823,6 +3823,7 @@
         "fixed": "Ny version uploadet",
         "sentBack": "Sendt tilbage",
         "commentsOn": "Kommentarerne hører til V{v}, versionen der blev sendt tilbage. Skift til den for at se dem på billedet.",
+        "yourComments": "Dine kommentarer til denne version",
         "approvedLocked": "Godkendt. Denne annonce er låst: ingen ny version.",
         "noteFrom": "Note fra {name}",
         "replyClosed": "Svar lukkes, når en ny version er uploadet.",
@@ -4078,6 +4079,7 @@
         "next": {
           "label": "Næste:",
           "also": "Venter også:",
+          "more": "+ {n} mere",
           "staff": "Det gør en admin eller manager.",
           "send_to_editor": "kunden bad om ændringer i {count} annonce. Send den til klipperen. | kunden bad om ændringer i {count} annoncer. Send dem til klipperen.",
           "review_client_fixes": "{count} annonce, som kunden ville have ændret, har en ny version. Gennemgå den. | {count} annoncer, som kunden ville have ændret, har nye versioner. Gennemgå dem.",
