@@ -27,6 +27,9 @@ test-results/
 # (Native build artefacts are ignored by Capacitor's own ios/ and android/
 # .gitignore files.)
 apps/main/.env.native-production
+# The staging phone build's settings (build 7 onward), filled in locally from the committed
+# apps/main/.env.native-staging.example; never committed (docs/runbooks/staging-native-build.md).
+apps/main/.env.native-staging
 
 # Netlify's headers file starts with an underscore; a global `_*` ignore (common in
 # personal gitignores) would silently hide it. AH-103b serves the iOS association file
