@@ -60,6 +60,7 @@ Push and CI
 - After a push, `git rev-list --left-right --count origin/<branch>...HEAD` reads `0 0`. (WORKING-PROCESS §8)
 - Check `git branch --show-current` before every commit and push. (WORKING-PROCESS §8)
 - A change to `package.json` scripts runs the whole unit suite of that app before a push. (Reviewer's ruling 2026-12-15, staging build 7)
+- A chunk that adds a native plugin runs `cap sync` and commits what it changes. (Reviewer's ruling 2026-12-15, staging build 7)
 
 Secrets
 

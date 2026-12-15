@@ -10,6 +10,7 @@ import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import {
+  PICKER,
   REQUIRED_NATIVE_OPTION_LINES,
   checkNativePlugins,
 } from '../../../../scripts/check-native-plugins.mjs'
@@ -58,6 +59,18 @@ function copyTree(): string {
     `${REQUIRED_NATIVE_OPTION_LINES.join('\n')}\n`,
   )
   mkdirSync(path.resolve(root, 'android', gradlePath ?? 'missing'), { recursive: true })
+  // The same for the video picker (staging build 7).
+  const pickerSwift = /name: "CapawesomeCapacitorFilePicker", path: "([^"]+)"/.exec(
+    readFileSync(path.join(swiftDir, 'Package.swift'), 'utf8'),
+  )?.[1]
+  const pickerGradle =
+    /':capawesome-capacitor-file-picker'\)\.projectDir = new File\('([^']+)'\)/.exec(
+      readFileSync(path.join(root, 'android/capacitor.settings.gradle'), 'utf8'),
+    )?.[1]
+  const pickerTarget = path.resolve(swiftDir, pickerSwift ?? 'missing-picker')
+  mkdirSync(pickerTarget, { recursive: true })
+  writeFileSync(path.join(pickerTarget, 'Package.swift'), '// plugin')
+  mkdirSync(path.resolve(root, 'android', pickerGradle ?? 'missing-picker'), { recursive: true })
   return root
 }
 const edit = (file: string, fn: (text: string) => string): void => {
@@ -169,5 +182,59 @@ describe('checkNativePlugins', () => {
     const out = checkNativePlugins(tree).join('\n')
     expect(out).toMatch(/no :sentry-capacitor project/)
     expect(out).toMatch(/does not depend on ':sentry-capacitor'/)
+  })
+
+  it('names the video picker by its Swift and Gradle names (a literal pin)', () => {
+    expect(PICKER).toEqual({
+      swift: 'CapawesomeCapacitorFilePicker',
+      gradle: 'capawesome-capacitor-file-picker',
+    })
+  })
+
+  it('fails when the video picker Swift package entry is missing', () => {
+    tree = copyTree()
+    edit('ios/App/CapApp-SPM/Package.swift', (t) =>
+      t.replace(/\s*\.package\(name: "CapawesomeCapacitorFilePicker"[^\n]*\),/, ''),
+    )
+    expect(checkNativePlugins(tree)).toEqual([
+      'Package.swift has no CapawesomeCapacitorFilePicker package entry (the video picker): run `cap sync ios`.',
+    ])
+  })
+
+  it('fails when the video picker path does not exist', () => {
+    tree = copyTree()
+    edit('ios/App/CapApp-SPM/Package.swift', (t) =>
+      t.replace(
+        '@capawesome+capacitor-file-picker@8.1.1_',
+        '@capawesome+capacitor-file-picker@0.0.0_',
+      ),
+    )
+    expect(checkNativePlugins(tree).join('\n')).toMatch(
+      /points the video picker at .*@0\.0\.0_.*, which does not exist/,
+    )
+  })
+
+  it('fails when the video picker product is not linked', () => {
+    tree = copyTree()
+    edit('ios/App/CapApp-SPM/Package.swift', (t) =>
+      t.replace(/\s*\.product\(name: "CapawesomeCapacitorFilePicker"[^\n]*\),/, ''),
+    )
+    expect(checkNativePlugins(tree)).toEqual([
+      'Package.swift does not link the CapawesomeCapacitorFilePicker product (the video picker): run `cap sync ios`.',
+    ])
+  })
+
+  it('fails when Android does not include the video picker', () => {
+    tree = copyTree()
+    edit('android/capacitor.settings.gradle', (t) =>
+      t.replace(/include ':capawesome-capacitor-file-picker'\n[^\n]*\n/, ''),
+    )
+    edit('android/app/capacitor.build.gradle', (t) =>
+      t.replace("    implementation project(':capawesome-capacitor-file-picker')\n", ''),
+    )
+    expect(checkNativePlugins(tree)).toEqual([
+      'capacitor.settings.gradle has no :capawesome-capacitor-file-picker project (the video picker): run `cap sync android`.',
+      "android/app/capacitor.build.gradle does not depend on ':capawesome-capacitor-file-picker' (the video picker).",
+    ])
   })
 })

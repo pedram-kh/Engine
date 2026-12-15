@@ -12,6 +12,10 @@
  * WITHOUT crash reporting and without any error. So this checks that the entry exists, that
  * the path it names exists, that the Android settings include the plugin, and that the
  * version is pinned exactly. Recovery steps: docs/runbooks/native-sentry.md.
+ *
+ * Staging build 7 (2026-12-15): the same for the video picker plugin of PL-6.3. Its sync output was
+ * never committed, so a phone build from the committed files had no native picker and fell back to
+ * the web input (which lets iOS transcode or shrink a clip), without any error.
  */
 
 import { existsSync, readFileSync } from 'node:fs'
@@ -37,6 +41,69 @@ export const REQUIRED_NATIVE_OPTION_LINES = [
   'options.sessionReplay.sessionSampleRate = 0',
   'options.sessionReplay.onErrorSampleRate = 0',
 ]
+
+/** The video picker plugin of PL-6.3: its Swift package and product name, its Gradle project. */
+export const PICKER = {
+  swift: 'CapawesomeCapacitorFilePicker',
+  gradle: 'capawesome-capacitor-file-picker',
+}
+
+/** The picker's entries in the three files `cap sync` writes; problems are pushed onto `problems`. */
+function checkPicker(root, problems) {
+  const swiftDir = path.join(root, 'ios/App/CapApp-SPM')
+  const swiftFile = path.join(swiftDir, 'Package.swift')
+  if (existsSync(swiftFile)) {
+    const swift = readFileSync(swiftFile, 'utf8')
+    const entry = swift.match(
+      new RegExp(`\\.package\\(name:\\s*"${PICKER.swift}",\\s*path:\\s*"([^"]+)"\\)`),
+    )
+    if (entry === null) {
+      problems.push(
+        `Package.swift has no ${PICKER.swift} package entry (the video picker): run \`cap sync ios\`.`,
+      )
+    } else if (!existsSync(path.resolve(swiftDir, entry[1], 'Package.swift'))) {
+      problems.push(
+        `Package.swift points the video picker at ${entry[1]}, which does not exist: run \`cap sync ios\`.`,
+      )
+    }
+    if (
+      !new RegExp(
+        `\\.product\\(name:\\s*"${PICKER.swift}",\\s*package:\\s*"${PICKER.swift}"\\)`,
+      ).test(swift)
+    ) {
+      problems.push(
+        `Package.swift does not link the ${PICKER.swift} product (the video picker): run \`cap sync ios\`.`,
+      )
+    }
+  }
+
+  const settingsFile = path.join(root, 'android/capacitor.settings.gradle')
+  if (existsSync(settingsFile)) {
+    const settings = readFileSync(settingsFile, 'utf8')
+    const entry = settings.match(
+      new RegExp(`project\\(':${PICKER.gradle}'\\)\\.projectDir\\s*=\\s*new File\\('([^']+)'\\)`),
+    )
+    if (entry === null) {
+      problems.push(
+        `capacitor.settings.gradle has no :${PICKER.gradle} project (the video picker): run \`cap sync android\`.`,
+      )
+    } else if (!existsSync(path.resolve(root, 'android', entry[1]))) {
+      problems.push(
+        `capacitor.settings.gradle points the video picker at ${entry[1]}, which does not exist: run \`cap sync android\`.`,
+      )
+    }
+  }
+
+  const gradleFile = path.join(root, 'android/app/capacitor.build.gradle')
+  if (
+    !existsSync(gradleFile) ||
+    !readFileSync(gradleFile, 'utf8').includes(`implementation project(':${PICKER.gradle}')`)
+  ) {
+    problems.push(
+      `android/app/capacitor.build.gradle does not depend on ':${PICKER.gradle}' (the video picker).`,
+    )
+  }
+}
 
 /** Returns a list of problems (empty = fine). `root` is the `apps/main` folder. */
 export function checkNativePlugins(root) {
@@ -109,6 +176,8 @@ export function checkNativePlugins(root) {
     problems.push("android/app/capacitor.build.gradle does not depend on ':sentry-capacitor'.")
   }
 
+  checkPicker(root, problems)
+
   return problems
 }
 
@@ -119,7 +188,9 @@ if (
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
   const problems = checkNativePlugins(root)
   if (problems.length > 0) {
-    console.error('[sentry] FAIL: the native projects do not carry the Sentry plugin correctly:')
+    console.error(
+      '[sentry] FAIL: the native projects do not carry the Sentry plugin or the video picker correctly:',
+    )
     for (const problem of problems) {
       console.error(`  - ${problem}`)
     }
@@ -127,6 +198,6 @@ if (
     process.exit(1)
   }
   console.log(
-    '[sentry] ok: Sentry plugin present in the iOS package and Android settings, pin exact',
+    '[sentry] ok: Sentry plugin present in the iOS package and Android settings, pin exact; video picker present in both',
   )
 }

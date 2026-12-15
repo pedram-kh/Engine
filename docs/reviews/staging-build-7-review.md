@@ -238,3 +238,80 @@ specs 40 passed; `git status` showed only the four intended files (this addendum
 
 **Not run, not proven.** The whole `apps/main` unit suite locally (above). `pnpm build:native:staging` in the new order
 was not run here; it runs in the build steps after the push, from the new tip. CI at the new tip: after the push.
+
+---
+
+## Addendum 2026-12-15 (second): the video picker's sync files, the plugin check, the build steps so far
+
+Written by the implementing agent, from the reviewer's second ruling relayed by Pedram. Earlier sections unchanged.
+
+**PROD-DATA RISK: NONE.** Files `cap sync` writes into the native projects, a read-only check script and its spec,
+documents. No server, no database, nothing deployed.
+
+**Build steps run, from tip `59b1e66f` (CI run 49582837371, completed, success, all ten jobs green: Backend quick,
+Backend hermetic + SQLite, Backend PostgreSQL, Frontend, Portal, E2E main, E2E admin, E2E portal, Walks agency 126,
+Walks creator 146).** `git fetch origin pl`; HEAD = origin/pl = `59b1e66f`, `0 0`; clean. `pnpm install` in `apps/main`:
+exit 0. The production Firebase file copied to `~/catalyst-firebase/production/` (byte-identical to the committed file,
+`cmp`); the staging file copied into place; `pnpm firebase:project`: `catalyst-staging-2eba3`.
+`pnpm build:native:staging`: exit 0, last lines `[native] ok: dist holds the staging API address, not the production
+one, and no local address`, `catalyst-staging-2eba3`, `[sentry] ok: no .map files under dist`, no `FAIL`.
+`pnpm sync:native`: exit 0, but **two** `ok` lines where the runbook said three, and `cap sync` **changed three tracked
+files**. The agent stopped there, restored the production Firebase file (`pnpm firebase:project`:
+`catalyst-production-c28e9`) and reported.
+
+**Ruling 1, the count.** The two scripts print one line each; "three" was the runbook's error. Corrected in section 4,
+with the two lines quoted and a stop if `cap sync` changes a tracked file.
+
+**Ruling 2, the three files**, committed alone and locally as `362e69f7` before any archive:
+`ios/App/CapApp-SPM/Package.swift` (the `CapawesomeCapacitorFilePicker` package and product),
+`android/capacitor.settings.gradle` and `android/app/capacitor.build.gradle` (the `:capawesome-capacitor-file-picker`
+project). Each only adds the video picker plugin `@capawesome/capacitor-file-picker` 8.1.1. **Android: these two files
+were synced and committed, but no Android build was made or tried (PL-10).**
+
+**Why the files were never committed in PL-6.3.** As read: PL-6.3 (`108421eb`, 2026-12-04) added the plugin to
+`apps/main/package.json` and `pnpm-lock.yaml` only. Its review (`pl-6-3-review.md` §"Not run") says the native app and a
+real phone were not run, and its merge checklist (`production-line-sprints.md`, PL-6.3) defers "`pnpm install`, then
+`cap sync`, then a new native build" to a later phone build. No `cap sync` was run in that chunk, so the files it writes
+were never produced, and nothing failed: the plugin check knew only Sentry, and the web build does not use those files.
+No phone build was made from `pl` after that until build 7 (build 6, the last one, is from `main`). The cost of the gap:
+a phone build from the committed files would have had no native picker and fallen back to the web input silently.
+
+**Ruling 3, read and reported.**
+
+- **Usage texts.** The plugin's iOS code (`ios/Plugin/FilePicker.swift`, read) picks videos with `PHPickerViewController`
+  on iOS 14 and later, and `UIImagePickerController` only below 14; the app's minimum is iOS 15.0
+  (`IPHONEOS_DEPLOYMENT_TARGET`, and `.iOS(.v15)` in `Package.swift`), so only the PHPicker path runs. PHPicker runs out
+  of the app's process and asks for no photo-library permission; the plugin's README says picking needs no permission because
+  the system presents the picker. It never saves to the library, so no "add to library" text is needed. All three texts that could matter are
+  already in `ios/App/App/Info.plist`, non-empty, since `e3dbea9b` (build 2): `NSPhotoLibraryUsageDescription`,
+  `NSCameraUsageDescription`, `NSMicrophoneUsageDescription` (recording uses the web input with the camera). **None
+  missing; no change.** Not proven on a device: Apple's validation and the picker on a phone (Xcode step, runbook §8.7).
+- **The plugin check did not know the picker; it does now.** `scripts/check-native-plugins.mjs` (run by `sync:native`)
+  also fails unless `Package.swift` has the picker's package entry, its folder exists, and the product is linked, and the
+  Android settings and build file include `:capawesome-capacitor-file-picker` with an existing folder. Its `ok` line ends
+  "; video picker present in both"; the `FAIL` header names the picker too. The spec copies the picker's folders into its
+  passing tree and adds five cases (a literal pin of the names; Swift entry missing; path missing; product not linked;
+  Android not included), the missing-entry cases as exact lists, so each proves only its own problem.
+
+**Tests** (through pnpm, `VITEST_MAX_WORKERS=2`, one at a time, foreground, no database):
+
+| Run                                                                    | Result                                                             |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `checkNativePlugins.spec.ts`                                           | 15 passed                                                          |
+| `tests/unit/core/native` and `tests/unit/core/observability` (folders) | 9 files, 116 passed                                                |
+| `node scripts/check-native-plugins.mjs` on the repo                    | the new `ok` line, exit 0                                          |
+| `pnpm typecheck`, `pnpm lint` (apps/main)                              | exit 0; 0 errors, the same 14 old warnings, none in a changed file |
+
+**Break-reverts.**
+
+| #   | Break                                                                       | Seen red                                                                                                         | Restored                                                               |
+| --- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 1   | the three sync files as they were before `362e69f7` (the real missing sync) | `[sentry] FAIL`, four problems naming the picker (Swift entry, product, Android settings, Android build); exit 1 | `git restore`; check `ok`, exit 0; the three files not in `git status` |
+| 2   | the call to the picker check commented out                                  | spec: the four picker failure cases red, 11 passed                                                               | from a copy taken before; no `BREAK` left; 15 passed                   |
+
+**Ruling 5:** runbook §8 step 7, one video upload from the phone by a staging creator; **not proven** until Pedram reports.
+
+**Ruling 6:** `CLAUDE.md`, one line: a chunk that adds a native plugin runs `cap sync` and commits what it changes.
+
+**Not run, not proven.** Any Android build. Xcode archive and validation (Pedram). The picker, sign-in, push and the
+admin listing on a phone. `sync:native` was not re-run after the check changed; the check itself was run on the repo.

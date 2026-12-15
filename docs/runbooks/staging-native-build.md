@@ -145,7 +145,15 @@ file). The `.map` check runs last, as in every other build script (order correct
 pnpm sync:native
 ```
 
-Must end with three `ok` lines (no `.map` files in both folders, Sentry plugin present).
+Must end with these two `ok` lines (corrected 2026-12-15; it said three):
+
+```
+[sentry] ok: no .map files under ios/App/App/public, android/app/src/main/assets/public
+[sentry] ok: Sentry plugin present in the iOS package and Android settings, pin exact; video picker present in both
+```
+
+and `git status` must show no changed file other than the staging Firebase file. If `cap sync` changes
+`ios/App/CapApp-SPM/Package.swift` or the two Android `capacitor*.gradle` files, stop: a plugin's wiring is not committed.
 
 The same address check on the copy inside the iOS project:
 
@@ -237,7 +245,11 @@ cp ~/catalyst-firebase/production/GoogleService-Info.plist ios/App/App/GoogleSer
 6. **Staging admin, Creator app page** (`https://admin-stage.engine-c.com`): the phone must be listed for that creator, iOS,
    push registered, version 1.0.0. The page shows the version without the build number (tech-debt, "Build 3 walk" row 1),
    so it cannot tell build 7 from build 6.
-7. Tell the reviewer what you saw at 3, 5 and 6.
+7. **One video upload:** as that staging creator, on an assignment that asks for footage, choose a video from the
+   phone's library and upload it. The phone's own photo picker must open (not a file browser), the upload must finish, and
+   the video must then show for the staging agency. Build 7 is the first phone build with the native video picker
+   (PL-6.3); this is **not proven** until you report it.
+8. Tell the reviewer what you saw at 3, 5, 6 and 7.
 
 **Links do not open the app on staging.** The app opens only links to the production web address
 (`platform.catalyst-growth.com/creator/...`). A link in a staging mail (`platform-stage.engine-c.com`) opens in Safari.
