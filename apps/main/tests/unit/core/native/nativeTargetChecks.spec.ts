@@ -154,13 +154,14 @@ describe('the staging build script and its settings', () => {
   const scripts = JSON.parse(readFileSync(path.join(APP, 'package.json'), 'utf8'))
     .scripts as Record<string, string>
 
-  it('runs every step of build:native, then the two staging checks', () => {
+  it('runs every step of build:native, with the two staging checks before the .map check, which stays last', () => {
     expect(scripts['build:native']).toBe(
       'vue-tsc --noEmit && vite build --mode native-production && node scripts/check-no-sourcemaps.mjs',
     )
     expect(scripts['build:native:staging']).toBe(
-      'vue-tsc --noEmit && vite build --mode native-staging && node scripts/check-no-sourcemaps.mjs' +
-        ' && node scripts/check-native-bundle.mjs staging && node scripts/firebase-project.mjs --expect staging',
+      'vue-tsc --noEmit && vite build --mode native-staging' +
+        ' && node scripts/check-native-bundle.mjs staging && node scripts/firebase-project.mjs --expect staging' +
+        ' && node scripts/check-no-sourcemaps.mjs',
     )
   })
 

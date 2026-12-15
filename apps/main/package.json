@@ -9,7 +9,7 @@
     "build": "vue-tsc --noEmit && vite build && node scripts/check-no-sourcemaps.mjs",
     "build:native:dev": "vue-tsc --noEmit && vite build --mode native-development && node scripts/check-no-sourcemaps.mjs",
     "build:native": "vue-tsc --noEmit && vite build --mode native-production && node scripts/check-no-sourcemaps.mjs",
-    "build:native:staging": "vue-tsc --noEmit && vite build --mode native-staging && node scripts/check-no-sourcemaps.mjs && node scripts/check-native-bundle.mjs staging && node scripts/firebase-project.mjs --expect staging",
+    "build:native:staging": "vue-tsc --noEmit && vite build --mode native-staging && node scripts/check-native-bundle.mjs staging && node scripts/firebase-project.mjs --expect staging && node scripts/check-no-sourcemaps.mjs",
     "firebase:project": "node scripts/firebase-project.mjs",
     "cap": "cap",
     "assets:sources": "node scripts/app-icon-sources.mjs",

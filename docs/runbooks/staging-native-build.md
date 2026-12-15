@@ -29,8 +29,16 @@ git checkout pl
 ```
 
 ```bash
-git pull
+git fetch origin pl
 ```
+
+```bash
+git rev-list --left-right --count origin/pl...HEAD
+```
+
+Must print `0 0` (the Mac's `pl` is exactly the pushed `pl`). Anything else: stop. Not `git pull`: on this Mac `pl` has no
+tracking branch set, so `git pull` stops with an error; do not change the tracking settings to make it work.
+(Corrected 2026-12-15, build 7.)
 
 ```bash
 git status
@@ -122,15 +130,16 @@ never commit while it shows**, and tell the implementing agent if you hand the M
 pnpm build:native:staging
 ```
 
-It takes about a minute. The last lines must be:
+It takes about a minute. The last lines must be, in this order:
 
 ```
-[sentry] ok: no .map files under dist
 [native] ok: dist holds the staging API address, not the production one, and no local address
 catalyst-staging-2eba3
+[sentry] ok: no .map files under dist
 ```
 
-and no line with `FAIL` or `ELIFECYCLE`. A `FAIL` line says what is wrong (the address, or the Firebase file).
+and no line with `FAIL` or `ELIFECYCLE`. A `FAIL` line says what is wrong (the address, the Firebase file, or a `.map`
+file). The `.map` check runs last, as in every other build script (order corrected 2026-12-15, build 7).
 
 ```bash
 pnpm sync:native

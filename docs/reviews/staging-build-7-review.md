@@ -177,3 +177,64 @@ deleted. **For the same reason `git check-ignore` was run inside the spec**, not
 
 The steps, in order, are the runbook's sections 1 to 8. The deploy log records build 7 as "prepared; not built; not
 uploaded" until he reports.
+
+---
+
+## Addendum 2026-12-15: CI red at `04cf49d1`; the staging build script reordered
+
+Written by the implementing agent, from the reviewer's ruling relayed by Pedram. The sections above are unchanged.
+
+**PROD-DATA RISK: NONE.** The order of three read-only checks in one build script, one spec line, documents. No server,
+no database, nothing deployed.
+
+**What happened.** CI run 49577073312 at `04cf49d1` (the tip of the three build 7 commits): Frontend (lint + typecheck +
+unit) **red**, one test of 7,399: `apps/main/tests/unit/architecture/sentry-source-inspection.spec.ts:153`, "every build
+script runs the .map check after vite build". It requires every `build` and `build:*` script to **end** with
+`node scripts/check-no-sourcemaps.mjs`; `build:native:staging` (commit `7a15df4c`) ran the bundle check and the Firebase
+check after it. A failure every time, not by chance; not the share-sheet failure of tech-debt 193. Seen at the start of
+the build 7 session, before anything was installed, copied or built. Other jobs at that moment: Backend quick, Portal,
+Walks creator 146, Walks agency 126 green; Backend hermetic + SQLite, Backend PostgreSQL, E2E portal running; E2E main and
+E2E admin skipped.
+
+**Why it was missed.** The full `apps/main` unit suite was not run before the push of `04cf49d1`. §5 ran the new spec
+and two neighbouring files only; §7 says "full Vitest (never locally)". The architecture folder, which holds the test that
+pins every build script, was not run.
+
+**The ruling and what was built.**
+
+- The test is **not** changed. `build:native:staging` is now: `vue-tsc --noEmit`, `vite build --mode native-staging`,
+  `check-native-bundle.mjs staging`, `firebase-project.mjs --expect staging`, and **last** `check-no-sourcemaps.mjs`. All
+  three checks still run; any one failing stops the build. `build:native` and the other build scripts are unchanged.
+- `tests/unit/core/native/nativeTargetChecks.spec.ts` pins the new order (it pinned the old text exactly).
+- Runbook section 4: the "last lines must be" block in the new order (`[native] ok …`, `catalyst-staging-2eba3`,
+  `[sentry] ok …`). Runbook section 1: `git pull` replaced by `git fetch origin pl` and
+  `git rev-list --left-right --count origin/pl...HEAD` must print `0 0` (on this Mac `pl` has no tracking branch set; the
+  tracking settings were not changed).
+- `CLAUDE.md`, "Push and CI": one line, as ruled: a change to `package.json` scripts runs the whole unit suite of that app
+  before a push.
+
+**FLAG for the reviewer: the new CLAUDE.md line meets `docs/WORKING-PROCESS.md` §4.1 item 1** ("The full Pest, Vitest and
+Playwright suites are never run locally", after two machine freezes; item 4: Vitest only by file or folder, two workers).
+`CLAUDE.md` says the repository documents win where they differ. The line was added as ruled; it does not say how the
+whole suite is run. Not decided by the agent. For this push the agent followed §4.1 and the ruling's item 3 (the
+architecture folder at least): the whole `apps/main` unit suite was **not** run locally; CI runs it.
+
+**Tests** (each through pnpm, `VITEST_MAX_WORKERS=2`, one at a time, in the foreground; no database, `DB_*` empty):
+
+| Run                                                                                               | Result                                                     |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `tests/unit/architecture` (folder)                                                                | 81 files, 1,074 passed                                     |
+| `tests/unit/core/native` and `tests/unit/core/observability` (folders; the new spec in the first) | 9 files, 111 passed                                        |
+| `pnpm typecheck` (apps/main)                                                                      | exit 0                                                     |
+| `pnpm lint` (apps/main)                                                                           | 0 errors, the same 14 old warnings, none in a changed file |
+| after the restore: `sentry-source-inspection.spec.ts` and `nativeTargetChecks.spec.ts`            | 2 files, 40 passed                                         |
+
+The four spec files that read `apps/main/package.json` are all in those folders.
+
+**Break-revert.** Break: in `package.json`, the `.map` check moved back before the Firebase check (not last). Seen red:
+`sentry-source-inspection.spec.ts`, "every build script runs the .map check after vite build", 1 failed, 17 passed, the
+same assertion as in CI. Restored from a copy taken before the break; the script line read back in the new order; both
+specs 40 passed; `git status` showed only the four intended files (this addendum was written after).
+
+**Not run, not proven.** The whole `apps/main` unit suite locally (above). `pnpm build:native:staging` in the new order
+was not run here; it runs in the build steps after the push, from the new tip. CI at the new tip: after the push.
