@@ -22,6 +22,8 @@ import { ApiError } from './errors'
  *     Sanctum SPA flow (`docs/04-API-DESIGN.md §4`).
  *   - Read the `XSRF-TOKEN` cookie set by that preflight and forward
  *     it on the actual request as `X-XSRF-TOKEN`.
+ *   - On a `419` (CSRF token mismatch), repeat the preflight and send the
+ *     same request ONCE more (AH-124); a second 419 is thrown.
  *
  * Bearer mode (`auth: { mode: 'bearer' }` — the creator app only)
  * replaces all three: no cookies are sent (`withCredentials: false`), no
@@ -154,68 +156,28 @@ export function createHttpClient(options: CreateHttpClientOptions): HttpClient {
     /* c8 ignore next 2 -- @preserve: every public method passes method+url; defaults are defensive */
     const method = (config.method ?? 'GET').toUpperCase()
     const path = config.url ?? ''
+    const csrfGuarded = usesCookieAuth && STATE_CHANGING_METHODS.has(method)
 
     try {
-      if (usesCookieAuth && STATE_CHANGING_METHODS.has(method)) {
-        // CSRF preflight: GET /sanctum/csrf-cookie sets the XSRF-TOKEN
-        // cookie. We don't keep the response — only the side-effect.
-        await instance.request({
-          method: 'GET',
-          url: resolvedCsrfUrl,
-        })
+      try {
+        return await send<T>(config, method, path)
+      } catch (first) {
+        // AH-124: a state-changing call refused with 419 (CSRF token
+        // mismatch) is sent ONCE more, with a fresh preflight and a fresh
+        // token. A browser with no cookies yet can pair one fresh session
+        // with another fresh session's token on its first write; by the
+        // second exchange it holds one session and the pair matches.
+        // Safe: Laravel answers 419 in `ValidateCsrfToken`, before
+        // throttling, bindings or the controller run, so nothing acted.
+        // The status decides, not the code: Laravel's 419 body is not the
+        // API envelope. Never a third attempt; GET and bearer mode never
+        // retry; any other status is thrown at once, unchanged.
+        if (!csrfGuarded || !isCsrfMismatch(first)) throw first
+        return await send<T>(config, method, path)
       }
-
-      // Multipart contract: when the body is `FormData`, the browser MUST
-      // be the one to set `Content-Type: multipart/form-data; boundary=…`.
-      // Axios 1.x's `transformRequest` reads the header BEFORE serializing
-      // the body — if it sees `application/json`, it calls
-      // `formDataToJSON(data)` and ships a JSON object instead, and
-      // Laravel's `$request->file(…)` then sees no upload.
-      //
-      // The per-request `headers` object is merged with the axios-instance
-      // defaults, so simply omitting `Content-Type` here is not enough —
-      // the default `application/json` would stick. Setting it to `null`
-      // tells axios 1.x to drop the header so the browser writes its own
-      // (with boundary). See Sprint 3 Chunk 4 critical-path E2E #9 for the
-      // original discovery context.
-      const isFormDataBody = typeof FormData !== 'undefined' && config.data instanceof FormData
-
-      const headers: Record<string, string | null> = {
-        Accept: 'application/json',
-        'Content-Type': isFormDataBody ? null : 'application/json',
-        'X-Requested-With': 'XMLHttpRequest',
-        ...(config.headers as Record<string, string> | undefined),
-      }
-
-      if (usesCookieAuth && STATE_CHANGING_METHODS.has(method)) {
-        const token = readCookie(xsrfCookieName)
-        if (token !== null) {
-          headers[xsrfHeaderName] = token
-        }
-      }
-
-      if (bearerAuth !== null) {
-        const bearerToken = await bearerAuth.getToken()
-        if (bearerToken !== null) {
-          headers.Authorization = `Bearer ${bearerToken}`
-        }
-      }
-
-      // Axios 1.x interprets a null header value as "drop this header from
-      // the request entirely", which is exactly what we need for the
-      // FormData case (so the instance-default `Content-Type:
-      // application/json` does NOT survive into the request). The
-      // axios-mock-adapter records the final headers post-merge, so this
-      // is also what the unit test asserts on.
-      const resolvedHeaders: Record<string, string | null> = headers
-
-      const response = await instance.request<T>({
-        ...config,
-        url: absolutize(path, options.baseUrl),
-        headers: resolvedHeaders as Record<string, string>,
-      })
-      return response.data
     } catch (error) {
+      // The hooks see the FINAL answer only (a 419 that was retried
+      // fires nothing; the retry's own 401 fires once).
       const normalized = normalizeError(error)
       if (normalized.status === 401 && options.onUnauthorized !== undefined) {
         try {
@@ -228,6 +190,68 @@ export function createHttpClient(options: CreateHttpClientOptions): HttpClient {
       }
       throw normalized
     }
+  }
+
+  async function send<T>(config: AxiosRequestConfig, method: string, path: string): Promise<T> {
+    if (usesCookieAuth && STATE_CHANGING_METHODS.has(method)) {
+      // CSRF preflight: GET /sanctum/csrf-cookie sets the XSRF-TOKEN
+      // cookie. We don't keep the response — only the side-effect.
+      await instance.request({
+        method: 'GET',
+        url: resolvedCsrfUrl,
+      })
+    }
+
+    // Multipart contract: when the body is `FormData`, the browser MUST
+    // be the one to set `Content-Type: multipart/form-data; boundary=…`.
+    // Axios 1.x's `transformRequest` reads the header BEFORE serializing
+    // the body — if it sees `application/json`, it calls
+    // `formDataToJSON(data)` and ships a JSON object instead, and
+    // Laravel's `$request->file(…)` then sees no upload.
+    //
+    // The per-request `headers` object is merged with the axios-instance
+    // defaults, so simply omitting `Content-Type` here is not enough —
+    // the default `application/json` would stick. Setting it to `null`
+    // tells axios 1.x to drop the header so the browser writes its own
+    // (with boundary). See Sprint 3 Chunk 4 critical-path E2E #9 for the
+    // original discovery context.
+    const isFormDataBody = typeof FormData !== 'undefined' && config.data instanceof FormData
+
+    const headers: Record<string, string | null> = {
+      Accept: 'application/json',
+      'Content-Type': isFormDataBody ? null : 'application/json',
+      'X-Requested-With': 'XMLHttpRequest',
+      ...(config.headers as Record<string, string> | undefined),
+    }
+
+    if (usesCookieAuth && STATE_CHANGING_METHODS.has(method)) {
+      const token = readCookie(xsrfCookieName)
+      if (token !== null) {
+        headers[xsrfHeaderName] = token
+      }
+    }
+
+    if (bearerAuth !== null) {
+      const bearerToken = await bearerAuth.getToken()
+      if (bearerToken !== null) {
+        headers.Authorization = `Bearer ${bearerToken}`
+      }
+    }
+
+    // Axios 1.x interprets a null header value as "drop this header from
+    // the request entirely", which is exactly what we need for the
+    // FormData case (so the instance-default `Content-Type:
+    // application/json` does NOT survive into the request). The
+    // axios-mock-adapter records the final headers post-merge, so this
+    // is also what the unit test asserts on.
+    const resolvedHeaders: Record<string, string | null> = headers
+
+    const response = await instance.request<T>({
+      ...config,
+      url: absolutize(path, options.baseUrl),
+      headers: resolvedHeaders as Record<string, string>,
+    })
+    return response.data
   }
 
   return {
@@ -276,6 +300,11 @@ function normalizeError(error: unknown): ApiError {
     return error
   }
   return ApiError.fromNetworkError(error)
+}
+
+/** AH-124: the CSRF check's refusal, by status (its body is not the API envelope). */
+function isCsrfMismatch(error: unknown): boolean {
+  return normalizeError(error).status === 419
 }
 
 function isAxiosError(error: unknown): error is AxiosError {

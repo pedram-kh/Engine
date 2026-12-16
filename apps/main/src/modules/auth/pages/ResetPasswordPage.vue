@@ -67,7 +67,7 @@ async function onSubmit(): Promise<void> {
       fieldErrors.value = extractFieldErrors<ResetPasswordField>(err)
     }
     if (Object.keys(fieldErrors.value).length === 0) {
-      const resolved = resolveErrorMessage(err, (k) => te(k))
+      const resolved = resolveErrorMessage(err, (k) => te(k), { fromMailLink: true })
       errorKey.value = resolved.key
       errorValues.value = resolved.values
     }

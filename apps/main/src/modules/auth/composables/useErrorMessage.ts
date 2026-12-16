@@ -10,6 +10,8 @@
  *     (`auth.login.account_locked_temporary` ⇒ `{minutes}`).
  *   - Network errors (status 0, code `network.error`) resolve to the
  *     dedicated `auth.ui.errors.network` key.
+ *   - A 419 on a page opened from a mail link (`fromMailLink`) resolves
+ *     to `auth.ui.errors.security_check` (AH-124).
  *   - Anything else resolves to `auth.ui.errors.unknown`.
  *
  * Returns the resolved i18n key + the message bag. The caller passes
@@ -47,6 +49,19 @@ export const UNKNOWN_ERROR_KEY = 'auth.ui.errors.unknown'
  * (transport failure) or `code === 'network.error'`.
  */
 export const NETWORK_ERROR_KEY = 'auth.ui.errors.network'
+
+/**
+ * AH-124: a 419 (CSRF token mismatch) that survived the client's one
+ * retry, on a page opened from a mail link. The words speak of the link
+ * ("Open the link from the email again"), so only those pages ask for
+ * them (`fromMailLink`); every other page keeps the unknown fallback.
+ */
+export const SECURITY_CHECK_ERROR_KEY = 'auth.ui.errors.security_check'
+
+export interface ResolveOptions {
+  /** The page was opened from a link in a mail (verify email, reset password). */
+  fromMailLink?: boolean
+}
 
 /**
  * Backend code prefixes we accept for the bundle lookup. A code that
@@ -131,12 +146,16 @@ function isLikelyBundledCode(code: string): boolean {
 export function resolveErrorMessage(
   error: unknown,
   messageExists?: (key: string) => boolean,
+  options: ResolveOptions = {},
 ): ResolvedError {
   const exists = messageExists ?? ((): boolean => true)
 
   if (error instanceof ApiError) {
     if (error.status === 0 || error.code === 'network.error') {
       return { key: NETWORK_ERROR_KEY, values: {} }
+    }
+    if (error.status === 419 && options.fromMailLink === true && exists(SECURITY_CHECK_ERROR_KEY)) {
+      return { key: SECURITY_CHECK_ERROR_KEY, values: {} }
     }
     if (isLikelyBundledCode(error.code) && exists(error.code)) {
       const values: MessageBag = {}

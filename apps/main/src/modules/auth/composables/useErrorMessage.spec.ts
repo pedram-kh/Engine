@@ -1,7 +1,12 @@
 import { ApiError } from '@catalyst/api-client'
 import { describe, expect, it } from 'vitest'
 
-import { resolveErrorMessage, UNKNOWN_ERROR_KEY, NETWORK_ERROR_KEY } from './useErrorMessage'
+import {
+  resolveErrorMessage,
+  NETWORK_ERROR_KEY,
+  SECURITY_CHECK_ERROR_KEY,
+  UNKNOWN_ERROR_KEY,
+} from './useErrorMessage'
 
 describe('resolveErrorMessage', () => {
   it('returns NETWORK_ERROR_KEY for status 0', () => {
@@ -219,5 +224,41 @@ describe('resolveErrorMessage', () => {
     const err = new ApiError({ status: 401, code: 'auth.invalid_credentials', message: 'no.' })
     const result = resolveErrorMessage(err)
     expect(result.key).toBe('auth.invalid_credentials')
+  })
+
+  describe('a 419 that survived the retry (AH-124)', () => {
+    // Laravel's 419 body is not the API envelope, so the client gives it this code.
+    const csrf = (): ApiError =>
+      new ApiError({ status: 419, code: 'http.invalid_response_body', message: 'no.' })
+
+    it('gives the security-check words on a page opened from a mail link', () => {
+      expect(resolveErrorMessage(csrf(), undefined, { fromMailLink: true })).toEqual({
+        key: SECURITY_CHECK_ERROR_KEY,
+        values: {},
+      })
+    })
+
+    it('keeps the unknown fallback on any other page', () => {
+      expect(resolveErrorMessage(csrf())).toEqual({ key: UNKNOWN_ERROR_KEY, values: {} })
+    })
+
+    it('keeps the unknown fallback when the key is missing from the bundle', () => {
+      expect(resolveErrorMessage(csrf(), () => false, { fromMailLink: true })).toEqual({
+        key: UNKNOWN_ERROR_KEY,
+        values: {},
+      })
+    })
+
+    it('a 400 on a mail-link page still gives its own code', () => {
+      const err = new ApiError({
+        status: 400,
+        code: 'auth.email.verification_invalid',
+        message: 'no.',
+      })
+      expect(resolveErrorMessage(err, undefined, { fromMailLink: true })).toEqual({
+        key: 'auth.email.verification_invalid',
+        values: {},
+      })
+    })
   })
 })

@@ -42,7 +42,7 @@ onMounted(async () => {
     verified.value = true
   } catch (err) {
     alreadyVerified.value = err instanceof ApiError && err.code === ALREADY_VERIFIED_CODE
-    const resolved = resolveErrorMessage(err, (k) => te(k))
+    const resolved = resolveErrorMessage(err, (k) => te(k), { fromMailLink: true })
     errorKey.value = resolved.key
     errorValues.value = resolved.values
   }
