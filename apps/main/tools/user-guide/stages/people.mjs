@@ -1,0 +1,10 @@
+// Who signs in for a picture, and at which width (the prompt: 1600 for agency, editor, admin and portal; 390 for the creator).
+// The e-mail is the part before the guide's domain for the main app (the run adds it), the whole invented address for the portal.
+export const ADA = { app: 'main', email: 'ada', width: 1600 }
+export const MAX = { app: 'main', email: 'max', width: 1600 }
+export const SAM = { app: 'main', email: 'sam', width: 1600 }
+export const MIRA = { app: 'main', email: 'mira', width: 390 }
+export const EDNA = { app: 'main', email: 'edna', width: 1600 }
+export const VERA = { app: 'portal', email: 'vera@oatvane.example.test', width: 1600 }
+/** Nobody signed in, on the portal (its sign-in page, an address that does not exist). */
+export const NOBODY = { app: 'portal', email: null, width: 1600 }
