@@ -13,6 +13,7 @@ use App\Modules\Strategy\Footage\FootageSubmitService;
 use App\Modules\Strategy\Handoff\HandoffSendService;
 use App\Modules\Strategy\Models\FootageSubmission;
 use App\Modules\Strategy\Models\HandoffBrief;
+use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveHandoffSetting;
 use App\Modules\Strategy\Models\WavePersona;
@@ -20,6 +21,7 @@ use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptVersion;
 use App\Modules\Strategy\Services\ClientActor;
 use App\Modules\Strategy\Services\ClientAnswerService;
+use App\Modules\Strategy\Services\ConceptVersions;
 use App\Modules\Strategy\Services\WaveCreatorService;
 use App\Modules\Waves\Models\Wave;
 use Carbon\CarbonImmutable;
@@ -28,9 +30,10 @@ use RuntimeException;
 
 /**
  * Stage 07 of the picture guide, "The brief and the footage": the seeder's steps
- * - "handoff": Vera approves Mira and her script (Lena Varga, the wave's second creator, is not chosen: Vera decides nothing on her);
- *   Ada sets the wave's brief dates and its notes for creators. Then she accepts Nina Holub's application (ruling a: a candidate who is
- *   not told, 05-02) and puts her in Slovakia, undecided like Lena. No brief is sent and nobody is told anything yet (07-01 to 07-04).
+ * - "handoff": Vera approves Mira and her script (Lena Varga, the wave's second creator, is not chosen: Vera decides nothing on her),
+ *   and concept 2; Ada marks the strategy's parts complete (ruling 2b of batch D: the finished wave's Progress, 10-01, reads
+ *   cleanly). Ada sets the wave's brief dates and its notes for creators. Then she accepts Nina Holub's application (ruling a: a
+ *   candidate who is not told, 05-02) and puts her in Slovakia, undecided like Lena. No brief is sent and nobody is told anything yet (07-01 to 07-04).
  * - "brief": Ada sends the brief to Mira, then tells Lena that she was not selected, with a short note (the wave's creators step,
  *   "Tell them they were not selected"). Mira has not opened the brief yet (the pilot 07-05); Lena's job page says so (07-10). Then
  *   Nina is told the same, with no note.
@@ -59,6 +62,21 @@ trait GuideStage07
         $this->flagOn();
         app(ClientAnswerService::class)->script($this->brand, $wave, $script->ulid, $version, 'approved', ClientActor::client($vera->id, $vera), null, (string) Str::uuid());
         $this->flagOn();
+
+        // Ruling 2b of batch D: with the client's approvals, the strategy is closed. Vera approves concept 2 as well ("The machine in the
+        // corridor", which has waited since stage 04), in the portal, and Ada marks the USPs, Slovakia's personas and its matrix complete
+        // (the button "Mark as complete", 03-15). Concepts have no mark: they are done once every concept of the market is approved. So the
+        // finished wave's Progress (10-01) has no part left unmarked. Stages 03 to 06 are photographed before this step and keep "In progress".
+        $second = WaveConcept::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('title', self::CONCEPTS[1][2])->firstOrFail();
+        $this->asClient(function () use ($wave, $second, $vera): void {
+            $copy = (int) (ConceptVersions::latest($second)->number ?? throw new RuntimeException('GuideWalkSeeder: the second concept has no copy.'));
+            app(ClientAnswerService::class)->concept($this->brand, $wave, (string) $second->ulid, $copy, 'approved', ClientActor::client($vera->id, $vera), null, (string) Str::uuid());
+        });
+        $this->flagOn();
+        $sk = $this->market($wave);
+        foreach (['usps' => '', 'personas' => "?market={$sk}", 'matrix' => "?market={$sk}"] as $step => $query) {
+            $this->strategy($wave, 'PUT', "completions/{$step}{$query}");
+        }
 
         $today = CarbonImmutable::today();
         $this->strategy($wave, 'PATCH', 'handoff', [

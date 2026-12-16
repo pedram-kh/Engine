@@ -139,7 +139,11 @@ it('brings the example to the state of stage 06: creators and scripts shared, ev
     $brand = Brand::query()->findOrFail($wave->brand_id);
     $awaiting = static fn (): int => app(TenancyContext::class)->runAs($wave->agency_id, static fn (): int => app(SharedWaveView::class)->awaiting($wave));
     expect(guide06Answers($wave))->toBe(0)
-        ->and($awaiting())->toBe(count($slots) + 1 + 1);
+        ->and($awaiting())->toBe(count($slots) + 1 + 1)
+        // Nothing of the strategy is marked complete yet, and concept 2 still waits (stage 07's step "handoff" closes the strategy: its
+        // test is the positive control). The stage 03 to 06 pictures show the strategy "In progress".
+        ->and(DB::table('wave_strategy_completions')->where('wave_id', $wave->id)->count())->toBe(0)
+        ->and(DB::table('wave_concepts')->where('wave_id', $wave->id)->orderBy('id')->pluck('status')->all())->toBe(['approved', 'awaiting']);
 
     // Control: Vera's approval of Mira, by the service the portal's controller calls, is such an answer, and one item less waits.
     $vera = ClientPerson::query()->withoutGlobalScopes()->where('email_normalized', GuideWalkSeeder::VERA)->firstOrFail();

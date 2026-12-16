@@ -150,6 +150,12 @@ it('handoff: Vera approves Mira and her script, not Lena; the dates and notes ar
         // Nothing is sent yet: no brief, and Lena is still a candidate (her job ends only at the step "brief", below).
         ->and(guide07Mira()['brief'])->toBeNull()
         ->and(guide07Lena())->toBe(['status' => 'contracted', 'note' => null]);
+
+    // Ruling 2b of batch D: the strategy is closed at this step, so the finished wave's Progress (10-01) has no part left unmarked. Three
+    // marks (the USPs, with no market; Slovakia's personas and matrix) and both concepts approved (a concept has no mark of its own). The
+    // control is the step before (GuideStage06Test, step "decisions"): no mark yet, and concept 2 waits.
+    expect(DB::table('wave_strategy_completions')->where('wave_id', $wave)->orderBy('step')->pluck('step')->all())->toBe(['matrix', 'personas', 'usps'])
+        ->and(DB::table('wave_concepts')->where('wave_id', $wave)->orderBy('id')->pluck('status')->all())->toBe(['approved', 'approved']);
 });
 
 it('brief: the brief goes to Mira, unread; Lena is told she was not selected, with the note her page shows', function (): void {

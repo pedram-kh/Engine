@@ -3,7 +3,7 @@
 ## Before you start
 
 - Progress (10-01, 10-02) draws every round of a wave: it is fullest at the end, after the editing (stage 08) and the client's review (stage 09).
-- AI drafts need the feature switched on, and the three AI limits set by the platform admin in the admin app (10-12): until then nobody can ask. The guide uses a pretend AI service that writes sample texts ("Sample reason 1") and sends nothing anywhere.
+- AI drafts need the feature switched on, and the three AI limits set by the platform admin in the admin app (10-12): until then nobody can ask. The guide uses a pretend AI service that sends nothing anywhere: its drafts here were written for the example beforehand, as the real service would write them.
 - Every member of the team but an editor can ask the AI and decide on its drafts; only an admin or a manager sees how much of the budget is used.
 
 ## The screens, in order

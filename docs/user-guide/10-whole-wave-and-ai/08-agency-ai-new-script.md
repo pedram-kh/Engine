@@ -8,7 +8,7 @@ Reader: the agency · computer width (1600) · 2 pictures (a, b), the numbers co
 
 **How to get there.** Scripts → "AI draft" under the creator's name in the list on the left: this page opens; its own "AI draft" opens the box, which asks for the concept, the length and the product's name → Ask.
 
-**In this picture.** Mira Novak has two live scripts: Script 1, approved by Oatvane (version 1), and Script 2, a Draft made from an earlier AI draft (10-09). Ada asked for a third, of 15 seconds, from the concept "The kettle race"; its draft waits, with three hooks and four lines. Lena Varga and Nina Holub, who were not selected, are still listed with no script.
+**In this picture.** Mira Novak has two live scripts: Script 1, approved by Oatvane (version 1), and Script 2, a Draft made from an earlier AI draft (10-09). Ada asked for a third, of 15 seconds, from the concept "The kettle race"; its draft waits, with three hooks and three lines. Lena Varga and Nina Holub, who were not selected, are still listed with no script.
 
 **The usual order.** Read the draft; Edit it, emptying any hook or line you do not want; Accept. The script then opens to be finished by hand.
 

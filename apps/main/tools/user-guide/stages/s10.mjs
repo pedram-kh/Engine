@@ -3,7 +3,7 @@
 // - "signed" (10-01, 10-02): the Progress view of "Oatvane Spring" at the end of the story (stages 08 and 09: an agency round and a client
 //   round). The pop-up of 10-02 is opened by a click and closed with the page; nothing is changed.
 // - "ai" (10-03 to 10-13): the seeder's last step (Guide\GuideStage10): Pat set the AI limits; Ada asked the pretend AI (AI_PROVIDER=fake,
-//   plain sample texts, nothing sent anywhere) in the six places and accepted two drafts (a fourth USP; Mira's script 2). The box of
+//   nothing sent anywhere; its answers written for the example by the seeder, ruling 2a of batch D) in the six places and accepted two drafts (a fourth USP; Mira's script 2). The box of
 //   10-03 is cancelled. 10-04 asks once more on the USPs page, as Ada would: the guide runs no AI worker for the AI's own queue, so
 //   that question waits, which is the picture; it is the last picture of the USPs page, as the box shows it from then on.
 // - 10-12 and 10-13 (the admin app's AI limits, as Pat): held back by the stage 10 helper for two-step sign-in, which the admin app
@@ -138,7 +138,7 @@ export const BUILT_10 = {
     what: "One picture of the whole wave: the steps from the strategy to the approved ads, where the wave is now, whose turn it is, and every round of changes, the agency's (inner curves) and the client's (outer curves).",
     how: 'Brand → the wave (02-06) → Progress.',
     state:
-      'Oatvane Spring at the end of the story (stages 08 and 09): every step is done and the bar says "Every ad of this wave is approved by the client." Mira Novak is the wave\'s one agreed creator, so each step counts "1 of 1". Ada sent one of her ads back to Edna once (agency round 1, the inner curve from Agency review back to Editing), and Oatvane asked for one change (client round 1, the outer curve from Client review back to Editing). The strategy step notes that 4 parts were never marked complete.',
+      'Oatvane Spring at the end of the story (stages 08 and 09): every step is done and the bar says "Every ad of this wave is approved by the client." Mira Novak is the wave\'s one agreed creator, so each step counts "1 of 1". Ada sent one of her ads back to Edna once (agency round 1, the inner curve from Agency review back to Editing), and Oatvane asked for one change (client round 1, the outer curve from Client review back to Editing). The strategy step has nothing left open: Ada marked its parts complete in stage 07, once Oatvane had approved.',
     usual:
       'Read the bar at the top first: while something waits, it names the next thing to do and has a button that opens the page for it. Then point at an "i" to read what happened in a round (10-02).',
     controls: [
@@ -325,7 +325,7 @@ export const BUILT_10 = {
     what: "The AI's drafts wait in a box of their own under the cards. Nobody sees them until someone of the team accepts one: then it becomes an ordinary USP card.",
     how: 'USPs (03-01) → AI draft → Ask (10-03). "AI drafts waiting below" above the cards leads here.',
     state:
-      'The AI wrote three drafts; Ada accepted the first, which is now the fourth USP card, "Sample reason 1". Two drafts wait. The USPs are shared with Oatvane, so the box warns that accepting shows a USP to the client at once.',
+      'The AI wrote three drafts; Ada accepted the first, which is now the fourth USP card, "The cup goes in the paper bin". Two drafts wait. The USPs are shared with Oatvane, so the box warns that accepting shows a USP to the client at once.',
     usual:
       'Read each draft; Edit it where the words are not right; Accept the good ones and throw away the rest.',
     controls: [
@@ -436,7 +436,7 @@ export const BUILT_10 = {
     what: 'The AI writes only into empty cells of the matrix: a level and a message for each persona. The drafts stand in a table of their own above the real matrix; a filled cell is never touched.',
     how: 'Messaging matrix (03-08) → AI draft → Ask.',
     state:
-      'The new USP "Sample reason 1" had no cells in Slovakia, so the AI drafted its three: one per persona. The matrix of Slovakia is shared with Oatvane, so the box warns that accepting shows a cell to the client at once.',
+      'The new USP "The cup goes in the paper bin" had no cells in Slovakia, so the AI drafted its three: one per persona. The matrix of Slovakia is shared with Oatvane, so the box warns that accepting shows a cell to the client at once.',
     usual:
       'Read the row; Edit a cell where the level or the words are not right; Accept, or Choose all and Accept chosen.',
     controls: [
@@ -492,7 +492,7 @@ export const BUILT_10 = {
       {
         sel: '[data-test="ai-box"] [data-test="ai-draft"]',
         keep: 2,
-        say: 'The third draft, "Sample idea 3" for SK3 "The desk starter", is left out of this picture: it has the same parts and buttons.',
+        say: 'The third draft, "The biscuit drawer stays shut" for SK3 "The desk starter", is left out of this picture: it has the same parts and buttons.',
       },
     ],
     scope: '[data-test="ai-box"]',
@@ -561,7 +561,7 @@ export const BUILT_10 = {
     what: 'A whole script, hooks and lines, written by the AI from a concept for one creator. There is no new script until the draft is accepted; then it opens as a Draft, like one started by hand.',
     how: 'Scripts → "AI draft" under the creator\'s name in the list on the left: this page opens; its own "AI draft" opens the box, which asks for the concept, the length and the product\'s name → Ask.',
     state:
-      'Mira Novak has two live scripts: Script 1, approved by Oatvane (version 1), and Script 2, a Draft made from an earlier AI draft (10-09). Ada asked for a third, of 15 seconds, from the concept "The kettle race"; its draft waits, with three hooks and four lines. Lena Varga and Nina Holub, who were not selected, are still listed with no script.',
+      'Mira Novak has two live scripts: Script 1, approved by Oatvane (version 1), and Script 2, a Draft made from an earlier AI draft (10-09). Ada asked for a third, of 15 seconds, from the concept "The kettle race"; its draft waits, with three hooks and three lines. Lena Varga and Nina Holub, who were not selected, are still listed with no script.',
     usual:
       'Read the draft; Edit it, emptying any hook or line you do not want; Accept. The script then opens to be finished by hand.',
     controls: [
@@ -674,8 +674,7 @@ export const BUILT_10 = {
     who: WHO_AI,
     what: "The AI translates the script's English texts into the market's language, only where that language is still empty. The draft shows each text beside its English.",
     how: 'Scripts → a script → the language switch on both → "Empty texts in Slovak" → AI draft → say who speaks → Ask.',
-    state:
-      'Mira Novak\'s script 2 has no Slovak yet; the AI\'s Slovak draft waits (the pretend AI only puts "Slovak:" before the English).',
+    state: "Mira Novak's script 2 has no Slovak yet; the AI's Slovak draft waits.",
     usual: 'Read each text against its English; Edit; Accept.',
     controls: [
       ...CARD('[data-test="ai-box"][data-kind="translation"]', 'the Slovak texts of the script', {
@@ -872,7 +871,7 @@ Object.assign(BUILT_10, ADMIN_10)
 export const README_10 = {
   before: [
     "Progress (10-01, 10-02) draws every round of a wave: it is fullest at the end, after the editing (stage 08) and the client's review (stage 09).",
-    'AI drafts need the feature switched on, and the three AI limits set by the platform admin in the admin app (10-12): until then nobody can ask. The guide uses a pretend AI service that writes sample texts ("Sample reason 1") and sends nothing anywhere.',
+    'AI drafts need the feature switched on, and the three AI limits set by the platform admin in the admin app (10-12): until then nobody can ask. The guide uses a pretend AI service that sends nothing anywhere: its drafts here were written for the example beforehand, as the real service would write them.',
     'Every member of the team but an editor can ask the AI and decide on its drafts; only an admin or a manager sees how much of the budget is used.',
   ],
   next: [

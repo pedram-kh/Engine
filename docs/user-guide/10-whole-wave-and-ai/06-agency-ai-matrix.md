@@ -8,7 +8,7 @@ Reader: the agency · computer width (1600)
 
 **How to get there.** Messaging matrix (03-08) → AI draft → Ask.
 
-**In this picture.** The new USP "Sample reason 1" had no cells in Slovakia, so the AI drafted its three: one per persona. The matrix of Slovakia is shared with Oatvane, so the box warns that accepting shows a cell to the client at once.
+**In this picture.** The new USP "The cup goes in the paper bin" had no cells in Slovakia, so the AI drafted its three: one per persona. The matrix of Slovakia is shared with Oatvane, so the box warns that accepting shows a cell to the client at once.
 
 **The usual order.** Read the row; Edit a cell where the level or the words are not right; Accept, or Choose all and Accept chosen.
 

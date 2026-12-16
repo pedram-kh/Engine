@@ -8,7 +8,7 @@ Reader: the agency · computer width (1600)
 
 **How to get there.** Scripts → a script → the language switch on both → "Empty texts in Slovak" → AI draft → say who speaks → Ask.
 
-**In this picture.** Mira Novak's script 2 has no Slovak yet; the AI's Slovak draft waits (the pretend AI only puts "Slovak:" before the English).
+**In this picture.** Mira Novak's script 2 has no Slovak yet; the AI's Slovak draft waits.
 
 **The usual order.** Read each text against its English; Edit; Accept.
 

@@ -47,6 +47,24 @@ const WHO = {
   client: 'the client',
   admin: 'the platform admin',
 }
+/** The readers' order in a sentence that names several ("the agency, the client and the creator work here"). */
+const WHO_ORDER = ['agency', 'client', 'creator', 'editor', 'admin']
+/**
+ * "The Production Line in ten steps" (ruling 1d of batch D): one line for each stage 01 to 10, who does what, written from the stage
+ * READMEs. A reader's own steps (the stages its reading list has screens in) are printed in bold.
+ */
+const STEPS = [
+  "the agency gives the brand's people access to the client portal and sends the onboarding questionnaire; the client answers it.",
+  'the agency makes the wave and its campaign; creators apply to the campaign or are invited.',
+  'the agency writes the selling points (USPs), the personas, the messaging matrix and the concepts.',
+  'the agency shares the strategy; the client approves it, asks for changes or comments.',
+  'the agency chooses the creators and writes a script for each; the creator accepts the job.',
+  "the client approves the creators and their scripts (or the agency records the client's answer).",
+  'the agency sends the brief; the creator reads it, films and uploads the footage; the agency reviews it.',
+  'the agency gives the editing job to an editor; the editor makes the ads; the agency reviews them and asks for changes.',
+  'the agency sends the ads to the client; the client approves them or asks for changes, which go back to the editor.',
+  "the agency follows the whole wave on Progress and asks the AI for drafts; the platform admin sets the AI's limits.",
+]
 const ITERATIONS = 600_000
 
 const red = []
@@ -192,7 +210,8 @@ function screenHtml(id, folder, file, present, pictures) {
       title = b.text
       continue
     }
-    if (b.kind === 'p' && (/^Reader: /.test(b.text) || /^Read from: /.test(b.text))) continue
+    // Tooling, not the reader's (ruling 1a of batch D): which controls the run opened to check them stays in the .md files only.
+    if (b.kind === 'p' && /^(Reader: |Read from: |Opened in the run, )/.test(b.text)) continue
     if (b.kind === 'img') {
       // The picture, with the heading above it ("Picture a: …") and the first two lines of its numbers, kept on one page.
       const keep = []
@@ -265,7 +284,13 @@ img.phone { max-width: 390px; }
 .cover .reader { font-size: 26px; margin-top: 18px; }
 .cover .date { color: #6b6b63; margin-top: 8px; }
 .cover .invented { color: #6b6b63; margin-top: 40px; font-size: 15px; }
-nav.toc ol { padding-left: 22px; }
+/* List numbers in a face whose "1" has a foot: in the system face a "10" can read as "I0" (ruling 1b of batch D). Drawn by the
+   list's own counter (it keeps a list's start), as Chrome prints a list's own marker in the text's face whatever ::marker says. */
+ol > li { list-style: none; position: relative; }
+ol > li::before { content: counter(list-item) "."; position: absolute; right: 100%; padding-right: .45em; white-space: nowrap; font-family: Verdana, "DejaVu Sans", sans-serif; font-size: .92em; font-weight: normal; font-variant-numeric: lining-nums tabular-nums; }
+#steps li { margin: 6px 0; }
+#steps .yours { margin-top: 14px; }
+nav.toc ol { padding-left: 36px; } /* room for "10." and up: a number wider than its list's room is cut at the page's edge */
 nav.toc li { margin: 2px 0; }
 nav.toc ul { margin: 2px 0 8px; padding-left: 20px; font-size: 15px; }
 ol.head { margin-bottom: 0; }
@@ -313,13 +338,67 @@ function guide(reader, all, lists, date) {
     `<section id="how"><h2>How to read a picture</h2><ul>${howTo.map((t) => `<li>${inline(t, present)}</li>`).join('')}</ul></section>`,
   )
   toc.push(`<li><a href="#how">How to read a picture</a></li>`)
+  // The ten steps, this reader's own in bold, and where its part starts (ruling 1d of batch D).
+  const own = (nn) => list.some((s) => s.file && s.id.startsWith(`${nn}-`))
+  const steps = all.filter((st) => st.nn !== '00')
+  const first = steps.find((st) => own(st.nn))
+  if (steps.length !== STEPS.length)
+    red.push(`the ten steps have ${STEPS.length} lines for ${steps.length} stages`)
+  body.push(
+    `<section id="steps"><h2>The Production Line in ten steps</h2><ol>${steps
+      .map((st, i) => {
+        const line = `${esc(st.title)}: ${esc(STEPS[i] ?? '')}`
+        return `<li>${own(st.nn) ? `<b>${line}</b>` : line}</li>`
+      })
+      .join('')}</ol><p class="yours">${
+      first ? `Your part starts at step ${Number(first.nn)}.` : 'None of the steps is yours.'
+    }</p></section>`,
+  )
+  toc.push(`<li><a href="#steps">The Production Line in ten steps</a></li>`)
   if (frame?.file) {
     const [folder, file] = frame.file.split('/')
     const f = screenHtml(frame.id, folder, file, present, pictures)
     body.push(`<section id="frame"><h2>Around every page</h2>${f.html}</section>`)
     toc.push(`<li><a href="#frame">Around every page</a></li>`)
   }
-  for (const st of all.filter((s) => s.nn !== '00')) {
+  // Who works in some stages, in words ("the agency, the client and the creator").
+  const whoIn = (nns) => {
+    const who = new Set()
+    for (const [k, l] of Object.entries(lists))
+      if (l.some((s) => nns.some((nn) => s.id.startsWith(`${nn}-`))))
+        who.add(k.replace(/^other:.*/, 'admin'))
+    const names = [...who]
+      .sort((a, b) => WHO_ORDER.indexOf(a) - WHO_ORDER.indexOf(b))
+      .map((k) => WHO[k] ?? k)
+    return {
+      said: names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0],
+      many: names.length > 1,
+    }
+  }
+  const later = steps.filter((st) => own(st.nn))
+  for (let at = 0; at < steps.length; at++) {
+    const st = steps[at]
+    // Several stages in a row with nothing for this reader: ONE short block (ruling 1c of batch D), not a heading for each.
+    let end = at
+    while (!own(st.nn) && end + 1 < steps.length && !own(steps[end + 1].nn)) end++
+    if (end > at) {
+      const run = steps.slice(at, end + 1).map((x) => x.nn)
+      const name = `Stages ${run[0]} ${run.length === 2 ? 'and' : 'to'} ${run.at(-1)}`
+      const { said, many } = whoIn(run)
+      const before = later.some((x) => x.nn < run[0])
+      const next = later.find((x) => x.nn > run.at(-1))
+      const yours = next
+        ? `your work starts${before ? ' again' : ''} in stage ${next.nn}`
+        : `your part ends with stage ${later.at(-1)?.nn ?? '00'}`
+      toc.push(`<li><a href="#st-${run[0]}">${name}: the work of others</a></li>`)
+      body.push(
+        `<section class="run"><h2 id="st-${run[0]}" class="empty">${name}</h2><p class="nothing">${name}: ${said ?? 'others'} ${
+          many ? 'work' : 'works'
+        } here; ${yours}.</p></section>`,
+      )
+      at = end
+      continue
+    }
     const mine = list.filter((s) => s.file && s.id.startsWith(`${st.nn}-`))
     const anchor = `st-${st.nn}`
     toc.push(
@@ -335,15 +414,9 @@ function guide(reader, all, lists, date) {
     if (!st.readme && mine.length)
       (DRAFT ? report : red).push(`stage ${st.nn}: no README.md in ${st.folder}`)
     if (mine.length === 0) {
-      const who = new Set()
-      for (const [k, l] of Object.entries(lists))
-        if (l.some((s) => s.id.startsWith(`${st.nn}-`)))
-          who.add(WHO[k.replace(/^other:.*/, 'admin')] ?? k)
-      const names = [...who]
-      const said =
-        names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]
+      const { said, many } = whoIn([st.nn])
       parts.push(
-        `<p class="nothing">Nothing for ${WHO[reader.key]} in this stage: ${said ?? 'others'} ${names.length > 1 ? 'work' : 'works'} here.</p>`,
+        `<p class="nothing">Nothing for ${WHO[reader.key]} in this stage: ${said ?? 'others'} ${many ? 'work' : 'works'} here.</p>`,
       )
     } else {
       const before = section(st.readme, 'Before you start')
@@ -398,6 +471,18 @@ ${body.join('\n')}
     /\bdocs\/user-guide\b/,
   ])
     if (bad.test(words)) red.push(`${reader.key}: the text names a file or a code host (${bad})`)
+  // Ruling 1a of batch D: the run's own line is not the reader's.
+  if (/Opened in the run/.test(words))
+    red.push(`${reader.key}: the line "Opened in the run" is in the guide`)
+  // Ruling 1c of batch D: no two empty stages in a row each with a heading of its own.
+  const empties = [...html.matchAll(/<h2 id="st-(\d\d)" class="empty">Stage \d\d:/g)].map((m) =>
+    Number(m[1]),
+  )
+  for (let i = 1; i < empties.length; i++)
+    if (empties[i] === empties[i - 1] + 1)
+      red.push(
+        `${reader.key}: stages ${empties[i - 1]} and ${empties[i]} have nothing for this reader, each with its own heading`,
+      )
   return { html, pictures: new Set(pictures).size, screens: list.filter((s) => s.file).length }
 }
 
@@ -571,7 +656,7 @@ try {
     const tall = await page.evaluate(
       (limit) => {
         const out = []
-        for (const k of document.querySelectorAll('.keep')) {
+        for (const k of document.querySelectorAll('.keep, #steps')) {
           const h = k.getBoundingClientRect().height
           if (h > limit)
             out.push(`${k.closest('[id]')?.id ?? '?'} (${Math.round((h * 25.4) / 96)}mm)`)
@@ -581,7 +666,39 @@ try {
       (263 / 25.4) * 96,
     )
     for (const t of tall)
-      red.push(`${r.key}: a picture and the start of its list are taller than a page: ${t}`)
+      red.push(
+        t.startsWith('steps ')
+          ? `${r.key}: "The Production Line in ten steps" is longer than one page: ${t}`
+          : `${r.key}: a picture and the start of its list are taller than a page: ${t}`,
+      )
+    // Every list's highest number fits in the room the list leaves on its left (ruling 1b of batch D): a wider one runs past the
+    // page's edge and is cut there ("10." printed as ".0."), which the PDF's text does not show. Measured as printed, in the
+    // number's own face and size.
+    const cramped = await page.evaluate(() => {
+      const out = []
+      const probe = document.createElement('span')
+      probe.style.cssText = 'position: absolute; visibility: hidden; white-space: nowrap'
+      document.body.append(probe)
+      for (const ol of document.querySelectorAll('ol')) {
+        const items = ol.querySelectorAll(':scope > li')
+        if (!items.length) continue
+        const last = items[items.length - 1]
+        const mark = getComputedStyle(last, '::before')
+        for (const p of ['fontFamily', 'fontSize', 'fontWeight', 'fontVariantNumeric'])
+          probe.style[p] = mark[p]
+        const n = ol.start + items.length - 1
+        probe.textContent = `${n}.`
+        const need = probe.getBoundingClientRect().width + parseFloat(mark.paddingRight)
+        const room = last.getBoundingClientRect().left - ol.getBoundingClientRect().left
+        if (need > room + 0.5)
+          out.push(
+            `${ol.closest('nav.toc') ? 'the contents' : (ol.closest('[id]')?.id ?? '?')}: "${n}." needs ${Math.ceil(need)}px, has ${Math.floor(room)}px`,
+          )
+      }
+      probe.remove()
+      return out
+    })
+    for (const c of cramped) red.push(`${r.key}: a list number is wider than its list's room: ${c}`)
     await page.close()
     console.log(
       `PDF   ${r.key}.pdf: ${built[r.key].screens} screens, ${built[r.key].pictures} pictures`,

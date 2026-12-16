@@ -233,6 +233,61 @@ they questioned. What they found and what was done:
   before …" at a computer's width (08-04); the booking link's line under the field (01-03) says "Shown to the client after they
   submit." though the portal's Home shows it too (`HomePage.vue`, "Book a time", 01-06). The texts say what the reader sees.
 
+## Rulings of 2026-12-16, batch D, the polish (the reviewer, after reading batch C on the branch)
+
+Accepted by the reviewer: the four things built differently in batch C (two-step sign-in through the test-only route, 05-06 numbers 22
+and 23 beside their controls, 07-04 with three creators, 09-01 on the second wave). Batch D is tooling, seeder and documents only: no
+screen, string or server code was changed.
+
+- **1a. "Opened in the run, …" stays out of the built guides** (web page and PDF); the `.md` files keep it. As built: `build.mjs` leaves
+  the line out with "Reader:" and "Read from:", and is red if a guide's text holds "Opened in the run".
+- **1b. Every digit of a list number is a digit.** As built: a list's numbers are its own counter drawn in Verdana, whose "1" has a
+  foot (Chrome printed `::marker` in the text's face). **Found on reading the PDFs:** the contents list left only 22px on its left, so
+  "10." and up ran past the page's edge and were cut there (".0.", ".1." in the client's contents): this, more than the face, is what
+  read as "I0". The PDF's text holds the whole "10.", so the first check (a text extract) did not see it. Now the contents list has
+  36px, and a red check measures every list's highest number as printed, in its own face, against the room its list leaves on the
+  left. Read at 300 dpi after the fix: the agency's 10 to 13 and the client's 10 and 11, whole, with the footed "1".
+- **1c. Stages with nothing for the reader, several in a row: one block.** As built: the editor's "Stages 01 to 07: the agency, the
+  client and the creator work here; your work starts in stage 08."; the creator's "Stages 01 to 04" and "Stages 08 to 10" ("… your
+  part ends with stage 07."); the client's "Stages 02 and 03" ("… starts again in stage 04") and "Stages 07 and 08". One such stage
+  alone keeps its heading and one line (the creator's 06, the client's 05 and 10, the editor's 10). Red if two stages in a row each
+  have a heading with nothing under it.
+- **1d. "The Production Line in ten steps", the first page after "How to read a picture".** Ten lines written from the stage READMEs
+  (stage, then who does what); the reader's own steps in bold, a step being the reader's where the reader has a screen in it: the
+  agency all ten, the creator 5 and 7, the editor 8 and 9, the client 1, 4, 6 and 9. Then "Your part starts at step N." (1, 5, 8, 1).
+  Red if it is longer than one printed page; on one page in all four PDFs.
+- **2a. Believable AI drafts, from the pretend AI.** No product code was needed: the pretend provider (`FakeAiProvider`) already
+  answers from a queue given with `then()`, and the seeder runs the AI's queue in its own process. `GuideStage10` queues one answer
+  for each question, built from the question it is given (the codes, products and lines it names) and checked against it (how many
+  drafts, the hook and line rule): if the product asks something else, the seeder stops ("the AI was asked something else than the
+  step expects"). It also stops if a draft or a USP still holds the pretend AI's own filler ("sample", "pretend AI"), and if the AI
+  bound is not the pretend one. The drafts: three USPs ("The cup goes in the paper bin", accepted as the fourth; "Half price to start,
+  pause any time"; "A whole breakfast for 1.90 euro"), the fourth USP's matrix row (a low cell for the parent, support lines for the
+  early shift worker and the desk starter), three concepts ("Two schoolbags and one cup", "One shelf in the locker", "The biscuit
+  drawer stays shut"), a 30-second script (three hooks, four lines, the last a call to action), the one hook that fills a gap, a
+  15-second script (three hooks, three lines) and the Slovak of script 2 (eight texts). 10-05 to 10-11 read them; their texts name them.
+- **2b. The finished wave reads cleanly.** At the step "handoff" (`GuideStage07`, where Vera first answers: she approves Mira and her
+  script) Vera also approves concept 2, and Ada marks USPs, Personas and the matrix complete. Concepts have no mark of their own: they
+  count as done when every concept of the market is approved, so concept 2's approval is part of it. 10-01 now reads "Strategy 5 of 5
+  parts complete", and its text says the marks were made in stage 07. Stage 03's pictures keep "In progress" (unchanged), and stage
+  06's (taken at "decisions") keep "1 of 2 approved". The pictures taken at "handoff" or later show the strip complete: stage 05's
+  three late ones (05-05, 05-10, 05-11, taken at "handoff" since batch B) and stage 07's; no text names the strip's state. Concept 2's
+  approval sends Ada one more notification: the bell counts one more on later pictures. 09-05: with concept 2 approved, the portal's
+  Home has no wave to answer, so that also-entry is gone and the text says why (the first full run of batch D was red there, as it
+  should be).
+- **3. The five findings on the product's wording** are rows 219 to 223 of `docs/tech-debt.md`, each with its file and key, "OPEN, for
+  PL-10, wording": the editor's Deliverables line about "a later update", the editor's "not available" page, "You're now a Editor.",
+  the booking link's hint, the Accept box's sentence on a campaign for a wave. None was changed.
+- **4. The end, as done (2026-12-16).** One full run, 00 to 10, green (558 s; 136 screens, 160 pictures, 870 numbered controls, 212
+  "Also"). The seeder's tests, the seven files one at a time, on SQLite and on PostgreSQL 17 (a throwaway container, stopped after):
+  32 tests, 380 assertions, green. Break-reverts, each broken, seen red, restored and compared identical: the filler check (no answer
+  queued for the concepts: red, "holds the pretend AI's own filler"); the marks at "handoff" removed (red, `GuideStage07Test`); and
+  the four checks of `build.mjs` (§11). The pictures: 67 changed. 9 differ by 0 or 1 pixel (not read by eye); 12 only in the bell's
+  count; 27 read as before-and-after crops of their changed part (times, the bell, the support code on 07-10 and the brand's round
+  mark on 08-06 and 08-07, whose colour comes from the brand's id, new at every seeding); 19 read whole (the AI pictures, the strip's
+  pictures, 09-05, 10-12 and 10-13). The changed texts (09-05, 10-01, 10-05 to 10-08, 10-10 and stage 10's README) read against their
+  pictures. The four PDFs rebuilt and their first ten pages read; that reading found the cut numbers of 1b, fixed and read again.
+
 ## 1. Where the example lives (a finding that shapes the plan)
 
 **The walk's full flow runs on "Bolt Food" (and "Glovo" for a second brand). Both are real companies.** Prompt §5h asks for invented
@@ -628,17 +683,18 @@ invented-data check keeps them out of every picture.
 
 ## 7. Size
 
-As built, at the end of batch C (2026-12-16); the estimates of the first plan are replaced.
+As built, at the end of batch D (2026-12-16); the estimates of the first plan are replaced. (Batch C's table gave `shoot.mjs` as
+2,640 lines; it was 2,662 then too.)
 
 | Piece                                                                   | Real size                                                                                |
 | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Guide seeder (`GuideWalkSeeder` and the six `Guide/GuideStageNN` files) | 2,373 lines; the command `walk:seed-guide` 66                                            |
-| Its Pest tests (7 files)                                                | 1,670 lines; 32 tests, 376 assertions, green on SQLite and on PostgreSQL 17              |
-| `make.sh`, `shoot.mjs`                                                  | 184 and 2,640 lines                                                                      |
-| Screen lists (`screens.mjs` and 13 stage files)                         | 1,260 and 11,568 lines: 136 screens, 870 numbered controls, 213 "Also", 377 "Not shown"  |
-| `build.sh`, `build.mjs` (the finished guides, §11)                      | 45 and 721 lines                                                                         |
+| Guide seeder (`GuideWalkSeeder` and the six `Guide/GuideStageNN` files) | 2,569 lines; the command `walk:seed-guide` 66                                            |
+| Its Pest tests (7 files)                                                | 1,680 lines; 32 tests, 380 assertions, green on SQLite and on PostgreSQL 17              |
+| `make.sh`, `shoot.mjs`                                                  | 184 and 2,662 lines                                                                      |
+| Screen lists (`screens.mjs` and 13 stage files)                         | 1,260 and 11,570 lines: 136 screens, 870 numbered controls, 212 "Also", 377 "Not shown"  |
+| `build.sh`, `build.mjs` (the finished guides, §11)                      | 45 and 838 lines                                                                         |
 | Pictures                                                                | 160, in 11 stage folders, with 136 screen texts, 11 stage READMEs and the main README    |
-| One full run (00 to 10)                                                 | 562 s (9 min 22 s) on Pedram's Mac, nothing skipped, coverage green with nothing missing |
+| One full run (00 to 10)                                                 | 558 s (9 min 18 s) on Pedram's Mac, nothing skipped, coverage green with nothing missing |
 
 ## 8. Questions for Pedram
 
@@ -701,7 +757,8 @@ Written at the end of batch C (2026-12-16), after the full run. Everything the g
    - 09-01 pictures the second wave, "Oatvane Summer": one wave cannot hold four batch states at once (the stage 09 helper's
      finding). "Send to client" is shut there ("Every approved job is already in a batch"); it is pictured open in 09-02.
    - 10-04 is the question still waiting ("Waiting to start…"): the guide runs no worker for the AI's own queue, so that question is
-     never answered; the answered drafts are 10-05 to 10-10, made by the seeder.
+     never answered; the answered drafts are 10-05 to 10-10, made by the seeder (with texts written for the example: batch D, ruling
+     2a).
 7. **Never in any picture, by rule:** a real person's photo, a company's or person's real name or address (only invented ones: the
    run's invented-data check); a key, a token or a code. The invitation's link (08-02) is read from the guide's own mail catcher and
    opened, never written down; the two-step codes are fetched and typed by the run, never written down.
@@ -712,11 +769,17 @@ Written at the end of batch C (2026-12-16), after the full run. Everything the g
 creator, the editor and the client. Nothing it builds is committed.
 
 - **What each guide holds, in order:** a cover (the reader, the date, "Catalyst Production Line", and that everyone in it is
-  invented); the contents, with links; "How to read a picture" (from the main README); the reader's stage-00 frame picture; then the
-  ten stages in the main README's order and words. A stage with screens for the reader has its "Before you start", only that reader's
-  screens (each with its words, pictures, numbered list, "Also on this screen" and "Not shown"; the lines "Reader:" and "Read from:"
-  are left out, as they name the reader again and the code's files), and its "What happens next". A stage with none is one line: who
-  works in it. A screen's number in the text ("(07-02)") is a link where that screen is in the same guide, and plain text where it is
+  invented); the contents, with links; "How to read a picture" (from the main README); "The Production Line in ten steps" (batch D,
+  ruling 1d: one line for each stage, who does what, this reader's own steps in bold, then "Your part starts at step N."); the
+  reader's stage-00 frame picture; then the ten stages in the main README's order and words. A stage with screens for the reader has
+  its "Before you start", only that reader's screens (each with its words, pictures, numbered list, "Also on this screen" and "Not
+  shown"; the lines "Reader:", "Read from:" and "Opened in the run, …" are left out, as they name the reader again, the code's files
+  or the run's own checks: batch D, ruling 1a), and its "What happens next". A stage with none is one line: who works in it; several
+  such stages in a row are one block ("Stages 01 to 07: the agency, the client and the creator work here; your work starts in stage
+  08.", batch D, ruling 1c). A list's numbers are drawn in Verdana, whose "1" has a foot (batch D, ruling 1b: in the system face "10"
+  could read as "I0"; Chrome prints a list's own marker in the text's face whatever `::marker` says, so the numbers are the list's own
+  counter, which keeps a list's start); every list leaves room on its left for its highest number, the contents too (36px: with
+  22px its "10." was cut at the page's edge). A screen's number in the text ("(07-02)") is a link where that screen is in the same guide, and plain text where it is
   not. The platform admin's three screens (08-20, 10-12, 10-13) are in no guide: the prompt names four readers.
 - **The PDF** is the guide's page printed by the browser (A4): a picture is never cut across two pages, and each picture is kept on one
   page with its own heading above it ("Picture a: …", where a screen has several) and the first two lines of its numbered list: a
@@ -746,3 +809,8 @@ creator, the editor and the client. Nothing it builds is committed.
   Broken on purpose with the old 235mm: red for the agency's s-05-06 (273mm) and the editor's s-08-02 (276mm); restored, green. Its
   first form measured before the PDF was made and left the page in the screen's look, so the PDF printed dark: seen on reading the
   PDF, moved after it, the PDF read again (editor, pages 7 and 8: 08-02's picture on one page with the start of its list).
+  **Added in batch D,** each broken on purpose once and seen red, then restored (`build.mjs` compared identical): the line "Opened in
+  the run" in a guide (the line let through: red for all four guides); two stages in a row with nothing for the reader, each with its
+  own heading (the grouping turned off: red for the creator, the editor and the client); "The Production Line in ten steps" longer
+  than a page (its lines spaced out: red, 316mm, all four); a list's highest number wider than its list's room (the contents' old
+  22px: red for the agency, "13." needs 29px, and the client, "11.").

@@ -8,7 +8,7 @@ Reader: the agency · computer width (1600)
 
 **How to get there.** USPs (03-01) → AI draft → Ask (10-03). "AI drafts waiting below" above the cards leads here.
 
-**In this picture.** The AI wrote three drafts; Ada accepted the first, which is now the fourth USP card, "Sample reason 1". Two drafts wait. The USPs are shared with Oatvane, so the box warns that accepting shows a USP to the client at once.
+**In this picture.** The AI wrote three drafts; Ada accepted the first, which is now the fourth USP card, "The cup goes in the paper bin". Two drafts wait. The USPs are shared with Oatvane, so the box warns that accepting shows a USP to the client at once.
 
 **The usual order.** Read each draft; Edit it where the words are not right; Accept the good ones and throw away the rest.
 

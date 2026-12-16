@@ -8,7 +8,7 @@ Reader: the agency · computer width (1600)
 
 **How to get there.** Brand → the wave (02-06) → Progress.
 
-**In this picture.** Oatvane Spring at the end of the story (stages 08 and 09): every step is done and the bar says "Every ad of this wave is approved by the client." Mira Novak is the wave's one agreed creator, so each step counts "1 of 1". Ada sent one of her ads back to Edna once (agency round 1, the inner curve from Agency review back to Editing), and Oatvane asked for one change (client round 1, the outer curve from Client review back to Editing). The strategy step notes that 4 parts were never marked complete.
+**In this picture.** Oatvane Spring at the end of the story (stages 08 and 09): every step is done and the bar says "Every ad of this wave is approved by the client." Mira Novak is the wave's one agreed creator, so each step counts "1 of 1". Ada sent one of her ads back to Edna once (agency round 1, the inner curve from Agency review back to Editing), and Oatvane asked for one change (client round 1, the outer curve from Client review back to Editing). The strategy step has nothing left open: Ada marked its parts complete in stage 07, once Oatvane had approved.
 
 **The usual order.** Read the bar at the top first: while something waits, it names the next thing to do and has a button that opens the page for it. Then point at an "i" to read what happened in a round (10-02).
 

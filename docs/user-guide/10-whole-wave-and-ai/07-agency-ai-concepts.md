@@ -36,7 +36,7 @@ Above the dashed line: the page's title row, to show where this is (the page goe
 
 ## Not shown in this picture
 
-- The third draft, "Sample idea 3" for SK3 "The desk starter", is left out of this picture: it has the same parts and buttons.
+- The third draft, "The biscuit drawer stays shut" for SK3 "The desk starter", is left out of this picture: it has the same parts and buttons.
 - The market full (30 concepts): "This market has the most concepts it can have. Archive one before you ask for drafts."
 - No persona or no USP yet: "There is nothing to write concepts from yet."
 

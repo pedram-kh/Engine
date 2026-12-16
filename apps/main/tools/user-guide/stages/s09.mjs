@@ -346,7 +346,7 @@ export const BUILT_09 = {
     what: 'When the agency sends ads, Home has a task "Review … ads in" the batch, at the top of "What needs you", until the client people send their feedback. Every client person of the brand is also told by e-mail.',
     how: 'The portal opens on Home after the sign-in; the Home tab of the header comes back to it.',
     state:
-      'Ada has sent "Mira · first look" (three ads). Vera has decided two and not sent, so the task stays, on top. Below it, the tasks of the earlier stages still open: the questionnaire, the agency\'s request for product photos, an item of Oatvane Spring to approve, and the kick-off call.',
+      'Ada has sent "Mira · first look" (three ads). Vera has decided two and not sent, so the task stays, on top. Below it, the tasks of the earlier stages still open: the questionnaire, the agency\'s request for product photos and the kick-off call. Oatvane Spring has nothing left for Vera to approve: she approved concept 2 in stage 07, so its task (04-05) is gone.',
     usual: 'Press Review; decide every ad; Submit (09-08 to 09-10).',
     controls: [
       {
@@ -366,11 +366,6 @@ export const BUILT_09 = {
         sel: '[data-test^="home-need-request-"] [data-test="home-need-open"]',
         name: 'Upload a file (a file the agency asked for)',
         does: 'As on 04-05: Files opens with the request marked (01-13).',
-      },
-      {
-        sel: '[data-test^="home-need-wave-"] [data-test="home-need-open"]',
-        name: 'Review (a wave to answer)',
-        does: 'As on 04-05: the wave opens (04-06).',
       },
       {
         sel: '[data-test="home-kickoff-open"]',
