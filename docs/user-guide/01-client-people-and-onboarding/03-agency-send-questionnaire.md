@@ -20,10 +20,10 @@ Above the dashed line: the page's title row, to show where this is (the page goe
 
 1. **Send again**: Sends the e-mail "Please answer the questionnaire for Oatvane" to every client person of the brand. Before the first sending it reads "Send questionnaire". Next: "Sent again to 3 people." The client people find the questionnaire on their Home (01-06).
 2. **Open the answers**: The answers so far, question by question. Next: The answers page opens (01-11). Who: Everyone of the agency who sees the brand.
-3. **Booking link for the kick-off call**: A link to book the kick-off call (it must start with https://). The client sees it on Home and after submitting. Next: Save link becomes pressable.
+3. **Booking link for the kick-off call**: A link to book the kick-off call (it must start with https://). The client sees it on Home ("Book a time", 01-06) and after submitting; the line under the field names only the second. Next: Save link becomes pressable.
 4. **Save link**: Saves the booking link. Shut until the link is changed. Next: "Saved"; a link that does not start with https:// says "Enter a link that starts with https://".
-5. **Meta partner ID**: This brand's own Meta partner ID (5 to 24 digits), shown to the client in the questionnaire's Access section. Empty uses the agency's own value from its settings. Next: Save becomes pressable.
-6. **Design contact email**: The address the client is asked to share Figma files with, in the questionnaire's Access section. Empty uses the agency's value. Next: Save becomes pressable.
+5. **Meta partner ID**: This brand's own Meta partner ID (5 to 24 digits), shown to the client in the questionnaire's Access section. Empty uses the agency's own value from its settings; where the agency has none, as here, nothing is shown (the line under the field says which). Next: Save becomes pressable.
+6. **Design contact email**: The address the client is asked to share Figma files with, in the questionnaire's Access section. Empty uses the agency's value; where it has none, as here, nothing is shown. Next: Save becomes pressable.
 7. **Save**: Saves the two contacts. Shut until one is changed. Next: "Saved".
 
 ## Also on this screen

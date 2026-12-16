@@ -15,6 +15,9 @@ import { BUILT_04, README_04 } from './stages/s04.mjs'
 import { BUILT_05, README_05 } from './stages/s05.mjs'
 import { BUILT_06, README_06 } from './stages/s06.mjs'
 import { BUILT_07, README_07 } from './stages/s07.mjs'
+import { BUILT_08, README_08 } from './stages/s08.mjs'
+import { BUILT_09, README_09 } from './stages/s09.mjs'
+import { BUILT_10, README_10 } from './stages/s10.mjs'
 
 export const STAGES = [
   ['00', 'around-every-screen', 'Around every screen: the menus, the bell and your name'],
@@ -44,12 +47,21 @@ export const STEPS = [
   'handoff',
   'brief',
   'footage',
+  'pool',
   'job',
+  'review',
+  'revision',
+  'delivered',
   'batch',
+  'feedback',
+  'rework',
+  'again',
+  'signed',
+  'ai',
 ]
 
-/** The stages built (ruling 8 of 2026-12-15: batch A, stages 00 to 04 and the four pilots; batch B, stages 05 to 07). */
-export const DONE = ['00', '01', '02', '03', '04', '05', '06', '07']
+/** The stages built (ruling 8 of 2026-12-15: batch A, stages 00 to 04 and the four pilots; batch B, 05 to 07; batch C, 08 to 10). */
+export const DONE = ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10']
 
 /** Every screen of the plan: stage, number, file name (reader first), reader, where it is, who signs in. */
 const P = (stage, nn, name, where, who) => ({
@@ -127,8 +139,10 @@ export const PLAN = [
     '/creator/jobs/:c, /creator/assignments (changed part)',
     'Mira',
   ),
-  // 05-02 agency-messages-held-back (changed part): stopped, 2026-12-16 (PLAN.md §4, stage 05): it needs a creator who applied and was
-  // accepted but not told; the example's two creators were invited.
+  // 05-02: built in batch C (ruling a of 2026-12-16: Nina Holub applies and is accepted untold). The agency's direct thread with her: the
+  // address /messages/c/:c/:a of the plan is the newer inbox's, behind messages_v2_inbox_enabled (off, as in production); the line is
+  // the same in the direct thread.
+  P('05', '02', 'agency-messages-held-back', '/messages/:creator (changed part)', 'Ada'),
   P('05', '03', 'agency-creators', '…/strategy/creators', 'Ada'),
   P('05', '04', 'agency-creator-picker', 'same, "Add creators" (dialog)', 'Ada'),
   P('05', '05', 'agency-creator-history', 'same (dialog)', 'Ada'),
@@ -520,12 +534,16 @@ export const BUILT = {
       },
       {
         sel: '[data-test="script-angle"]',
+        // Ruling d of 2026-12-16: its badge inside its own outline.
+        badge: 'inside',
         label: /Angle/,
         does: 'The story of the video in one sentence, taken from the matrix or written here.',
         next: 'Saves by itself; the creator reads it in the brief.',
       },
       {
         sel: '[data-test="script-angle-live"]',
+        // Ruling d of 2026-12-16: its badge inside its own outline.
+        badge: 'inside',
         label: "Use the persona's angle",
         does: "Puts the persona's angle from the matrix back in place of the text written here. It shows only when the text differs.",
         next: 'The angle box shows the matrix text again.',
@@ -559,6 +577,8 @@ export const BUILT = {
       },
       {
         sel: '[data-test="notes-panel"]',
+        // Ruling d of 2026-12-16: its badge inside its own outline.
+        badge: 'inside',
         own: true,
         label: 'Notes',
         does: "Internal notes about all the scripts of this market, for the agency's team; the client never sees them.",
@@ -863,7 +883,7 @@ export const BUILT = {
     what: "Everything needed to edit one creator's ads: what to deliver, the approved script in both languages with the approved clips beside each part, the brand kit and a question thread with the agency. From here the editor downloads the files and goes on to upload the finished ads.",
     how: 'Editor app → My jobs → the job.',
     state:
-      "Ada gave Mira's job to Edna. Edna asked whether the price should be on screen in the last line, and Ada answered. No ad is uploaded yet.",
+      'Ada gave Mira\'s job to Edna. Edna asked whether the price should be on screen in the last line, and Ada answered. No ad is uploaded yet. Oatvane\'s kit is empty in this example, so the list says "The brand kit is empty."',
     usual:
       'Read what to deliver and the script with its clips; download everything; ask the agency in the thread if something is unclear; then press Upload final ads.',
     repeats: [
@@ -968,7 +988,7 @@ export const BUILT = {
       'Warning: when the script changes after the job was given, a line says so with the date; when the script is removed, the job is on hold.',
       'A round of changes: when the agency or the client asks for changes, a line at the top opens the round (08-14, 09-14).',
       'Refusal: "Give back" disappears once a final ad is uploaded; a job that is not the editor\'s reads as not available.',
-      'Brand kit: Oatvane\'s kit is empty in this example, so the list says "The brand kit is empty."',
+      'Brand kit: with files in the kit, each is listed with its name, its kind and Download.',
     ],
     read: [
       'apps/main/src/modules/editing/pages/EditorJobPage.vue',
@@ -979,6 +999,10 @@ export const BUILT = {
       'EditorJobPage.spec.ts (test names)',
     ],
   },
+
+  // Stage 08's other screens (Guide\GuideStage08's steps, and "job"): after its pilot, so a screen of the step "job" whose
+  // preparation changes the page comes after the pilot's picture.
+  ...BUILT_08,
 
   '09-09': {
     title: "The client's ad player",
@@ -1039,6 +1063,7 @@ export const BUILT = {
       {
         sel: '[data-test="review-speed"]',
         label: /.+/,
+        name: 'Speed (1.0x)',
         does: 'The playing speed; each press moves to the next speed.',
         next: 'The ad plays at that speed.',
       },
@@ -1175,6 +1200,9 @@ export const BUILT = {
       'apps/portal/tests/unit/pl8.ads.spec.ts (test names, part j)',
     ],
   },
+  // Stage 09's other screens (Guide\GuideStage09's steps, and "delivered" and "batch"), after its pilot; then stage 10's.
+  ...BUILT_09,
+  ...BUILT_10,
 }
 
 /** The stage READMEs this run writes (the others when their stage is built). */
@@ -1187,6 +1215,9 @@ export const READMES = {
   ...(README_05 ? { '05': README_05 } : {}),
   ...(README_06 ? { '06': README_06 } : {}),
   ...(README_07 ? { '07': README_07 } : {}),
+  ...(README_08 ? { '08': README_08 } : {}),
+  ...(README_09 ? { '09': README_09 } : {}),
+  ...(README_10 ? { 10: README_10 } : {}),
 }
 
 /** The main README (docs/user-guide/README.md): the words around the lists the run writes. */

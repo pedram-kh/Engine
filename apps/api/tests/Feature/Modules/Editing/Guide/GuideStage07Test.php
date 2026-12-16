@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Modules\Agencies\Models\Agency;
+use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
+use App\Modules\Messaging\Support\UntoldApplicant;
 use Database\Seeders\GuideWalkSeeder;
 use Database\Seeders\Pl63WalkSeeder;
 use Database\Seeders\Pl73WalkSeeder;
@@ -79,6 +82,31 @@ function guide07Mira(): array
         'brief' => $id === null ? null : 'sent',
         'acknowledged_at' => $id === null ? null : (clone $brief)->value('acknowledged_at'),
         'footage' => $id === null ? null : DB::table('footage_submissions')->where('brief_id', $id)->value('state'),
+    ];
+}
+
+/**
+ * Nina Holub (ruling a of 2026-12-16): whether the campaign is on the jobs board, her application, her job, its hidden marker, whether
+ * she is in the wave, and the product's own "not told" answer for the agency's thread with her (the line of 05-02).
+ *
+ * @return array{listed: bool, application: string|null, job: string|null, hidden: bool|null, reveal: string|null, in_wave: bool, untold: bool}
+ */
+function guide07Nina(): array
+{
+    $creator = Creator::query()->withoutGlobalScopes()->where('user_id', DB::table('users')->where('email', 'nina'.GuideWalkSeeder::DOMAIN)->value('id'))->firstOrFail();
+    $campaign = DB::table('waves')->where('name', GuideWalkSeeder::WAVE)->value('campaign_id');
+    $job = DB::table('campaign_assignments')->where('campaign_id', $campaign)->where('creator_id', $creator->id);
+    $marker = DB::table('assignment_candidate_markers')->where('assignment_id', (clone $job)->value('id'));
+    $hidden = (clone $marker)->value('hidden');
+
+    return [
+        'listed' => (bool) DB::table('campaigns')->where('id', $campaign)->value('listed_on_jobs_board'),
+        'application' => DB::table('campaign_applications')->where('campaign_id', $campaign)->where('creator_id', $creator->id)->value('status'),
+        'job' => (clone $job)->value('status'),
+        'hidden' => $hidden === null ? null : (bool) $hidden,
+        'reveal' => (clone $marker)->value('reveal_reason'),
+        'in_wave' => DB::table('wave_creators')->where('creator_id', $creator->id)->exists(),
+        'untold' => UntoldApplicant::is(Agency::query()->where('slug', GuideWalkSeeder::AGENCY_SLUG)->firstOrFail(), $creator),
     ];
 }
 
@@ -169,4 +197,24 @@ it('footage: works from a brief that 07-08 already acknowledged in the page (rea
     // Submitted, and the time of "I have read it" is still the one made in the page. (The step skips its own acknowledge here; the
     // product's acknowledge is idempotent too, so a second one would not move the time either: this case proves the path, not the skip.)
     expect(guide07Mira())->toMatchArray(['acknowledged_at' => $confirmed, 'footage' => 'submitted']);
+});
+
+it('Nina Holub (ruling a): she applies at "wave", is accepted untold at "handoff", and is told she was not selected at "brief"', function (): void {
+    // Stage 02: the campaign is on the jobs board and her application waits (the board's Applied column); no job yet.
+    guide07Seed('wave');
+    expect(guide07Nina())->toMatchArray(['listed' => true, 'application' => 'pending', 'job' => null, 'in_wave' => false, 'untold' => false]);
+
+    // "handoff": accepted from the Applications tab, a candidate at once, hidden from her (the line of 05-02), and in Slovakia.
+    guide07Seed('handoff');
+    $nina = guide07Nina();
+    expect($nina)->toMatchArray(['job' => 'contracted', 'hidden' => true, 'reveal' => null, 'in_wave' => true, 'untold' => true])
+        ->and($nina['application'])->not->toBe('pending')
+        ->and(GuideWalkSeeder::ids()['nina_assignment'])->not->toBeNull()
+        // Lena is still undecided too (the two of 07-04's "All remaining candidates").
+        ->and(guide07Lena())->toBe(['status' => 'contracted', 'note' => null]);
+
+    // "brief": told she was not selected, with no note; her outcome is revealed, so the agency's thread no longer says "not told".
+    guide07Seed('brief');
+    expect(guide07Nina())->toMatchArray(['job' => 'cancelled', 'reveal' => 'not_selected', 'untold' => false])
+        ->and(guide07Lena())->toBe(['status' => 'cancelled', 'note' => GuideWalkSeeder::S07_LENA_NOTE]);
 });

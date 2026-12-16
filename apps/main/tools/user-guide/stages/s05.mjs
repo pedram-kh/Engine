@@ -135,6 +135,100 @@ export const BUILT_05 = {
     ],
   },
 
+  '05-02': {
+    title: 'Messages with a creator who has not been told',
+    // Ruling a of 2026-12-16: Nina Holub applied (stage 02) and Ada accepted her at the step "handoff" without telling her; she is
+    // told she was not selected at the step "brief", so the line shows only at "handoff".
+    seed: 'handoff',
+    signIn: ADA,
+    // As the product's own links open it (the board's Message, the creator's profile): with her name, for the title.
+    url: (ids) => `/messages/${ids.nina_creator}?name=${encodeURIComponent('Nina Holub')}`,
+    ready: '[data-test="relationship-not-told-line"]',
+    titleRow: ['[data-test="agency-inbox-header"]'],
+    who: "The agency's team: an admin, a manager or a staff member.",
+    what: "The agency's messages with one creator. When the creator applied to a campaign made for a wave and the agency accepted her, she is a candidate but has not been told: the brand still chooses. A quiet line above the box says so, so that nobody gives it away by mistake. The box works as usual.",
+    how: 'Messages → the creator in the list (or her name on the campaign or in the creators step).',
+    state:
+      'Nina Holub applied to "Oatvane Spring campaign" from the jobs board with a note; Ada accepted her and put her in Slovakia, and has written nothing to her. The line reads "This creator has not been told they were accepted."',
+    usual:
+      'Write only what does not give the decision away; the creator hears it when the brief is sent (07-03) or when she is told she was not selected (07-04).',
+    controls: [
+      {
+        sel: '[data-test="relationship-thread-avatar-link"]',
+        label: /./,
+        name: "Nina's picture",
+        does: "Opens the creator's profile (no photo here: the first letter of her name).",
+        next: "The creator's page in My creators opens.",
+      },
+      {
+        sel: '[data-test="relationship-thread-title"]',
+        label: 'Nina Holub',
+        does: "The creator's name; it opens her profile too.",
+        next: 'As above.',
+      },
+      {
+        sel: '[data-test="relationship-attach-toggle"]',
+        label: 'Attachment',
+        does: 'Adds a file or a link to the message.',
+        next: 'A small menu opens with a file button and "Add link".',
+        opens: {
+          sel: '[data-test="relationship-attach-menu"]',
+          what: 'the attachment menu',
+          close: '[data-test="relationship-attach-toggle"]',
+        },
+      },
+      {
+        sel: '[data-test="relationship-compose-body"]',
+        label: /./,
+        name: 'The message box',
+        does: 'A message to the creator. The line above it says that she has not been told she was accepted.',
+        next: 'Sent with the button beside it; she reads it in her messages.',
+      },
+      {
+        sel: '[data-test="relationship-send"]',
+        label: /./,
+        name: 'Send',
+        does: 'Sends the message, at once.',
+        next: 'The message shows in the conversation.',
+      },
+    ],
+    also: [
+      {
+        sel: '[data-test="agency-inbox-new"]',
+        name: 'New conversation (the pencil, in the title row)',
+        does: 'Starts a conversation with another creator of the agency.',
+      },
+      {
+        sel: '[data-test="agency-inbox-search"] input',
+        name: 'Search creators or messages',
+        does: 'Finds a conversation in the list by name or by its words.',
+      },
+      {
+        sel: '[data-test="agency-inbox-toggle-all"], [data-test="agency-inbox-toggle-unread"]',
+        name: 'All, Unread',
+        does: 'Shows every conversation, or only those with messages not read yet.',
+      },
+      {
+        sel: '[data-test="relationship-inbox-start"]',
+        name: 'Start a conversation',
+        does: 'Shown while the list is empty: the same as the pencil. The list is empty here because nobody has written to Nina yet.',
+      },
+    ],
+    notShown: [
+      'Told: once the brief is sent or she is told she was not selected, the line is gone.',
+      'A creator who was invited (Mira, Lena) never has the line: an invitation tells her.',
+      'The Messages tab of her card on the board (07-12) shows the same line above its box. Only when her direct thread is closed as well is the box there shut, with the same words in its place.',
+    ],
+    read: [
+      'apps/main/src/modules/agency/components/AgencyRelationshipThreadView.vue',
+      'agency/components/AgencyRelationshipThreadView.notTold.spec.ts',
+      'messaging/pages/AgencyRelationshipThreadPage.vue, messaging/components/ChatPanel.vue (the campaign thread: "chat-not-told")',
+      'apps/api/app/Modules/Messaging/Support/UntoldApplicant.php',
+      'apps/api/app/Modules/Messaging/Http/Controllers/AgencyRelationshipMessageController.php',
+      'apps/api/app/Modules/Campaigns/Services/WaveApplicantCandidates.php',
+    ],
+  },
+
   '05-03': {
     title: 'The creators of a market',
     seed: 'scripts',
@@ -337,7 +431,7 @@ export const BUILT_05 = {
     what: "The creators of a wave come from its campaign: those who applied and those the agency invited. The box lists them, filtered to the market's countries; tick the ones to add, and choose the persona they speak for.",
     how: 'Creators (05-03) → Add creators.',
     state:
-      'Nobody is in the wave yet. The campaign "Oatvane Spring campaign" has two creators in Slovakia: Lena Varga, invited and "Accepted", and Mira Novak, invited and not yet answered ("Contacted"). Ada has ticked Mira; nothing is added yet.',
+      'Nobody is in the wave yet. The campaign "Oatvane Spring campaign" has three creators in Slovakia: Lena Varga, invited and "Accepted"; Mira Novak, invited and not yet answered ("Contacted"); and Nina Holub, who applied to the campaign and has had no answer ("Shortlisted", "Applied"). Ada has ticked Mira; nothing is added yet.',
     usual:
       'Tick the creators; choose the persona they speak for, or leave it to choose per creator later; press Add. They appear in the step as cards, in the order they were added.',
     controls: [
@@ -392,6 +486,11 @@ export const BUILT_05 = {
         sel: '[data-test^="picker-card-"][aria-label="Lena Varga"]',
         name: "Lena Varga's card",
         does: "The same as Mira Novak's card; not ticked.",
+      },
+      {
+        sel: '[data-test^="picker-card-"][aria-label="Nina Holub"]',
+        name: "Nina Holub's card",
+        does: 'The same as Mira Novak\'s card; not ticked. Its tag reads "Applied" where the others read "Invited": she applied to the campaign herself.',
       },
     ],
     notShown: [
@@ -704,7 +803,7 @@ export const BUILT_05 = {
     what: 'Every send freezes the script as it is, as a numbered version, for the client to approve. After the first, the button reads "Send new version": the client then answers the new version.',
     how: 'The script editor (05-06) → "Send new version" in the bar.',
     state:
-      "Version 1 of Mira's Script 1 was sent and approved by Vera Client (stage 06). The box would send version 2; nothing is sent.",
+      "Version 1 of Mira's Script 1 was sent and approved by Vera Client (stage 06). The box would send version 2; nothing is sent. Nina Holub, accepted in 05-02, is in the list on the left with no script yet.",
     usual:
       'Change what the client asked for; press Send new version; confirm with "Send version 2".',
     controls: [
@@ -748,7 +847,8 @@ export const BUILT_05 = {
     who: WHO_STRATEGY,
     what: "Every version sent to the client, newest first, frozen as it was sent: who sent it, when, and the client's newest answer on it with what they wrote.",
     how: 'The script editor (05-06) → "Sent versions (1)" in the bar.',
-    state: "Version 1 of Mira's Script 1 was sent by Ada and approved by Vera Client (stage 06).",
+    state:
+      "Version 1 of Mira's Script 1 was sent by Ada and approved by Vera Client (stage 06). Nina Holub, accepted in 05-02, is in the list on the left with no script yet.",
     usual: 'Open a version to read it exactly as it was sent, beside what has changed since.',
     controls: [
       {

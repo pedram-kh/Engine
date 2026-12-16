@@ -9,6 +9,7 @@
 ## The screens, in order
 
 - [01 A wave's invitation, on the creator's phone](01-creator-candidate-invitation.md): A campaign made for a wave invites a creator as a candidate: the brand still chooses its creators. Reader: the creator.
+- [02 Messages with a creator who has not been told](02-agency-messages-held-back.md): The agency's messages with one creator. Reader: the agency.
 - [03 The creators of a market](03-agency-creators.md): Step 5: which creators make the wave's videos in each market, and which persona each one speaks for. Reader: the agency.
 - [04 Adding creators from the campaign](04-agency-creator-picker.md): The creators of a wave come from its campaign: those who applied and those the agency invited. Reader: the agency.
 - [05 A creator's history of client decisions](05-agency-creator-history.md): Every answer the client gave on one creator, newest first: who decided, when, and what they wrote. Reader: the agency.

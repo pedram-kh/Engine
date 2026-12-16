@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders\Guide;
 
+use App\Modules\Campaigns\Models\Campaign;
+use App\Modules\Campaigns\Models\CampaignApplication;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
@@ -13,10 +15,12 @@ use App\Modules\Strategy\Models\FootageSubmission;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveHandoffSetting;
+use App\Modules\Strategy\Models\WavePersona;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptVersion;
 use App\Modules\Strategy\Services\ClientActor;
 use App\Modules\Strategy\Services\ClientAnswerService;
+use App\Modules\Strategy\Services\WaveCreatorService;
 use App\Modules\Waves\Models\Wave;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
@@ -25,9 +29,11 @@ use RuntimeException;
 /**
  * Stage 07 of the picture guide, "The brief and the footage": the seeder's steps
  * - "handoff": Vera approves Mira and her script (Lena Varga, the wave's second creator, is not chosen: Vera decides nothing on her);
- *   Ada sets the wave's brief dates and its notes for creators. No brief is sent and nobody is told anything yet (07-01 to 07-04).
+ *   Ada sets the wave's brief dates and its notes for creators. Then she accepts Nina Holub's application (ruling a: a candidate who is
+ *   not told, 05-02) and puts her in Slovakia, undecided like Lena. No brief is sent and nobody is told anything yet (07-01 to 07-04).
  * - "brief": Ada sends the brief to Mira, then tells Lena that she was not selected, with a short note (the wave's creators step,
- *   "Tell them they were not selected"). Mira has not opened the brief yet (the pilot 07-05); Lena's job page says so (07-10).
+ *   "Tell them they were not selected"). Mira has not opened the brief yet (the pilot 07-05); Lena's job page says so (07-10). Then
+ *   Nina is told the same, with no note.
  * - "footage": Mira confirms she has read the brief (unless a picture of the step "brief" did it in the page already: 07-08 presses
  *   "I have read it" as its own moment), uploads a clip for every hook and line, and submits (07-11, 07-12; stage 08 then approves).
  *
@@ -59,6 +65,18 @@ trait GuideStage07
             'ack_by_on' => $today->addDays(3)->toDateString(), 'film_by_on' => $today->addDays(12)->toDateString(), 'upload_by_on' => $today->addDays(16)->toDateString(),
             'creator_notes' => 'Film in daylight, by a window if you can. Keep the cup in your hand while you speak, with the label towards the camera.',
         ]);
+
+        // Ruling a of 2026-12-16: Ada accepts Nina Holub's application (she applied in stage 02) from the campaign's Applications tab. On a
+        // campaign for a wave that makes her a candidate at once, and she is not told (05-02). Ada puts her in Slovakia for the third
+        // persona, so that "All remaining candidates" (07-04) lists her with Lena. Vera decides nothing on her.
+        $nina = self::s07Nina();
+        $application = CampaignApplication::query()->withoutGlobalScopes()->where('campaign_id', $wave->campaign_id)->where('creator_id', $nina?->id)->value('ulid')
+            ?? throw new RuntimeException('GuideWalkSeeder: Nina Holub has not applied (stage 02 does it).');
+        $campaign = (string) Campaign::query()->withoutGlobalScopes()->whereKey($wave->campaign_id)->value('ulid');
+        $this->request($this->admin, 'POST', "/api/v1/agencies/{$this->agency->ulid}/campaigns/{$campaign}/applications/{$application}/accept", []);
+        $personas = WavePersona::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->orderBy('id')->pluck('ulid')->all();
+        app(WaveCreatorService::class)->add($this->brand, $wave, $this->admin, $this->market($wave), [(string) $nina?->ulid], (string) $personas[2]);
+        $this->flagOn();
     }
 
     private function stepBrief(): void
@@ -72,6 +90,10 @@ trait GuideStage07
         // ("not selected"), she is told in the app and by e-mail, and her page says so (07-10). Vera is not told.
         $lena = self::s07LenaSlot($wave) ?? throw new RuntimeException('GuideWalkSeeder: Lena Varga is not in the wave (stage 05 puts her there).');
         $this->strategy($wave, 'POST', "creators/{$lena->ulid}/not-selected", ['note' => self::S07_LENA_NOTE]);
+        $this->flagOn();
+        // Then Nina, with no note: she had never been told she was accepted, and now her application reads as not selected.
+        $nina = self::s07NinaSlot($wave) ?? throw new RuntimeException('GuideWalkSeeder: Nina Holub is not in the wave (the step "handoff" puts her there).');
+        $this->strategy($wave, 'POST', "creators/{$nina->ulid}/not-selected", []);
         $this->flagOn();
     }
 
@@ -91,6 +113,22 @@ trait GuideStage07
     private function s07Acknowledged(WaveCreator $slot): bool
     {
         return HandoffBrief::query()->withoutGlobalScopes()->where('wave_creator_id', $slot->id)->whereNotNull('acknowledged_at')->exists();
+    }
+
+    /** Nina Holub, the creator who applied (ruling a), or null before stage 02 makes her. */
+    private static function s07Nina(): ?Creator
+    {
+        $user = User::query()->where('email', 'nina'.self::DOMAIN)->value('id');
+
+        return $user === null ? null : Creator::query()->withoutGlobalScopes()->where('user_id', $user)->first();
+    }
+
+    /** Nina's place in the wave (the step "handoff"), or null before that. */
+    private static function s07NinaSlot(Wave $wave): ?WaveCreator
+    {
+        $nina = self::s07Nina();
+
+        return $nina === null ? null : WaveCreator::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('creator_id', $nina->id)->first();
     }
 
     /** Lena Varga's place in the wave (stage 05 adds her after Mira), or null before that. */
@@ -134,7 +172,8 @@ trait GuideStage07
 
     /**
      * The ids stage 07's pictures need beyond GuideWalkSeeder::ids(), by name (null where the example has not got there): Lena
-     * Varga's place in the wave (her card in the creators step, 07-04) and her job on the campaign (her page, 07-10).
+     * Varga's place in the wave (her card in the creators step, 07-04) and her job on the campaign (her page, 07-10); Nina Holub's place
+     * and job (her messages with the agency, 05-02).
      *
      * @return array<string, string|null>
      */
@@ -144,6 +183,11 @@ trait GuideStage07
         $assignment = $lena === null || $wave === null ? null : CampaignAssignment::query()->withoutGlobalScopes()
             ->where('campaign_id', $wave->campaign_id)->where('creator_id', $lena->creator_id)->orderByDesc('id')->value('ulid');
 
-        return ['lena_slot' => $lena?->ulid, 'lena_assignment' => $assignment === null ? null : (string) $assignment];
+        $nina = self::s07Nina();
+        $ninaAssignment = $nina === null || $wave === null ? null : CampaignAssignment::query()->withoutGlobalScopes()
+            ->where('campaign_id', $wave->campaign_id)->where('creator_id', $nina->id)->orderByDesc('id')->value('ulid');
+
+        return ['lena_slot' => $lena?->ulid, 'lena_assignment' => $assignment === null ? null : (string) $assignment,
+            'nina_creator' => $nina?->ulid, 'nina_slot' => $wave === null ? null : self::s07NinaSlot($wave)?->ulid, 'nina_assignment' => $ninaAssignment === null ? null : (string) $ninaAssignment];
     }
 }

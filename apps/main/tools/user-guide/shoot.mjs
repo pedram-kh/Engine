@@ -32,6 +32,10 @@ const REPO = process.env.UG_REPO ?? join(HERE, '..', '..', '..', '..')
 const OUT = join(REPO, 'docs', 'user-guide')
 const MAIN = 'http://127.0.0.1:5173'
 const PORTAL = 'http://127.0.0.1:5175'
+// The platform admin's app (08-20, 10-12, 10-13; batch C).
+const ADMIN = 'http://127.0.0.1:5174'
+/** Where each app of a screen's `signIn.app` is served. */
+const BASE = { main: MAIN, portal: PORTAL, admin: ADMIN }
 const DOMAIN = '@guide.example.test'
 const ALLOWED_ADDRESS = /^[a-z0-9._-]+@[a-z0-9.-]+\.example\.test$/i
 const REAL_NAMES = /\b(Bolt Food|Glovo)\b/i
@@ -42,6 +46,12 @@ const ONLY = (process.env.UG_ONLY ?? '')
   .filter(Boolean)
 /** The height a picture may have, in the page's own pixels (ruling 2). */
 const MAX_HEIGHT = { wide: 1500, phone: 1000 }
+/**
+ * Ruling c of 2026-12-16 (the reviewer, on 07-02b): no picture smaller than about 600 by 300. A part that small is shown inside its
+ * surrounding card or panel: the cut to the content stops at this size where the page has more around it (at a phone's width, the
+ * height only), and the after-check is red where it could not.
+ */
+const MIN_SIZE = { width: 600, height: 300 }
 
 /** The frame of each app: around every page, explained once per reader in its own picture (ruling 3), not numbered on a screen. */
 const FRAME = [
@@ -96,8 +106,11 @@ const built = () =>
       (ONLY.length === 0 || ONLY.includes(id)) && (STAGE === '' || id.startsWith(`${STAGE}-`)),
   )
 
+/** A message with every query string hidden: an address in an error (an invitation's link, 08-02) never prints its token. */
+const hidden = (text) => String(text).replace(/\?[^\s'"<>)]*/g, '?(hidden)')
+
 function die(msg) {
-  console.error(`RED: ${msg}`)
+  console.error(`RED: ${hidden(msg)}`)
   process.exit(1)
 }
 
@@ -147,11 +160,72 @@ function ids() {
   return JSON.parse(readFileSync(process.env.UG_IDS, 'utf8'))
 }
 
-async function signInMain(page, who) {
-  await page.goto(`${MAIN}/sign-in`)
+/**
+ * The current 6-digit code of a person with two-step sign-in (Ada and Pat, from the step "pool": batch C), from the product's own
+ * test-only route `POST /api/v1/_test/totp`, as the product's end-to-end tests get it (admin-sign-in.spec.ts). The route exists only
+ * on a local server started with a test-helper token: make.sh makes one for each run, in its private folder. Typed, never printed.
+ */
+async function totpFor(address) {
+  const token = readFileSync(process.env.UG_TEST_TOKEN_FILE, 'utf8').trim()
+  const r = await fetch('http://127.0.0.1:8000/api/v1/_test/totp', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      accept: 'application/json',
+      'X-Test-Helper-Token': token,
+    },
+    body: JSON.stringify({ email: address }),
+  })
+  if (!r.ok)
+    die(
+      `the two-step sign-in code of ${address} could not be had from the guide's own server (${r.status})`,
+    )
+  return (await r.json()).data.code
+}
+
+/**
+ * Presses the sign-in page's submit and waits for the API's answer to it. The product allows 10 requests a minute from one address to
+ * its sign-in routes (`auth-ip`, IdentityServiceProvider), and every page of the agency app asks one of them (impersonation/status);
+ * the guide's browsers all come from 127.0.0.1, so a sign-in after many pages can be refused (429). Then the run waits the time the
+ * API names, says so, and presses again (twice at most). Nothing is changed in the product's limit.
+ */
+async function submitSignIn(page, who, fill = null) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    // `fill`: typed again before each press (a two-step code is fetched afresh: one from before a wait may be out of date).
+    if (fill) await fill()
+    const answer = page.waitForResponse(
+      (r) => r.request().method() === 'POST' && /\/auth\/login$/.test(new URL(r.url()).pathname),
+      { timeout: 30_000 },
+    )
+    await page.locator('button[type=submit]').click()
+    const r = await answer
+    if (r.status() !== 429) return
+    const wait = Math.min(65, Number(r.headers()['retry-after'] ?? 60) + 1)
+    console.log(
+      `NOTE  ${who}'s sign-in waited ${wait} s: the API allows 10 sign-in requests a minute from one address, and the guide's browsers share one`,
+    )
+    await page.waitForTimeout(wait * 1000)
+  }
+  die(`${who}'s sign-in was refused three times by the API's limit of sign-in requests`)
+}
+
+async function signInMain(page, who, base = MAIN) {
+  await page.goto(`${base}/sign-in`)
   await page.locator('input[type=email]').fill(`${who}${DOMAIN}`)
   await page.locator('input[type=password]').fill(secret())
-  await page.locator('button[type=submit]').click()
+  await submitSignIn(page, who)
+  // With two-step sign-in on, the same page asks for the code in place (main and admin apps alike).
+  const code = page
+    .locator('[data-test="sign-in-totp"] input, input[data-test="sign-in-totp"]')
+    .first()
+  const asked = await Promise.race([
+    page
+      .waitForURL((u) => !u.pathname.startsWith('/sign-in'), { timeout: 30_000 })
+      .then(() => false),
+    code.waitFor({ state: 'visible', timeout: 30_000 }).then(() => true),
+  ])
+  if (!asked) return
+  await submitSignIn(page, who, async () => code.fill(await totpFor(`${who}${DOMAIN}`)))
   await page.waitForURL((u) => !u.pathname.startsWith('/sign-in'), { timeout: 30_000 })
 }
 
@@ -170,6 +244,25 @@ async function portalCode(address) {
     await new Promise((r) => setTimeout(r, 500))
   }
   die("the portal sign-in code did not arrive in the guide's mail catcher")
+}
+
+/** The first link in the newest e-mail to `address` whose address matches `pattern`, from the guide's own mail catcher. */
+async function mailLink(address, pattern) {
+  const mail = process.env.UG_MAIL
+  for (let i = 0; i < 40; i++) {
+    const found = await (
+      await fetch(`${mail}/api/v1/search?query=${encodeURIComponent(`to:"${address}"`)}`)
+    ).json()
+    for (const m of found.messages ?? []) {
+      const msg = await (await fetch(`${mail}/api/v1/message/${m.ID}`)).json()
+      const link = (`${msg.Text ?? ''} ${msg.HTML ?? ''}`.match(/https?:\/\/[^\s"'<>)]+/g) ?? [])
+        .map((l) => l.replace(/&amp;/g, '&'))
+        .find((l) => pattern.test(l))
+      if (link) return link
+    }
+    await new Promise((r) => setTimeout(r, 500))
+  }
+  die(`no e-mail to ${address} with the link wanted arrived in the guide's mail catcher`)
 }
 
 async function signInPortal(page, key, address) {
@@ -212,13 +305,15 @@ async function portalContext(browser, options, key, address) {
 const mainSessions = new Map()
 
 /** A fresh context of `browser`, signed in to the agency app as `who` (once per run; afterwards the session is reused). */
-async function mainContext(browser, options, who) {
-  const kept = mainSessions.get(who)
+async function mainContext(browser, options, who, base = MAIN) {
+  // The admin app signs in the same way: e-mail and password, then the two-step code for a person who has it (Ada, Pat: totpFor).
+  const key = `${base} ${who}`
+  const kept = mainSessions.get(key)
   const ctx = await browser.newContext(kept ? { ...options, storageState: kept } : options)
   const page = await ctx.newPage()
   if (!kept) {
-    await signInMain(page, who)
-    mainSessions.set(who, await ctx.storageState())
+    await signInMain(page, who, base)
+    mainSessions.set(key, await ctx.storageState())
   }
   return { ctx, page }
 }
@@ -1048,15 +1143,41 @@ function drawBadges({ boxes, mark, number, edge, ink, width, parts, lists }) {
       where.push(`list ${rows.map((b) => b.n).join(', ')} on no one side: ${tried.join(' | ')}`)
     }
   }
+  // The spots on a control's chosen side, the nearest to the middle of that side first (a corner would stand over a neighbour).
+  const chosenSide = (b) => {
+    const F = b.frame
+    const off = (s) =>
+      b.side === 'above' || b.side === 'below'
+        ? Math.abs(s.x + R - (F.x + F.w / 2))
+        : Math.abs(s.y + R - (F.y + F.h / 2))
+    return spotsOf(b)
+      .filter((s) => !s.inside && s.name.startsWith(b.side))
+      .sort((p, q) => off(p) - off(q))
+  }
   for (const b of boxes) {
     if (b.badge) continue
     const c = b.rect
     let best = null
     const why = []
-    for (const s of spotsOf(b)) {
-      const r = judge(b, s, why)
-      if (r && (best === null || r.cost < best.cost)) best = r
-      if (best && best.cost === 0) break
+    // `badge: 'inside'` on the control's entry: the spots inside its own outline first (ruling d, 2026-12-16); where none holds the
+    // badge (a control too small for one), the usual spots, said in the probe file.
+    // `badge: 'above'` (or 'below', 'left', 'right'): that side first, where a badge beside the control would stand over another's
+    // row (a dialog's button over the page behind it, 08-20); where that side has no room, the usual spots.
+    const order = b.inside
+      ? [spotsOf(b).filter((s) => s.inside), spotsOf(b)]
+      : b.side
+        ? [chosenSide(b), spotsOf(b)]
+        : [spotsOf(b)]
+    for (const spots of order) {
+      for (const s of spots) {
+        const r = judge(b, s, why)
+        if (r && (best === null || r.cost < best.cost)) best = r
+        if (best && best.cost === 0) break
+      }
+      if (best) break
+      if (b.inside)
+        where.push(`${b.n} badge 'inside': no room inside its own outline; placed beside it`)
+      if (b.side) where.push(`${b.n} badge '${b.side}': no room on that side; placed elsewhere`)
     }
     if (best === null) {
       failed.push(b.n)
@@ -1394,7 +1515,8 @@ async function shootOne(browser, id, idsNow) {
   try {
     if (portal)
       ({ ctx, page } = await portalContext(browser, options, idsNow.portal_key, s.signIn.email))
-    else if (s.signIn.email) ({ ctx, page } = await mainContext(browser, options, s.signIn.email))
+    else if (s.signIn.email)
+      ({ ctx, page } = await mainContext(browser, options, s.signIn.email, BASE[s.signIn.app]))
     else {
       ctx = await browser.newContext(options)
       page = await ctx.newPage()
@@ -1405,13 +1527,12 @@ async function shootOne(browser, id, idsNow) {
       `${id} ${plan.name}: ${s.signIn.email} could not sign in: ${String(e.message).split('\n')[0]}`,
     )
   }
-  page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)))
+  page.on('pageerror', (e) => errors.push(hidden(e.message).slice(0, 200)))
   try {
-    if (s.signIn.app === 'portal') {
-      await page.goto(`${PORTAL}${s.url(idsNow)}`)
-    } else {
-      await page.goto(`${MAIN}${s.url(idsNow)}`)
-    }
+    // `open(page, ids, mailLink)`: a screen reached from an e-mail (08-02: an invitation's link, which carries a private token): the
+    // link is read from the guide's own mail catcher and opened, never printed. Otherwise the screen's address.
+    if (s.open) await s.open(page, idsNow, mailLink)
+    else await page.goto(`${BASE[s.signIn.app]}${s.url(idsNow)}`)
     await page.locator(s.ready).first().waitFor({ state: 'visible', timeout: 30_000 })
   } catch (e) {
     await closeAll()
@@ -1523,8 +1644,18 @@ async function shootOne(browser, id, idsNow) {
         wrap && wrap.querySelector('.v-badge__wrapper')?.contains(e)
           ? [...wrap.querySelectorAll('.v-badge__badge')]
           : []
-      const all = [e, ...e.querySelectorAll('label, .v-label, .v-badge__badge'), ...count].filter(
-        (x) => x === e || x.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
+      // G3: a field's frame takes in the field only. A Vuetify input is measured without its strip of messages under it
+      // (`.v-input__details`: the hint, the error, the counter, or an empty row kept for them); its icons beside it stay in.
+      const own = e.classList.contains('v-input')
+        ? [...e.children].filter((x) => !x.classList.contains('v-input__details'))
+        : [e]
+      const all = [
+        ...own,
+        ...own.flatMap((x) => [...x.querySelectorAll('label, .v-label, .v-badge__badge')]),
+        ...count,
+      ].filter(
+        (x) =>
+          own.includes(x) || x.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
       )
       const box = (list) => {
         const rs = list
@@ -1543,7 +1674,7 @@ async function shootOne(browser, id, idsNow) {
       }
       // `core`: the control's own box without its label (a floating label stands half above an outlined field's box): a frame side
       // may run 3px outside it, broken round the label, where the label's own top has a dialog's title right above it (ruling 3).
-      return { ...box(all), core: box([e, ...count]) }
+      return { ...box(all), core: box([...own, ...count]) }
     }, k)
     // `groups`: a frame picture is read one bar at a time (the top bar, its open menu, the side menu), each as the eye reads it.
     const group = s.groups
@@ -1646,7 +1777,12 @@ async function shootOne(browser, id, idsNow) {
     : (s.parts ?? [{ from: 'top', to: 'bottom' }])
   for (const [i, p] of specs.entries()) {
     const top = await edgeOf(p.from, 'top')
-    const bottom = screenOnly ? vh : await edgeOf(p.to, 'bottom')
+    // `screenTo` on a screen picture (a full-screen box): it ends 16px below that element, not at the screen's foot (G2; 09-03).
+    const bottom = screenOnly
+      ? s.screenTo
+        ? Math.min(vh, await edgeOf(s.screenTo, 'bottom'))
+        : vh
+      : await edgeOf(p.to, 'bottom')
     // A picture lower on the page (not from its top) starts where the page's content starts: the frame's side menu beside it would
     // only show some of its items, cut (the frame is explained once, in its own picture: ruling 3).
     const left = p.left
@@ -1734,6 +1870,26 @@ async function shootOne(browser, id, idsNow) {
   const inPart = (r, p) =>
     r.x + r.w / 2 >= p.left && r.x + r.w / 2 <= p.right && r.y < p.bottom && r.y + r.h > p.top
   const shownIn = (ink) => [...ink.words, ...ink.controls, ...ink.icons, ...ink.marks]
+  // Ruling c (MIN_SIZE): the room a picture may take below its content, to reach its least height: down to the page's end, or to the
+  // top of another picture below it that stands across the same columns.
+  const pageBox = await page.evaluate(() => ({
+    w: document.documentElement.scrollWidth,
+    h: document.documentElement.scrollHeight,
+  }))
+  const roomBelow = (p) =>
+    Math.min(
+      pageBox.h,
+      ...parts
+        .filter((q) => q !== p && q.top >= p.bottom - 1 && q.left < p.right && q.right > p.left)
+        .map((q) => q.top),
+    )
+  const roomAbove = (p) =>
+    Math.max(
+      0,
+      ...parts
+        .filter((q) => q !== p && q.bottom <= p.top + 1 && q.left < p.right && q.right > p.left)
+        .map((q) => q.bottom),
+    )
   for (const p of parts) {
     const last = Math.min(
       p.bottom,
@@ -1755,7 +1911,42 @@ async function shootOne(browser, id, idsNow) {
       )
       .map((e) => e.y + e.h)
     p.end = Math.min(p.bottom, Math.max(last, ...close))
+    const room = Math.max(p.bottom, roomBelow(p))
     p.bottom = Math.min(p.bottom, Math.ceil(p.end) + 44)
+    // Ruling c (MIN_SIZE): never cut shorter than about 300; below the content the page goes on as it is (a card's or a column's
+    // own space), where the page has it.
+    if (p.bottom - p.top < MIN_SIZE.height && room > p.bottom) {
+      p.bottom = Math.min(room, p.top + MIN_SIZE.height)
+      p.floored = true
+    }
+    // At the page's end (a form's last fields): it takes in the page above it instead, down to the picture before it.
+    if (p.bottom - p.top < MIN_SIZE.height && roomAbove(p) < p.top) {
+      const top = Math.max(roomAbove(p), p.bottom - MIN_SIZE.height)
+      ;(p.moves ??= []).push(
+        `raised to about ${MIN_SIZE.height} high (ruling c): top ${p.top} to ${top}`,
+      )
+      p.top = top
+      p.floored = true
+    }
+    // The floor's new edge cuts no word either (G2; 07-08a): it moves out to take in whole a word or icon it would cut.
+    if (p.floored) {
+      const solid = [...ink0.words, ...ink0.icons]
+      const cut = (y) =>
+        solid.filter(
+          (r) => r.x < p.right && r.x + r.w > p.left && r.y < y - 0.5 && r.y + r.h > y + 0.5,
+        )
+      for (let k = 0; k < 6 && cut(p.bottom).length > 0; k++) {
+        p.bottom = Math.min(
+          pageBox.h,
+          Math.ceil(Math.max(...cut(p.bottom).map((r) => r.y + r.h))) + 4,
+        )
+        ;(p.moves ??= []).push(`floored bottom moved below a word it cut: ${p.bottom}`)
+      }
+      for (let k = 0; k < 6 && cut(p.top).length > 0; k++) {
+        p.top = Math.max(0, Math.floor(Math.min(...cut(p.top).map((r) => r.y))) - 4)
+        ;(p.moves ??= []).push(`floored top moved above a word it cut: ${p.top}`)
+      }
+    }
   }
   // No empty sides (ruling H2, 2026-12-16): where the content sits in one column and a third or more of a picture's width shows
   // nothing beside it, the picture is cut to the content's column, with 40px to spare each side (room for a badge beside a control
@@ -1784,6 +1975,24 @@ async function shootOne(browser, id, idsNow) {
       p.left = left
       p.right = right
       p.sideCut = true
+    }
+
+  // Ruling c (MIN_SIZE): at a computer's width, no picture narrower than about 600, whatever made it narrow (the side cut above, or a
+  // part's own left and right, a card): it takes in the page round it, evenly, as far as the page goes.
+  if (!phone && !s.frame)
+    for (const p of parts) {
+      if (p.right - p.left >= MIN_SIZE.width) continue
+      const want = Math.min(MIN_SIZE.width, pageBox.w)
+      const more = want - (p.right - p.left)
+      let left = Math.max(0, p.left - Math.ceil(more / 2))
+      const right = Math.min(pageBox.w, left + want)
+      left = Math.max(0, right - want)
+      ;(p.moves ??= []).push(
+        `widened to about ${MIN_SIZE.width} (ruling c): ${p.left}..${p.right} to ${left}..${right}`,
+      )
+      p.left = left
+      p.right = right
+      p.widened = true
     }
 
   // The title row (ruling 2, 2026-12-16): a picture that is not a part b, c, ... of a longer page shows the page's title row; so does
@@ -1876,7 +2085,8 @@ async function shootOne(browser, id, idsNow) {
   // Ruling H1 (2026-12-16): the rows of one list (switches, menu lines, table rows, cards): numbered controls in one picture with the
   // same left edge and the same width, 3px either way, one under another.
   const lists = []
-  for (const f of numbered.filter((f) => f.part >= 0)) {
+  // A control whose entry says where its badge goes (`badge: 'inside'`, ruling d of 2026-12-16, or a side) is in no list.
+  for (const f of numbered.filter((f) => f.part >= 0 && !f.c.badge)) {
     const r = f.rect
     const list = lists.find(
       (L) =>
@@ -1895,7 +2105,7 @@ async function shootOne(browser, id, idsNow) {
   const inDown = new Set(down.flat())
   const across = []
   for (const f of numbered
-    .filter((f) => f.part >= 0 && !inDown.has(f))
+    .filter((f) => f.part >= 0 && !inDown.has(f) && !f.c.badge)
     .sort((a, b) => a.rect.x - b.rect.x)) {
     const r = f.rect
     const row = across.find((L) => {
@@ -1937,6 +2147,8 @@ async function shootOne(browser, id, idsNow) {
           top: p.top,
           right: p.right,
           bottom: p.bottom,
+          inside: f.c.badge === 'inside',
+          side: ['above', 'below', 'left', 'right'].includes(f.c.badge) ? f.c.badge : null,
         }
       }),
     mark: MARK,
@@ -1969,7 +2181,8 @@ async function shootOne(browser, id, idsNow) {
   )
   for (const p of parts) {
     const drawnEnd = Math.max(p.end, ...layer.filter((r) => inPart(r, p)).map((r) => r.y + r.h))
-    p.bottom = Math.min(p.bottom, Math.ceil(drawnEnd) + 16)
+    // A picture held at its least height (ruling c, MIN_SIZE) keeps it.
+    if (!p.floored) p.bottom = Math.min(p.bottom, Math.ceil(drawnEnd) + 16)
   }
   // Ruling 3 on all a picture shows: a control outside the screen's own section (`scope`) but in the picture is accounted too.
   if (s.scope && !screenOnly && !s.frame) {
@@ -2005,7 +2218,7 @@ async function shootOne(browser, id, idsNow) {
         .filter((r) => inPart(r, p))
         .map((r) => Math.min(r.y + r.h, p.bottom)),
     )
-    if (p.bottom - last > 64)
+    if (p.bottom - last > 64 && !p.floored)
       red.push(
         `${id}${p.letter ? ` picture ${p.letter}` : ''}: its last ${Math.round(p.bottom - last)}px show nothing (ruling 2: cut it to its content)`,
       )
@@ -2015,7 +2228,7 @@ async function shootOne(browser, id, idsNow) {
       const c = sidesOf([...shownIn(ink2), ...ink2.edges], p)
       const width = p.right - p.left
       const empty = c ? Math.max(0, c.left - p.left) + Math.max(0, p.right - c.right) : 0
-      if (empty >= width * EMPTY_SIDES)
+      if (empty >= width * EMPTY_SIDES && !p.widened)
         red.push(
           `${id}${p.letter ? ` picture ${p.letter}` : ''}: ${Math.round(empty)}px of its ${width}px width show nothing at the sides (ruling H2, 2026-12-16: cut it to the content's column)`,
         )
@@ -2031,6 +2244,12 @@ async function shootOne(browser, id, idsNow) {
     const high = p.bottom - p.top + (p.headRect ? p.headRect.bottom - p.headRect.top + SEP : 0)
     if (high > limit)
       red.push(`${id}${p.letter}: the picture is ${high} high; at most ${limit} (ruling 2)`)
+    // Ruling c (MIN_SIZE), on the picture as cut: about 600 by 300 at least (the width at a computer's width only). 5% is "about".
+    const across = p.right - p.left
+    if ((!phone && across < MIN_SIZE.width * 0.95) || high < MIN_SIZE.height * 0.95)
+      red.push(
+        `${id}${p.letter ?? ''}: the picture is ${Math.round(across)} by ${Math.round(high)}; at least about ${MIN_SIZE.width} by ${MIN_SIZE.height} (ruling c, 2026-12-16: show it inside its card or panel)`,
+      )
   }
 
   const wide = s.openOut
@@ -2268,10 +2487,8 @@ function describe(id, numbered, also, parts, opened, leftOut, wide) {
       `![${s.title}](${fileOf(id)}.png)`,
       '',
       ...strip(parts[0]),
-      '## The numbers',
-      '',
-      ...numbered.map(line),
-      '',
+      // No heading over nothing: a screen with no numbered control (10-04) has no "The numbers" part.
+      ...(numbered.length > 0 ? ['## The numbers', '', ...numbered.map(line), ''] : []),
     )
   } else {
     for (const [i, part] of parts.entries()) {
@@ -2295,12 +2512,21 @@ function describe(id, numbered, also, parts, opened, leftOut, wide) {
     lines.push('')
   }
   const repeats = (s.repeats ?? []).filter((_, i) => leftOut[i] > 0)
-  lines.push(`## Not shown in ${several ? 'these pictures' : 'this picture'}`, '')
-  for (const r of repeats) lines.push(`- ${r.say}`)
-  lines.push(...s.notShown.map((l) => `- ${l}`))
-  if (wide > 1)
-    lines.push(`- Note: at this width the page is ${wide} pixels wider than the screen.`)
-  lines.push('')
+  // The heading only over something: a screen with nothing left out of its picture has no "Not shown" part.
+  const notShown = [
+    ...repeats.map((r) => `- ${r.say}`),
+    ...s.notShown.map((l) => `- ${l}`),
+    ...(wide > 1
+      ? [`- Note: at this width the page is ${wide} pixels wider than the screen.`]
+      : []),
+  ]
+  if (notShown.length > 0)
+    lines.push(
+      `## Not shown in ${several ? 'these pictures' : 'this picture'}`,
+      '',
+      ...notShown,
+      '',
+    )
   if (opened.length > 0) {
     const named = opened.map((o) => (o.n ? `${o.n}` : `"${o.label}"`))
     const cancelled = opened

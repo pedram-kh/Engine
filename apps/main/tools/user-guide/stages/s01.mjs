@@ -889,7 +889,7 @@ export const BUILT_01 = {
       {
         sel: '[data-test="questionnaire-booking-input"]',
         label: 'Booking link for the kick-off call',
-        does: 'A link to book the kick-off call (it must start with https://). The client sees it on Home and after submitting.',
+        does: 'A link to book the kick-off call (it must start with https://). The client sees it on Home ("Book a time", 01-06) and after submitting; the line under the field names only the second.',
         next: 'Save link becomes pressable.',
       },
       {
@@ -901,13 +901,13 @@ export const BUILT_01 = {
       {
         sel: '[data-test="questionnaire-partner-input"]',
         label: 'Meta partner ID',
-        does: "This brand's own Meta partner ID (5 to 24 digits), shown to the client in the questionnaire's Access section. Empty uses the agency's own value from its settings.",
+        does: "This brand's own Meta partner ID (5 to 24 digits), shown to the client in the questionnaire's Access section. Empty uses the agency's own value from its settings; where the agency has none, as here, nothing is shown (the line under the field says which).",
         next: 'Save becomes pressable.',
       },
       {
         sel: '[data-test="questionnaire-design-input"]',
         label: 'Design contact email',
-        does: "The address the client is asked to share Figma files with, in the questionnaire's Access section. Empty uses the agency's value.",
+        does: "The address the client is asked to share Figma files with, in the questionnaire's Access section. Empty uses the agency's value; where it has none, as here, nothing is shown.",
         next: 'Save becomes pressable.',
       },
       {

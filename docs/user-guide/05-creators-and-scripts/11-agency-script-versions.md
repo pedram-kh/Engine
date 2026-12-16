@@ -8,7 +8,7 @@ Reader: the agency · computer width (1600)
 
 **How to get there.** The script editor (05-06) → "Sent versions (1)" in the bar.
 
-**In this picture.** Version 1 of Mira's Script 1 was sent by Ada and approved by Vera Client (stage 06).
+**In this picture.** Version 1 of Mira's Script 1 was sent by Ada and approved by Vera Client (stage 06). Nina Holub, accepted in 05-02, is in the list on the left with no script yet.
 
 **The usual order.** Open a version to read it exactly as it was sent, beside what has changed since.
 

@@ -36,7 +36,7 @@ Reader: the client · computer width (1600)
 18. **Play**: Plays or pauses the ad. Next: Pausing is where a comment is pinned.
 19. **Back a little**: Steps back one frame, to find the exact moment. Next: The picture moves one frame back.
 20. **Forward a little**: Steps forward one frame. Next: The picture moves one frame on.
-21. **1.0x**: The playing speed; each press moves to the next speed. Next: The ad plays at that speed.
+21. **Speed (1.0x)**: The playing speed; each press moves to the next speed. Next: The ad plays at that speed.
 22. **Full screen**: Shows the ad over the whole screen. Next: The player fills the screen; Escape comes back.
 23. **Submit feedback to Catalyst**: Sends all decisions and comments of the batch to the agency at once. Shut until every ad is decided. Next: A box confirms (09-10); then the agency is told and the page thanks Vera (09-11). Here it is still shut: Hook C is not decided yet.
 

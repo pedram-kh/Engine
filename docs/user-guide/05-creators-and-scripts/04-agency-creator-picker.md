@@ -8,7 +8,7 @@ Reader: the agency · computer width (1600)
 
 **How to get there.** Creators (05-03) → Add creators.
 
-**In this picture.** Nobody is in the wave yet. The campaign "Oatvane Spring campaign" has two creators in Slovakia: Lena Varga, invited and "Accepted", and Mira Novak, invited and not yet answered ("Contacted"). Ada has ticked Mira; nothing is added yet.
+**In this picture.** Nobody is in the wave yet. The campaign "Oatvane Spring campaign" has three creators in Slovakia: Lena Varga, invited and "Accepted"; Mira Novak, invited and not yet answered ("Contacted"); and Nina Holub, who applied to the campaign and has had no answer ("Shortlisted", "Applied"). Ada has ticked Mira; nothing is added yet.
 
 **The usual order.** Tick the creators; choose the persona they speak for, or leave it to choose per creator later; press Add. They appear in the step as cards, in the order they were added.
 
@@ -27,6 +27,7 @@ Reader: the agency · computer width (1600)
 ## Also on this screen
 
 - **Lena Varga's card**: The same as Mira Novak's card; not ticked.
+- **Nina Holub's card**: The same as Mira Novak's card; not ticked. Its tag reads "Applied" where the others read "Invited": she applied to the campaign herself.
 
 ## Not shown in this picture
 

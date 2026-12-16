@@ -8,7 +8,7 @@ Reader: the agency · computer width (1600)
 
 **How to get there.** Share with client (04-01) → "Who opened it" under a part.
 
-**In this picture.** Vera Client opened the four shared parts after Ada shared them: each line reads "Opened by 1 of 3 people" with the date, and "Who opened it" lists "Vera Client: first …, last …". Theo Client and Una Client have not opened anything yet. Creators and Scripts, not shared, say "Not opened yet".
+**In this picture.** Vera Client opened the four shared parts after Ada shared them: each line reads "Opened by 1 of 3 people" with the date, and "Who opened it" lists "Vera Client: first …, last …". Theo Client and Una Client have not opened anything yet. Creators, not shared, says "Not opened yet"; Scripts is shut while Creators is off ("Scripts can be shared only while Creators is shared.", at the bottom edge).
 
 **The usual order.** Before chasing the client for an answer, look here whether they have opened the part at all.
 
@@ -22,7 +22,7 @@ Reader: the agency · computer width (1600)
 
 - **Who opened it, under Personas, Messaging matrix and Concepts**: The same list for each part.
 - **Close, the switches and the ticks**: As on 04-01.
-- **Notify client**: Sends one e-mail to everyone with access, after a box asks first (04-03).
+- **Notify client (at the bottom of the sheet, below the picture)**: Sends one e-mail to everyone with access, after a box asks first (04-03).
 
 ## Not shown in this picture
 

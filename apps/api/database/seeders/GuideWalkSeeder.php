@@ -58,6 +58,9 @@ use Carbon\CarbonImmutable;
 use Database\Seeders\Guide\GuideStage05;
 use Database\Seeders\Guide\GuideStage06;
 use Database\Seeders\Guide\GuideStage07;
+use Database\Seeders\Guide\GuideStage08;
+use Database\Seeders\Guide\GuideStage09;
+use Database\Seeders\Guide\GuideStage10;
 use Database\Seeders\Support\OnboardingScenes;
 use Database\Seeders\Support\StagingRows;
 use Database\Seeders\Support\WalkBytes;
@@ -113,11 +116,14 @@ use RuntimeException;
  */
 final class GuideWalkSeeder extends Seeder
 {
-    // Stages 05 to 07 each in a file of their own (database/seeders/Guide), so that the helper of one stage edits only its own file
+    // Stages 05 to 10 each in a file of their own (database/seeders/Guide), so that the helper of one stage edits only its own file
     // (Pedram's ruling of 2026-12-16: no two helpers in one file at once).
     use GuideStage05;
     use GuideStage06;
     use GuideStage07;
+    use GuideStage08;
+    use GuideStage09;
+    use GuideStage10;
 
     public const string DOMAIN = '@guide.example.test';
 
@@ -154,6 +160,16 @@ final class GuideWalkSeeder extends Seeder
 
     /** The second creator of the wave's campaign (stage 02): invited with Mira, and she has accepted. Invented. */
     public const string LENA = 'Lena Varga';
+
+    /**
+     * The third creator (ruling a of 2026-12-16): she APPLIES to the campaign from the jobs board (stage 02: the board's Applied
+     * column), Ada accepts her without telling her (stage 07's step "handoff": the held-back messages of 05-02, and with Lena in the
+     * "All remaining candidates" box of 07-04), and she is then told she was not selected (step "brief"). Invented.
+     */
+    public const string NINA = 'Nina Holub';
+
+    /** What Nina writes when she applies (stage 02). Invented. */
+    public const string NINA_NOTE = 'I film short morning videos in Bratislava, mostly breakfast on the way out. I would love to make these.';
 
     /** Oatvane's second wave (stage 03, 03-07): Slovakia and Czechia, personas in Slovakia only. No campaign, no USPs. */
     public const string SUMMER = 'Oatvane Summer';
@@ -192,7 +208,7 @@ final class GuideWalkSeeder extends Seeder
     ];
 
     /** The steps the seeder can bring the example to, in order; each is the state the pictures of a part of the guide need. */
-    public const array STEPS = ['onboarding', 'wave', 'strategy', 'shared', 'scripts', 'decisions', 'handoff', 'brief', 'footage', 'job', 'batch'];
+    public const array STEPS = ['onboarding', 'wave', 'strategy', 'shared', 'scripts', 'decisions', 'handoff', 'brief', 'footage', 'pool', 'job', 'review', 'revision', 'delivered', 'batch', 'feedback', 'rework', 'again', 'signed', 'ai'];
 
     /**
      * The wave's tracker as Ada plans it (stage 02), by step key: owner (null: as provisioned, the Client on the client steps),
@@ -368,8 +384,17 @@ final class GuideWalkSeeder extends Seeder
                 'handoff' => $this->stepHandoff(),
                 'brief' => $this->stepBrief(),
                 'footage' => $this->stepFootage(),
+                'pool' => $this->stepPool(),
                 'job' => $this->stepJob(),
+                'review' => $this->stepReview(),
+                'revision' => $this->stepRevision(),
+                'delivered' => $this->stepDelivered(),
                 'batch' => $this->stepBatch(),
+                'feedback' => $this->stepFeedback(),
+                'rework' => $this->stepRework(),
+                'again' => $this->stepAgain(),
+                'signed' => $this->stepSigned(),
+                'ai' => $this->stepAi(),
             };
             $this->say("Guide: the example is at the step \"{$step}\".");
         }
@@ -406,8 +431,9 @@ final class GuideWalkSeeder extends Seeder
             'summer' => $summer?->ulid, 'summer_cz' => $summer === null ? null : WaveMarket::withoutGlobalScopes()->where('wave_id', $summer->id)->where('code', 'CZ')->value('ulid'),
             // Stage 04: the first wave's market Slovakia (the portal's addresses of the per-market sections).
             'market' => $wave === null ? null : WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid'),
-            // Stages 05 to 07: each stage's own ids (Guide\GuideStage05 to 07).
+            // Stages 05 to 10: each stage's own ids (Guide\GuideStage05 to 10).
             ...self::ids05($wave, $slot), ...self::ids06($wave, $slot), ...self::ids07($wave, $slot),
+            ...self::ids08($wave, $slot), ...self::ids09($wave, $slot), ...self::ids10($wave, $slot),
         ];
     }
 
@@ -456,8 +482,17 @@ final class GuideWalkSeeder extends Seeder
         $assigned = $ids['job'] !== null && EditingJob::query()->withoutGlobalScopes()->where('ulid', $ids['job'])->whereNotNull('editor_user_id')->exists();
 
         $at = match (true) {
+            self::reachedAi($ids) => 'ai',
+            self::reachedSigned($ids) => 'signed',
+            self::reachedAgain($ids) => 'again',
+            self::reachedRework($ids) => 'rework',
+            self::reachedFeedback($ids) => 'feedback',
             $ids['batch'] !== null => 'batch',
+            self::reachedDelivered($ids) => 'delivered',
+            self::reachedRevision($ids) => 'revision',
+            self::reachedReview($ids) => 'review',
             $assigned => 'job',
+            self::reachedPool($ids) => 'pool',
             self::reachedFootage($ids) => 'footage',
             $briefed => 'brief',
             self::reachedHandoff($ids) => 'handoff',
@@ -590,6 +625,17 @@ final class GuideWalkSeeder extends Seeder
         $invite = $this->request($this->admin, 'POST', "{$campaignUrl}/assignments", ['creator_id' => $lena->ulid, 'agreed_fee_minor_units' => 85_000, 'agreed_fee_currency' => 'EUR']);
         $this->p73->request(User::query()->findOrFail($lena->user_id), 'POST', '/api/v1/creators/me/assignments/'.(string) $invite['data']['id'].'/accept');
         $this->flagOn();
+
+        // Ruling a of 2026-12-16: Ada lists the campaign on the jobs board (its Settings: the listing's fields, then the switch), so that
+        // the agency's creators see it; Nina Holub, a third creator of the roster, applies with a note. Her application waits: her card is
+        // in the board's Applied column. (Listing it tells the roster's creators of a new job, as it does for any agency.)
+        $nina = $this->creator('nina', self::NINA);
+        $this->request($this->admin, 'PATCH', $campaignUrl, [
+            'listing_duration' => '3 weeks', 'listing_fee' => '€850 for three short videos', 'listing_languages' => ['sk'],
+            'listing_regions' => ['SK'], 'listed_on_jobs_board' => true,
+        ]);
+        $this->p73->request(User::query()->findOrFail($nina->user_id), 'POST', "/api/v1/creators/me/jobs/{$campaign->ulid}/apply", ['note' => self::NINA_NOTE]);
+        $this->flagOn();
     }
 
     // ---- Stage 03: the strategy ----------------------------------------------------------------------------------------------
@@ -703,33 +749,23 @@ final class GuideWalkSeeder extends Seeder
         $this->flagOn();
     }
 
-    // ---- Stage 08: Mira's footage is approved; the job goes to Edna -------------------------------------------
+    // ---- Stage 08: the job goes to Edna (the steps "pool", "review", "revision" and "delivered" are in Guide\GuideStage08) ----
 
     private function stepJob(): void
     {
-        $who = $this->mira();
-        // Mira read her brief, filmed and submitted her footage at the step "footage" (stage 07, Guide\GuideStage07).
-        $this->p73->approveClips($this->theWave(), $this->admin, $who);
-        $job = $this->p73->job($who);
+        // Ada approved Mira's footage at the step "pool" (stage 08, Guide\GuideStage08), so the job is made and has no editor yet.
+        $job = $this->p73->job($this->mira());
         $this->p73->request($this->admin, 'POST', "{$this->base}/jobs/{$job->ulid}/assign", ['editor' => (string) $this->edna->ulid, 'revision' => (int) $job->refresh()->revision]);
         $this->p73->request($this->edna, 'POST', "{$this->base}/jobs/{$job->ulid}/messages", ['body' => 'Should the price be on screen in the last line, or only spoken?', 'request_id' => (string) Str::uuid()]);
         $this->p73->request($this->admin, 'POST', "{$this->base}/jobs/{$job->ulid}/messages", ['body' => 'On screen as well, for the last two seconds.', 'request_id' => (string) Str::uuid()]);
     }
 
-    // ---- Stage 08 to 09: Edna edits, the agency approves, the ads go to Vera, who starts her review -----------------------------
+    // ---- Stage 09: the approved ads go to Vera, who starts her review (the later steps are in Guide\GuideStage09) ----------------
 
     private function stepBatch(): void
     {
-        $who = $this->mira();
-        $job = $this->p73->job($who);
-        // Ada gave Edna the job at the step "job", so it is hers already: "Start" (claim) is only for a job taken from the open pool.
-        foreach ($this->p73->adIds($this->edna, $this->base, $job) as $adId) {
-            $this->p73->upload($this->edna, $this->base, $adId, Pl73WalkSeeder::V1, 18_000);
-        }
-        $this->p73->request($this->edna, 'POST', "{$this->base}/jobs/{$job->ulid}/submit");
-        foreach ($this->p73->current($this->edna, $this->base, $job) as $ad) {
-            $this->p73->decide($this->admin, $this->base, $ad, 'approve');
-        }
+        // Edna's ads were uploaded, reviewed and approved by Ada at the steps "review" to "delivered" (stage 08, Guide\GuideStage08).
+        $job = $this->p73->job($this->mira());
         $batch = $this->send($this->theWave(), (string) $job->ulid, self::BATCH, true, 'Here are Mira\'s first three ads for Slovakia. Tell us what you think of the hooks.');
 
         // Vera's review has begun and is not sent yet: changes on hook A with a note and a comment with a drawing, hook B approved.

@@ -383,7 +383,7 @@ export const BUILT_02 = {
     what: 'On a campaign for a wave, the Overview shows which wave it belongs to, and lets the agency link, change or unlink it.',
     how: 'Campaigns → the campaign → Overview (the tab it opens on).',
     state:
-      'The campaign "Oatvane Spring campaign" is linked to the wave "Oatvane Spring". No creator is Selected yet, so the link can still change.',
+      'The campaign "Oatvane Spring campaign" is linked to the wave "Oatvane Spring". No creator is Selected yet, so the link can still change. The 1 on the Applications tab is Nina Holub\'s application (the board, 02-09).',
     usual: 'Press the wave to open its page (02-06).',
     parts: [{ from: WAVE_CARD, to: WAVE_CARD, title: 'The Wave card of the campaign page' }],
     scope: WAVE_CARD,
@@ -810,7 +810,7 @@ export const BUILT_02 = {
     what: "A campaign for a wave has the wave board: a column for each stage of a creator's work on the wave, from Invited to Approved, and Dropped.",
     how: 'Campaigns → the campaign → Board.',
     state:
-      'Two creators are invited: Mira Novak has not answered yet ("Invited"), Lena Varga has accepted ("Accepted invite"). Both cards are in Invited. Nobody has applied. On a normal screen the board scrolls sideways; these two pictures show it at its full width, all nine columns: picture a from Applied to Filming, picture b from Submitted / in review to Dropped.',
+      'Two creators are invited: Mira Novak has not answered yet ("Invited"), Lena Varga has accepted ("Accepted invite"). Both cards are in Invited. A third creator, Nina Holub, found the campaign on the jobs board (Ada listed it there) and applied with a note: her application waits in Applied. On a normal screen the board scrolls sideways; these two pictures show it at its full width, all nine columns: picture a from Applied to Filming, picture b from Submitted / in review to Dropped.',
     usual:
       "Drag a card to the next column as the creator's work goes on; press a card for the creator's messages, offer and work.",
     // Ruling 1 of the reviewer (2026-12-16): all nine columns, each picture with the page's title row and tabs.
@@ -834,6 +834,48 @@ export const BUILT_02 = {
     titleRow: CAMPAIGN_TITLE.titleRow,
     controls: [
       {
+        sel: '[data-test^="board-application-profile-"]',
+        label: /Nina Holub/,
+        name: "The applicant's name",
+        does: "Opens the creator's profile in a box, over the board.",
+        next: 'Her profile opens; it closes with its X.',
+        opens: {
+          sel: '[data-test="creator-profile-dialog"]',
+          what: "the creator's profile",
+          close: '[data-test="creator-profile-dialog-close"]',
+        },
+      },
+      {
+        sel: '[data-test^="board-application-message-"]',
+        label: 'Message',
+        does: 'Opens the messages with this creator (05-02 shows them once she is accepted).',
+        next: 'The Messages page opens on her conversation.',
+      },
+      {
+        sel: '[data-test^="board-application-reject-"]',
+        label: 'Reject',
+        does: 'Turns the application down.',
+        next: 'A box asks first: "Reject this application?" She is told she was not selected; it cannot be undone, and she cannot apply again.',
+        opens: {
+          sel: '[data-test="reject-application-dialog"]',
+          what: 'the box "Reject this application?"',
+          close: '[data-test="reject-application-cancel"]',
+          destructive: true,
+        },
+      },
+      {
+        sel: '[data-test^="board-application-accept-"]',
+        label: 'Accept',
+        does: 'Accepts the application. On a campaign for a wave, applying was her yes: she becomes a candidate at once, with no offer, and is not told (the brand still chooses; 05-02).',
+        next: 'A box asks first ("Accept Nina Holub", with her note). Then her card moves to Invited as accepted, and she is one of the creators the agency can put in the wave (05-04).',
+        opens: {
+          sel: '[data-test="accept-application-dialog"]',
+          what: 'the box "Accept Nina Holub"',
+          close: '[data-test="accept-application-cancel"]',
+          destructive: true,
+        },
+      },
+      {
         sel: '.board-card:has-text("Mira Novak")',
         label: /Mira Novak/,
         name: "A creator's card",
@@ -855,7 +897,7 @@ export const BUILT_02 = {
       ...CAMPAIGN_TITLE.also,
     ],
     notShown: [
-      'Applied: when creators apply on the jobs board, they wait in the first column with Accept and Reject.',
+      'More applicants: each waits in Applied as Nina does; the count beside "Applied" and the Applications tab say how many.',
       'A refused move: "Only a creator who has accepted can be moved into this column."',
       "Locked wave: once a card is in Selected or further, the campaign's wave cannot be changed (02-05).",
       'A wave board has no Automations and no Add column: its columns are fixed.',
@@ -863,6 +905,8 @@ export const BUILT_02 = {
     read: [
       'apps/main/src/modules/boards/components/BoardView.vue',
       'boards/components/BoardColumns.vue, BoardColumn.vue, BoardCard.vue, BoardApplicationsColumn.vue',
+      'campaigns/components/AcceptApplicationDialog.vue, RejectApplicationDialog.vue',
+      'apps/api/app/Modules/Campaigns/Http/Controllers/CampaignApplicationController.php (accept), Services/WaveApplicantCandidates.php',
       'boards/components/BoardCardDrawer.vue',
       'campaigns/pages/CampaignDetailPage.vue, campaigns/campaignTabs.ts',
       'apps/api/app/Modules/Boards/Support/BoardDefaults.php',

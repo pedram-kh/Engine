@@ -26,7 +26,7 @@ Reader: the agency · computer width (1600)
 
 ## Not shown in this picture
 
-- The banner above the brief: it shows only once the script has an answer, and in this example nobody has answered yet (Vera approves in the portal in stage 07). When the client answered in the portal, its second line is her name and the time ("Vera Client · …"). Once the script is edited after an approval: "The script was edited after this: v1 is what the client approved."
+- The banner above the brief: it shows only once the script has an answer, and in this example nobody has answered yet (Vera answers in the portal, 06-02; stage 07 starts from her approval). When the client answered in the portal, its second line is her name and the time ("Vera Client · …"). Once the script is edited after an approval: "The script was edited after this: v1 is what the client approved."
 - Save with what is needed missing: the field reads "This field is required."
 - A newer version sent meanwhile: "A newer version was sent. Reload and look at the newest one."
 - After the brief is sent to the creator (stage 07), Save is refused: "Locked since the brief was sent."

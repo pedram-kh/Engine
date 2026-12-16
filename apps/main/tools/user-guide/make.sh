@@ -19,7 +19,8 @@
 #   2. makes a private folder (mode 700) with a fresh password and fresh secrets, never printed;
 #   3. starts THREE THROWAWAY CONTAINERS OF ITS OWN (ug-pg17, ug-mail, ug-minio; ports 55600, 1130/8130, 9230), never the walk's and
 #      never a catalyst-* one, from images already on this Mac (--pull=never);
-#   4. builds the database guide_e2e (migrate:fresh), starts the API, one queue worker, the main app and the portal, pids recorded;
+#   4. builds the database guide_e2e (migrate:fresh), starts the API, one queue worker, the main app, the portal and
+#      the admin app, pids recorded;
 #   5. runs the checks (the marker colour, the coverage), then for each step of the example: brings it there (walk:seed-guide
 #      --until=<step>), takes the pictures that need that step; writes the READMEs;
 #   6. at the end, ALSO WHEN IT FAILS: stops what it started (by recorded pid and its children), removes the three containers and the
@@ -92,6 +93,11 @@ trap 'exit 130' INT TERM
 rnd() { openssl rand -hex "$1" }
 rnd 16 > $PRIV/pw                 # the guide's one password for every account of guide_e2e; read only through the file
 DBPW=$(rnd 16) S3USER=ug$(rnd 6) S3PW=$(rnd 16) APPKEY="base64:$(openssl rand -base64 32)" HMAC=$(rnd 32)
+# The test-helper token of this run (batch C): it opens the product's own test-only routes (`/api/v1/_test/*`, local only) on the
+# guide's own API, from which the script takes the two-step sign-in code of Ada and Pat, as the product's end-to-end tests do. Kept
+# in the private folder, given to the script by its path, never printed.
+TESTTOKEN=$(rnd 32)
+print -r -- $TESTTOKEN > $PRIV/test-token
 
 # ---- 3. The guide's own containers ----------------------------------------------------------------------------------------
 STARTED=1
@@ -115,16 +121,22 @@ API_ENV=(
   AWS_ACCESS_KEY_ID=$S3USER AWS_SECRET_ACCESS_KEY=$S3PW AWS_DEFAULT_REGION=us-east-1 AWS_URL=
   AWS_BUCKET=ug-media AWS_BUCKET_MEDIA=ug-media AWS_ENDPOINT=http://127.0.0.1:$S3_PORT AWS_ENDPOINT_URL=http://127.0.0.1:$S3_PORT AWS_USE_PATH_STYLE_ENDPOINT=true
   MAIL_MAILER=smtp MAIL_HOST=127.0.0.1 MAIL_PORT=$SMTP_PORT MAIL_SCHEME= PORTAL_MAIL_CATCHER_HOST=127.0.0.1 PORTAL_MAIL_CATCHER_PORT=$SMTP_PORT
-  FRONTEND_MAIN_URL=http://127.0.0.1:5173 FRONTEND_ADMIN_URL=http://localhost:5174 FRONTEND_PORTAL_URL=http://127.0.0.1:5175 APP_FRONTEND_URL=http://127.0.0.1:5173
-  SANCTUM_STATEFUL_DOMAINS=127.0.0.1:5173,localhost:5174,127.0.0.1:5175,127.0.0.1:8000,localhost:5173
+  FRONTEND_MAIN_URL=http://127.0.0.1:5173 FRONTEND_ADMIN_URL=http://127.0.0.1:5174 FRONTEND_PORTAL_URL=http://127.0.0.1:5175 APP_FRONTEND_URL=http://127.0.0.1:5173
+  SANCTUM_STATEFUL_DOMAINS=127.0.0.1:5173,127.0.0.1:5174,127.0.0.1:5175,127.0.0.1:8000,localhost:5173
   SESSION_DOMAIN= SESSION_SECURE_COOKIE=false PORTAL_CODE_HMAC_KEY=$HMAC PORTAL_CODE_MIN_RESPONSE_MS=0
   FCM_SERVICE_ACCOUNT_JSON_B64= AI_PROVIDER=fake AI_MODEL= AI_ANTHROPIC_API_KEY=
   PHP_CLI_SERVER_WORKERS=4
+  ADMIN_MFA_ENFORCED=false
   SUPPORT_EMAIL=support@guide.example.test
+  TEST_HELPERS_TOKEN=$TESTTOKEN
 )
 # The support address too is the guide's own (the apps' per-environment setting, support.ts; the API's SUPPORT_EMAIL): the product's
 # real one would put an address that is not an example one in the pictures (found by the stage 07 helper on 07-10, 2026-12-16).
+# ADMIN_MFA_ENFORCED=false: the product's own local-only switch (config/auth.php, EnsureMfaForAdmins: it acts only when APP_ENV is
+# local); the server then does not ask Pat for a second step. The admin app asks anyway (its own guard): Pat has two-step sign-in
+# from the step "pool" and the script types his code (TEST_HELPERS_TOKEN above; 08-20, 10-12, 10-13; batch C).
 WEB_ENV=(CATALYST_PORTAL_PORT=5175 CATALYST_PORTAL_API_PROXY_TARGET=http://127.0.0.1:8000 CATALYST_PORTAL_STORAGE_ORIGIN=http://127.0.0.1:$S3_PORT
+  CATALYST_ADMIN_API_PROXY_TARGET=http://127.0.0.1:8000
   VITE_SUPPORT_EMAIL=support@guide.example.test)
 artisan() { (cd $REPO/apps/api && env -u DB_URL -u AI_PRODUCTION_ROUTE_RULED "${API_ENV[@]}" php -d memory_limit=1G artisan "$@") }
 start() {   # start NAME DIR ENV-ARRAY-NAME CMD...: one process, its pid recorded, its output in $LOGS/NAME.log
@@ -137,17 +149,24 @@ start() {   # start NAME DIR ENV-ARRAY-NAME CMD...: one process, its pid recorde
 print "Database: $DB (container ug-pg17, port $PG_PORT)"
 artisan migrate:fresh --force > $LOGS/migrate.log 2>&1 || die "migrate:fresh failed (see $LOGS/migrate.log)"
 : > $LOGS/api.log
-start api apps/api API_ENV php artisan serve --host=127.0.0.1 --port=8000 --no-reload
+# The API's log passes through a filter that hides every query string: the editor's invitation page (08-02) asks the API about its
+# private link (`…/invitations/preview?token=…`), and a token is never written down. The filter and the server are both recorded.
+mkfifo $PRIV/api.fifo
+(exec sed -l -E 's/\?[^ ]*/?(hidden)/g' < $PRIV/api.fifo >> $LOGS/api.log) &
+print "api-log $!" >> $PRIV/pids
+(cd $REPO/apps/api && exec env -u DB_URL -u AI_PRODUCTION_ROUTE_RULED "${API_ENV[@]}" php artisan serve --host=127.0.0.1 --port=8000 --no-reload) > $PRIV/api.fifo 2>&1 &
+print "api $!" >> $PRIV/pids
 start worker apps/api API_ENV php artisan queue:work --tries=1 --sleep=1
 start main apps/main WEB_ENV pnpm exec vite --port 5173 --strictPort
 start portal apps/portal WEB_ENV pnpm exec vite --port 5175 --strictPort
-for url in http://127.0.0.1:8000/up http://127.0.0.1:5173/ http://127.0.0.1:5175/; do
+start admin apps/admin WEB_ENV pnpm exec vite --port 5174 --strictPort
+for url in http://127.0.0.1:8000/up http://127.0.0.1:5173/ http://127.0.0.1:5175/ http://127.0.0.1:5174/; do
   for i in {1..90}; do curl -s -o /dev/null $url && break; sleep 1; done
   curl -s -o /dev/null $url || die "$url does not answer (see $LOGS)"
 done
 
 # ---- 5. Coverage, then each stage: move the example, take the pictures -------------------------------------------------
-SHOOT=(env UG_LOGS=$LOGS UG_PROBE=${UG_PROBE:-0} UG_ONLY=${UG_ONLY:-} UG_STAGE=$UG_STAGE UG_PW_FILE=$PRIV/pw UG_IDS=$PRIV/ids.json UG_MAIL=http://127.0.0.1:$MAILUI_PORT UG_REPO=$REPO node $PRIV/tools/shoot.mjs)
+SHOOT=(env UG_LOGS=$LOGS UG_PROBE=${UG_PROBE:-0} UG_ONLY=${UG_ONLY:-} UG_STAGE=$UG_STAGE UG_PW_FILE=$PRIV/pw UG_TEST_TOKEN_FILE=$PRIV/test-token UG_IDS=$PRIV/ids.json UG_MAIL=http://127.0.0.1:$MAILUI_PORT UG_REPO=$REPO node $PRIV/tools/shoot.mjs)
 # The coverage prints the marker colour's line first: without it the script ran nothing (it must never pass by doing nothing).
 COVER=$("${SHOOT[@]}" coverage) || { print -r -- "$COVER"; die "the checks before the pictures are red (above)." }
 print -r -- "$COVER"

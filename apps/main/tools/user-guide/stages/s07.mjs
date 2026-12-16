@@ -2,7 +2,8 @@
 // ../screens.mjs and PLAN.md §4. The example moves through the seeder's steps "handoff", "brief" and "footage"
 // (Guide\GuideStage07). The stage's pilot, 07-05 (the creator's brief), stays in ../screens.mjs, at the step "brief"; this stage's
 // other screens come after it in the run (../screens.mjs places them so).
-// - "handoff" (07-01 to 07-04): Vera has approved Mira and her script; Lena Varga is in the wave too, undecided. Ada set the wave's dates
+// - "handoff" (07-01 to 07-04): Vera has approved Mira and her script; Lena Varga and Nina Holub (who applied; accepted, not told: ruling a
+//   of 2026-12-16) are in the wave too, undecided. Ada set the wave's dates
 //   and notes; no brief is sent. Nothing here is saved or sent: every box is left open, unsaved, when the picture's page is closed.
 // - "brief" (07-06, 07-07, 07-10, then 07-08): the brief is sent to Mira, unread; Lena was told she was not selected. 07-06 opens the
 //   decline box and types a reason, and never confirms it. 07-08 is the last picture of the step: its preparation presses "I have read
@@ -145,12 +146,14 @@ export const BUILT_07 = {
         to: '[data-test="handoff-panel"]',
         title: 'The step, and "Dates for creators"',
       },
+      // Ruling c of 2026-12-16: Mira's whole card, so the brief's part is seen where it sits; only that part is numbered. A card alone
+      // is narrower than a picture may be (about 600), so the picture is the row of cards round it.
       {
-        from: '[data-test^="creator-not-selected-"]',
-        to: '[data-test^="creator-handoff-"]',
-        left: '[data-test^="creator-card-"]',
-        right: '[data-test^="creator-card-"]',
-        title: "On a creator's card: the brief, ready to send",
+        from: '[data-test="creators-grid"]',
+        to: '[data-test="creators-grid"]',
+        left: '[data-test="creators-grid"]',
+        right: '[data-test="creators-grid"]',
+        title: "The creators' cards: Mira Novak's brief, ready to send",
       },
     ],
     scope: '[data-test="handoff-panel"]',
@@ -159,7 +162,7 @@ export const BUILT_07 = {
     what: 'Above the creators of the wave, the dates every brief of this wave starts with and the notes every creator gets with it. On each card, under "Brief", whether the brief can go to that creator yet, and the button that sends it (07-03).',
     how: 'Strategy & Scripts → step "Creators".',
     state:
-      'Ada has set the three dates (in three, twelve and sixteen days) and the notes ("Film in daylight, …"); nothing is changed since, so Save is shut. Oatvane has approved Mira Novak and her script, so her card reads "Ready to send". Lena Varga, the second creator in Slovakia, is not decided.',
+      'Ada has set the three dates (in three, twelve and sixteen days) and the notes ("Film in daylight, …"); nothing is changed since, so Save is shut. Oatvane has approved Mira Novak and her script, so her card reads "Ready to send" (picture b shows her whole card, with the others beside it). Lena Varga, the second creator in Slovakia, is not decided: her card reads "Not ready", with why under it. Nor is Nina Holub, who applied to the campaign and whom Ada has just accepted without telling her: her card reads "Not told yet" and has no brief part, since no brief can go to a creator who has not been told she is in (05-02).',
     usual:
       'Set the three dates and the notes for the wave; Save. Then, on each card that reads "Ready to send", press Send brief (07-03). Creators who were not chosen are told so (07-04).',
     controls: [
@@ -247,6 +250,13 @@ export const BUILT_07 = {
         next: '"Saved" shows beside the button. Nothing is sent to anyone.',
       },
       {
+        sel: '[data-test^="creator-handoff-chip-"]',
+        label: 'Ready to send',
+        name: 'Brief: Ready to send',
+        does: 'Where the brief to this creator stands. "Ready to send": the brand has approved her and every one of her scripts.',
+        next: 'Nothing to press. After the send it reads "Brief sent", then "Viewed" and "Acknowledged" (see "Not shown").',
+      },
+      {
         sel: '[data-test^="creator-not-selected-"]',
         label: 'Tell them they were not selected',
         does: 'Tells this creator she was not selected and ends her place in the wave (07-04). Shown on a creator who has not been sent a brief.',
@@ -272,9 +282,30 @@ export const BUILT_07 = {
         },
       },
     ],
-    also: [...STRATEGY_ALSO],
+    also: [
+      ...STRATEGY_ALSO,
+      {
+        sel: '[data-test^="creator-card-"] [data-test^="creator-slot-code-edit-"], [data-test^="creator-card-"] [data-test^="creator-persona-"], [data-test^="creator-card-"] [data-test^="creator-profile-"], [data-test^="creator-card-"] [data-test^="creator-replace-"], [data-test^="creator-card-"] [data-test^="creator-remove-"]',
+        name: "The card's other buttons (the slot code, Persona, Profile, Replace, Remove)",
+        does: 'Numbered in 05-03, where the card is the subject; they work the same here.',
+      },
+      {
+        sel: '[data-test^="creator-card-"] [data-test^="creator-not-selected-"]',
+        name: 'Tell them they were not selected, on the other cards',
+        does: "The same as on Mira's card (numbered above), for that creator.",
+      },
+      {
+        sel: '[data-test="creators-add-slot"]',
+        name: 'Add creators (the tile after the cards)',
+        does: 'The same as Add creators above the cards (05-04).',
+      },
+      {
+        sel: '[data-test^="creator-card-"] [data-test^="creator-decide-"], [data-test^="creator-card-"] [data-test^="creator-history-"], [data-test^="creator-card-"] [data-test="cv-comments-toggle"], [data-test^="creator-card-"] [data-test="cv-badge"]',
+        name: "The client's answer on the card (its history, comments, and recording an answer for the client)",
+        does: 'Numbered in 05-03 and 06-03; here it shows that Oatvane approved Mira.',
+      },
+    ],
     notShown: [
-      'Not ready: a card that cannot be sent yet reads "Not ready", with why under it, for example "The brand has not approved this creator." or "This creator has no script yet."',
       'After the send the card reads "Brief sent", then "Viewed", "Acknowledged", or "Overdue" when the first date has passed, with the dates under it ("Acknowledge by … · Film by … · Upload by …") and Send again, Send update and Change dates; "Declined" with her reason if she declined (07-06).',
       'Footage: once a brief is sent, a second line on the card says how far the footage is ("Not started", "Uploading 3 of 7", "Submitted") with Review footage (07-11).',
       'A staff member sees the panel shut, without Save, and no Send brief.',
@@ -282,7 +313,7 @@ export const BUILT_07 = {
     read: [
       'apps/main/src/modules/strategy/components/CreatorsStep.vue',
       'strategy/components/WaveHandoffPanel.vue, HandoffDateField.vue',
-      'strategy/components/WaveCreatorCard.vue (the "Brief" block), strategy/handoffLogic.ts',
+      'strategy/components/WaveCreatorCard.vue (the whole card; the "Brief" block numbered), strategy/handoffLogic.ts',
       'core/i18n/locales/en/app.json (app.strategy.handoff, app.strategy.creators.notSelected)',
       'apps/api/app/Modules/Strategy/Handoff/HandoffDates.php',
       'apps/api/app/Modules/Strategy/Policies/WaveStrategyPolicy.php',
@@ -360,53 +391,96 @@ export const BUILT_07 = {
   },
 
   '07-04': {
-    title: 'Telling a creator she was not selected',
+    title: 'Telling creators they were not selected',
     seed: 'handoff',
     signIn: ADA,
     url: (ids) => `${base(ids)}/creators`,
     ready: '[data-test="creators-grid"]',
-    prepare: async (page, ids) => {
-      await press(page, `[data-test="creator-not-selected-${ids.lena_slot}"]`)
-      await settle(page, '[data-test="not-selected-dialog"] [data-test="not-selected-note"]')
+    // Ruling a of 2026-12-16: the box for several at once, with two creators ticked (Lena, invited; Nina, who applied and was never
+    // told she was accepted). Nothing is sent: the run closes the box with Cancel.
+    prepare: async (page) => {
+      await press(page, '[data-test="creators-not-selected-all"]')
+      await settle(
+        page,
+        '[data-test="not-selected-bulk-dialog"] [data-test="not-selected-bulk-note"]',
+      )
+      for (const who of ['Lena Varga', 'Nina Holub'])
+        await page
+          .locator(`[data-test^="not-selected-bulk-row-"]:has-text("${who}") input`)
+          .first()
+          .evaluate((e) => e.click())
+      await page.mouse.move(0, 0)
+      await page.waitForTimeout(400)
     },
     shot: 'screen',
-    scope: '[data-test="not-selected-dialog"]',
+    scope: '[data-test="not-selected-bulk-dialog"]',
     who: 'An admin or a manager of the agency.',
-    what: 'A creator who was in the running but was not chosen is told so, in the app and by e-mail, with a note if the agency writes one. Her place in the wave ends: her scripts are archived, the client no longer sees her, and she can be invited again later. The box "All remaining candidates…" (07-02) does the same for several creators at once.',
-    how: 'Strategy & Scripts → step "Creators" → "Tell them they were not selected" on the creator\'s card. For several: "All remaining candidates…" above the cards.',
+    what: 'Creators who were in the running but were not chosen are told so, in the app and by e-mail, with the note if the agency writes one; a creator who was never told she was accepted hears nothing more (her application simply reads as not selected). Their places in the wave end: their scripts are archived, the client no longer sees them, and they can be invited again later. "Tell them they were not selected" on one card (07-02) opens the same box for that creator alone.',
+    how: 'Strategy & Scripts → step "Creators" → "All remaining candidates…" above the cards. For one creator: "Tell them they were not selected" on her card.',
     state:
-      'Opened for Lena Varga, whom Oatvane has not decided on. Nothing is typed and nothing is sent: the box is left open. (In the example Ada then tells her, with a short note: 07-10.)',
-    usual: 'Write a short note if you want to; press Tell them.',
+      'Opened over the creators of Slovakia. Lena Varga (invited, she said yes) and Nina Holub (she applied, Ada accepted her without telling her: her card reads "Not told yet") are ticked; Mira Novak, whom Oatvane approved and whose brief is not sent yet, is in the list too, not ticked ("2 of 3 ticked"). Nothing is typed and nothing is sent: the box is closed with Cancel. (In the example Ada then tells each of them from her card, Lena with a short note: 07-10.)',
+    usual:
+      'Tick the creators who were not chosen (or Tick all); write a short note if you want to; press Tell them.',
     controls: [
       {
-        sel: '[data-test="not-selected-note"]',
-        label: 'Note to the creator (optional)',
-        does: 'A few words for her. Plain text, up to 500 characters.',
-        next: 'She reads it on her job page, under "A note from the agency" (07-10).',
+        sel: '[data-test="not-selected-bulk-all"]',
+        label: 'Tick all',
+        does: 'Ticks every creator in the list.',
+        next: 'The count beside it reads, for example, "3 of 3 ticked".',
       },
       {
-        sel: '[data-test="not-selected-cancel"]',
+        sel: '[data-test^="not-selected-bulk-row-"]:has-text("Mira Novak")',
+        label: /Mira Novak/,
+        name: 'Mira Novak (not ticked)',
+        does: 'Every creator of the market who has not been sent a brief is in the list, Mira too. Oatvane approved her: ticked, she would make the box ask for "I know. Tell them anyway." first.',
+        next: 'A tick changes the count above the list.',
+      },
+      {
+        sel: '[data-test^="not-selected-bulk-row-"]:has-text("Lena Varga")',
+        label: /Lena Varga/,
+        name: 'Lena Varga (ticked)',
+        does: 'A creator of the market who has not been sent a brief; ticked, she is told with the others.',
+        next: 'The count above the list changes.',
+      },
+      {
+        sel: '[data-test^="not-selected-bulk-row-"]:has-text("Nina Holub")',
+        label: /Nina Holub/,
+        name: 'Nina Holub (ticked)',
+        does: 'As above. She applied and was accepted without being told, so nothing is sent to her: her place ends, and her application reads as not selected.',
+        next: 'As above.',
+      },
+      {
+        sel: '[data-test="not-selected-bulk-note"]',
+        label: 'Note to the creator (optional)',
+        does: 'A few words for the creators who are told: the same note goes to each. Plain text, up to 500 characters.',
+        next: 'They read it on their job page, under "A note from the agency" (07-10).',
+      },
+      {
+        sel: '[data-test="not-selected-bulk-cancel"]',
         label: 'Cancel',
         does: 'Closes the box; nothing is sent. A click outside the box does not close it.',
         next: 'The creators step, as before.',
       },
       {
-        sel: '[data-test="not-selected-submit"]',
+        sel: '[data-test="not-selected-bulk-submit"]',
         label: 'Tell them',
-        does: 'Tells her she was not selected. It cannot be undone, but she can be invited again.',
-        next: 'The box closes with "Lena Varga was told they were not selected." Her card reads "Not selected"; her card on the board moves to Dropped.',
+        does: 'Tells the ticked creators they were not selected. It cannot be undone, but they can be invited again.',
+        next: 'The box lists each creator with what happened ("Told", or "Not selected, not told" for a creator who had not been told anything), with Done. Their cards read "Not selected"; on the board they move to Dropped.',
       },
     ],
     notShown: [
-      'Approved by the client: when the brand approved her, a yellow line says "The client approved this creator." and Tell them waits for a tick on "I know. Tell them anyway."',
-      'Never told anything: for a candidate the agency never wrote to, the box says she "has not been told anything so far" and the notice after is "… was moved to Not selected. They had not been told anything, so nothing was sent."',
-      'Several at once ("All remaining candidates…"): a box lists each candidate of the market not yet sent a brief, with "Tick all" and "n of n ticked"; a creator already filming is shown shut, with why. One note goes to all; after "Tell them" it lists who was told ("Told") and who was not, with Done.',
+      'One creator: "Tell them they were not selected" on her card opens the same box for her alone: "Lena Varga will be told, by email and in the app, that they were not selected for this campaign.", the note, Cancel and Tell them; then "Lena Varga was told they were not selected."',
+      'Approved by the client: when a ticked creator was approved by the brand, a yellow line says "The client approved this creator." and Tell them waits for a tick on "I know. Tell them anyway."',
+      "Applications still pending: a line says how many, and that they are closed from the campaign's Applications tab; they are not in this list.",
+      'A creator already filming is shown shut, with why ("This creator is already filming or further along…").',
+      'No one left: "There are no candidates left to tell."',
     ],
     read: [
-      'apps/main/src/modules/strategy/components/NotSelectedDialog.vue, NotSelectedBulkDialog.vue',
-      'strategy/notSelectedLogic.ts, CreatorsStep.vue (the notices)',
+      'apps/main/src/modules/strategy/components/NotSelectedBulkDialog.vue, NotSelectedDialog.vue',
+      'strategy/notSelectedLogic.ts, CreatorsStep.vue (the notices), WaveCreatorCard.vue ("Not told yet")',
       'core/i18n/locales/en/app.json (app.strategy.creators.notSelected)',
       'apps/api/app/Modules/Strategy/Services/NotSelectedService.php',
+      'apps/api/app/Modules/Campaigns/Services/WaveApplicantCandidates.php',
     ],
   },
 
@@ -657,7 +731,7 @@ export const BUILT_07 = {
     what: 'The same brief page (07-05) after "I have read it": the chip at the top reads "Acknowledged", and each hook and each line now has its upload place, a video part and a voice part. One clip per hook and per line is needed; a B-roll shot is optional. She can replace a clip until she submits, then presses Submit footage.',
     how: 'Her brief → "I have read it". The upload places open at once.',
     state:
-      'Mira has just pressed "I have read it" ("You acknowledged this on …") and uploaded her clip for Hook A, "hook-a.mp4" ("Uploaded", with Replace and "Add a note"). Hooks B and C and the lines have no clip yet ("No clip yet"), so Submit footage is shut: "1 of 7 uploaded", "(6 still empty)". The brief and "What you will film" between the script\'s name and its hooks are as on 07-05 and left out here.',
+      'Mira has just pressed "I have read it" ("You acknowledged this on …") and uploaded her clip for Hook A, "hook-a.mp4" ("Uploaded", with Replace and "Add a note"). Hooks B and C and the lines have no clip yet ("No clip yet"), so Submit footage is shut: "1 of 7 uploaded", "(6 still empty)". The brief and "What you will film" between the script\'s name and its hooks are as on 07-05: picture a shows only the brief\'s first lines; the rest is left out here.',
     usual:
       'Film each hook and line; upload each clip (or record it in the app); add a note where you said a line differently; keep the page open while it uploads; press Submit footage.',
     controls: [
@@ -726,7 +800,7 @@ export const BUILT_07 = {
     also: [
       {
         sel: '[data-testid="creator-brief-back"]',
-        name: 'Back (above the title)',
+        name: 'Back (above the title, on the page; not in the strip)',
         does: 'Back to the job page, as on 07-05.',
       },
       {
@@ -932,7 +1006,7 @@ export const BUILT_07 = {
 
 export const README_07 = {
   before: [
-    'Mira Novak has accepted the job, and the client has approved her and her script (stage 06). Lena Varga, the second creator in Slovakia, was not chosen.',
+    'Mira Novak has accepted the job, and the client has approved her and her script (stage 06). Lena Varga, the second creator in Slovakia, was not chosen. Nina Holub applied to the campaign from the jobs board (stage 02); the agency accepts her in this stage without telling her (05-02 shows her messages then).',
     'The agency\'s starting brief dates are set once in Settings, "Brief dates" (07-01): "Starting dates for every brief. Each wave and each send can change them." Each wave has its own dates and notes for creators (07-02).',
     'An admin or a manager sends the brief and tells a creator she was not selected. A staff member sees where each creator stands and reviews footage, but does not send.',
   ],
@@ -940,7 +1014,7 @@ export const README_07 = {
     'Agency to creator: when the brief is sent (07-03), Mira is told "Your brief is ready" in the app (bell), by push on her phone, and by e-mail if her e-mail settings allow it; the job goes into her calendar (07-07). She opens the brief (07-05), presses "I have read it", and uploads her footage on the same page (07-08). Submit footage sends it at once ("Footage submitted. The agency will look at it."); only when a B-roll shot is left empty does a box ask first.',
     'If she has not pressed "I have read it" in time, she is told again (bell, push, and e-mail if her settings allow it); the day before each date she gets a reminder (bell and push only).',
     "If she declines (07-06), the agency is told in the app (bell only): the person who sent the brief, or the agency's admins if that person has left. The creators step shows her as declined.",
-    "Agency to the creator not chosen: Lena is told she was not selected (07-04), in the app and by e-mail, with the agency's note; her job page says so (07-10). The client is not told.",
+    "Agency to the creators not chosen: Lena is told she was not selected (07-04), in the app and by e-mail, with the agency's note; her job page says so (07-10). Nina, who applied and was never told she was accepted, is moved to Not selected and hears nothing more: her application reads as not selected. The client is not told.",
     'Creator to agency: when she submits her footage, the person who sent the brief is told in the app (bell only). The agency reviews it (07-11, or from the board card, 07-12): it approves each clip or asks for a re-film. Mira is told of a re-film, and of the approval, in the app and by push (no e-mail), and re-films on the brief page.',
     "Agency to editor (stage 08): once the footage is approved, a job for each of her scripts appears in the wave's Editing tab (08-04) and in the editors' open pool (08-07), until the agency gives it to an editor or an editor takes it.",
   ],

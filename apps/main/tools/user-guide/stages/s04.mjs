@@ -123,7 +123,7 @@ export const BUILT_04 = {
     what: "The client sees nothing of the strategy until it is shared here. The sheet says, part by part, what Oatvane's people can open in the portal: the USPs for the whole wave, then per market the personas, the matrix, the concepts (each concept ticked one by one), the creators and the scripts. Under each part: who has opened it.",
     how: 'Strategy & Scripts → "Share with client" at the top right (on every step). The sheet opens at the side; Close, Escape or a click on the page closes it.',
     state:
-      'Ada has shared the USPs, and Slovakia\'s personas, matrix and concepts, with both concepts ticked ("2 of 2 concepts shown to the client"). Creators is off, so Scripts is shut ("Scripts can be shared only while Creators is shared."). Vera Client has opened the four shared parts: each says "Opened by 1 of 3 people" with the date; Creators and Scripts, not shared, say "Not opened yet". Nobody has been notified yet. The sheet goes on below the screen: "Tell the client", with Notify client (04-03).',
+      'Ada has shared the USPs, and Slovakia\'s personas, matrix and concepts, with both concepts ticked ("2 of 2 concepts shown to the client"). Creators is off, so Scripts is shut ("Scripts can be shared only while Creators is shared."). Vera Client has opened the four shared parts: each says "Opened by 1 of 3 people" with the date; Creators and Scripts, not shared, say "Not opened yet". Nobody has been notified yet. At the bottom, "Tell the client" and "People with access: 3"; Notify client (04-03) is just below the screen.',
     usual:
       'Switch on each part when it is ready for the client, tick the concepts to show, then press Notify client (04-03), so the client knows there is something to look at.',
     controls: [
@@ -239,7 +239,7 @@ export const BUILT_04 = {
     what: 'There is no box to confirm a share: each switch counts the moment it is pressed. What the sheet tells instead is whether the client has looked: under every shared part, how many of the brand\'s people have opened it, and, under "Who opened it", each of them with the first and the last time.',
     how: 'Share with client (04-01) → "Who opened it" under a part.',
     state:
-      'Vera Client opened the four shared parts after Ada shared them: each line reads "Opened by 1 of 3 people" with the date, and "Who opened it" lists "Vera Client: first …, last …". Theo Client and Una Client have not opened anything yet. Creators and Scripts, not shared, say "Not opened yet".',
+      'Vera Client opened the four shared parts after Ada shared them: each line reads "Opened by 1 of 3 people" with the date, and "Who opened it" lists "Vera Client: first …, last …". Theo Client and Una Client have not opened anything yet. Creators, not shared, says "Not opened yet"; Scripts is shut while Creators is off ("Scripts can be shared only while Creators is shared.", at the bottom edge).',
     usual:
       'Before chasing the client for an answer, look here whether they have opened the part at all.',
     controls: [
@@ -263,7 +263,7 @@ export const BUILT_04 = {
       },
       {
         sel: '[data-test="share-notify-btn"]',
-        name: 'Notify client',
+        name: 'Notify client (at the bottom of the sheet, below the picture)',
         does: 'Sends one e-mail to everyone with access, after a box asks first (04-03).',
         opens: {
           sel: '[data-test="share-notify-dialog"] .v-card',

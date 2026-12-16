@@ -8,7 +8,7 @@ Reader: the editor · computer width (1600)
 
 **How to get there.** Editor app → My jobs → the job.
 
-**In this picture.** Ada gave Mira's job to Edna. Edna asked whether the price should be on screen in the last line, and Ada answered. No ad is uploaded yet.
+**In this picture.** Ada gave Mira's job to Edna. Edna asked whether the price should be on screen in the last line, and Ada answered. No ad is uploaded yet. Oatvane's kit is empty in this example, so the list says "The brand kit is empty."
 
 **The usual order.** Read what to deliver and the script with its clips; download everything; ask the agency in the thread if something is unclear; then press Upload final ads.
 
@@ -41,7 +41,7 @@ Reader: the editor · computer width (1600)
 - Warning: when the script changes after the job was given, a line says so with the date; when the script is removed, the job is on hold.
 - A round of changes: when the agency or the client asks for changes, a line at the top opens the round (08-14, 09-14).
 - Refusal: "Give back" disappears once a final ad is uploaded; a job that is not the editor's reads as not available.
-- Brand kit: Oatvane's kit is empty in this example, so the list says "The brand kit is empty."
+- Brand kit: with files in the kit, each is listed with its name, its kind and Download.
 
 Opened in the run, to check that they still open, and closed again: 8.
 

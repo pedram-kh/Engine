@@ -8,7 +8,7 @@ Reader: the creator · phone width (390); the app shows the same screen · 4 pic
 
 **How to get there.** Her brief → "I have read it". The upload places open at once.
 
-**In this picture.** Mira has just pressed "I have read it" ("You acknowledged this on …") and uploaded her clip for Hook A, "hook-a.mp4" ("Uploaded", with Replace and "Add a note"). Hooks B and C and the lines have no clip yet ("No clip yet"), so Submit footage is shut: "1 of 7 uploaded", "(6 still empty)". The brief and "What you will film" between the script's name and its hooks are as on 07-05 and left out here.
+**In this picture.** Mira has just pressed "I have read it" ("You acknowledged this on …") and uploaded her clip for Hook A, "hook-a.mp4" ("Uploaded", with Replace and "Add a note"). Hooks B and C and the lines have no clip yet ("No clip yet"), so Submit footage is shut: "1 of 7 uploaded", "(6 still empty)". The brief and "What you will film" between the script's name and its hooks are as on 07-05: picture a shows only the brief's first lines; the rest is left out here.
 
 **The usual order.** Film each hook and line; upload each clip (or record it in the app); add a note where you said a line differently; keep the page open while it uploads; press Submit footage.
 
@@ -45,7 +45,7 @@ Above the dashed line: the page's title row, to show where this is (the page goe
 
 ## Also on this screen
 
-- **Back (above the title)**: Back to the job page, as on 07-05.
+- **Back (above the title, on the page; not in the strip)**: Back to the job page, as on 07-05.
 - **The line's Record and Upload voice**: As on the hook above: film the take now, or upload a voice file instead.
 
 ## Not shown in these pictures

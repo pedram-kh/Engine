@@ -8,7 +8,7 @@ Reader: the agency · computer width (1600)
 
 **How to get there.** Strategy & Scripts → "Share with client" at the top right (on every step). The sheet opens at the side; Close, Escape or a click on the page closes it.
 
-**In this picture.** Ada has shared the USPs, and Slovakia's personas, matrix and concepts, with both concepts ticked ("2 of 2 concepts shown to the client"). Creators is off, so Scripts is shut ("Scripts can be shared only while Creators is shared."). Vera Client has opened the four shared parts: each says "Opened by 1 of 3 people" with the date; Creators and Scripts, not shared, say "Not opened yet". Nobody has been notified yet. The sheet goes on below the screen: "Tell the client", with Notify client (04-03).
+**In this picture.** Ada has shared the USPs, and Slovakia's personas, matrix and concepts, with both concepts ticked ("2 of 2 concepts shown to the client"). Creators is off, so Scripts is shut ("Scripts can be shared only while Creators is shared."). Vera Client has opened the four shared parts: each says "Opened by 1 of 3 people" with the date; Creators and Scripts, not shared, say "Not opened yet". Nobody has been notified yet. At the bottom, "Tell the client" and "People with access: 3"; Notify client (04-03) is just below the screen.
 
 **The usual order.** Switch on each part when it is ready for the client, tick the concepts to show, then press Notify client (04-03), so the client knows there is something to look at.
 

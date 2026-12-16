@@ -128,6 +128,111 @@ numbers (2026-12-16): placing off (04-01 list, 00-02 bar, 09-09 rows), cut off (
 
 ---
 
+## Rulings of 2026-12-16, on batch B (the reviewer, after reading batch B on the branch)
+
+Accepted by the reviewer: 06-04 (the banner in words), 07-09 (left out, in words), 07-12 (the card over the darkened board) and the
+helpers' other choices. Built first, before batch C:
+
+- **a. 05-02 is built, with a third invented creator, Nina Holub.** At the step "wave" Ada lists "Oatvane Spring campaign" on the jobs
+  board (the fields a listing needs: three weeks, "€850 for three short videos", Slovak, Slovakia; rostered creators get the product's
+  "new job" notice, so Mira's and Lena's bells count one more), and Nina applies with a note: her card waits in the board's Applied
+  column (02-09, where Accept, Reject, Message and her profile are now numbered). At "handoff" Ada accepts her: on a campaign for a
+  wave the product makes her a contracted candidate (her card moves to Invited) and tells her nothing; Ada puts her in Slovakia with
+  the third persona. 05-02 is the agency's messages with her: the line "This creator has not been told they were accepted." above a box
+  that works as usual. At "brief" she is told she was not selected, with no note; she had been told nothing, so nothing is sent and her
+  application reads as not selected. 07-04 is the "All remaining candidates" box with Lena and Nina ticked, Mira in the list unticked
+  ("2 of 3 ticked"). Mira's and Lena's states are as before. **As built:** 05-02 is the direct thread (`/messages/:creator?name=…`, the
+  way the product's own links open it). The plan's address `/messages/c/:c/:a` needs the flag `messages_v2_inbox_enabled`, which is off
+  (as in production): it does not open, and the guide turns on no flag beyond its list. The board card's Messages tab shows the same line
+  (named in 05-02's "Not shown"). **A finding for the reviewer (no string was changed):** the Accept box says "Accepting sends a
+  standard invitation with your offer…" on a campaign for a wave too, where the server sends nothing (`AcceptApplicationDialog.vue` has
+  no wave case); 02-09's text says what happens.
+- **c. No picture smaller than about 600 by 300.** As built (`shoot.mjs`, `MIN_SIZE`): a part shorter than about 300 takes in the page's
+  own space below its content where the page has it, else its top is raised (a form's last fields at the page's end); at a computer's
+  width a picture narrower than about 600 is widened evenly within the page. The run is red ("the picture is W by H; at least about 600
+  by 300") below 95% of either. Phone pictures keep the phone's width (390); the height floor reaches them. Made bigger: 01-04, 01-05,
+  01-17 (the portal's sign-in pages, 600 wide), 02-04b, 02-09b; 07-02b is now the creators' cards of Slovakia whole (Mira's, Lena's,
+  Nina's and the Add creators tile), with only the brief's part of Mira's card numbered (the chip "Ready to send", "Send brief", "Tell
+  them they were not selected"), the card's other buttons under "Also" as "numbered in 05-03". The check was broken on purpose once
+  (both floors off): 01-17 was red at 600 by 222; restored, it is 600 by 300.
+- **d. 05-06, numbers 21 to 23, inside their own control.** As built: an entry's `badge: 'inside'` puts the badge inside its control's
+  outline where it fits, and leaves the control out of the list rule (H1). 21 (Notes) sits inside its panel, at its bottom right.
+  **Not built as written, for the reviewer:** 22 (the angle field, one line, 24px high) and 23 ("Use the persona's angle", a link 16px
+  high) are lower than a badge (26px). Inside, a badge would cross the frame's line (the rule that a badge is wholly inside or wholly
+  outside a frame), and on 23 it would also cover the link's words. So each stands beside its own control, on its own row: 22 between
+  the label "Angle" and the field, against the field's left edge; 23 just right of the link. The run's probe file says so for each.
+  Placing them by hand would put them in these same spots. A smaller badge for small controls would be a new rule: not made.
+- **e.** Batch B's CI run is cited in the batch C report.
+
+**The admin app in the run (batch C).** `make.sh` serves the admin app too (`127.0.0.1:5174`) for 08-20, 10-12 and 10-13; Pat signs in
+there (`people.mjs`). That switch (`ADMIN_MFA_ENFORCED=false` with `APP_ENV=local`, the product's own for local work) only stops the
+server asking: the admin app's own router sends an admin without two-step sign-in to "Enable two-factor" from every page, and Team
+(08-01) asks it of an agency admin too. So, as built: Ada and Pat turn two-step sign-in on at the step "pool" (`GuideStage08`, the way
+the product's test helper makes an enrolled admin, with a fresh secret), and the run types each sign-in's code, which it gets from the
+product's test-only route `POST /api/v1/_test/totp` (it exists only with `APP_ENV` local or testing and a test-helper token; `make.sh`
+makes a random one for each run, kept in its private folder, never printed). No code, secret or token is written to a file or a log.
+08-02 opens the invitation's link from the guide's own mail catcher; the API's log hides every query string.
+
+**Batch C's break-reverts (2026-12-16; each broken, seen red, restored, the file compared identical, `git status` read).** Stage 08's
+helper: the revision step put on the first ad instead of Hook B, red. Stage 09's helper: Ada's reply in the step "feedback" removed,
+red at the reply's text (`GuideStage09Test` line 127). Stage 10's helper: the waiting USP drafts expected as 3, not 2, red. Two-step
+sign-in: Pat left unenrolled at "pool", red ("false is true"). Eli's invitation: the call removed, red (no invitation). The run's
+check that every control is numbered or under "Also" went red by itself in the full run of batch C, on 05-04 (Nina Holub's card,
+ruling a, not yet listed); listed, green. The checks of `build.mjs`: §11.
+
+**The end-of-guide reading (2026-12-16, part 3 of the prompt).** Three read-only helpers read every picture of stages 08 to 10 (54)
+and the 27 pictures of 00 to 07 that changed for a reason other than the bell's count, each against its own text; I read the ones
+they questioned. What they found and what was done:
+
+- **Texts that said more or other than the picture (fixed):** 08-04 (the other formats "ticked as the first one"), 08-06 ("no due
+  day": the job has one), 08-08 (the empty brand kit listed as not shown; it is in the picture), 08-10 ("Send for review": the button
+  reads "Submit for review"), 08-12 (the note's words; the line under the note is shown, not "not shown"), 08-17 ("the light look":
+  the pictures are in the dark look), 09-03 (the message was not typed: it is now, and shows), 10-13 (the amount in force is filled
+  in), 04-02 (Scripts reads "Scripts can be shared only while Creators is shared.", not "Not opened yet"; Notify client is below
+  the picture), 07-02b (the "Not ready" line was under "Not shown" though Lena's card shows it; Nina's card has no brief part, and
+  why), 07-08a ("Back" is on the page, not in the strip; the brief's first lines now show). A second reading, after these fixes and
+  the full run: 01-03 (an empty Meta partner ID or design address uses the agency's own; where the agency has none, as here, nothing
+  is shown, as the line under the field says), 04-01 ("Tell the client" is in the picture; only Notify client is below it), 06-04
+  (Vera answers in stage 06, not 07), 10-11 (the overlay's mark is the same mark), 10-04 (no "The numbers" heading over no numbers).
+  Nina Holub is now named where she is in the picture: 02-05 (the 1 on
+  Applications), 05-10 and 05-11 (in the list, no script). The player's speed control is "Speed (1.0x)" in all four lists; 09-12's
+  comment field is named by its own words.
+- **Frames that took in the empty strip or the hint under a field (G3; fixed for every picture):** the run now frames a Vuetify
+  field without its strip of messages (`.v-input__details`: hint, error, counter, or the empty row kept for them). Reported on 01-04,
+  01-05, 02-04, 03-14, 07-02a, 07-04, 08-05, 08-08, 08-11, 08-20, 09-02, 09-09, 09-12 and 10-13; it holds for all.
+- **Pictures cut wrongly (fixed):** 08-19 had 300px of empty page above the logo (now cut from the logo row to the card, like the
+  sign-in pages); 09-03's lower 40% was empty (a full-screen box, pictured as the screen as dialogs are: a screen picture may now end
+  below a given element, `screenTo`, and 09-03 ends below the ads); 07-08a's edge cut a line of the brief in half: the floor of
+  ruling c (about 300 high) moved the edge after the check that keeps edges off words had run; the floored edge now moves out to take
+  a cut word in whole.
+- **Badges that read as another control's (fixed):** 08-06, numbers 2 and 3 stood in the gap between two cards and read as the
+  next card's: now inside their own cards (`badge: 'inside'`, as ruling d allows). 08-20, number 3 stood below "Remove member" on
+  Fred's row of the page behind, by his status; 09-13, numbers 6 and 7 stood on Hook C's card: a control's entry may now name the
+  side its badge goes (`badge: 'above'`, `'left'`, …; the spots nearest the middle of that side first, the usual ones where it has
+  no room), and these are above, left and right of their buttons.
+- **Empty "Not shown" headings** (08-10, 08-18, 08-19): a screen with nothing left out of its picture now has no such heading.
+- **Left as they are, with the reason:** the title strip's other end (Edit and Archive on 02-01 and 08-03; Preview and Share on 10-09
+  to 10-11) is cut at the column's width, as each text says, and its controls are under "Also" (G2). 02-09a ends with a sliver of
+  the fifth column: it is the screen as the reader has it (G1). 05-06a, numbers 8 and 19 ("Expand notes", 32px icon buttons at the
+  column's right edge) stand on their buttons: the list rule (H1) gives the list one side and there is no room beside them; for the
+  reviewer. 07-04's box lists three creators, two ticked (Mira is a remaining candidate too, her brief not yet sent): ruling a's "with
+  two creators" is read as two ticked. Max Manager, Sam Staff, Theo, Una and Ivo Client, Katka and Milo are the seeder's invented
+  people. A dialog is pictured as the screen (the page dimmed behind it), so the dimmed page's lines run on past the screen's foot and
+  are cut there (03-02, 03-04, 03-12, 03-13, 04-01, 04-03, 04-12, 04-13, 06-04, 08-12, 08-20, 10-03): the rule against cut words is for
+  page pictures. 02-09b is mostly the board's five empty columns, as the board shows them with every count at 0 (G1; at least 300
+  high by ruling c). 03-06's Pronoun frame is the select's own height (zoomed: the hint is outside it). Badges read as their own but
+  close to a neighbour, by the helpers' measure: 03-12 (1, level with the box's title), 07-02a (4, by the "3 Accepted" chip; 3 inside
+  its button over the icon), 07-11 (2, on the corner of Hook A's card), 09-09 (8 under the Script tab; 11 to 13 under Reply, Edit,
+  Delete), 10-07 (5 above Edit, on the CTA field's border), 05-06a (13, between the status bar and the notes panel): each is centred
+  on its own control or on its side; for the reviewer.
+- **Findings on the product (no string or screen was changed; for the reviewer):** the editor's Deliverables (08-15) always says
+  "Sending to the client comes in a later update." (`EditorDeliverablesPage.vue` does not pass the client-review switch to
+  `DeliverablesView.vue`, line 149), though the agency sends batches (09-02); the editor's "not available" page (08-18) says "Your
+  editor account only opens your jobs and the open pool.", though Revisions, Deliverables and Settings open too; the invitation's
+  welcome reads "You're now a Editor." (08-02); the field "Edits due (days before go-live)" is cut by the product to "Edits due (days
+  before …" at a computer's width (08-04); the booking link's line under the field (01-03) says "Shown to the client after they
+  submit." though the portal's Home shows it too (`HomePage.vue`, "Book a time", 01-06). The texts say what the reader sees.
+
 ## 1. Where the example lives (a finding that shapes the plan)
 
 **The walk's full flow runs on "Bolt Food" (and "Glovo" for a second brand). Both are real companies.** Prompt §5h asks for invented
@@ -202,113 +307,114 @@ draft not sent yet, a retired ad. Each description that uses it says so in one l
 
 ## 4. The screens, per stage
 
-Counts of numbered controls are **estimates** from the components (`data-test` and `data-testid` counts, read by search, not by
-opening every file). Each count is fixed when its screen is built. "Seed" says whether today's seed gives the state (**new** means the
-guide seeder adds it). File names follow `<nn>-<reader>-<screen>`. A dialog is its own picture with the page dimmed behind it.
+The column "Pictures, numbers, also" is the full run's own count for each screen: its pictures, its numbered controls and its lines
+under "Also on this screen" (none is an estimate; the first plan's estimates are replaced). "Seed" says whether today's seed gives
+the state (**new** means the guide seeder adds it). File names follow `<nn>-<reader>-<screen>`. A dialog is its own picture with the
+page dimmed behind it.
 
 ### 00 Around every screen (ruling F3)
 
-| #   | File                  | Reader        | What                                                                                        |
-| --- | --------------------- | ------------- | ------------------------------------------------------------------------------------------- |
-| 01  | `00-01-agency-frame`  | agency        | the side menu, the top bar, the bell and the person's menu (open)                           |
-| 02  | `00-02-creator-frame` | creator (390) | the top bar, the person's menu (open) and the bottom menu                                   |
-| 03  | `00-03-editor-frame`  | editor        | the side menu, the top bar, the bell and the person's menu (open)                           |
-| 04  | `00-04-client-frame`  | client        | the portal's header: tabs, language, Sign out (the portal has no bell and no person's menu) |
+| #   | File                  | Reader        | What                                                                                        | Pictures, numbers, also |
+| --- | --------------------- | ------------- | ------------------------------------------------------------------------------------------- | ----------------------- |
+| 01  | `00-01-agency-frame`  | agency        | the side menu, the top bar, the bell and the person's menu (open)                           | 1, 17, 0                |
+| 02  | `00-02-creator-frame` | creator (390) | the top bar, the person's menu (open) and the bottom menu                                   | 1, 13, 0                |
+| 03  | `00-03-editor-frame`  | editor        | the side menu, the top bar, the bell and the person's menu (open)                           | 1, 10, 0                |
+| 04  | `00-04-client-frame`  | client        | the portal's header: tabs, language, Sign out (the portal has no bell and no person's menu) | 1, 7, 0                 |
 
 The page's own content is dimmed in these four pictures, with a note of the guide.
 
 ### 01 Client people and the onboarding questionnaire
 
-| #   | Screen (file)                          | Address                                | Signs in | Seed | ~Controls |
-| --- | -------------------------------------- | -------------------------------------- | -------- | ---- | --------- |
-| 01  | agency-brand-client-access             | `/brands/:brand` (Client access)       | Ada      | yes  | 6         |
-| 02  | agency-invite-client-person (dialog)   | same, "Invite"                         | Ada      | yes  | 4         |
-| 03  | agency-send-questionnaire              | `/brands/:brand` (Questionnaire panel) | Ada      | new  | 3         |
-| 04  | client-sign-in                         | portal `/b/:key`                       | none     | yes  | 2         |
-| 05  | client-code                            | portal `/b/:key/code`                  | Vera     | yes  | 3         |
-| 06  | client-home                            | portal `/b/:key/home`                  | Vera     | new  | 5         |
-| 07  | client-questionnaire-section           | portal `/b/:key/questionnaire/:s`      | Vera     | new  | 7         |
-| 08  | client-questionnaire-comment           | same, a question's comments            | Vera     | new  | 3         |
-| 09  | client-questionnaire-check-answers     | same, "Check your answers"             | Vera     | new  | 4         |
-| 10  | client-questionnaire-conflict (dialog) | same, two editors at once              | Vera     | new  | 2         |
-| 11  | agency-questionnaire-answers           | `/brands/:brand/questionnaire`         | Ada      | yes  | 5         |
-| 12  | client-team                            | portal `/b/:key/team`                  | Vera     | yes  | 3         |
-| 13  | client-files                           | portal `/b/:key/files`                 | Vera     | new  | 5         |
-| 14  | agency-client-files-and-requests       | `/brands/:brand` (Client files)        | Ada      | new  | 6         |
-| 15  | agency-file-request (dialog)           | same, "Ask for a file"                 | Ada      | yes  | 3         |
-| 16  | agency-file-upload (dialog)            | same, upload                           | Ada      | yes  | 3         |
-| 17  | client-unavailable                     | portal, an address that does not exist | none     | yes  | 0         |
+| #   | Screen (file)                          | Address                                | Signs in | Seed | Pictures, numbers, also |
+| --- | -------------------------------------- | -------------------------------------- | -------- | ---- | ----------------------- |
+| 01  | agency-brand-client-access             | `/brands/:brand` (Client access)       | Ada      | yes  | 1, 6, 6                 |
+| 02  | agency-invite-client-person (dialog)   | same, "Invite"                         | Ada      | yes  | 1, 4, 0                 |
+| 03  | agency-send-questionnaire              | `/brands/:brand` (Questionnaire panel) | Ada      | new  | 1, 7, 4                 |
+| 04  | client-sign-in                         | portal `/b/:key`                       | none     | yes  | 1, 3, 0                 |
+| 05  | client-code                            | portal `/b/:key/code`                  | Vera     | yes  | 1, 5, 0                 |
+| 06  | client-home                            | portal `/b/:key/home`                  | Vera     | new  | 1, 3, 0                 |
+| 07  | client-questionnaire-section           | portal `/b/:key/questionnaire/:s`      | Vera     | new  | 1, 10, 4                |
+| 08  | client-questionnaire-comment           | same, a question's comments            | Vera     | new  | 1, 7, 4                 |
+| 09  | client-questionnaire-check-answers     | same, "Check your answers"             | Vera     | new  | 2, 3, 3                 |
+| 10  | client-questionnaire-conflict (dialog) | same, two editors at once              | Vera     | new  | 1, 2, 0                 |
+| 11  | agency-questionnaire-answers           | `/brands/:brand/questionnaire`         | Ada      | yes  | 4, 5, 1                 |
+| 12  | client-team                            | portal `/b/:key/team`                  | Vera     | yes  | 1, 3, 0                 |
+| 13  | client-files                           | portal `/b/:key/files`                 | Vera     | new  | 1, 8, 2                 |
+| 14  | agency-client-files-and-requests       | `/brands/:brand` (Client files)        | Ada      | new  | 1, 6, 5                 |
+| 15  | agency-file-request (dialog)           | same, "Ask for a file"                 | Ada      | yes  | 1, 3, 0                 |
+| 16  | agency-file-upload (dialog)            | same, upload                           | Ada      | yes  | 1, 3, 0                 |
+| 17  | client-unavailable                     | portal, an address that does not exist | none     | yes  | 1, 1, 0                 |
 
 ### 02 The wave and its campaign
 
-| #   | Screen                                   | Address                        | Signs in | Seed | ~Controls |
-| --- | ---------------------------------------- | ------------------------------ | -------- | ---- | --------- |
-| 01  | agency-brand-waves (changed part)        | `/brands/:brand` (Waves panel) | Ada      | yes  | 3         |
-| 02  | agency-new-wave (dialog)                 | same, "New wave"               | Ada      | yes  | 6         |
-| 03  | agency-new-wave-markets (dialog, part 2) | same, the markets builder      | Ada      | yes  | 5         |
-| 04  | agency-new-campaign-type (changed part)  | `/campaigns/new`               | Ada      | yes  | 3         |
-| 05  | agency-campaign-wave-card (changed part) | `/campaigns/:c`                | Ada      | new  | 2         |
-| 06  | agency-wave-page                         | `/brands/:brand/waves/:wave`   | Ada      | new  | 7         |
-| 07  | agency-wave-tracker-step (dialog)        | same, a tracker row            | Ada      | new  | 4         |
-| 08  | agency-wave-tracker-override (dialog)    | same, the warned manual change | Ada      | new  | 2         |
-| 09  | agency-board (changed part)              | `/campaigns/:c` (Board)        | Ada      | new  | 4         |
+| #   | Screen                                   | Address                        | Signs in | Seed | Pictures, numbers, also |
+| --- | ---------------------------------------- | ------------------------------ | -------- | ---- | ----------------------- |
+| 01  | agency-brand-waves (changed part)        | `/brands/:brand` (Waves panel) | Ada      | yes  | 1, 3, 4                 |
+| 02  | agency-new-wave (dialog)                 | same, "New wave"               | Ada      | yes  | 1, 7, 1                 |
+| 03  | agency-new-wave-markets (dialog, part 2) | same, the markets builder      | Ada      | yes  | 1, 6, 4                 |
+| 04  | agency-new-campaign-type (changed part)  | `/campaigns/new`               | Ada      | yes  | 2, 5, 2                 |
+| 05  | agency-campaign-wave-card (changed part) | `/campaigns/:c`                | Ada      | new  | 1, 3, 4                 |
+| 06  | agency-wave-page                         | `/brands/:brand/waves/:wave`   | Ada      | new  | 2, 19, 3                |
+| 07  | agency-wave-tracker-step (dialog)        | same, a tracker row            | Ada      | new  | 1, 8, 0                 |
+| 08  | agency-wave-tracker-override (dialog)    | same, the warned manual change | Ada      | new  | 1, 2, 0                 |
+| 09  | agency-board (changed part)              | `/campaigns/:c` (Board)        | Ada      | new  | 2, 5, 5                 |
 
 ### 03 Strategy
 
-| #   | Screen                                          | Address                        | Signs in | Seed | ~Controls |
-| --- | ----------------------------------------------- | ------------------------------ | -------- | ---- | --------- |
-| 01  | agency-usps                                     | `…/strategy/usps`              | Ada      | new  | 7         |
-| 02  | agency-usp (dialog)                             | same, "Add USP"                | Ada      | new  | 4         |
-| 03  | agency-usp-delete (dialog)                      | same                           | Ada      | new  | 2         |
-| 04  | agency-audience-title (dialog)                  | same                           | Ada      | new  | 2         |
-| 05  | agency-personas                                 | `…/strategy/personas`          | Ada      | new  | 6         |
-| 06  | agency-persona (dialog)                         | same                           | Ada      | new  | 6         |
-| 07  | agency-persona-copy (dialog)                    | same, copy from another market | Ada      | new  | 3         |
-| 08  | agency-matrix                                   | `…/strategy/matrix`            | Ada      | new  | 5         |
-| 09  | agency-matrix-cell (sheet)                      | same, a cell                   | Ada      | new  | 4         |
-| 10  | agency-matrix-use-line (dialog)                 | same                           | Ada      | new  | 2         |
-| 11  | agency-concepts                                 | `…/strategy/concepts`          | Ada      | new  | 6         |
-| 12  | agency-concept (dialog)                         | same                           | Ada      | new  | 7         |
-| 13  | agency-concept-references (link dialog, viewer) | same                           | Ada      | new  | 3         |
-| 14  | agency-strategy-notes (sheet)                   | any step, "Notes"              | Ada      | new  | 3         |
-| 15  | agency-mark-complete (bar and dialog)           | any step                       | Ada      | new  | 2         |
+| #   | Screen                                          | Address                        | Signs in | Seed | Pictures, numbers, also |
+| --- | ----------------------------------------------- | ------------------------------ | -------- | ---- | ----------------------- |
+| 01  | agency-usps                                     | `…/strategy/usps`              | Ada      | new  | 1, 13, 3                |
+| 02  | agency-usp (dialog)                             | same, "Add USP"                | Ada      | new  | 1, 6, 0                 |
+| 03  | agency-usp-delete (dialog)                      | same                           | Ada      | new  | 1, 2, 0                 |
+| 04  | agency-audience-title (dialog)                  | same                           | Ada      | new  | 1, 3, 0                 |
+| 05  | agency-personas                                 | `…/strategy/personas`          | Ada      | new  | 2, 16, 6                |
+| 06  | agency-persona (dialog)                         | same                           | Ada      | new  | 1, 13, 0                |
+| 07  | agency-persona-copy (dialog)                    | same, copy from another market | Ada      | new  | 1, 4, 1                 |
+| 08  | agency-matrix                                   | `…/strategy/matrix`            | Ada      | new  | 1, 11, 3                |
+| 09  | agency-matrix-cell (sheet)                      | same, a cell                   | Ada      | new  | 1, 7, 0                 |
+| 10  | agency-matrix-use-line (dialog)                 | same                           | Ada      | new  | 1, 2, 0                 |
+| 11  | agency-concepts                                 | `…/strategy/concepts`          | Ada      | new  | 2, 20, 8                |
+| 12  | agency-concept (dialog)                         | same                           | Ada      | new  | 1, 6, 2                 |
+| 13  | agency-concept-references (link dialog, viewer) | same                           | Ada      | new  | 1, 4, 0                 |
+| 14  | agency-strategy-notes (sheet)                   | any step, "Notes"              | Ada      | new  | 1, 5, 2                 |
+| 15  | agency-mark-complete (bar and dialog)           | any step                       | Ada      | new  | 1, 2, 0                 |
 
 ### 04 The client approves the strategy
 
-| #   | Screen                            | Address                               | Signs in | Seed | ~Controls |
-| --- | --------------------------------- | ------------------------------------- | -------- | ---- | --------- |
-| 01  | agency-share-with-client          | a step, the share panel               | Ada      | new  | 4         |
-| 02  | agency-share-confirm (dialog)     | same                                  | Ada      | new  | 2         |
-| 03  | agency-notify-client (dialog)     | same                                  | Ada      | new  | 3         |
-| 04  | agency-preview-as-client          | `…/strategy/preview`                  | Ada      | new  | 3         |
-| 05  | client-home-wave-task             | portal home, "Approve n items"        | Vera     | new  | 2         |
-| 06  | client-wave-usps                  | portal `/b/:key/w/:wave?section=usps` | Vera     | new  | 4         |
-| 07  | client-wave-personas              | same, personas                        | Vera     | new  | 4         |
-| 08  | client-wave-matrix                | same, matrix                          | Vera     | new  | 4         |
-| 09  | client-wave-concepts              | same, concepts                        | Vera     | new  | 4         |
-| 10  | client-wave-comment               | same, a comment and its reply         | Vera     | new  | 3         |
-| 11  | agency-client-answer-and-comments | a step, the client strip              | Ada      | new  | 3         |
-| 12  | agency-record-on-behalf (dialog)  | same                                  | Ada      | new  | 4         |
-| 13  | agency-concept-decision (dialog)  | concepts, record a concept's approval | Ada      | new  | 4         |
+| #   | Screen                            | Address                               | Signs in | Seed | Pictures, numbers, also |
+| --- | --------------------------------- | ------------------------------------- | -------- | ---- | ----------------------- |
+| 01  | agency-share-with-client          | a step, the share panel               | Ada      | new  | 1, 9, 2                 |
+| 02  | agency-share-confirm (dialog)     | same                                  | Ada      | new  | 1, 1, 3                 |
+| 03  | agency-notify-client (dialog)     | same                                  | Ada      | new  | 1, 2, 0                 |
+| 04  | agency-preview-as-client          | `…/strategy/preview`                  | Ada      | new  | 1, 7, 0                 |
+| 05  | client-home-wave-task             | portal home, "Approve n items"        | Vera     | new  | 1, 6, 0                 |
+| 06  | client-wave-usps                  | portal `/b/:key/w/:wave?section=usps` | Vera     | new  | 1, 6, 0                 |
+| 07  | client-wave-personas              | same, personas                        | Vera     | new  | 2, 6, 0                 |
+| 08  | client-wave-matrix                | same, matrix                          | Vera     | new  | 1, 6, 0                 |
+| 09  | client-wave-concepts              | same, concepts                        | Vera     | new  | 1, 12, 2                |
+| 10  | client-wave-comment               | same, a comment and its reply         | Vera     | new  | 1, 7, 4                 |
+| 11  | agency-client-answer-and-comments | a step, the client strip              | Ada      | new  | 1, 9, 3                 |
+| 12  | agency-record-on-behalf (dialog)  | same                                  | Ada      | new  | 1, 6, 0                 |
+| 13  | agency-concept-decision (dialog)  | concepts, record a concept's approval | Ada      | new  | 1, 7, 0                 |
 
 ### 05 Creators and scripts
 
-| #   | Screen                                                          | Address                                    | Signs in | Seed | ~Controls |
-| --- | --------------------------------------------------------------- | ------------------------------------------ | -------- | ---- | --------- |
-| 01  | creator-candidate-invitation (changed part)                     | `/creator/jobs/:c`, `/creator/assignments` | creator  | new  | 3         |
-| 02  | ~~agency-messages-held-back (changed part)~~ stopped, see below | `/messages/c/:c/:a`                        | Ada      | new  | 2         |
-| 03  | agency-creators                                                 | `…/strategy/creators`                      | Ada      | new  | 6         |
-| 04  | agency-creator-picker (dialog)                                  | same, "Add creators"                       | Ada      | new  | 4         |
-| 05  | agency-creator-history (dialog)                                 | same                                       | Ada      | new  | 1         |
-| 06  | **agency-script-editor (PILOT)**                                | `…/strategy/scripts`                       | Ada      | new  | built: 13 |
-| 07  | agency-script-editor-lines                                      | same, lines, B-roll, pictures              | Ada      | new  | 10        |
-| 08  | agency-script-languages (dialog and side by side)               | same                                       | Ada      | new  | 4         |
-| 09  | agency-archived-scripts (dialog)                                | same                                       | Ada      | new  | 2         |
-| 10  | agency-send-new-version (dialog)                                | same                                       | Ada      | new  | 2         |
-| 11  | agency-script-versions (dialog)                                 | same                                       | Ada      | new  | 2         |
-| 12  | agency-scripts-leave (dialog)                                   | same, unsaved change                       | Ada      | new  | 2         |
+| #   | Screen                                            | Address                                    | Signs in | Seed | Pictures, numbers, also |
+| --- | ------------------------------------------------- | ------------------------------------------ | -------- | ---- | ----------------------- |
+| 01  | creator-candidate-invitation (changed part)       | `/creator/jobs/:c`, `/creator/assignments` | creator  | new  | 1, 3, 0                 |
+| 02  | agency-messages-held-back (changed part)          | `/messages/:creator` (see above, ruling a) | Ada      | new  | 1, 5, 4                 |
+| 03  | agency-creators                                   | `…/strategy/creators`                      | Ada      | new  | 2, 14, 6                |
+| 04  | agency-creator-picker (dialog)                    | same, "Add creators"                       | Ada      | new  | 1, 7, 2                 |
+| 05  | agency-creator-history (dialog)                   | same                                       | Ada      | new  | 1, 1, 0                 |
+| 06  | **agency-script-editor (PILOT)**                  | `…/strategy/scripts`                       | Ada      | new  | 2, 40, 5                |
+| 07  | agency-script-editor-lines                        | same, lines, B-roll, pictures              | Ada      | new  | 1, 11, 1                |
+| 08  | agency-script-languages (dialog and side by side) | same                                       | Ada      | new  | 1, 4, 0                 |
+| 09  | agency-archived-scripts (dialog)                  | same                                       | Ada      | new  | 1, 3, 0                 |
+| 10  | agency-send-new-version (dialog)                  | same                                       | Ada      | new  | 1, 2, 0                 |
+| 11  | agency-script-versions (dialog)                   | same                                       | Ada      | new  | 1, 2, 0                 |
+| 12  | agency-scripts-leave (dialog)                     | same, unsaved change                       | Ada      | new  | 1, 3, 0                 |
 
-**05-02 stopped (2026-12-16, the stage 05 helper; for Pedram's ruling).** The held-back marker, the line "This creator has not been told
+**05-02 stopped (2026-12-16, the stage 05 helper; for Pedram's ruling; built since: ruling a above).** The held-back marker, the line "This creator has not been told
 they were accepted." and the shut message box show only for a creator who applied to the campaign and whom the agency accepted
 without telling them. Mira and Lena were invited (Lena's marker is the visible one), so the state does not exist in the example. The
 other way is a third invented creator who applies and is accepted but not told. **As built in stage 05:** Lena joins Slovakia after
@@ -318,12 +424,12 @@ later picture, in a whole run or in one stage's run, shows "Archived scripts (1)
 
 ### 06 The client approves creators and scripts
 
-| #   | Screen                                     | Address               | Signs in | Seed | ~Controls |
-| --- | ------------------------------------------ | --------------------- | -------- | ---- | --------- |
-| 01  | client-wave-creators                       | portal wave, creators | Vera     | new  | 4         |
-| 02  | client-wave-scripts                        | portal wave, scripts  | Vera     | new  | 5         |
-| 03  | agency-creator-decision (dialog)           | creators step         | Ada      | new  | 4         |
-| 04  | agency-script-decision (dialog and banner) | scripts step          | Ada      | new  | 4         |
+| #   | Screen                                     | Address               | Signs in | Seed | Pictures, numbers, also |
+| --- | ------------------------------------------ | --------------------- | -------- | ---- | ----------------------- |
+| 01  | client-wave-creators                       | portal wave, creators | Vera     | new  | 1, 7, 1                 |
+| 02  | client-wave-scripts                        | portal wave, scripts  | Vera     | new  | 2, 10, 1                |
+| 03  | agency-creator-decision (dialog)           | creators step         | Ada      | new  | 1, 7, 0                 |
+| 04  | agency-script-decision (dialog and banner) | scripts step          | Ada      | new  | 1, 7, 0                 |
 
 **As built (2026-12-16, the stage 06 helper).** The step "decisions" shares Creators and Scripts for Slovakia, puts forward every
 creator of the market (Mira, then Lena) and sends Mira's script as version 1; nobody answers for the client, so stage 07's step
@@ -333,20 +439,20 @@ shows once a script has an answer, which no step of stage 06 holds (and the open
 
 ### 07 The brief and the footage
 
-| #   | Screen                                                 | Address                         | Signs in | Seed | ~Controls |
-| --- | ------------------------------------------------------ | ------------------------------- | -------- | ---- | --------- |
-| 01  | agency-settings-brief-dates (changed part)             | `/settings`                     | Ada      | yes  | 3         |
-| 02  | agency-handoff-dates-and-notes                         | creators step, hand-off panel   | Ada      | new  | 5         |
-| 03  | agency-send-brief (dialog)                             | same, "Send brief"              | Ada      | new  | 3         |
-| 04  | agency-not-selected (dialog, one and several)          | same                            | Ada      | new  | 3         |
-| 05  | **creator-brief (PILOT)**                              | `/creator/assignments/:a/brief` | creator  | new  | built: 5  |
-| 06  | creator-brief-decline (dialog)                         | same, "Decline"                 | creator  | new  | 3         |
-| 07  | creator-calendar-entry (changed part)                  | `/creator/availability`         | creator  | new  | 1         |
-| 08  | creator-footage-upload                                 | brief page, footage section     | creator  | new  | 6         |
-| 09  | ~~creator-footage-submit (dialog)~~ stopped, see below | same                            | creator  | new  | 2         |
-| 10  | creator-not-selected                                   | `/creator/assignments/:a`       | creator  | new  | 0         |
-| 11  | agency-footage-review (dialog)                         | creators step or board card     | Ada      | new  | 6         |
-| 12  | agency-board-card-handoff (drawer, changed part)       | `/campaigns/:c` board, a card   | Ada      | new  | 3         |
+| #   | Screen                                                 | Address                         | Signs in | Seed | Pictures, numbers, also |
+| --- | ------------------------------------------------------ | ------------------------------- | -------- | ---- | ----------------------- |
+| 01  | agency-settings-brief-dates (changed part)             | `/settings`                     | Ada      | yes  | 1, 4, 2                 |
+| 02  | agency-handoff-dates-and-notes                         | creators step, hand-off panel   | Ada      | new  | 2, 13, 8                |
+| 03  | agency-send-brief (dialog)                             | same, "Send brief"              | Ada      | new  | 1, 5, 0                 |
+| 04  | agency-not-selected (dialog, one and several)          | same                            | Ada      | new  | 1, 7, 0                 |
+| 05  | **creator-brief (PILOT)**                              | `/creator/assignments/:a/brief` | creator  | new  | 5, 5, 0                 |
+| 06  | creator-brief-decline (dialog)                         | same, "Decline"                 | creator  | new  | 1, 3, 0                 |
+| 07  | creator-calendar-entry (changed part)                  | `/creator/availability`         | creator  | new  | 1, 4, 1                 |
+| 08  | creator-footage-upload                                 | brief page, footage section     | creator  | new  | 4, 9, 2                 |
+| 09  | ~~creator-footage-submit (dialog)~~ stopped, see below | same                            | creator  | new  | not pictured            |
+| 10  | creator-not-selected                                   | `/creator/assignments/:a`       | creator  | new  | 1, 3, 0                 |
+| 11  | agency-footage-review (dialog)                         | creators step or board card     | Ada      | new  | 1, 9, 0                 |
+| 12  | agency-board-card-handoff (drawer, changed part)       | `/campaigns/:c` board, a card   | Ada      | new  | 1, 3, 2                 |
 
 **07-09 stopped (2026-12-16, the stage 07 helper; for Pedram's ruling).** Submit footage opens its box ("Some B-roll shots are empty")
 only when a script's B-roll shot has no clip (`CreatorFootageSection.vue` `submit()`, `footageLogic.ts` `needsBrollWarning`). Mira's
@@ -363,73 +469,89 @@ seven more controls to list under "Also".
 
 ### 08 Editing
 
-| #   | Screen                                  | Address                                     | Signs in        | Seed | ~Controls |
-| --- | --------------------------------------- | ------------------------------------------- | --------------- | ---- | --------- |
-| 01  | agency-invite-editor (changed part)     | `/agency-users`, "Invite"                   | Ada             | yes  | 3         |
-| 02  | editor-accept-invitation (changed part) | `/accept-invitation`                        | none            | new  | 2         |
-| 03  | agency-brand-editing-kit (dialog)       | `/brands/:brand`                            | Ada             | new  | 3         |
-| 04  | agency-editing-tab                      | `…/waves/:wave/editing`                     | Ada             | new  | 8         |
-| 05  | agency-editing-assign (dialog)          | same                                        | Ada             | new  | 3         |
-| 06  | editor-my-jobs                          | `/editor/jobs`                              | Edna            | new  | 4         |
-| 07  | editor-open-pool                        | `/editor/pool`                              | Edna            | new  | 2         |
-| 08  | **editor-job (PILOT)**                  | `/editor/jobs/:job`                         | Edna            | new  | built: 9  |
-| 09  | editor-upload                           | `/editor/jobs/:job/upload`                  | Edna            | new  | 5         |
-| 10  | editor-submit (dialog)                  | same                                        | Edna            | new  | 2         |
-| 11  | agency-review-player                    | `…/editing/jobs/:job/review`                | Ada             | new  | 9         |
-| 12  | agency-review-decision (dialog)         | same                                        | Ada             | new  | 3         |
-| 13  | editor-revisions                        | `/editor/revisions`                         | Edna            | new  | 2         |
-| 14  | editor-revision-round                   | `/editor/jobs/:job/revisions`               | Edna            | new  | 6         |
-| 15  | editor-deliverables                     | `/editor/deliverables`                      | Edna            | new  | 2         |
-| 16  | agency-deliverables-editing (R6)        | `…/waves/:wave/deliverables`                | Ada             | new  | 4         |
-| 17  | editor-settings-and-bells               | `/editor/settings`, `/editor/notifications` | Edna            | yes  | 3         |
-| 18  | editor-not-available                    | `/editor/not-available`                     | Edna            | yes  | 1         |
-| 19  | agency-no-workspace                     | `/no-workspace`                             | a former member | new  | 0         |
-| 20  | admin-remove-member (changed part)      | admin app, agency page, members card        | Pat             | yes  | 3         |
+| #   | Screen                                  | Address                                     | Signs in        | Seed | Pictures, numbers, also |
+| --- | --------------------------------------- | ------------------------------------------- | --------------- | ---- | ----------------------- |
+| 01  | agency-invite-editor (changed part)     | `/agency-users`, "Invite"                   | Ada             | yes  | 1, 4, 0                 |
+| 02  | editor-accept-invitation (changed part) | `/accept-invitation`                        | none            | new  | 1, 8, 0                 |
+| 03  | agency-brand-editing-kit (dialog)       | `/brands/:brand`                            | Ada             | new  | 1, 2, 4                 |
+| 04  | agency-editing-tab                      | `…/waves/:wave/editing`                     | Ada             | new  | 1, 11, 1                |
+| 05  | agency-editing-assign (dialog)          | same                                        | Ada             | new  | 1, 10, 0                |
+| 06  | editor-my-jobs                          | `/editor/jobs`                              | Edna            | new  | 1, 7, 0                 |
+| 07  | editor-open-pool                        | `/editor/pool`                              | Edna            | new  | 1, 2, 0                 |
+| 08  | **editor-job (PILOT)**                  | `/editor/jobs/:job`                         | Edna            | new  | 1, 13, 1                |
+| 09  | editor-upload                           | `/editor/jobs/:job/upload`                  | Edna            | new  | 1, 9, 1                 |
+| 10  | editor-submit (dialog)                  | same                                        | Edna            | new  | 1, 2, 0                 |
+| 11  | agency-review-player                    | `…/editing/jobs/:job/review`                | Ada             | new  | 1, 17, 2                |
+| 12  | agency-review-decision (dialog)         | same                                        | Ada             | new  | 1, 3, 0                 |
+| 13  | editor-revisions                        | `/editor/revisions`                         | Edna            | new  | 1, 1, 0                 |
+| 14  | editor-revision-round                   | `/editor/jobs/:job/revisions`               | Edna            | new  | 2, 15, 1                |
+| 15  | editor-deliverables                     | `/editor/deliverables`                      | Edna            | new  | 1, 2, 1                 |
+| 16  | agency-deliverables-editing (R6)        | `…/waves/:wave/deliverables`                | Ada             | new  | 1, 4, 2                 |
+| 17  | editor-settings-and-bells               | `/editor/settings`, `/editor/notifications` | Edna            | yes  | 1, 4, 0                 |
+| 18  | editor-not-available                    | `/editor/not-available`                     | Edna            | yes  | 1, 1, 0                 |
+| 19  | agency-no-workspace                     | `/no-workspace`                             | a former member | new  | 1, 2, 0                 |
+| 20  | admin-remove-member (changed part)      | admin app, agency page, members card        | Pat             | yes  | 1, 3, 0                 |
 
 ### 09 The client reviews the ads
 
-| #   | Screen                                | Address                             | Signs in | Seed | ~Controls |
-| --- | ------------------------------------- | ----------------------------------- | -------- | ---- | --------- |
-| 01  | agency-deliverables                   | `…/waves/:wave/deliverables`        | Ada      | new  | 5         |
-| 02  | agency-send-to-client (dialog)        | same                                | Ada      | new  | 6         |
-| 03  | agency-preview-ads-as-client (dialog) | same                                | Ada      | new  | 2         |
-| 04  | agency-client-batch                   | `…/client-batches/:batch`           | Ada      | new  | 5         |
-| 05  | client-home-review-cards              | portal home                         | Vera     | new  | 2         |
-| 06  | client-ads                            | portal `/b/:key/ads`                | Vera     | new  | 4         |
-| 07  | client-ad-batch                       | portal `/b/:key/ads/:batch`         | Vera     | new  | 3         |
-| 08  | client-ad-folder                      | portal `…/ads/:batch/c/:creator`    | Vera     | new  | 3         |
-| 09  | **client-ad-player (PILOT)**          | portal `…/ads/:batch/i/:item`       | Vera     | new  | built: 11 |
-| 10  | client-submit (dialog)                | same, "Submit"                      | Vera     | new  | 2         |
-| 11  | client-sent                           | portal `…/ads/:batch/sent`          | Vera     | new  | 1         |
-| 12  | agency-client-feedback (batch ad)     | `…/client-batches/:batch/ads/:item` | Ada      | new  | 6         |
-| 13  | agency-send-to-editor                 | batch page                          | Ada      | new  | 3         |
-| 14  | editor-round-from-the-client          | `/editor/jobs/:job/revisions`       | Edna     | new  | 5         |
-| 15  | agency-send-again                     | batch page                          | Ada      | new  | 2         |
-| 16  | client-approved-downloads             | portal batch, approved              | Vera     | new  | 2         |
-| 17  | agency-ad-library                     | `/brands/:brand`, Ad library        | Ada      | new  | 3         |
-| 18  | client-ad-library                     | portal Ads, Library tab             | Vera     | new  | 3         |
+| #   | Screen                                | Address                             | Signs in | Seed | Pictures, numbers, also |
+| --- | ------------------------------------- | ----------------------------------- | -------- | ---- | ----------------------- |
+| 01  | agency-deliverables                   | `…/waves/:wave/deliverables`        | Ada      | new  | 1, 9, 2                 |
+| 02  | agency-send-to-client (dialog)        | same                                | Ada      | new  | 1, 7, 0                 |
+| 03  | agency-preview-ads-as-client (dialog) | same                                | Ada      | new  | 1, 2, 1                 |
+| 04  | agency-client-batch                   | `…/client-batches/:batch`           | Ada      | new  | 1, 5, 1                 |
+| 05  | client-home-review-cards              | portal home                         | Vera     | new  | 1, 1, 4                 |
+| 06  | client-ads                            | portal `/b/:key/ads`                | Vera     | new  | 1, 3, 1                 |
+| 07  | client-ad-batch                       | portal `/b/:key/ads/:batch`         | Vera     | new  | 1, 3, 1                 |
+| 08  | client-ad-folder                      | portal `…/ads/:batch/c/:creator`    | Vera     | new  | 1, 4, 2                 |
+| 09  | **client-ad-player (PILOT)**          | portal `…/ads/:batch/i/:item`       | Vera     | new  | 1, 23, 2                |
+| 10  | client-submit (dialog)                | same, "Submit"                      | Vera     | new  | 1, 2, 0                 |
+| 11  | client-sent                           | portal `…/ads/:batch/sent`          | Vera     | new  | 1, 2, 0                 |
+| 12  | agency-client-feedback (batch ad)     | `…/client-batches/:batch/ads/:item` | Ada      | new  | 1, 13, 3                |
+| 13  | agency-send-to-editor                 | batch page                          | Ada      | new  | 1, 9, 3                 |
+| 14  | editor-round-from-the-client          | `/editor/jobs/:job/revisions`       | Edna     | new  | 2, 18, 4                |
+| 15  | agency-send-again                     | batch page                          | Ada      | new  | 1, 5, 2                 |
+| 16  | client-approved-downloads             | portal batch, approved              | Vera     | new  | 1, 4, 2                 |
+| 17  | agency-ad-library                     | `/brands/:brand`, Ad library        | Ada      | new  | 1, 8, 4                 |
+| 18  | client-ad-library                     | portal Ads, Library tab             | Vera     | new  | 1, 8, 3                 |
 
 ### 10 Seeing the whole wave, and AI drafts
 
-| #   | Screen                              | Address                              | Signs in | Seed | ~Controls |
-| --- | ----------------------------------- | ------------------------------------ | -------- | ---- | --------- |
-| 01  | agency-progress                     | `…/waves/:wave/progress`             | Ada      | new  | 4         |
-| 02  | agency-progress-round-info (pop-up) | same, an "i"                         | Ada      | new  | 1         |
-| 03  | agency-ai-ask (dialog)              | USPs, "AI draft"                     | Ada      | new  | 4         |
-| 04  | agency-ai-writing                   | same, waiting                        | Ada      | new  | 0         |
-| 05  | agency-ai-usps                      | USPs, the draft box                  | Ada      | new  | 6         |
-| 06  | agency-ai-matrix                    | matrix                               | Ada      | new  | 4         |
-| 07  | agency-ai-concepts                  | concepts                             | Ada      | new  | 4         |
-| 08  | agency-ai-new-script                | scripts, under a creator             | Ada      | new  | 5         |
-| 09  | agency-ai-script-gaps               | scripts, a Draft script              | Ada      | new  | 4         |
-| 10  | agency-ai-translation               | scripts, a language                  | Ada      | new  | 5         |
-| 11  | agency-ai-marks                     | an accepted text, "From an AI draft" | Ada      | new  | 1         |
-| 12  | admin-ai-limits                     | admin `/ai-limits`                   | Pat      | yes  | 5         |
-| 13  | admin-ai-limit-set (dialog)         | same, "Set"                          | Pat      | yes  | 3         |
+| #   | Screen                              | Address                              | Signs in | Seed | Pictures, numbers, also |
+| --- | ----------------------------------- | ------------------------------------ | -------- | ---- | ----------------------- |
+| 01  | agency-progress                     | `…/waves/:wave/progress`             | Ada      | new  | 1, 3, 0                 |
+| 02  | agency-progress-round-info (pop-up) | same, an "i"                         | Ada      | new  | 1, 1, 2                 |
+| 03  | agency-ai-ask (dialog)              | USPs, "AI draft"                     | Ada      | new  | 1, 4, 0                 |
+| 04  | agency-ai-writing                   | same, waiting                        | Ada      | new  | 1, 0, 5                 |
+| 05  | agency-ai-usps                      | USPs, the draft box                  | Ada      | new  | 1, 7, 5                 |
+| 06  | agency-ai-matrix                    | matrix                               | Ada      | new  | 1, 7, 5                 |
+| 07  | agency-ai-concepts                  | concepts                             | Ada      | new  | 1, 6, 6                 |
+| 08  | agency-ai-new-script                | scripts, under a creator             | Ada      | new  | 2, 5, 6                 |
+| 09  | agency-ai-script-gaps               | scripts, a Draft script              | Ada      | new  | 1, 5, 3                 |
+| 10  | agency-ai-translation               | scripts, a language                  | Ada      | new  | 1, 3, 3                 |
+| 11  | agency-ai-marks                     | an accepted text, "From an AI draft" | Ada      | new  | 1, 1, 4                 |
+| 12  | admin-ai-limits                     | admin `/ai-limits`                   | Pat      | yes  | 1, 5, 0                 |
+| 13  | admin-ai-limit-set (dialog)         | same, "Set"                          | Pat      | yes  | 1, 4, 0                 |
 
-**Total: 133 screens** (17 + 9 + 15 + 13 + 12 + 4 + 12 + 20 + 18 + 13), about **500 numbered controls** (estimate; the tables
-add up to 502 with the four pilot screens as built). Ruling 7: every count stays an estimate until that screen's component and tests
-are read; the four pilot screens are counted as built.
+**Total, as built** (the green full run of batch C, 2026-12-16; the column "Pictures, numbers, also" of each table is that run's own
+count for the screen, no estimate). 133 screens planned (17 + 9 + 15 + 13 + 12 + 4 + 12 + 20 + 18 + 13), 132 pictured (07-09 is not:
+§10), and the 4 frame pictures of stage 00: **136 screens in 160 pictures, with 870 numbered controls, 213 lines under "Also on this
+screen" and 377 under "Not shown"** (378 before the end-of-guide reading moved one line of 07-02 into its picture's words).
+
+| Stage | Screens | Pictures | Numbers | Also |
+| ----- | ------- | -------- | ------- | ---- |
+| 00    | 4       | 4        | 47      | 0    |
+| 01    | 17      | 21       | 79      | 29   |
+| 02    | 9       | 12       | 58      | 23   |
+| 03    | 15      | 17       | 114     | 25   |
+| 04    | 13      | 14       | 84      | 14   |
+| 05    | 12      | 14       | 95      | 18   |
+| 06    | 4       | 5        | 31      | 2    |
+| 07    | 11      | 19       | 65      | 15   |
+| 08    | 20      | 21       | 120     | 13   |
+| 09    | 18      | 19       | 126     | 35   |
+| 10    | 13      | 14       | 51      | 39   |
+| All   | 136     | 160      | 870     | 213  |
 
 ### Better places than the prompt's order (proposed)
 
@@ -506,15 +628,17 @@ invented-data check keeps them out of every picture.
 
 ## 7. Size
 
-| Piece                                                                         | Estimate                                                |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Guide seeder, command, Pest test                                              | L                                                       |
-| `make.sh`, `shoot.mjs` (sign-in, badges, checks, writing the .md)             | M                                                       |
-| Screen lists (133 screens, ~500 controls, each line read from code and tests) | XL, the bulk                                            |
-| Stage READMEs (10) and the main README                                        | M                                                       |
-| One full run                                                                  | about 15 to 25 minutes (seed 5 to 8, pictures 10 to 15) |
+As built, at the end of batch C (2026-12-16); the estimates of the first plan are replaced.
 
-Pilot first (prompt §6b): the script, the seeder far enough for the four screens, the four screens and stage 07's README.
+| Piece                                                                   | Real size                                                                                |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Guide seeder (`GuideWalkSeeder` and the six `Guide/GuideStageNN` files) | 2,373 lines; the command `walk:seed-guide` 66                                            |
+| Its Pest tests (7 files)                                                | 1,670 lines; 32 tests, 376 assertions, green on SQLite and on PostgreSQL 17              |
+| `make.sh`, `shoot.mjs`                                                  | 184 and 2,640 lines                                                                      |
+| Screen lists (`screens.mjs` and 13 stage files)                         | 1,260 and 11,568 lines: 136 screens, 870 numbered controls, 213 "Also", 377 "Not shown"  |
+| `build.sh`, `build.mjs` (the finished guides, §11)                      | 45 and 721 lines                                                                         |
+| Pictures                                                                | 160, in 11 stage folders, with 136 screen texts, 11 stage READMEs and the main README    |
+| One full run (00 to 10)                                                 | 562 s (9 min 22 s) on Pedram's Mac, nothing skipped, coverage green with nothing missing |
 
 ## 8. Questions for Pedram
 
@@ -544,3 +668,81 @@ All six were ruled on 2026-12-15 (see "Rulings" at the top); kept here as asked.
   RESUMPTION-TEMPLATE, deploy-log, tech-debt, tenancy, conventions, testing, database evolution); every component body (counts come
   from search); `~/pl8-walk/addresses.txt`, `ids.json`, `secrets.vars`, `minio.vars`, `ai.vars`, `ai.key` (not opened). These must be
   read before the pilot's code.
+
+## 10. What the guide leaves out, and why (in one place)
+
+Written at the end of batch C (2026-12-16), after the full run. Everything the guide does not picture is here; nothing else is left out.
+
+1. **Pages and boxes of the Production Line with no picture of their own** (the coverage check, §5; the run names each as OUT, with
+   this reason, and is green):
+   - `strategy.index`: a redirect to the first strategy step not done; it has no screen.
+   - `editor.notifications.preferences`: the same preferences page the agency and the creators have, with the editor's bells only;
+     shown inside 08-17.
+   - `/editor` (no name): a redirect to My jobs (08-06).
+   - `EditorLayout.vue`'s menu drawer: the editor's menu, in every editor picture and explained once in 00-03.
+   - `ConceptImageViewer.vue`: a full-size picture viewer with one close button; named in 03-13's text.
+   - `StrategyConfirmDialog.vue`: the shared "are you sure" box (14 uses); pictured where it matters (03-15, 05-10), named elsewhere.
+   - `CreatorProfileDialog` (opened from 05-03): older than the Production Line and not changed by it.
+2. **One planned screen not pictured: 07-09**, the box "Some B-roll shots are empty". Mira's script has no B-roll shot, so in the
+   example Submit sends at once and the box never opens; 07-08 describes it under "Not shown". Accepted by the reviewer (ruling b of
+   batch B). So 132 of the 133 planned screens are pictured, and the 4 frame pictures of stage 00 besides.
+3. **Screens pictured but in none of the four finished guides: 08-20, 10-12, 10-13**, the platform admin's (the admin app). They are in
+   their stages' READMEs and in the main README's list "The platform admin"; `build.sh` makes the guides of the agency, the creator, the
+   editor and the client (the prompt's part 4).
+4. **Parts of a page left out of its picture** (rule F2: a repeated pattern is shown twice, the rest left out with a note of the guide
+   on the picture, and the text says so): 01-09, 01-11, 02-06, 05-06, 06-02, 07-05, 07-08, 07-11, 08-08, 09-01, 10-07. And 01-08 leaves
+   out the page's title above the thread (the rest of the page is 01-07).
+5. **States of a screen not pictured:** each screen's "Not shown" list says which, and why where it is not plain (377 lines in all, in
+   every screen's text and in the guides).
+6. **Built otherwise than written, each said where it was ruled:**
+   - 05-06, numbers 22 and 23: beside their controls, not inside (ruling d above: the controls are lower than a badge). For the
+     reviewer.
+   - 07-12: the card's drawer over the darkened board, not the board in two parts (G1); accepted (ruling b of batch B).
+   - 09-01 pictures the second wave, "Oatvane Summer": one wave cannot hold four batch states at once (the stage 09 helper's
+     finding). "Send to client" is shut there ("Every approved job is already in a batch"); it is pictured open in 09-02.
+   - 10-04 is the question still waiting ("Waiting to start…"): the guide runs no worker for the AI's own queue, so that question is
+     never answered; the answered drafts are 10-05 to 10-10, made by the seeder.
+7. **Never in any picture, by rule:** a real person's photo, a company's or person's real name or address (only invented ones: the
+   run's invented-data check); a key, a token or a code. The invitation's link (08-02) is read from the guide's own mail catcher and
+   opened, never written down; the two-step codes are fetched and typed by the run, never written down.
+
+## 11. The finished guides (`build.sh`, the reviewer's prompt of 2026-12-16, part 4)
+
+`apps/main/tools/user-guide/build.sh` (with `build.mjs`) makes four guides from the folders of `docs/user-guide`: the agency, the
+creator, the editor and the client. Nothing it builds is committed.
+
+- **What each guide holds, in order:** a cover (the reader, the date, "Catalyst Production Line", and that everyone in it is
+  invented); the contents, with links; "How to read a picture" (from the main README); the reader's stage-00 frame picture; then the
+  ten stages in the main README's order and words. A stage with screens for the reader has its "Before you start", only that reader's
+  screens (each with its words, pictures, numbered list, "Also on this screen" and "Not shown"; the lines "Reader:" and "Read from:"
+  are left out, as they name the reader again and the code's files), and its "What happens next". A stage with none is one line: who
+  works in it. A screen's number in the text ("(07-02)") is a link where that screen is in the same guide, and plain text where it is
+  not. The platform admin's three screens (08-20, 10-12, 10-13) are in no guide: the prompt names four readers.
+- **The PDF** is the guide's page printed by the browser (A4): a picture is never cut across two pages, and each picture is kept on one
+  page with its own heading above it ("Picture a: …", where a screen has several) and the first two lines of its numbered list: a
+  picture prints at most 200mm high, so the three fit
+  on a page (at 235mm, 05-06 and 08-02 did not: the picture stood alone and its list began on the next page). Each stage with screens
+  starts a page. Plain type on a light page; the pictures are as they are.
+- **Where:** `~/Desktop/catalyst-user-guide/pdf/<reader>.pdf`, and the site in `~/Desktop/catalyst-user-guide/site/`: `index.html`
+  (the four guides), `agency/`, `creator/`, `editor/`, `client/` (each an `index.html`), and `robots.txt` (disallow all). Relative links
+  only; no build step or server needed. Every page has `<meta name="robots" content="noindex, nofollow">`.
+- **The lock:** the password comes from the environment variable `GUIDE_PASSWORD` only; the script never prints it, never writes it to
+  a file and never asks for it. Every page of the site, the index too, is stored compressed and encrypted: AES-GCM (256 bits), the key
+  from the password by PBKDF2 (SHA-256, a random 16-byte salt, 600 000 rounds), a random IV per page; the pictures are inside the
+  encrypted page. The page shows one password field and opens in the browser with Web Crypto, with no outside script. "Remember on
+  this device" keeps the derived key (not the password) in the tab's session storage, so other guides open in that tab until it is
+  closed. Without `GUIDE_PASSWORD` the PDFs are built (with no lock) and the site is not; the run says so (exit 3).
+- **Checks (red when they fail):** every screen of a reading list is in its guide; every picture loads (it decodes and draws with no
+  empty pixel, one at a time, in the page the PDF is made from and in each site page once opened); no text names a file path or a code
+  host; every "not verified" or "not proven" sentence in a guide is listed in the run's output; with the site: the right password opens
+  every page and a wrong one opens none, served over http as a host would, "Remember" opens a second guide in the same tab and a new
+  session asks again, and no picture or sentence of a guide (each screen's title and the start of every long list line, about 400) can
+  be found in the site's files. Each was broken on purpose once and seen red (2026-12-16): the pictures cut short (red, "2304 of 2304
+  sample points are empty"); the guide's text left in the page beside the locked copy (red, sentences and a picture readable, all four
+  guides); the "Read from" lines let through (red, the text names a file); the same password given as the wrong one (red: the page
+  opened, the check timed out). An earlier form of the picture check (decode only) passed pictures cut short: found by the break,
+  replaced. **Added at the end of batch C:** each picture with its heading and the start of its list must fit one printed page,
+  measured as printed at the page's width after the PDF is made (red: "a picture and the start of its list are taller than a page").
+  Broken on purpose with the old 235mm: red for the agency's s-05-06 (273mm) and the editor's s-08-02 (276mm); restored, green. Its
+  first form measured before the PDF was made and left the page in the screen's look, so the PDF printed dark: seen on reading the
+  PDF, moved after it, the PDF read again (editor, pages 7 and 8: 08-02's picture on one page with the start of its list).

@@ -8,7 +8,7 @@ Reader: the agency · computer width (1600)
 
 **How to get there.** Campaigns → the campaign → Overview (the tab it opens on).
 
-**In this picture.** The campaign "Oatvane Spring campaign" is linked to the wave "Oatvane Spring". No creator is Selected yet, so the link can still change.
+**In this picture.** The campaign "Oatvane Spring campaign" is linked to the wave "Oatvane Spring". No creator is Selected yet, so the link can still change. The 1 on the Applications tab is Nina Holub's application (the board, 02-09).
 
 **The usual order.** Press the wave to open its page (02-06).
 
