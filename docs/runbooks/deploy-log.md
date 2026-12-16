@@ -74,6 +74,22 @@ happened.
 
 ---
 
+## AH-124 — a mail link fails on the first visit of a fresh browser (main web + admin web) — PENDING
+
+> **Web only.** No API deploy, no migration, no feature flag, no setting, no `queue:restart`, no snapshot needed. The phone app is not affected (bearer mode, no CSRF) and needs no new build.
+
+- **Status:** PENDING (built 2026-12-16; pushed: see the push report and the CI run named in `../reviews/ah-124-review.md`; **not deployed**).
+- **What:** the shared web client retries a write refused with 419 (CSRF token mismatch) once, with a fresh token; the verify-email and reset-password pages say what to do if the 419 survives. Review: `../reviews/ah-124-review.md`; AH entry: `../reviews/adhoc-changes-log.md`, AH-124.
+- **Range:** the web builds must contain `5f6c2033` (the code) and are built from the pushed `main` tip.
+- **What to deploy:** both web apps rebuilt from that tip: the agency/creator web app (`apps/main`) and the admin app (`apps/admin`). Nothing else.
+- **AH entries carried:** AH-124.
+- **Migrations run:** none. **Pre-deploy reads:** none. **Snapshot:** not needed. **Infra:** none. **One-shot commands:** none. **Flags armed:** none.
+- **Post-deploy check:** a private browser window, `https://platform.catalyst-growth.com/auth/verify-email?token=abc`: expect at once "This verification link is invalid. Request a new one.", never "Something went wrong. Please try again." Then sign in to the agency web app and to the admin app as usual.
+- **To send back:** the commit the two builds were made from; that both builds and both deploys finished; the result of the check above.
+- **Operator / anything unexpected:** not yet.
+
+---
+
 ## AH-121 — Sentry error reporting (API + main web + admin web; phone in native build 6) — DEPLOYED 2026-11-15 (checks partly read; open items below)
 
 > **Opened 2026-11-15; deployed the same evening (CET) by the colleague, verified by Pedram, raw JSON read by Claude.** Runbook: [`deploy-ah121-ah122.md`](deploy-ah121-ah122.md). **AH-122 deploys in the same web deploy** (below). **PROD-DATA RISK: NONE for rows** (no migration, no data write); the risk is a **new data egress** (error text to Sentry, EU), bounded by the scrubbers and the empty-DSN switch.

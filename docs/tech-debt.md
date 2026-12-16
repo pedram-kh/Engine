@@ -2364,6 +2364,7 @@ ukazuje na váš zveřejněný příspěvek, a poté ho níže znova odešlete."
   and re-translate every corrupted value, not just the ones this batch happened to touch.
 - **Owner:** i18n / localization workstream.
 - **Status:** open (real finding, not a merge blocker; scope unknown pending audit).
+- **2026-12-16 (AH-124, seen, not changed):** `auth.json` too. In `hr`, `sk` and `sl`, `auth.json` and `creator.json` each hold Czech words (seven lines in all per language matched `dosáhnout`, `Zkontrolujte` or `zkuste`); for example `auth.ui.errors.network` in `hr` and `sl` is a Czech sentence. The AH-124 string added in these files was written in each language.
 
 ---
 
@@ -3704,3 +3705,10 @@ The rows from `sentry-plan.md` B5 that belonged to this commit, appended here as
 37. **`/up` is a weak health signal (AH-121, 2026-11-15).** The uptime monitors on `/up` prove nginx, php-fpm and the framework; they do not read the database, Redis, the queue, the scheduler or the erasure worker, and `/health` is not monitored. **Trigger:** before any SLA language, or the first undetected worker or scheduler outage. **Status:** OPEN.
 38. **Sentry Crons deferred to its own AH (AH-121, ruling Q11).** A worker or scheduler that is not running reports nothing, and a stuck `failed_jobs` count is invisible. `->sentryMonitor()` on the scheduler and liveness for `laravel-queue` and `laravel-erasure` are the fix. **Trigger:** the first silent worker or scheduler outage, or a decision to rely on Sentry for worker liveness. **Status:** OPEN.
 39. **The deploy runbook's tree-hash proof failed on the first real deploy and is unexplained (AH-121, 2026-11-15).** The box's `git rev-parse HEAD:apps/api` was `bd78dc6816c1d5c8766c7b08b7712a3c06dc1efa`; GitHub's tree at the deployed tip is `48eab25ab42d0b9dd4c44ae5394b01044c4ba6bb`. No commit among the last 400 on GitHub has the box's tree. The colleague says the mirror explains it, which would explain commit SHAs, not tree hashes. Cause: not read; a file list from the box is requested. Until read, the proof has never been confirmed on any deploy, and the API release was set to the mirror's commit SHA instead of the tree-hash name. Trigger: before the next deploy that relies on the proof. Resolve by: diffing the box's `apps/api` file list against GitHub's.
+
+## AH-124 (a mail link on a fresh browser's first visit), 2026-12-16
+
+Numbered after `pl`'s rows (up to 224) so the merge of `main` into `pl` keeps one numbering.
+
+225. **A 419 never reaches Sentry (AH-124, ruling Q7, 2026-12-16).** `apps/api/config/sentry.php:73` ignores `TokenMismatchException`, so how often production users were refused with 419 before AH-124, and whether any still are after it, is unknown. The web client's retry hides a first 419; a 419 that survives it shows the new words and is not reported either. **Decide after AH-124 ships** whether to count them (for example a counter, or a sampled report of the second 419 only). **Owner:** platform / Pedram. **Status:** OPEN.
+226. **The reset-password page shows no words for an invalid or expired link (older than AH-124; seen 2026-12-16 in its browser test, not changed).** The API answers 400 `auth.password.invalid_token` with its pointer on the `token` field; `extractFieldErrors` files it under `token`, which `apps/main/src/modules/auth/pages/ResetPasswordPage.vue` does not draw, and the page then skips its message box (`:65-73`, since `1c514579`). A person with an old link sees the form, presses the button and gets nothing. Production has it. **Fix then:** show the message box when no drawn field received an error. **Owner:** agency/creator web. **Status:** OPEN; a production fault, for Pedram to rule on.
