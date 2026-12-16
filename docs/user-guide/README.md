@@ -25,9 +25,9 @@ real person's photo.
 - [02 The wave and its campaign](02-wave-and-campaign/README.md): 9 of 9 screens with pictures.
 - [03 Strategy](03-strategy/README.md): 15 of 15 screens with pictures.
 - [04 The client approves the strategy](04-client-approves-strategy/README.md): 13 of 13 screens with pictures.
-- 05 Creators and scripts: 1 of 12 screens with pictures.
-- 06 The client approves creators and scripts: 0 of 4 screens with pictures.
-- [07 The brief and the footage](07-brief-and-footage/README.md): 1 of 12 screens with pictures.
+- [05 Creators and scripts](05-creators-and-scripts/README.md): 11 of 11 screens with pictures.
+- [06 The client approves creators and scripts](06-client-approves-creators-and-scripts/README.md): 4 of 4 screens with pictures.
+- [07 The brief and the footage](07-brief-and-footage/README.md): 11 of 11 screens with pictures.
 - 08 Editing: 1 of 20 screens with pictures.
 - 09 The client reviews the ads: 1 of 18 screens with pictures.
 - 10 Seeing the whole wave, and AI drafts: 0 of 13 screens with pictures.
@@ -75,25 +75,24 @@ real person's photo.
 - [04-11 The client's answer on the strategy page](04-client-approves-strategy/11-agency-client-answer-and-comments.md): Above the USPs, the personas and the matrix, a strip shows the client's answer to that section, its history, and the comments the client and the agency write on it; the agency's comments are visible to the client. Reader: the agency.
 - [04-12 Recording a section's answer for the client](04-client-approves-strategy/12-agency-record-on-behalf.md): When the client answers by phone, in a meeting or by e-mail, the agency writes the answer down here, with why it is recording it and, if wished, who at the client said it. Reader: the agency.
 - [04-13 Recording a concept's decision for the client](04-client-approves-strategy/13-agency-concept-decision.md): When the client decides on a concept outside the portal, the agency records the decision here. Reader: the agency.
-- 05-02 agency-messages-held-back: /messages/c/:c/:a (changed part). Reader: the agency (picture to come).
-- 05-03 agency-creators: …/strategy/creators. Reader: the agency (picture to come).
-- 05-04 agency-creator-picker: …/strategy/creators, "Add creators" (dialog). Reader: the agency (picture to come).
-- 05-05 agency-creator-history: …/strategy/creators (dialog). Reader: the agency (picture to come).
+- [05-03 The creators of a market](05-creators-and-scripts/03-agency-creators.md): Step 5: which creators make the wave's videos in each market, and which persona each one speaks for. Reader: the agency.
+- [05-04 Adding creators from the campaign](05-creators-and-scripts/04-agency-creator-picker.md): The creators of a wave come from its campaign: those who applied and those the agency invited. Reader: the agency.
+- [05-05 A creator's history of client decisions](05-creators-and-scripts/05-agency-creator-history.md): Every answer the client gave on one creator, newest first: who decided, when, and what they wrote. Reader: the agency.
 - [05-06 The script editor](05-creators-and-scripts/06-agency-script-editor.md): The strategist writes one creator's script here: the brief of the video, the hooks to test, and the lines the creator says, in English and in the market's language. Reader: the agency.
-- 05-07 agency-script-editor-lines: …/strategy/scripts, lines, B-roll, pictures. Reader: the agency (picture to come).
-- 05-08 agency-script-languages: …/strategy/scripts (dialog and side by side). Reader: the agency (picture to come).
-- 05-09 agency-archived-scripts: …/strategy/scripts (dialog). Reader: the agency (picture to come).
-- 05-10 agency-send-new-version: …/strategy/scripts (dialog). Reader: the agency (picture to come).
-- 05-11 agency-script-versions: …/strategy/scripts (dialog). Reader: the agency (picture to come).
-- 05-12 agency-scripts-leave: …/strategy/scripts, unsaved change (dialog). Reader: the agency (picture to come).
-- 06-03 agency-creator-decision: creators step (dialog). Reader: the agency (picture to come).
-- 06-04 agency-script-decision: scripts step (dialog and banner). Reader: the agency (picture to come).
-- 07-01 agency-settings-brief-dates: /settings (changed part). Reader: the agency (picture to come).
-- 07-02 agency-handoff-dates-and-notes: creators step, hand-off panel. Reader: the agency (picture to come).
-- 07-03 agency-send-brief: creators step, hand-off panel, "Send brief" (dialog). Reader: the agency (picture to come).
-- 07-04 agency-not-selected: creators step, hand-off panel (dialog, one and several). Reader: the agency (picture to come).
-- 07-11 agency-footage-review: creators step or board card (dialog). Reader: the agency (picture to come).
-- 07-12 agency-board-card-handoff: /campaigns/:c board, a card (drawer, changed part). Reader: the agency (picture to come).
+- [05-07 A script line, opened](05-creators-and-scripts/07-agency-script-editor-lines.md): A line of the script is one take to the camera: what the creator says, in English and in the market's language, what the viewer sees, the B-roll shots filmed for it, and pictures for the creator. Reader: the agency.
+- [05-08 A market's script languages](05-creators-and-scripts/08-agency-script-languages.md): The languages the scripts of one market are written in. Reader: the agency.
+- [05-09 Archived scripts](05-creators-and-scripts/09-agency-archived-scripts.md): A script put away with Archive script (05-06) is kept here with its hooks, lines and pictures, until it is restored or deleted for good. Reader: the agency.
+- [05-10 Sending a new version of a script](05-creators-and-scripts/10-agency-send-new-version.md): Every send freezes the script as it is, as a numbered version, for the client to approve. Reader: the agency.
+- [05-11 A script's sent versions](05-creators-and-scripts/11-agency-script-versions.md): Every version sent to the client, newest first, frozen as it was sent: who sent it, when, and the client's newest answer on it with what they wrote. Reader: the agency.
+- [05-12 Leaving with changes not saved](05-creators-and-scripts/12-agency-scripts-leave.md): The editor saves by itself. Reader: the agency.
+- [06-03 Recording a creator's decision for the client](06-client-approves-creators-and-scripts/03-agency-creator-decision.md): When the client says yes or no to a creator outside the portal (by phone, in a meeting, by e-mail), the agency records it here. Reader: the agency.
+- [06-04 Recording a script's decision for the client](06-client-approves-creators-and-scripts/04-agency-script-decision.md): When the client answers a script outside the portal, the agency records the answer here, on the newest version sent. Reader: the agency.
+- [07-01 The starting brief dates, in Settings](07-brief-and-footage/01-agency-settings-brief-dates.md): The agency's starting rule for the three dates of every brief: how many working days a creator has to press "I have read it", and how many days before the wave goes live she films and uploads. Reader: the agency.
+- [07-02 Dates and notes for the creators of a wave](07-brief-and-footage/02-agency-handoff-dates-and-notes.md): Above the creators of the wave, the dates every brief of this wave starts with and the notes every creator gets with it. Reader: the agency.
+- [07-03 Sending the brief to a creator](07-brief-and-footage/03-agency-send-brief.md): The last look before the brief goes: who is told, which scripts go (each in the version the brand approved), the three dates for this creator and the notes. Reader: the agency.
+- [07-04 Telling a creator she was not selected](07-brief-and-footage/04-agency-not-selected.md): A creator who was in the running but was not chosen is told so, in the app and by e-mail, with a note if the agency writes one. Reader: the agency.
+- [07-11 Reviewing the footage](07-brief-and-footage/11-agency-footage-review.md): Every clip the creator sent, beside what the script asked for at that place ("As sent"). Reader: the agency.
+- [07-12 The brief and the footage on the board](07-brief-and-footage/12-agency-board-card-handoff.md): A creator of a wave has, on her board card's Detail tab, the same brief and footage lines as on the creators step: where the brief stands, the footage, and the dates. Reader: the agency.
 - 08-01 agency-invite-editor: /agency-users, "Invite" (changed part). Reader: the agency (picture to come).
 - 08-03 agency-brand-editing-kit: /brands/:brand (dialog). Reader: the agency (picture to come).
 - 08-04 agency-editing-tab: …/waves/:wave/editing. Reader: the agency (picture to come).
@@ -125,13 +124,12 @@ real person's photo.
 ### The creator
 
 - [00-02 Around every creator page, on a phone](00-around-every-screen/02-creator-frame.md): The top bar and the bottom menu stand around every page of the creator's app. Reader: the creator.
-- 05-01 creator-candidate-invitation: /creator/jobs/:c, /creator/assignments (changed part). Reader: the creator (picture to come).
+- [05-01 A wave's invitation, on the creator's phone](05-creators-and-scripts/01-creator-candidate-invitation.md): A campaign made for a wave invites a creator as a candidate: the brand still chooses its creators. Reader: the creator.
 - [07-05 The brief, on the creator's phone](07-brief-and-footage/05-creator-brief.md): Everything the agency sent for the job: the three dates, the agency's notes and each script with its hooks and lines. Reader: the creator.
-- 07-06 creator-brief-decline: /creator/assignments/:a/brief, "Decline" (dialog). Reader: the creator (picture to come).
-- 07-07 creator-calendar-entry: /creator/availability (changed part). Reader: the creator (picture to come).
-- 07-08 creator-footage-upload: brief page, footage section. Reader: the creator (picture to come).
-- 07-09 creator-footage-submit: brief page, footage section (dialog). Reader: the creator (picture to come).
-- 07-10 creator-not-selected: /creator/assignments/:a. Reader: the creator (picture to come).
+- [07-06 Declining a job, on the phone](07-brief-and-footage/06-creator-brief-decline.md): If she cannot do the job after all, the creator turns it down from her brief, with her reason. Reader: the creator.
+- [07-07 The job in the creator's calendar](07-brief-and-footage/07-creator-calendar-entry.md): When a brief is sent, the job is put into the creator's calendar by itself, as "Campaign work", from the send day to the upload date. Reader: the creator.
+- [07-08 Uploading the footage, on the phone](07-brief-and-footage/08-creator-footage-upload.md): The same brief page (07-05) after "I have read it": the chip at the top reads "Acknowledged", and each hook and each line now has its upload place, a video part and a voice part. Reader: the creator.
+- [07-10 Not selected: what the creator sees](07-brief-and-footage/10-creator-not-selected.md): A creator who was in the running for a wave but was not chosen finds it on the job's page: "You were not selected for this campaign", with the agency's note if there is one. Reader: the creator.
 
 ### The editor
 
@@ -168,8 +166,8 @@ real person's photo.
 - [04-08 The messaging matrix in the portal](04-client-approves-strategy/08-client-wave-matrix.md): How much each USP matters to each persona of the market (Priority, Support or Low), with the line the videos lead with. Reader: the client.
 - [04-09 The concepts in the portal](04-client-approves-strategy/09-client-wave-concepts.md): The ideas for the videos of the market, one card each, as the agency sent them: the angle, the message, the hook, the key points, the call to action and the references. Reader: the client.
 - [04-10 A comment and its answer](04-client-approves-strategy/10-client-wave-comment.md): Under every section and every concept, the client and the agency talk it over in threads. Reader: the client.
-- 06-01 client-wave-creators: portal wave, creators. Reader: the client (picture to come).
-- 06-02 client-wave-scripts: portal wave, scripts. Reader: the client (picture to come).
+- [06-01 The creators in the portal](06-client-approves-creators-and-scripts/01-client-wave-creators.md): The creators the agency puts forward for the market, one card each, with only what the client needs to choose: the slot code, the name, where they live, their language, their categories, the persona they would film for, and links to their earlier work. Reader: the client.
+- [06-02 The scripts in the portal](06-client-approves-creators-and-scripts/02-client-wave-scripts.md): A creator's script exactly as the agency sent it: the brief line (the persona, the USPs to lead with, the length), the version and the day it was sent, the angle and the setting, then every hook and every line, the spoken words and the text on the screen, in English and in the market's language side by side. Reader: the client.
 - 09-05 client-home-review-cards: portal home. Reader: the client (picture to come).
 - 09-06 client-ads: portal /b/:key/ads. Reader: the client (picture to come).
 - 09-07 client-ad-batch: portal /b/:key/ads/:batch. Reader: the client (picture to come).

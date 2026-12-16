@@ -53,6 +53,8 @@ const FRAME = [
   '[data-test="creator-bottom-nav"]',
   '[data-test="portal-header"]',
 ].join(',')
+/** Ruling H2 (2026-12-16): a picture whose sides show nothing for this share of its width or more is cut to the content's column. */
+const EMPTY_SIDES = 1 / 3
 /** The page's own content inside the frame. */
 const CONTENT =
   '[data-test="agency-main"],[data-test="editor-main"],[data-test="creator-main"],main.portal-main'
@@ -670,11 +672,20 @@ function pageInk({ interactive }) {
     /^(list|listbox|menu|menubar|tablist|group|radiogroup|navigation)$/.test(
       e.getAttribute('role') ?? '',
     ) && e.querySelector(interactive) !== null
+  // `dim`: a control under the dim of an open dialog or drawer, which cannot be used while it is open (as in the accounting): a badge
+  // may lie over it, never over its words.
+  const scrim = [
+    ...document.querySelectorAll(
+      '.v-overlay--active > .v-overlay__scrim, .v-navigation-drawer__scrim',
+    ),
+  ].some((e) => e.getBoundingClientRect().width > 0 && style(e).visibility !== 'hidden')
   const controls = [...document.querySelectorAll(interactive)]
     .filter((e) => !e.closest('[data-guide-layer],[data-guide-note]') && !container(e) && shown(e))
     .flatMap((e) => {
       const what = `${e.tagName.toLowerCase()}${e.getAttribute('data-test') ? `[${e.getAttribute('data-test')}]` : ''}`
-      return showing(e, e.getBoundingClientRect()).map((r) => ({ ...doc(r), what }))
+      const dim =
+        scrim && !e.closest('.v-overlay--active .v-overlay__content, .v-navigation-drawer--active')
+      return showing(e, e.getBoundingClientRect()).map((r) => ({ ...doc(r), what, dim }))
     })
     .filter((r) => r.w > 0 && r.h > 0)
   // For cutting a picture to its content (ruling 2, 2026-12-16): what else the page draws. `marks`: pictures, and boxes the page
@@ -721,8 +732,9 @@ function pageInk({ interactive }) {
  * Returns the numbers it could not place (with what blocked each spot) and where the others went, for the probe file.
  * `badgeProblems` checks the drawn result again, on its own.
  */
-function drawBadges({ boxes, mark, number, edge, ink, width, parts }) {
-  // `boxes`: each with its picture (`part`, and that picture's `left`, `top`, `right`, `bottom`); `parts`: every picture's rectangle.
+function drawBadges({ boxes, mark, number, edge, ink, width, parts, lists }) {
+  // `boxes`: each with its picture (`part`, and that picture's `left`, `top`, `right`, `bottom`); `parts`: every picture's rectangle;
+  // `lists`: each list's numbers and whether its rows go down or side by side.
   const R = 13
   const D = R * 2
   const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
@@ -869,77 +881,182 @@ function drawBadges({ boxes, mark, number, edge, ink, width, parts }) {
     ].map(([name, x, y]) => ({ name, x, y, inside: true }))
     return [...beside, ...inside]
   }
+  // One spot judged for the badge of `b`: null where a rule forbids it (the reason kept in `why`), else its cost (0 is best). `mates`:
+  // the other rows of b's list, whose nearness makes no badge unclear (the list's one side says which row a badge is for).
+  const judge = (b, s, why, mates = [], inList = false) => {
+    const c = b.rect
+    const me = { x: s.x, y: s.y, w: D, h: D }
+    const seenAs = grow(me, 1) // the badge with its 1px light ring
+    const no = (reason) => {
+      why.push(`${s.name} ${Math.round(s.x)},${Math.round(s.y)}: ${reason}`)
+      return null
+    }
+    if (s.inside && !within(frameIn(b), seenAs)) return null // too small to hold a badge
+    if (
+      seenAs.x < b.left ||
+      seenAs.x + seenAs.w > b.right ||
+      seenAs.y < b.top ||
+      seenAs.y + seenAs.h > b.bottom
+    )
+      return no('off the picture')
+    // Parts may share a strip at their edge: a badge there would show, cut, in the neighbouring picture too.
+    if (
+      parts.some(
+        (p, i) =>
+          i !== b.part &&
+          hit(seenAs, { x: p.left, y: p.top, w: p.right - p.left, h: p.bottom - p.top }),
+      )
+    )
+      return no('shows in the next picture too')
+    const word = ink.words.find((w) => hit(seenAs, w))
+    if (word) return no(`text "${word.text}"`)
+    // The frames: no badge across a frame's line; none over another numbered control, unless that control holds this one (a panel).
+    const frame = boxes.find((o) =>
+      o.n === b.n || holds(o.rect, c) ? cut(seenAs, o) : hit(seenAs, frameOut(o)),
+    )
+    if (frame) return no(frame.n === b.n ? 'its own frame' : `the frame of number ${frame.n}`)
+    // Any other control is in the way; the control itself, or a larger one round it (a card), may hold the badge. Inside a field, the
+    // badge may sit in the field's own typing box (an input or text area that is most of the field), in its empty end.
+    const ownBox = (r) =>
+      s.inside && /^(input|textarea)/.test(r.what) && holds(c, r) && r.w * r.h >= 0.4 * c.w * c.h
+    const ctl = ink.controls.find(
+      (r) => !r.dim && !holds(r, c) && !ownBox(r) && hit(seenAs, grow(r, 2)),
+    )
+    if (ctl)
+      return no(
+        `${ctl.what} ${Math.round(ctl.x)},${Math.round(ctl.y)} ${Math.round(ctl.w)}x${Math.round(ctl.h)}`,
+      )
+    if (placed.some((p) => hit(seenAs, grow(p, 3)))) return no('another badge')
+    // A badge must point at its own control: a spot nearer to another numbered control than to its own is a last resort; so is a
+    // spot above or below the control, or at a corner, with another numbered control within 40px (ruling H1, 2026-12-16: such a
+    // badge goes inside its own control's outline, where there is room).
+    const far = (r) => {
+      const px = me.x + R
+      const py = me.y + R
+      return Math.hypot(
+        Math.max(r.x - px, 0, px - (r.x + r.w)),
+        Math.max(r.y - py, 0, py - (r.y + r.h)),
+      )
+    }
+    // (Measured to the frames, as the reader sees them.)
+    const beside = inList || /^(left|right)(,|$)/.test(s.name)
+    const unclear = boxes.some(
+      (o) =>
+        o.n !== b.n &&
+        !mates.includes(o) &&
+        !holds(o.rect, c) &&
+        (far(o.frame) < far(b.frame) + 3 || (!beside && !s.inside && far(o.frame) < 40)),
+    )
+    const cost =
+      ink.icons.reduce((n, w) => n + area(me, w), 0) + (s.inside ? 50 : 0) + (unclear ? 5000 : 0)
+    return { ...me, cost, name: s.name }
+  }
+  // Ruling H1 (2026-12-16): the rows of one list have their badges on one side, each at its own row's height: beside the rows on the
+  // left, or on the right, or inside them at their right end, or at their left end, whichever holds every row's badge. Lists first.
+  const listFailed = []
+  const sideSpots = (b, side) => {
+    const F = b.frame
+    const I = frameIn(b)
+    const g = 4
+    const P = 2
+    // A row side by side: above or below each item, at its own middle (slid, its middle within the item's width).
+    if (side === 'above' || side === 'below') {
+      const y = side === 'above' ? F.y - D - g : F.y + F.h + g
+      const middle = F.x + F.w / 2 - R
+      const out = [{ name: `${side}, list`, x: middle, y, inside: false }] // (its middle at least R inside the item: below)
+      for (let k = 2; k <= F.w / 2 - R; k += 2)
+        out.push(
+          { name: `${side}, list, slid`, x: middle + k, y, inside: false },
+          { name: `${side}, list, slid`, x: middle - k, y, inside: false },
+        )
+      return out
+    }
+    const inside = side.startsWith('inside')
+    // Inside a field, at the height of its own typing box (not of the box and its hint line together).
+    const c = b.rect
+    const box = ink.controls.find(
+      (r) => /^(input|textarea)/.test(r.what) && holds(c, r) && r.w * r.h >= 0.4 * c.w * c.h,
+    )
+    const band = inside ? (box ? { x: I.x, y: box.y, w: I.w, h: box.h } : I) : F
+    const x =
+      side === 'left'
+        ? F.x - D - g
+        : side === 'right'
+          ? F.x + F.w + g
+          : side === 'inside, right end'
+            ? I.x + I.w - D - P
+            : I.x + P
+    const middle = band.y + band.h / 2 - R
+    const out = [{ name: `${side}, list`, x, y: middle, inside }]
+    // Slid, the badge's middle within its row's height (the nearest to the middle first): wholly within it where the row is taller
+    // than the badge, else its middle at least 5px inside the row.
+    for (let k = 2; k <= (band.h >= D ? band.h / 2 - R : band.h / 2 - 5); k += 2)
+      out.push(
+        { name: `${side}, list, slid`, x, y: middle + k, inside },
+        { name: `${side}, list, slid`, x, y: middle - k, inside },
+      )
+    return out
+  }
+  for (const list of lists) {
+    const rows = list.n.map((n) => boxes.find((b) => b.n === n)).filter(Boolean)
+    if (rows.length < 2) continue
+    let done = false
+    const tried = []
+    const sides =
+      list.dir === 'across'
+        ? ['above', 'below']
+        : ['left', 'right', 'inside, right end', 'inside, left end']
+    for (const side of sides) {
+      const got = []
+      for (const b of rows) {
+        let best = null
+        const why = []
+        for (const s of sideSpots(b, side)) {
+          const r = judge(
+            b,
+            s,
+            why,
+            rows.filter((o) => o !== b),
+            true,
+          )
+          if (r && (best === null || r.cost < best.cost)) best = r
+          if (best && best.cost === 0) break
+        }
+        if (!best) {
+          tried.push(`${side}: number ${b.n} ${why.slice(0, 2).join('; ') || 'too small'}`)
+          break
+        }
+        placed.push(best)
+        got.push([b, best])
+      }
+      if (got.length === rows.length) {
+        for (const [b, best] of got) {
+          b.badge = best
+          where.push(
+            `${b.n} control ${Math.round(b.rect.x)},${Math.round(b.rect.y)} ${Math.round(b.rect.w)}x${Math.round(b.rect.h)} badge ${Math.round(best.x)},${Math.round(best.y)} (${best.name}) cost ${Math.round(best.cost)}`,
+          )
+        }
+        done = true
+        break
+      }
+      for (let i = 0; i < got.length; i++) placed.pop()
+    }
+    if (!done) {
+      // A list going down must have one side (ruling 1). A row side by side may be placed one by one: its badges are then checked
+      // only to stand clear of the borders between its items (badgeProblems).
+      if (list.dir === 'down') listFailed.push(rows.map((b) => b.n))
+      where.push(`list ${rows.map((b) => b.n).join(', ')} on no one side: ${tried.join(' | ')}`)
+    }
+  }
   for (const b of boxes) {
+    if (b.badge) continue
     const c = b.rect
     let best = null
     const why = []
     for (const s of spotsOf(b)) {
-      const me = { x: s.x, y: s.y, w: D, h: D }
-      const seenAs = grow(me, 1) // the badge with its 1px light ring
-      const no = (reason) => why.push(`${s.name} ${Math.round(s.x)},${Math.round(s.y)}: ${reason}`)
-      if (s.inside && !within(frameIn(b), seenAs)) continue // too small to hold a badge
-      if (
-        seenAs.x < b.left ||
-        seenAs.x + seenAs.w > b.right ||
-        seenAs.y < b.top ||
-        seenAs.y + seenAs.h > b.bottom
-      ) {
-        no('off the picture')
-        continue
-      }
-      // Parts may share a strip at their edge: a badge there would show, cut, in the neighbouring picture too.
-      if (
-        parts.some(
-          (p, i) =>
-            i !== b.part &&
-            hit(seenAs, { x: p.left, y: p.top, w: p.right - p.left, h: p.bottom - p.top }),
-        )
-      ) {
-        no('shows in the next picture too')
-        continue
-      }
-      const word = ink.words.find((w) => hit(seenAs, w))
-      if (word) {
-        no(`text "${word.text}"`)
-        continue
-      }
-      // The frames: no badge across a frame's line; none over another numbered control, unless that control holds this one (a panel).
-      const frame = boxes.find((o) =>
-        o.n === b.n || holds(o.rect, c) ? cut(seenAs, o) : hit(seenAs, frameOut(o)),
-      )
-      if (frame) {
-        no(frame.n === b.n ? 'its own frame' : `the frame of number ${frame.n}`)
-        continue
-      }
-      // Any other control is in the way; the control itself, or a larger one round it (a card), may hold the badge.
-      const ctl = ink.controls.find((r) => !holds(r, c) && hit(seenAs, grow(r, 2)))
-      if (ctl) {
-        no(
-          `${ctl.what} ${Math.round(ctl.x)},${Math.round(ctl.y)} ${Math.round(ctl.w)}x${Math.round(ctl.h)}`,
-        )
-        continue
-      }
-      if (placed.some((p) => hit(seenAs, grow(p, 3)))) {
-        no('another badge')
-        continue
-      }
-      // A badge must point at its own control: a spot nearer to another numbered control than to its own is a last resort.
-      const far = (r) => {
-        const px = me.x + R
-        const py = me.y + R
-        return Math.hypot(
-          Math.max(r.x - px, 0, px - (r.x + r.w)),
-          Math.max(r.y - py, 0, py - (r.y + r.h)),
-        )
-      }
-      // (Measured to the frames, as the reader sees them.)
-      const unclear = boxes.some(
-        (o) => o.n !== b.n && !holds(o.rect, c) && far(o.frame) < far(b.frame) + 3,
-      )
-      const cost =
-        ink.icons.reduce((n, w) => n + area(me, w), 0) + (s.inside ? 50 : 0) + (unclear ? 5000 : 0)
-      if (best === null || cost < best.cost) best = { ...me, cost, name: s.name }
-      if (cost === 0) break
+      const r = judge(b, s, why)
+      if (r && (best === null || r.cost < best.cost)) best = r
+      if (best && best.cost === 0) break
     }
     if (best === null) {
       failed.push(b.n)
@@ -1040,14 +1157,14 @@ function drawBadges({ boxes, mark, number, edge, ink, width, parts }) {
     })
     layer.append(badge)
   }
-  return { failed, where }
+  return { failed, where, listFailed }
 }
 
 /**
  * The check of the drawn badges (the reviewer's two rules, 2026-12-15), on its own: measured from the page as drawn, not from the
  * placing. A badge that covers any text of the page, or is cut by the picture's edge or by a frame's line, is named.
  */
-function badgeProblems({ ink, parts }) {
+function badgeProblems({ ink, parts, lists }) {
   const doc = (r) => ({
     x: r.left + window.scrollX,
     y: r.top + window.scrollY,
@@ -1113,6 +1230,61 @@ function badgeProblems({ ink, parts }) {
     const words = ink.words.filter((w) => hit(seen, w))
     if (words.length > 0)
       out.push({ n, what: `covers the words "${words.map((w) => w.text).join('", "')}"` })
+  }
+  // Ruling H1 (2026-12-16): the badges of a list's rows all on one side of their rows, each at its own row's height.
+  const badgeOf = (n) => {
+    const el = document.querySelector(`[data-guide-badge="${n}"]`)
+    return el ? doc(el.getBoundingClientRect()) : null
+  }
+  for (const { dir, n: list } of lists) {
+    const seen = list.map((n) => {
+      const f = frames.find((x) => x.n === String(n))
+      const b = badgeOf(n)
+      if (!f || !b) return { n, side: 'none' }
+      const F = { x: f.inner.x - 3, y: f.inner.y - 3, w: f.inner.w + 6, h: f.inner.h + 6 }
+      const cx = b.x + b.w / 2
+      const cy = b.y + b.h / 2
+      // Side by side: its middle clearly over or under its own item (13px in from its edges, or the item's middle if narrower), or
+      // beside the row's outer end at the row's height; never at the border between two of the row's items.
+      if (dir === 'across') {
+        const m = Math.min(13, F.w / 2) - 1
+        const level = cy >= F.y + 4 && cy <= F.y + F.h - 4
+        const first = n === list[0]
+        const last = n === list.at(-1)
+        if (level && first && cx < F.x) return { n, side: 'clear' }
+        if (level && last && cx > F.x + F.w) return { n, side: 'clear' }
+        if (!level && cx >= F.x + m && cx <= F.x + F.w - m) return { n, side: 'clear' }
+        return { n, side: 'at the border between two items, or off its own' }
+      }
+      const m = Math.min(13, F.h / 2) - 1
+      if (cy < F.y + Math.min(m, 4) || cy > F.y + F.h - Math.min(m, 4))
+        return { n, side: "not at its row's height" }
+      return {
+        n,
+        side:
+          cx < F.x
+            ? 'left'
+            : cx > F.x + F.w
+              ? 'right'
+              : cx < F.x + F.w / 2
+                ? 'inside, left'
+                : 'inside, right',
+      }
+    })
+    if (dir === 'across') {
+      const bad = seen.filter((x) => x.side !== 'clear')
+      if (bad.length > 0)
+        out.push({
+          n: list.join(', '),
+          what: `are items of one row side by side, and a badge stands at the border between two of them (ruling H1, 2026-12-16): ${bad.map((x) => `${x.n} ${x.side}`).join('; ')}`,
+        })
+      continue
+    }
+    if (new Set(seen.map((x) => x.side)).size > 1)
+      out.push({
+        n: list.join(', '),
+        what: `are rows of one list, but their badges are not on one side at their rows' height (ruling H1, 2026-12-16): ${seen.map((x) => `${x.n} ${x.side}`).join('; ')}`,
+      })
   }
   for (const f of frames) {
     // A frame's line must not strike words through: each word is wholly inside a frame or clear of its drawn line.
@@ -1585,6 +1757,34 @@ async function shootOne(browser, id, idsNow) {
     p.end = Math.min(p.bottom, Math.max(last, ...close))
     p.bottom = Math.min(p.bottom, Math.ceil(p.end) + 44)
   }
+  // No empty sides (ruling H2, 2026-12-16): where the content sits in one column and a third or more of a picture's width shows
+  // nothing beside it, the picture is cut to the content's column, with 40px to spare each side (room for a badge beside a control
+  // at its edge); the title strip above it is cut to the same width. A box as wide as the picture (the page's own background) is
+  // not content.
+  const sidesOf = (things, p) => {
+    const mine = things.filter((r) => inPart(r, p) && r.w < (p.right - p.left) * 0.95)
+    if (mine.length === 0) return null
+    return {
+      left: Math.min(...mine.map((r) => r.x)),
+      right: Math.max(...mine.map((r) => r.x + r.w)),
+    }
+  }
+  const sideCut = !screenOnly && !s.frame && !s.openOut
+  if (sideCut)
+    for (const p of parts) {
+      const c = sidesOf([...shownIn(ink0), ...ink0.edges], p)
+      if (!c) continue
+      const empty = Math.max(0, c.left - p.left) + Math.max(0, p.right - c.right)
+      if (empty < (p.right - p.left) * EMPTY_SIDES) continue
+      const left = Math.max(p.left, Math.floor(c.left) - 40)
+      const right = Math.min(p.right, Math.ceil(c.right) + 40)
+      ;(p.moves ??= []).push(
+        `sides cut to the content's column: ${p.left}..${p.right} to ${left}..${right}`,
+      )
+      p.left = left
+      p.right = right
+      p.sideCut = true
+    }
 
   // The title row (ruling 2, 2026-12-16): a picture that is not a part b, c, ... of a longer page shows the page's title row; so does
   // a part with `head: true` (the board's second picture). Where the picture does not hold it, it is put above the picture, from the
@@ -1631,6 +1831,23 @@ async function shootOne(browser, id, idsNow) {
       bottom: Math.min(docH, Math.ceil(title.bottom + 12)),
     }
     const h = p.headRect
+    // A picture cut at its sides (ruling H2, 2026-12-16): the strip at the picture's width, from the title's own start (the page's
+    // name and its tabs); its other end is left out, at a gap between its words and buttons, never through one.
+    if (p.sideCut && h.right - h.left > p.right - p.left) {
+      let right = h.left + (p.right - p.left)
+      const solidOf = [
+        ...ink0.words,
+        ...ink0.icons,
+        ...ink0.controls.filter((r) => r.w <= 400),
+      ].filter((r) => r.y < h.bottom && r.y + r.h > h.top)
+      for (let k = 0; k < 20; k++) {
+        const through = solidOf.filter((r) => r.x < right && r.x + r.w > right)
+        if (through.length === 0) break
+        right = Math.floor(Math.min(...through.map((r) => r.x))) - 8
+      }
+      ;(p.moves ??= []).push(`title strip cut to ${h.left}..${right}`)
+      h.right = right
+    }
     // Taken now, before the numbers are drawn: the strip is there to show where the picture is, not to be numbered again.
     p.headPicture = await page.screenshot({
       fullPage: true,
@@ -1656,6 +1873,49 @@ async function shootOne(browser, id, idsNow) {
   })
   numbered.forEach((f, i) => (f.n = i + 1))
 
+  // Ruling H1 (2026-12-16): the rows of one list (switches, menu lines, table rows, cards): numbered controls in one picture with the
+  // same left edge and the same width, 3px either way, one under another.
+  const lists = []
+  for (const f of numbered.filter((f) => f.part >= 0)) {
+    const r = f.rect
+    const list = lists.find(
+      (L) =>
+        L[0].part === f.part &&
+        Math.abs(L[0].rect.x - r.x) <= 3 &&
+        Math.abs(L[0].rect.w - r.w) <= 3 &&
+        L.every((o) => o.rect.y + o.rect.h <= r.y + 1 || r.y + r.h <= o.rect.y + 1),
+    )
+    if (list) list.push(f)
+    else lists.push([f])
+  }
+  const down = lists.filter((L) => L.length > 1)
+  // The same, side by side (a row of tabs, a bottom bar, Reply / Edit / Delete): the same top edge and height, 3px either way, each
+  // touching the next or nearly (4px at most): a badge at the end of one would stand at the start of the next. Buttons further apart
+  // (Cancel and Save) keep a badge at each end, which says which is which. A control already in a list going down stays in that one.
+  const inDown = new Set(down.flat())
+  const across = []
+  for (const f of numbered
+    .filter((f) => f.part >= 0 && !inDown.has(f))
+    .sort((a, b) => a.rect.x - b.rect.x)) {
+    const r = f.rect
+    const row = across.find((L) => {
+      const last = L.at(-1).rect
+      return (
+        L[0].part === f.part &&
+        Math.abs(last.y - r.y) <= 3 &&
+        Math.abs(last.h - r.h) <= 3 &&
+        r.x - (last.x + last.w) >= -1 &&
+        r.x - (last.x + last.w) <= 4
+      )
+    })
+    if (row) row.push(f)
+    else across.push([f])
+  }
+  const listNumbers = [
+    ...down.map((L) => ({ dir: 'down', n: L.map((f) => f.n) })),
+    ...across.filter((L) => L.length > 1).map((L) => ({ dir: 'across', n: L.map((f) => f.n) })),
+  ]
+
   const rects = () =>
     parts.map((p) => ({
       left: p.left,
@@ -1664,7 +1924,7 @@ async function shootOne(browser, id, idsNow) {
       bottom: p.bottom,
       letter: p.letter,
     }))
-  const { failed, where } = await page.evaluate(drawBadges, {
+  const { failed, where, listFailed } = await page.evaluate(drawBadges, {
     boxes: numbered
       .filter((f) => f.part >= 0)
       .map((f) => {
@@ -1685,7 +1945,13 @@ async function shootOne(browser, id, idsNow) {
     ink: ink0,
     width: W,
     parts: rects(),
+    lists: listNumbers,
   })
+  for (const l of listFailed)
+    red.push(
+      `${id} numbers ${l.join(', ')}: rows of one list, but no one side holds all their badges (ruling H1, 2026-12-16)`,
+    )
+  if (PROBE) for (const l of listNumbers) where.push(`list ${l.dir}: ${l.n.join(', ')}`)
   for (const n of failed)
     red.push(
       `${id} number ${n}: no place for its badge that covers no text and no control and is cut by nothing`,
@@ -1725,7 +1991,11 @@ async function shootOne(browser, id, idsNow) {
   }
   // The reviewer's rules on badges, checked on the page as drawn (not trusted from the placing): no text covered, nothing cut.
   const ink2 = await page.evaluate(pageInk, { interactive: INTERACTIVE })
-  const drawn = await page.evaluate(badgeProblems, { ink: ink2, parts: rects() })
+  const drawn = await page.evaluate(badgeProblems, {
+    ink: ink2,
+    parts: rects(),
+    lists: listNumbers,
+  })
   for (const d of drawn) red.push(`${id} number ${d.n} ${d.what}`)
   // No empty picture (ruling 2), measured again on the page as drawn.
   for (const p of parts) {
@@ -1739,6 +2009,21 @@ async function shootOne(browser, id, idsNow) {
       red.push(
         `${id}${p.letter ? ` picture ${p.letter}` : ''}: its last ${Math.round(p.bottom - last)}px show nothing (ruling 2: cut it to its content)`,
       )
+    // The sides (ruling H2, 2026-12-16), measured again on the page as drawn (its own content, as the cut measures it: not the guide's
+    // badges); and the title strip no wider than the picture.
+    if (sideCut) {
+      const c = sidesOf([...shownIn(ink2), ...ink2.edges], p)
+      const width = p.right - p.left
+      const empty = c ? Math.max(0, c.left - p.left) + Math.max(0, p.right - c.right) : 0
+      if (empty >= width * EMPTY_SIDES)
+        red.push(
+          `${id}${p.letter ? ` picture ${p.letter}` : ''}: ${Math.round(empty)}px of its ${width}px width show nothing at the sides (ruling H2, 2026-12-16: cut it to the content's column)`,
+        )
+      if (p.headRect && p.headRect.right - p.headRect.left > width)
+        red.push(
+          `${id}${p.letter ? ` picture ${p.letter}` : ''}: the title strip is ${p.headRect.right - p.headRect.left}px wide, the picture ${width}px (ruling H2, 2026-12-16: the same width)`,
+        )
+    }
   }
   const SEP = 20
   const limit = phone ? MAX_HEIGHT.phone : MAX_HEIGHT.wide
@@ -1972,7 +2257,9 @@ function describe(id, numbered, also, parts, opened, leftOut, wide) {
   const strip = (part) =>
     part.headRect
       ? [
-          'Above the dashed line: the page\'s title row, to show where this is (the page goes on between the two; its controls are under "Also on this screen").',
+          part.sideCut
+            ? 'Above the dashed line: the page\'s title row, to show where this is (the page goes on between the two; its controls are under "Also on this screen"). The picture shows only the page\'s column with this part, so the title row is cut at the same width: its other end is not in the picture.'
+            : 'Above the dashed line: the page\'s title row, to show where this is (the page goes on between the two; its controls are under "Also on this screen").',
           '',
         ]
       : []
@@ -2123,6 +2410,26 @@ if (realpathSync(process.argv[1]) !== realpathSync(fileURLToPath(import.meta.url
 else if (cmd === 'seed-steps') {
   const steps = new Set(built().map((id) => BUILT[id].seed))
   const order = (await import('./screens.mjs')).STEPS
+  // The list must be the seeder's own, and every screen's step in it: a step missing from it would drop its screens from the run
+  // without a word (found by the stage 07 helper, 2026-12-16).
+  const php = readFileSync(
+    join(REPO, 'apps', 'api', 'database', 'seeders', 'GuideWalkSeeder.php'),
+    'utf8',
+  )
+  const seeder = [
+    ...(php.match(/const array STEPS = \[([^\]]*)\]/)?.[1] ?? '').matchAll(/'([a-z]+)'/g),
+  ].map((m) => m[1])
+  if (seeder.join(' ') !== order.join(' '))
+    die(
+      `screens.mjs STEPS (${order.join(' ')}) is not GuideWalkSeeder::STEPS (${seeder.join(' ') || 'not found'}).`,
+    )
+  const unknown = [...steps].filter((s) => !order.includes(s))
+  if (unknown.length)
+    die(
+      `screens ${built()
+        .filter((id) => unknown.includes(BUILT[id].seed))
+        .join(', ')} name a step not in STEPS: ${unknown.join(', ')}.`,
+    )
   console.log(order.filter((s) => steps.has(s)).join(' '))
 } else if (cmd === 'shoot') await shoot(arg)
 else if (cmd === 'readmes') readmes()

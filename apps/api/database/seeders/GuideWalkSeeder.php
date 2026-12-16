@@ -37,13 +37,10 @@ use App\Modules\Portal\Services\ClientTeamService;
 use App\Modules\Portal\Services\SeenRecorder;
 use App\Modules\Portal\Services\SharedWaveView;
 use App\Modules\Strategy\Footage\FootageCreatorService;
-use App\Modules\Strategy\Footage\FootageSubmitService;
-use App\Modules\Strategy\Handoff\HandoffSendService;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptImage;
 use App\Modules\Strategy\Models\WaveCreator;
-use App\Modules\Strategy\Models\WavePersona;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptHook;
 use App\Modules\Strategy\Models\WaveScriptLine;
@@ -55,12 +52,12 @@ use App\Modules\Strategy\Services\ClientCommentService;
 use App\Modules\Strategy\Services\ConceptVersions;
 use App\Modules\Strategy\Services\ScriptHookService;
 use App\Modules\Strategy\Services\ScriptLineService;
-use App\Modules\Strategy\Services\ScriptService;
-use App\Modules\Strategy\Services\ScriptVersionService;
-use App\Modules\Strategy\Services\WaveCreatorService;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Carbon\CarbonImmutable;
+use Database\Seeders\Guide\GuideStage05;
+use Database\Seeders\Guide\GuideStage06;
+use Database\Seeders\Guide\GuideStage07;
 use Database\Seeders\Support\OnboardingScenes;
 use Database\Seeders\Support\StagingRows;
 use Database\Seeders\Support\WalkBytes;
@@ -116,6 +113,12 @@ use RuntimeException;
  */
 final class GuideWalkSeeder extends Seeder
 {
+    // Stages 05 to 07 each in a file of their own (database/seeders/Guide), so that the helper of one stage edits only its own file
+    // (Pedram's ruling of 2026-12-16: no two helpers in one file at once).
+    use GuideStage05;
+    use GuideStage06;
+    use GuideStage07;
+
     public const string DOMAIN = '@guide.example.test';
 
     public const string AGENCY_SLUG = 'guide-catalyst';
@@ -189,7 +192,7 @@ final class GuideWalkSeeder extends Seeder
     ];
 
     /** The steps the seeder can bring the example to, in order; each is the state the pictures of a part of the guide need. */
-    public const array STEPS = ['onboarding', 'wave', 'strategy', 'shared', 'scripts', 'brief', 'job', 'batch'];
+    public const array STEPS = ['onboarding', 'wave', 'strategy', 'shared', 'scripts', 'decisions', 'handoff', 'brief', 'footage', 'job', 'batch'];
 
     /**
      * The wave's tracker as Ada plans it (stage 02), by step key: owner (null: as provisioned, the Client on the client steps),
@@ -361,7 +364,10 @@ final class GuideWalkSeeder extends Seeder
                 'strategy' => $this->stepStrategy(),
                 'shared' => $this->stepShared(),
                 'scripts' => $this->stepScripts(),
+                'decisions' => $this->stepDecisions(),
+                'handoff' => $this->stepHandoff(),
                 'brief' => $this->stepBrief(),
+                'footage' => $this->stepFootage(),
                 'job' => $this->stepJob(),
                 'batch' => $this->stepBatch(),
             };
@@ -400,6 +406,8 @@ final class GuideWalkSeeder extends Seeder
             'summer' => $summer?->ulid, 'summer_cz' => $summer === null ? null : WaveMarket::withoutGlobalScopes()->where('wave_id', $summer->id)->where('code', 'CZ')->value('ulid'),
             // Stage 04: the first wave's market Slovakia (the portal's addresses of the per-market sections).
             'market' => $wave === null ? null : WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid'),
+            // Stages 05 to 07: each stage's own ids (Guide\GuideStage05 to 07).
+            ...self::ids05($wave, $slot), ...self::ids06($wave, $slot), ...self::ids07($wave, $slot),
         ];
     }
 
@@ -450,8 +458,11 @@ final class GuideWalkSeeder extends Seeder
         $at = match (true) {
             $ids['batch'] !== null => 'batch',
             $assigned => 'job',
+            self::reachedFootage($ids) => 'footage',
             $briefed => 'brief',
-            $ids['script'] !== null => 'scripts',
+            self::reachedHandoff($ids) => 'handoff',
+            self::reachedDecisions($ids) => 'decisions',
+            self::reachedScripts($ids) => 'scripts',
             $ids['wave'] !== null && WaveClientShare::query()->withoutGlobalScopes()->where('wave_id', Wave::query()->withoutGlobalScopes()->where('ulid', $ids['wave'])->value('id'))->exists() => 'shared',
             $ids['wave'] !== null && WaveUsp::query()->withoutGlobalScopes()->where('wave_id', Wave::query()->withoutGlobalScopes()->where('ulid', $ids['wave'])->value('id'))->exists() => 'strategy',
             $ids['wave'] !== null => 'wave',
@@ -692,68 +703,12 @@ final class GuideWalkSeeder extends Seeder
         $this->flagOn();
     }
 
-    // ---- Stage 05: Mira joins the wave, and her script is written ----------------------------------------------------------
-
-    private function stepScripts(): void
-    {
-        $wave = $this->theWave();
-        $campaign = Campaign::query()->withoutGlobalScopes()->findOrFail($wave->campaign_id);
-        $creator = Creator::query()->withoutGlobalScopes()->where('user_id', User::query()->where('email', self::MIRA)->value('id'))->firstOrFail();
-        // As Pl73WalkSeeder::creatorUpTo(): invited to the campaign (unless an earlier step did), put in the wave's market, and she accepts
-        // in her app.
-        if (! CampaignAssignment::query()->withoutGlobalScopes()->where('campaign_id', $campaign->id)->where('creator_id', $creator->id)->exists()) {
-            $this->p73->request($this->admin, 'POST', "/api/v1/agencies/{$this->agency->ulid}/campaigns/{$campaign->ulid}/assignments", ['creator_id' => $creator->ulid, 'agreed_fee_minor_units' => 90_000, 'agreed_fee_currency' => 'EUR']);
-        }
-        // Mira films for the first persona, "The parent out of the door": her script's brief pulls the persona and its USPs from it.
-        $persona = (string) WavePersona::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->orderBy('id')->value('ulid');
-        app(WaveCreatorService::class)->add($this->brand, $wave, $this->admin, $this->market($wave), [$creator->ulid], $persona);
-        $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('campaign_id', $campaign->id)->where('creator_id', $creator->id)->firstOrFail();
-        $this->p73->request(User::query()->findOrFail($creator->user_id), 'POST', "/api/v1/creators/me/assignments/{$assignment->ulid}/accept");
-        $slot = self::slotOf($wave) ?? throw new RuntimeException('GuideWalkSeeder: Mira is not in the wave.');
-
-        $script = app(ScriptService::class)->create($this->brand, $wave, $this->admin, $slot->ulid);
-        app(ScriptService::class)->updateBrief($this->brand, $wave, $this->admin, $script->ulid, ['angle' => 'A morning that is too short', 'setting' => 'A small kitchen, early light', 'duration_seconds' => 30], (int) $script->refresh()->brief_revision);
-        $this->texts($wave, $script);
-        $this->flagOn();
-    }
-
-    // ---- Stage 06 and 07: Vera approves Mira and her script; the brief goes to Mira ------------------------------------------
-
-    private function stepBrief(): void
-    {
-        $wave = $this->theWave();
-        $slot = self::slotOf($wave) ?? throw new RuntimeException('GuideWalkSeeder: no creator in the wave.');
-        $market = $this->market($wave);
-        foreach (['creators', 'scripts'] as $section) {
-            $this->p73->request($this->admin, 'PUT', $this->url($wave).'/client-sharing/sections', ['section' => $section, 'market' => $market, 'shared' => true]);
-        }
-        $this->p73->request($this->admin, 'PUT', $this->url($wave)."/client-sharing/creators/{$slot->ulid}", ['put_forward' => true]);
-        $vera = $this->vera();
-        app(ClientAnswerService::class)->creator($this->brand, $wave, $slot->ulid, 'approved', ClientActor::client($vera->id, $vera), null, (string) Str::uuid());
-        $script = WaveScript::query()->withoutGlobalScopes()->where('wave_creator_id', $slot->id)->whereNull('archived_at')->orderBy('number')->firstOrFail();
-        $version = app(ScriptVersionService::class)->send($this->brand, $wave, $this->admin, $script->ulid);
-        $this->flagOn();
-        app(ClientAnswerService::class)->script($this->brand, $wave, $script->ulid, $version->number, 'approved', ClientActor::client($vera->id, $vera), null, (string) Str::uuid());
-        $this->flagOn();
-
-        $today = CarbonImmutable::today();
-        $this->strategy($wave, 'PATCH', 'handoff', [
-            'ack_by_on' => $today->addDays(3)->toDateString(), 'film_by_on' => $today->addDays(12)->toDateString(), 'upload_by_on' => $today->addDays(16)->toDateString(),
-            'creator_notes' => 'Film in daylight, by a window if you can. Keep the cup in your hand while you speak, with the label towards the camera.',
-        ]);
-        app(HandoffSendService::class)->send($this->brand, $wave, $this->agency, $this->admin, $slot->ulid, ['acknowledge_warnings' => true]);
-        $this->flagOn();
-    }
-
-    // ---- Stage 07 to 08: Mira films; her footage is approved; the job goes to Edna -------------------------------------------
+    // ---- Stage 08: Mira's footage is approved; the job goes to Edna -------------------------------------------
 
     private function stepJob(): void
     {
         $who = $this->mira();
-        $this->p73->request($who['user'], 'POST', "/api/v1/creators/me/assignments/{$who['assignment']}/brief/acknowledge");
-        $this->fillFootage($who);
-        app(FootageSubmitService::class)->submit($who['creator'], $who['user'], $who['assignment'], true);
-        $this->flagOn();
+        // Mira read her brief, filmed and submitted her footage at the step "footage" (stage 07, Guide\GuideStage07).
         $this->p73->approveClips($this->theWave(), $this->admin, $who);
         $job = $this->p73->job($who);
         $this->p73->request($this->admin, 'POST', "{$this->base}/jobs/{$job->ulid}/assign", ['editor' => (string) $this->edna->ulid, 'revision' => (int) $job->refresh()->revision]);
@@ -787,11 +742,15 @@ final class GuideWalkSeeder extends Seeder
 
     // ---- Helpers ---------------------------------------------------------------------------------------------------------
 
-    /** Copied from Pl73WalkSeeder::emptyWave(), with the campaign made "for a wave" and the guide's names. */
+    /**
+     * Copied from Pl73WalkSeeder::emptyWave(), with the campaign made "for a wave" and the guide's names. The campaign's description is
+     * set: the factory would leave it out or write Latin filler, a different one on every run (found by the stage 07 helper, 2026-12-16).
+     */
     private function wave(): Wave
     {
         $campaign = Campaign::factory()->forWave()->active()->create([
             'agency_id' => $this->agency->id, 'brand_id' => $this->brand->id, 'created_by_user_id' => $this->admin->id, 'name' => self::WAVE.' campaign',
+            'description' => 'Short videos for the spring launch of Oatvane in Slovakia: a warm oat breakfast in a paper cup, ready in ninety seconds. An invented campaign.',
         ]);
         $wave = Wave::factory()->forBrand($this->agency->id, $this->brand->id)->linkedTo($campaign->id)
             ->withMarkets([['name' => 'Slovakia', 'code' => 'SK', 'countries' => ['SK']]])
@@ -807,13 +766,16 @@ final class GuideWalkSeeder extends Seeder
         return $wave;
     }
 
-    /** Copied from Pl32WalkSeeder::creator(), with the guide's e-mail domain. No avatar: the apps show initials. */
+    /**
+     * Copied from Pl32WalkSeeder::creator(), with the guide's e-mail domain. No avatar: the apps show initials. No town and no bio: the
+     * factory would invent a different one on every run (found by the stage 06 helper, 2026-12-16), so the pictures say "Slovakia".
+     */
     private function creator(string $local, string $name): Creator
     {
         $user = User::factory()->creator()->create(['email' => $local.self::DOMAIN, 'name' => $name, 'password' => Hash::make(Str::random(40))]);
         $creator = Creator::factory()->approved()->kycVerified()->withContact()->create([
             'user_id' => $user->id, 'display_name' => $name, 'country_code' => 'SK', 'primary_language' => 'sk',
-            'categories' => ['lifestyle'], 'is_discoverable' => true, 'avatar_path' => null,
+            'categories' => ['lifestyle'], 'is_discoverable' => true, 'avatar_path' => null, 'region' => null, 'bio' => null,
         ]);
         AgencyCreatorRelation::factory()->create([
             'agency_id' => $this->agency->id, 'creator_id' => $creator->id, 'relationship_status' => RelationshipStatus::Roster,

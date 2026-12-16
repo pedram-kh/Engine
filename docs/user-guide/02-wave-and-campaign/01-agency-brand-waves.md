@@ -14,7 +14,7 @@ Reader: the agency · computer width (1600)
 
 ![The brand's waves](01-agency-brand-waves.png)
 
-Above the dashed line: the page's title row, to show where this is (the page goes on between the two; its controls are under "Also on this screen").
+Above the dashed line: the page's title row, to show where this is (the page goes on between the two; its controls are under "Also on this screen"). The picture shows only the page's column with this part, so the title row is cut at the same width: its other end is not in the picture.
 
 ## The numbers
 

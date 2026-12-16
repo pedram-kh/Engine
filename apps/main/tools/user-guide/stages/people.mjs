@@ -4,6 +4,8 @@ export const ADA = { app: 'main', email: 'ada', width: 1600 }
 export const MAX = { app: 'main', email: 'max', width: 1600 }
 export const SAM = { app: 'main', email: 'sam', width: 1600 }
 export const MIRA = { app: 'main', email: 'mira', width: 390 }
+/** The wave's second creator, told she was not selected (07-10); invented, as Mira. */
+export const LENA = { app: 'main', email: 'lena', width: 390 }
 export const EDNA = { app: 'main', email: 'edna', width: 1600 }
 export const VERA = { app: 'portal', email: 'vera@oatvane.example.test', width: 1600 }
 /** Nobody signed in, on the portal (its sign-in page, an address that does not exist). */

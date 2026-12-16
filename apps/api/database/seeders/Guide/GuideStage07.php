@@ -1,0 +1,149 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Database\Seeders\Guide;
+
+use App\Modules\Campaigns\Models\CampaignAssignment;
+use App\Modules\Creators\Models\Creator;
+use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Footage\FootageSubmitService;
+use App\Modules\Strategy\Handoff\HandoffSendService;
+use App\Modules\Strategy\Models\FootageSubmission;
+use App\Modules\Strategy\Models\HandoffBrief;
+use App\Modules\Strategy\Models\WaveCreator;
+use App\Modules\Strategy\Models\WaveHandoffSetting;
+use App\Modules\Strategy\Models\WaveScript;
+use App\Modules\Strategy\Models\WaveScriptVersion;
+use App\Modules\Strategy\Services\ClientActor;
+use App\Modules\Strategy\Services\ClientAnswerService;
+use App\Modules\Waves\Models\Wave;
+use Carbon\CarbonImmutable;
+use Illuminate\Support\Str;
+use RuntimeException;
+
+/**
+ * Stage 07 of the picture guide, "The brief and the footage": the seeder's steps
+ * - "handoff": Vera approves Mira and her script (Lena Varga, the wave's second creator, is not chosen: Vera decides nothing on her);
+ *   Ada sets the wave's brief dates and its notes for creators. No brief is sent and nobody is told anything yet (07-01 to 07-04).
+ * - "brief": Ada sends the brief to Mira, then tells Lena that she was not selected, with a short note (the wave's creators step,
+ *   "Tell them they were not selected"). Mira has not opened the brief yet (the pilot 07-05); Lena's job page says so (07-10).
+ * - "footage": Mira confirms she has read the brief (unless a picture of the step "brief" did it in the page already: 07-08 presses
+ *   "I have read it" as its own moment), uploads a clip for every hook and line, and submits (07-11, 07-12; stage 08 then approves).
+ *
+ * In a file of its own so that the helper of stage 07 edits only this file while the helpers of stages 05 and 06 edit theirs
+ * (Pedram's ruling of 2026-12-16). Used by Database\Seeders\GuideWalkSeeder, whose properties and private helpers it uses. A
+ * private helper added here starts with `s07`. The first lines of stepHandoff() and stepBrief() were the second half of the former
+ * step "brief", and stepFootage() the first lines of the step "job", moved unchanged. Every action is the product's own call: the
+ * portal's services as Vera, the agency's requests through the application kernel as Ada, the creator app's calls as Mira.
+ */
+trait GuideStage07
+{
+    /** What Ada writes to Lena when she tells her that she was not selected (07-10); invented, plain text, under 500 characters. */
+    public const string S07_LENA_NOTE = 'Thank you for saying yes so quickly. Oatvane chose one creator for this wave. We would like to ask you again for the next one.';
+
+    private function stepHandoff(): void
+    {
+        $wave = $this->theWave();
+        $slot = self::slotOf($wave) ?? throw new RuntimeException('GuideWalkSeeder: no creator in the wave.');
+        $vera = $this->vera();
+        app(ClientAnswerService::class)->creator($this->brand, $wave, $slot->ulid, 'approved', ClientActor::client($vera->id, $vera), null, (string) Str::uuid());
+        $script = WaveScript::query()->withoutGlobalScopes()->where('wave_creator_id', $slot->id)->whereNull('archived_at')->orderBy('number')->firstOrFail();
+        $version = (int) WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $script->id)->max('number');
+        $this->flagOn();
+        app(ClientAnswerService::class)->script($this->brand, $wave, $script->ulid, $version, 'approved', ClientActor::client($vera->id, $vera), null, (string) Str::uuid());
+        $this->flagOn();
+
+        $today = CarbonImmutable::today();
+        $this->strategy($wave, 'PATCH', 'handoff', [
+            'ack_by_on' => $today->addDays(3)->toDateString(), 'film_by_on' => $today->addDays(12)->toDateString(), 'upload_by_on' => $today->addDays(16)->toDateString(),
+            'creator_notes' => 'Film in daylight, by a window if you can. Keep the cup in your hand while you speak, with the label towards the camera.',
+        ]);
+    }
+
+    private function stepBrief(): void
+    {
+        $wave = $this->theWave();
+        $slot = self::slotOf($wave) ?? throw new RuntimeException('GuideWalkSeeder: no creator in the wave.');
+        app(HandoffSendService::class)->send($this->brand, $wave, $this->agency, $this->admin, $slot->ulid, ['acknowledge_warnings' => true]);
+        $this->flagOn();
+
+        // Lena was not chosen: Ada tells her, from Lena's card in the creators step (the box of 07-04), with a note. Her job ends
+        // ("not selected"), she is told in the app and by e-mail, and her page says so (07-10). Vera is not told.
+        $lena = self::s07LenaSlot($wave) ?? throw new RuntimeException('GuideWalkSeeder: Lena Varga is not in the wave (stage 05 puts her there).');
+        $this->strategy($wave, 'POST', "creators/{$lena->ulid}/not-selected", ['note' => self::S07_LENA_NOTE]);
+        $this->flagOn();
+    }
+
+    private function stepFootage(): void
+    {
+        $who = $this->mira();
+        // 07-08 (a picture of the step "brief") presses "I have read it" in the page itself, as its own moment: then it is done already.
+        if (! $this->s07Acknowledged($who['slot'])) {
+            $this->p73->request($who['user'], 'POST', "/api/v1/creators/me/assignments/{$who['assignment']}/brief/acknowledge");
+        }
+        $this->fillFootage($who);
+        app(FootageSubmitService::class)->submit($who['creator'], $who['user'], $who['assignment'], true);
+        $this->flagOn();
+    }
+
+    /** Whether Mira has confirmed that she has read her brief ("I have read it"). */
+    private function s07Acknowledged(WaveCreator $slot): bool
+    {
+        return HandoffBrief::query()->withoutGlobalScopes()->where('wave_creator_id', $slot->id)->whereNotNull('acknowledged_at')->exists();
+    }
+
+    /** Lena Varga's place in the wave (stage 05 adds her after Mira), or null before that. */
+    private static function s07LenaSlot(Wave $wave): ?WaveCreator
+    {
+        $user = User::query()->where('email', 'lena'.self::DOMAIN)->value('id');
+        $creator = $user === null ? null : Creator::query()->withoutGlobalScopes()->where('user_id', $user)->value('id');
+
+        return $creator === null ? null : WaveCreator::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('creator_id', $creator)->first();
+    }
+
+    /**
+     * Whether the example has reached the step "handoff": the wave's brief dates are set.
+     *
+     * @param  array<string, string|null>  $ids
+     */
+    private static function reachedHandoff(array $ids): bool
+    {
+        if ($ids['wave'] === null) {
+            return false;
+        }
+        $wave = Wave::query()->withoutGlobalScopes()->where('ulid', $ids['wave'])->value('id');
+
+        return WaveHandoffSetting::query()->withoutGlobalScopes()->where('wave_id', $wave)->whereNotNull('ack_by_on')->exists();
+    }
+
+    /**
+     * Whether the example has reached the step "footage": Mira's footage is submitted (or, later, under review or approved).
+     *
+     * @param  array<string, string|null>  $ids
+     */
+    private static function reachedFootage(array $ids): bool
+    {
+        if ($ids['slot'] === null) {
+            return false;
+        }
+        $brief = HandoffBrief::query()->withoutGlobalScopes()->where('wave_creator_id', WaveCreator::query()->withoutGlobalScopes()->where('ulid', $ids['slot'])->value('id'))->value('id');
+
+        return $brief !== null && FootageSubmission::query()->withoutGlobalScopes()->where('brief_id', $brief)->whereIn('state', FootageSubmission::SUBMITTED_STATES)->exists();
+    }
+
+    /**
+     * The ids stage 07's pictures need beyond GuideWalkSeeder::ids(), by name (null where the example has not got there): Lena
+     * Varga's place in the wave (her card in the creators step, 07-04) and her job on the campaign (her page, 07-10).
+     *
+     * @return array<string, string|null>
+     */
+    private static function ids07(?Wave $wave, ?WaveCreator $slot): array
+    {
+        $lena = $wave === null ? null : self::s07LenaSlot($wave);
+        $assignment = $lena === null || $wave === null ? null : CampaignAssignment::query()->withoutGlobalScopes()
+            ->where('campaign_id', $wave->campaign_id)->where('creator_id', $lena->creator_id)->orderByDesc('id')->value('ulid');
+
+        return ['lena_slot' => $lena?->ulid, 'lena_assignment' => $assignment === null ? null : (string) $assignment];
+    }
+}

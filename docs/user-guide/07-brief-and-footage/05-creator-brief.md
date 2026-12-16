@@ -4,13 +4,13 @@ Reader: the creator · phone width (390); the app shows the same screen · 5 pic
 
 **Who uses it.** The creator the brief was sent to; nobody else sees it. The phone app shows the same screen.
 
-**What it is for.** Everything the agency sent for the job: the three dates, the agency's notes and each script with its hooks and lines. The creator confirms she has read it; only then can she upload footage on the same page.
+**What it is for.** Everything the agency sent for the job: the three dates, the agency's notes and each script with its hooks and lines. The creator presses "I have read it"; only then can she upload footage on the same page.
 
 **How to get there.** From the "Your brief is ready" notification (in the app, by push on the phone, and by e-mail if her settings allow it), or Invitations → the job → "Open your brief".
 
-**In this picture.** Mira has just received the brief for "Oatvane Spring". She has not confirmed it yet, so the upload places below are still closed.
+**In this picture.** Mira has just received the brief for "Oatvane Spring". The chip "Confirmed" at the top is her job, confirmed when she accepted it; she has not pressed "I have read it" yet, so the upload places below are still closed.
 
-**The usual order.** Read the dates and the notes; open each script and read its brief, hooks and lines; press "I have read it". The upload places then open: film, upload a clip for each hook and line (07-08), and press Submit footage (07-09).
+**The usual order.** Read the dates and the notes; open each script and read its brief, hooks and lines; press "I have read it". The upload places then open: film, upload a clip for each hook and line (07-08), and press Submit footage.
 
 ## Picture a: The dates, the notes and the two buttons
 
@@ -42,7 +42,7 @@ No numbers in this picture: it shows what the page says here.
 
 ![The brief, on the creator's phone, picture e](05e-creator-brief.png)
 
-5. **Submit footage**: Sends the footage to the agency once every hook and line has a clip. Shut until the brief is confirmed and the clips are there. Next: A box asks to confirm (07-09).
+5. **Submit footage**: Sends the footage to the agency once every hook and line has a clip. Shut until "I have read it" is pressed and every hook and line has its clip. Next: The footage goes to the agency at once: "Footage submitted. The agency will look at it." Only when a B-roll shot is left empty does a box ask first, "Some B-roll shots are empty" (07-08 says more).
 
 ## Not shown in these pictures
 
@@ -50,7 +50,7 @@ No numbers in this picture: it shows what the page says here.
 - Lines 3 to 5 are left out of this picture: they look the same as line 2, each with its upload places.
 - Updated: when the agency sends an update, a yellow line says so and the changed scripts carry "Updated".
 - Declined: after a decline the page says "You declined this brief." and shows the scripts only.
-- Confirmed: after "I have read it" the date of the confirmation is shown, and each hook and line gets its upload buttons (07-08).
+- Read: after "I have read it" the chip says "Acknowledged", the button gives way to "You acknowledged this on" with the date and time, and each hook and line gets its upload buttons (07-08).
 - Refusal: after the footage is submitted, "Decline this job" is gone; a late decline is refused in plain words.
 - No brief: an address with no brief behind it says "There is no brief here."
 

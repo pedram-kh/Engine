@@ -8,7 +8,7 @@ Reader: the agency · computer width (1600) · 2 pictures (a, b), the numbers co
 
 **How to get there.** Brand → the wave → Strategy & Scripts → step "Scripts", then the script under the creator's name in the list on the left.
 
-**In this picture.** Mira Novak's first script for "Oatvane Spring", still a Draft: she films for the persona "The parent out of the door". The brief, three hooks and four lines are written in English and Slovak; nothing has been sent to Oatvane yet.
+**In this picture.** Mira Novak's first script for "Oatvane Spring", still a Draft: she films for the persona "The parent out of the door". The brief, three hooks and four lines are written in English and Slovak; nothing has been sent to Oatvane yet. Lena Varga, the wave's second creator, has no script yet: the one Ada started for her is archived.
 
 **The usual order.** The brief first (the angle, the length, the setting), then the hooks, then the lines; then the languages (Languages, and the switch above the brief, to check the Slovak beside the English); then Send to client.
 
@@ -67,6 +67,8 @@ Reader: the agency · computer width (1600) · 2 pictures (a, b), the numbers co
 - **The Slovak boxes (SK)**: Beside each English box, the same text in Slovak, the language Mira films in. They show while the language switch is on both.
 - **Hook B**: The second hook, with the same controls as Hook A: the handle, the fold, the comment icon, the options, the texts, the shot type, the overlay and the pictures.
 - **Line 3**: The same controls as line 2.
+- **Lena Varga, in the list on the left**: The second creator of the wave, with no script yet: AI draft and Add script (0/3), as for Mira.
+- **Archived scripts (1)**: Opens the scripts put away with Archive script, to bring back or to delete for good (05-09).
 
 ## Not shown in these pictures
 

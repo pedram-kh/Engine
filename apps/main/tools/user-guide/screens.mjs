@@ -12,6 +12,9 @@ import { BUILT_01, README_01 } from './stages/s01.mjs'
 import { BUILT_02, README_02 } from './stages/s02.mjs'
 import { BUILT_03, README_03 } from './stages/s03.mjs'
 import { BUILT_04, README_04 } from './stages/s04.mjs'
+import { BUILT_05, README_05 } from './stages/s05.mjs'
+import { BUILT_06, README_06 } from './stages/s06.mjs'
+import { BUILT_07, README_07 } from './stages/s07.mjs'
 
 export const STAGES = [
   ['00', 'around-every-screen', 'Around every screen: the menus, the bell and your name'],
@@ -37,13 +40,16 @@ export const STEPS = [
   'strategy',
   'shared',
   'scripts',
+  'decisions',
+  'handoff',
   'brief',
+  'footage',
   'job',
   'batch',
 ]
 
-/** The stages built (ruling 8 of 2026-12-15, batch A: stages 01 to 04 and the four frame pictures). */
-export const DONE = ['00', '01', '02', '03', '04']
+/** The stages built (ruling 8 of 2026-12-15: batch A, stages 00 to 04 and the four pilots; batch B, stages 05 to 07). */
+export const DONE = ['00', '01', '02', '03', '04', '05', '06', '07']
 
 /** Every screen of the plan: stage, number, file name (reader first), reader, where it is, who signs in. */
 const P = (stage, nn, name, where, who) => ({
@@ -121,7 +127,8 @@ export const PLAN = [
     '/creator/jobs/:c, /creator/assignments (changed part)',
     'Mira',
   ),
-  P('05', '02', 'agency-messages-held-back', '/messages/c/:c/:a (changed part)', 'Ada'),
+  // 05-02 agency-messages-held-back (changed part): stopped, 2026-12-16 (PLAN.md §4, stage 05): it needs a creator who applied and was
+  // accepted but not told; the example's two creators were invited.
   P('05', '03', 'agency-creators', '…/strategy/creators', 'Ada'),
   P('05', '04', 'agency-creator-picker', 'same, "Add creators" (dialog)', 'Ada'),
   P('05', '05', 'agency-creator-history', 'same (dialog)', 'Ada'),
@@ -144,7 +151,8 @@ export const PLAN = [
   P('07', '06', 'creator-brief-decline', 'same, "Decline" (dialog)', 'Mira'),
   P('07', '07', 'creator-calendar-entry', '/creator/availability (changed part)', 'Mira'),
   P('07', '08', 'creator-footage-upload', 'brief page, footage section', 'Mira'),
-  P('07', '09', 'creator-footage-submit', 'same (dialog)', 'Mira'),
+  // 07-09 creator-footage-submit (dialog): stopped, 2026-12-16 (PLAN.md §4, stage 07): the box opens only when a B-roll shot is empty,
+  // and the example's script has none; 07-08 describes it.
   P('07', '10', 'creator-not-selected', '/creator/assignments/:a', 'a second creator'),
   P('07', '11', 'agency-footage-review', 'creators step or board card (dialog)', 'Ada'),
   P(
@@ -290,7 +298,7 @@ export const COVERAGE = {
     'ConflictDialog.vue': '01-10',
     'CreatorBriefPage.vue': '07-05,07-06',
     'CreatorDecisionDialog.vue': '06-03',
-    'CreatorFootageSection.vue': '07-08,07-09',
+    'CreatorFootageSection.vue': '07-08',
     'CreatorHistoryDialog.vue': '05-05',
     'CreatorPickerDialog.vue': '05-04',
     'DecisionPanel.vue': '09-09',
@@ -352,7 +360,7 @@ export const BUILT = {
     what: "The strategist writes one creator's script here: the brief of the video, the hooks to test, and the lines the creator says, in English and in the market's language. Every change saves by itself; the script then goes to the client for approval.",
     how: 'Brand → the wave → Strategy & Scripts → step "Scripts", then the script under the creator\'s name in the list on the left.',
     state:
-      'Mira Novak\'s first script for "Oatvane Spring", still a Draft: she films for the persona "The parent out of the door". The brief, three hooks and four lines are written in English and Slovak; nothing has been sent to Oatvane yet.',
+      'Mira Novak\'s first script for "Oatvane Spring", still a Draft: she films for the persona "The parent out of the door". The brief, three hooks and four lines are written in English and Slovak; nothing has been sent to Oatvane yet. Lena Varga, the wave\'s second creator, has no script yet: the one Ada started for her is archived.',
     usual:
       'The brief first (the angle, the length, the setting), then the hooks, then the lines; then the languages (Languages, and the switch above the brief, to check the Slovak beside the English); then Send to client.',
     parts: [
@@ -677,6 +685,21 @@ export const BUILT = {
         name: 'Line 3',
         does: 'The same controls as line 2.',
       },
+      {
+        sel: '[data-test^="rail-creator-"]:has-text("Lena Varga")',
+        name: 'Lena Varga, in the list on the left',
+        does: 'The second creator of the wave, with no script yet: AI draft and Add script (0/3), as for Mira.',
+      },
+      {
+        sel: '[data-test="scripts-archived-open"]',
+        name: 'Archived scripts (1)',
+        does: 'Opens the scripts put away with Archive script, to bring back or to delete for good (05-09).',
+        opens: {
+          sel: '[data-test="archived-scripts-dialog"]',
+          what: 'the archived scripts (05-09)',
+          elsewhere: true,
+        },
+      },
     ],
     notShown: [
       'Empty: a creator with no script yet shows "Add script" only, and the editor says to pick or add a script.',
@@ -711,7 +734,11 @@ export const BUILT = {
       'ScriptsStep.spec.ts and ScriptLanguageToggle.spec.ts (test names)',
     ],
   },
+  // Stage 05's other screens, after its pilot 05-06 in the same step "scripts": a screen whose preparation changes the example (a
+  // script archived, a draft asked for) then leaves the pilot's picture as it was.
+  ...BUILT_05,
 
+  ...BUILT_06,
   '07-05': {
     title: "The brief, on the creator's phone",
     seed: 'brief',
@@ -719,12 +746,12 @@ export const BUILT = {
     url: (ids) => `/creator/assignments/${ids.assignment}/brief`,
     ready: '[data-testid="creator-brief-title"]',
     who: 'The creator the brief was sent to; nobody else sees it. The phone app shows the same screen.',
-    what: "Everything the agency sent for the job: the three dates, the agency's notes and each script with its hooks and lines. The creator confirms she has read it; only then can she upload footage on the same page.",
+    what: 'Everything the agency sent for the job: the three dates, the agency\'s notes and each script with its hooks and lines. The creator presses "I have read it"; only then can she upload footage on the same page.',
     how: 'From the "Your brief is ready" notification (in the app, by push on the phone, and by e-mail if her settings allow it), or Invitations → the job → "Open your brief".',
     state:
-      'Mira has just received the brief for "Oatvane Spring". She has not confirmed it yet, so the upload places below are still closed.',
+      'Mira has just received the brief for "Oatvane Spring". The chip "Confirmed" at the top is her job, confirmed when she accepted it; she has not pressed "I have read it" yet, so the upload places below are still closed.',
     usual:
-      'Read the dates and the notes; open each script and read its brief, hooks and lines; press "I have read it". The upload places then open: film, upload a clip for each hook and line (07-08), and press Submit footage (07-09).',
+      'Read the dates and the notes; open each script and read its brief, hooks and lines; press "I have read it". The upload places then open: film, upload a clip for each hook and line (07-08), and press Submit footage.',
     parts: [
       {
         from: 'top',
@@ -800,14 +827,14 @@ export const BUILT = {
       {
         sel: '[data-testid="creator-footage-submit"]',
         label: 'Submit footage',
-        does: 'Sends the footage to the agency once every hook and line has a clip. Shut until the brief is confirmed and the clips are there.',
-        next: 'A box asks to confirm (07-09).',
+        does: 'Sends the footage to the agency once every hook and line has a clip. Shut until "I have read it" is pressed and every hook and line has its clip.',
+        next: 'The footage goes to the agency at once: "Footage submitted. The agency will look at it." Only when a B-roll shot is left empty does a box ask first, "Some B-roll shots are empty" (07-08 says more).',
       },
     ],
     notShown: [
       'Updated: when the agency sends an update, a yellow line says so and the changed scripts carry "Updated".',
       'Declined: after a decline the page says "You declined this brief." and shows the scripts only.',
-      'Confirmed: after "I have read it" the date of the confirmation is shown, and each hook and line gets its upload buttons (07-08).',
+      'Read: after "I have read it" the chip says "Acknowledged", the button gives way to "You acknowledged this on" with the date and time, and each hook and line gets its upload buttons (07-08).',
       'Refusal: after the footage is submitted, "Decline this job" is gone; a late decline is refused in plain words.',
       'No brief: an address with no brief behind it says "There is no brief here."',
     ],
@@ -822,6 +849,9 @@ export const BUILT = {
       'apps/api/app/Modules/Strategy/Policies/WaveStrategyPolicy.php',
     ],
   },
+  // Stage 07's other screens (steps "handoff", "brief", "footage"), after its pilot: at the step "brief" the pilot shows the brief not yet
+  // confirmed, then 07-08 presses "I have read it" in the page (the moment it pictures), so it is the last of that step.
+  ...BUILT_07,
 
   '08-08': {
     title: "The editor's job page",
@@ -1154,20 +1184,9 @@ export const READMES = {
   ...(README_02 ? { '02': README_02 } : {}),
   ...(README_03 ? { '03': README_03 } : {}),
   ...(README_04 ? { '04': README_04 } : {}),
-  '07': {
-    before: [
-      'Mira Novak has accepted the job, and the client has approved her and her script (stage 06).',
-      'The agency\'s starting brief dates are set once in Settings, "Brief dates" (07-01): "Starting dates for every brief. Each wave and each send can change them."',
-      'An admin or a manager sends the brief. A staff member sees its status and reviews footage, but does not send.',
-    ],
-    next: [
-      'Agency to creator: when the brief is sent, Mira is told "Your brief is ready" in the app (bell), by push on her phone, and by e-mail if her e-mail settings allow it. She opens the brief (07-05), confirms she has read it, and uploads her footage on the same page (07-08, 07-09).',
-      'If she has not confirmed it in time, she is told again (bell, push, and e-mail if her settings allow it); the day before each date she gets a reminder (bell and push only).',
-      "If she declines (07-06), the agency is told in the app (bell only): the person who sent the brief, or the agency's admins if that person has left. The creators step shows her as declined.",
-      'Creator to agency: when she submits her footage, the same person is told in the app (bell only). The agency reviews it (07-11): it approves each clip or asks for a re-film. Mira is told of a re-film, and of the approval, in the app and by push (no e-mail), and re-films on the brief page.',
-      "Agency to editor (stage 08): once the footage is approved, a job for each of her scripts appears in the wave's Editing tab (08-04) and in the editors' open pool (08-07), until the agency gives it to an editor or an editor takes it.",
-    ],
-  },
+  ...(README_05 ? { '05': README_05 } : {}),
+  ...(README_06 ? { '06': README_06 } : {}),
+  ...(README_07 ? { '07': README_07 } : {}),
 }
 
 /** The main README (docs/user-guide/README.md): the words around the lists the run writes. */

@@ -85,8 +85,46 @@ NN` runs one stage's screens; `make.sh --busy` says whether a run holds the lock
 Each red check of G1 to G3 was broken on purpose once, on a copy of the script (`UG_TOOLS`), and seen red (2026-12-16).
 
 **How the one example moves in time (as built).** The seeder is run in steps: `walk:seed-guide --until=<step>` (onboarding, wave,
-strategy, shared, scripts, brief, job, batch) builds the example up to what that stage's pictures need, the script takes that stage's pictures, then the next step moves the same wave on. So Mira's
-one script is in the editor at stage 05, at the brief at 07, with Edna at 08 and with Vera at 09: the same job, photographed as it goes.
+strategy, shared, scripts, decisions, handoff, brief, footage, job, batch) builds the example up to what that stage's pictures need,
+the script takes that stage's pictures, then the next step moves the same wave on. So Mira's one script is in the editor at stage 05,
+with the client at 06, at the brief at 07, with Edna at 08 and with Vera at 09: the same job, photographed as it goes. From batch B,
+the steps of stages 05 to 07 each live in a file of their own (`database/seeders/Guide/GuideStage05.php` to `07`, used by
+GuideWalkSeeder), so that three helpers never edit one file (G4); the former step "brief" was split into "decisions" (shared, Mira's
+script sent, nothing decided), "handoff" (Vera approves, the brief's dates set) and "brief" (sent), and the first lines of "job" into
+"footage" (read, filmed, submitted), the lines moved unchanged. Lena Varga joins the wave in stage 05, is put forward in 06 and is
+the creator not selected in 07; Mira stays the one who films.
+
+## Rulings of 2026-12-16, after batch A (the reviewer, after reading batch A on the branch)
+
+Accepted by the reviewer: the five departures of batch A (07-05 keeps one hook and one line; 04-02 is the "Who opened it" view;
+04-01's Notify client under "Also"; 03-12 most fields under "Also"; 03-14 Reply, Edit and Delete as one number). Built first and
+applied to the pictures already made:
+
+- **H1. Badges in a list.** Rows of one kind (switches, menu lines, table rows, cards) have every badge on the same side of its row,
+  at the row's own height. As built: numbered controls in one picture with the same left edge and width (3px either way), one under
+  another, are a list; a list's badges are placed first, all on the left, or all on the right, or all inside at the right end, or
+  all inside at the left end (inside a field, at its typing box's height), each slid at most within its own row. The run is red when
+  no side holds them all, and, measured on the page as drawn, when a list's badges are not on one side with each one's middle inside
+  its row. A badge placed above or below a control with another numbered control within 40px counts as unclear: a spot inside the
+  control's own outline wins where there is room. A control under an open dialog's dim (it cannot be used then) no longer blocks a
+  badge; its words still do. **The implementing agent's reading, for the reviewer:** rows SIDE BY SIDE that touch (4px apart at most:
+  the portal's tabs, the phone's bottom bar, Reply / Edit / Delete) are treated the same way: their badges all above or all below,
+  each over its own item; where no one side holds them (09-09's tabs Comments / Script / Details), each badge is placed alone and the
+  run checks only that none stands at the border between two items (over or under its own item, 13px in from its edges, or beside the
+  row's outer end). Buttons further apart (Cancel and Save) keep a badge at each end. Still marked unclear and left as they are:
+  05-06 numbers 22 and 23 (the angle field and "Use the persona's angle" under it, each badge beside its own control).
+- **H2. Empty sides.** A picture whose sides show nothing for a third or more of its width is cut to the content's column, with 40px
+  to spare each side (a box as wide as the picture, the page's own background, is not content); the title strip above it is cut to
+  the same width, from the title's own start, its other end left out at a gap (never through a word). The `.md` says so. Cut in batch
+  A: 01-01, 01-03, 01-04, 01-05, 01-17, 02-01, 02-04b, 05-06b. The run is red when a picture's sides are still a third empty (measured
+  on the page's own content, not the guide's badges) and when a title strip is wider than its picture.
+
+**The support address (as built, 2026-12-16).** The run gives the apps and the API the guide's own support address,
+support@guide.example.test (`VITE_SUPPORT_EMAIL`, `SUPPORT_EMAIL`: the setting each environment has), so a page that shows it (the chat
+card's "Report a problem") passes the check on addresses; the text says the app shows the installation's own support address there.
+
+Each red check of H1 and H2 was broken on purpose once, on a copy of the script (`UG_TOOLS`), and seen red, naming the screen and the
+numbers (2026-12-16): placing off (04-01 list, 00-02 bar, 09-09 rows), cut off (01-01, 02-01), strip not narrowed (01-01).
 
 ---
 
@@ -255,20 +293,28 @@ The page's own content is dimmed in these four pictures, with a note of the guid
 
 ### 05 Creators and scripts
 
-| #   | Screen                                            | Address                                    | Signs in | Seed | ~Controls |
-| --- | ------------------------------------------------- | ------------------------------------------ | -------- | ---- | --------- |
-| 01  | creator-candidate-invitation (changed part)       | `/creator/jobs/:c`, `/creator/assignments` | creator  | new  | 3         |
-| 02  | agency-messages-held-back (changed part)          | `/messages/c/:c/:a`                        | Ada      | new  | 2         |
-| 03  | agency-creators                                   | `…/strategy/creators`                      | Ada      | new  | 6         |
-| 04  | agency-creator-picker (dialog)                    | same, "Add creators"                       | Ada      | new  | 4         |
-| 05  | agency-creator-history (dialog)                   | same                                       | Ada      | new  | 1         |
-| 06  | **agency-script-editor (PILOT)**                  | `…/strategy/scripts`                       | Ada      | new  | built: 13 |
-| 07  | agency-script-editor-lines                        | same, lines, B-roll, pictures              | Ada      | new  | 10        |
-| 08  | agency-script-languages (dialog and side by side) | same                                       | Ada      | new  | 4         |
-| 09  | agency-archived-scripts (dialog)                  | same                                       | Ada      | new  | 2         |
-| 10  | agency-send-new-version (dialog)                  | same                                       | Ada      | new  | 2         |
-| 11  | agency-script-versions (dialog)                   | same                                       | Ada      | new  | 2         |
-| 12  | agency-scripts-leave (dialog)                     | same, unsaved change                       | Ada      | new  | 2         |
+| #   | Screen                                                          | Address                                    | Signs in | Seed | ~Controls |
+| --- | --------------------------------------------------------------- | ------------------------------------------ | -------- | ---- | --------- |
+| 01  | creator-candidate-invitation (changed part)                     | `/creator/jobs/:c`, `/creator/assignments` | creator  | new  | 3         |
+| 02  | ~~agency-messages-held-back (changed part)~~ stopped, see below | `/messages/c/:c/:a`                        | Ada      | new  | 2         |
+| 03  | agency-creators                                                 | `…/strategy/creators`                      | Ada      | new  | 6         |
+| 04  | agency-creator-picker (dialog)                                  | same, "Add creators"                       | Ada      | new  | 4         |
+| 05  | agency-creator-history (dialog)                                 | same                                       | Ada      | new  | 1         |
+| 06  | **agency-script-editor (PILOT)**                                | `…/strategy/scripts`                       | Ada      | new  | built: 13 |
+| 07  | agency-script-editor-lines                                      | same, lines, B-roll, pictures              | Ada      | new  | 10        |
+| 08  | agency-script-languages (dialog and side by side)               | same                                       | Ada      | new  | 4         |
+| 09  | agency-archived-scripts (dialog)                                | same                                       | Ada      | new  | 2         |
+| 10  | agency-send-new-version (dialog)                                | same                                       | Ada      | new  | 2         |
+| 11  | agency-script-versions (dialog)                                 | same                                       | Ada      | new  | 2         |
+| 12  | agency-scripts-leave (dialog)                                   | same, unsaved change                       | Ada      | new  | 2         |
+
+**05-02 stopped (2026-12-16, the stage 05 helper; for Pedram's ruling).** The held-back marker, the line "This creator has not been told
+they were accepted." and the shut message box show only for a creator who applied to the campaign and whom the agency accepted
+without telling them. Mira and Lena were invited (Lena's marker is the visible one), so the state does not exist in the example. The
+other way is a third invented creator who applies and is accepted but not told. **As built in stage 05:** Lena joins Slovakia after
+Mira (persona 2) and has no live script: the first script Ada started for her is archived in the seeder's step (05-09), so that every
+later picture, in a whole run or in one stage's run, shows "Archived scripts (1)". 05-01 and 05-04 are shot at the step "shared"
+(before anyone is in the wave), 05-05, 05-10 and 05-11 at "handoff" (they need the client's decision and an approved version 1).
 
 ### 06 The client approves creators and scripts
 
@@ -279,22 +325,41 @@ The page's own content is dimmed in these four pictures, with a note of the guid
 | 03  | agency-creator-decision (dialog)           | creators step         | Ada      | new  | 4         |
 | 04  | agency-script-decision (dialog and banner) | scripts step          | Ada      | new  | 4         |
 
+**As built (2026-12-16, the stage 06 helper).** The step "decisions" shares Creators and Scripts for Slovakia, puts forward every
+creator of the market (Mira, then Lena) and sends Mira's script as version 1; nobody answers for the client, so stage 07's step
+"handoff" is where Vera approves. **Departure, for Pedram's ruling:** 06-04 pictures the dialog only. The banner above the script
+shows once a script has an answer, which no step of stage 06 holds (and the open dialog would cover it); its words are under Save's
+"Next" and under "Not shown". The other way is a second picture of the banner at the step "handoff".
+
 ### 07 The brief and the footage
 
-| #   | Screen                                           | Address                         | Signs in | Seed | ~Controls |
-| --- | ------------------------------------------------ | ------------------------------- | -------- | ---- | --------- |
-| 01  | agency-settings-brief-dates (changed part)       | `/settings`                     | Ada      | yes  | 3         |
-| 02  | agency-handoff-dates-and-notes                   | creators step, hand-off panel   | Ada      | new  | 5         |
-| 03  | agency-send-brief (dialog)                       | same, "Send brief"              | Ada      | new  | 3         |
-| 04  | agency-not-selected (dialog, one and several)    | same                            | Ada      | new  | 3         |
-| 05  | **creator-brief (PILOT)**                        | `/creator/assignments/:a/brief` | creator  | new  | built: 5  |
-| 06  | creator-brief-decline (dialog)                   | same, "Decline"                 | creator  | new  | 3         |
-| 07  | creator-calendar-entry (changed part)            | `/creator/availability`         | creator  | new  | 1         |
-| 08  | creator-footage-upload                           | brief page, footage section     | creator  | new  | 6         |
-| 09  | creator-footage-submit (dialog)                  | same                            | creator  | new  | 2         |
-| 10  | creator-not-selected                             | `/creator/assignments/:a`       | creator  | new  | 0         |
-| 11  | agency-footage-review (dialog)                   | creators step or board card     | Ada      | new  | 6         |
-| 12  | agency-board-card-handoff (drawer, changed part) | `/campaigns/:c` board, a card   | Ada      | new  | 3         |
+| #   | Screen                                                 | Address                         | Signs in | Seed | ~Controls |
+| --- | ------------------------------------------------------ | ------------------------------- | -------- | ---- | --------- |
+| 01  | agency-settings-brief-dates (changed part)             | `/settings`                     | Ada      | yes  | 3         |
+| 02  | agency-handoff-dates-and-notes                         | creators step, hand-off panel   | Ada      | new  | 5         |
+| 03  | agency-send-brief (dialog)                             | same, "Send brief"              | Ada      | new  | 3         |
+| 04  | agency-not-selected (dialog, one and several)          | same                            | Ada      | new  | 3         |
+| 05  | **creator-brief (PILOT)**                              | `/creator/assignments/:a/brief` | creator  | new  | built: 5  |
+| 06  | creator-brief-decline (dialog)                         | same, "Decline"                 | creator  | new  | 3         |
+| 07  | creator-calendar-entry (changed part)                  | `/creator/availability`         | creator  | new  | 1         |
+| 08  | creator-footage-upload                                 | brief page, footage section     | creator  | new  | 6         |
+| 09  | ~~creator-footage-submit (dialog)~~ stopped, see below | same                            | creator  | new  | 2         |
+| 10  | creator-not-selected                                   | `/creator/assignments/:a`       | creator  | new  | 0         |
+| 11  | agency-footage-review (dialog)                         | creators step or board card     | Ada      | new  | 6         |
+| 12  | agency-board-card-handoff (drawer, changed part)       | `/campaigns/:c` board, a card   | Ada      | new  | 3         |
+
+**07-09 stopped (2026-12-16, the stage 07 helper; for Pedram's ruling).** Submit footage opens its box ("Some B-roll shots are empty")
+only when a script's B-roll shot has no clip (`CreatorFootageSection.vue` `submit()`, `footageLogic.ts` `needsBrollWarning`). Mira's
+script has no B-roll shot, so Submit sends at once and there is no box to picture; 07-08 describes the box under "Not shown". The
+other way, one B-roll shot on Mira's script in stage 05, would change the pictures of 05-06 and 07-05 the reviewer has accepted.
+**07-08 as built:** shot at the step "brief" after the pilot 07-05; its preparation presses "I have read it" in the page, so the
+upload buttons are open (no step holds that state: "brief" is before the confirmation, "footage" after the submission).
+**07-12 and G1 (2026-12-16, found in the reading of batch B; for the reviewer's ruling).** 07-12 pictures the card's drawer; the board
+is only the darkened page behind it, with four of its nine columns. G1 (the board in two parts with all nine columns) is not applied
+there: opened out, the board would put the drawer in picture a and five empty darkened columns in picture b. The other way is to
+add the two board pictures to 07-12 as well. **07-02b as built:** only the "Brief" block of Mira's card (Tell them they were not
+selected, "Ready to send", Send brief); the card's name is not in the picture, the text names her. The whole card would bring about
+seven more controls to list under "Also".
 
 ### 08 Editing
 

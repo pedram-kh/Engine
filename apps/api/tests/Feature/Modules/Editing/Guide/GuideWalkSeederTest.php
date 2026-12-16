@@ -146,6 +146,36 @@ it('moves the one example from step to step: script, brief, editor, client revie
     expect([DB::table('client_ad_batches')->count(), DB::table('waves')->count(), DB::table('users')->count()])->toBe($rows);
 });
 
+it('stops at each step of stages 06 and 07 and goes on from there (each stage in its own file)', function (): void {
+    $wave = fn () => DB::table('waves')->where('name', GuideWalkSeeder::WAVE)->value('id');
+
+    // "decisions": the creators and the scripts are shared and the script is sent; Vera has decided nothing, no brief dates yet.
+    guideSeed('decisions');
+    expect(DB::table('wave_client_shares')->where('wave_id', $wave())->whereIn('section', ['creators', 'scripts'])->count())->toBe(2)
+        ->and(DB::table('wave_script_versions')->count())->toBe(1)
+        ->and(guideState())->toMatchArray(['brief' => null])
+        ->and(DB::table('wave_handoff_settings')->where('wave_id', $wave())->whereNotNull('ack_by_on')->exists())->toBeFalse();
+
+    // "handoff": Vera has approved Mira and her script; the brief's dates are set, and the brief is not sent.
+    guideSeed('handoff');
+    expect(guideState())->toMatchArray(['script' => 'approved', 'brief' => null])
+        ->and(DB::table('wave_handoff_settings')->where('wave_id', $wave())->whereNotNull('ack_by_on')->exists())->toBeTrue()
+        ->and(DB::table('wave_script_versions')->count())->toBe(1);
+
+    // "brief", then "footage": sent; then read, filmed and submitted, and no editor yet.
+    guideSeed('brief');
+    expect(guideState())->toMatchArray(['brief' => 'sent'])
+        ->and(DB::table('footage_submissions')->where('state', 'submitted')->exists())->toBeFalse();
+    guideSeed('footage');
+    expect(guideState())->toMatchArray(['brief' => 'acknowledged', 'editor' => null])
+        ->and(DB::table('footage_submissions')->where('state', 'submitted')->count())->toBe(1);
+
+    // Already there: a second run moves nothing (the step is found again from the data).
+    $rows = [DB::table('footage_submissions')->count(), DB::table('handoff_briefs')->count(), DB::table('wave_script_versions')->count()];
+    guideSeed('footage');
+    expect([DB::table('footage_submissions')->count(), DB::table('handoff_briefs')->count(), DB::table('wave_script_versions')->count()])->toBe($rows);
+});
+
 it('makes only invented people: guide addresses, no avatar, no other brand or agency', function (): void {
     guideSeed('batch');
     $emails = User::query()->pluck('email')->all();

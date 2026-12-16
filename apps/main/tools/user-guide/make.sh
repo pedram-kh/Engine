@@ -120,8 +120,12 @@ API_ENV=(
   SESSION_DOMAIN= SESSION_SECURE_COOKIE=false PORTAL_CODE_HMAC_KEY=$HMAC PORTAL_CODE_MIN_RESPONSE_MS=0
   FCM_SERVICE_ACCOUNT_JSON_B64= AI_PROVIDER=fake AI_MODEL= AI_ANTHROPIC_API_KEY=
   PHP_CLI_SERVER_WORKERS=4
+  SUPPORT_EMAIL=support@guide.example.test
 )
-WEB_ENV=(CATALYST_PORTAL_PORT=5175 CATALYST_PORTAL_API_PROXY_TARGET=http://127.0.0.1:8000 CATALYST_PORTAL_STORAGE_ORIGIN=http://127.0.0.1:$S3_PORT)
+# The support address too is the guide's own (the apps' per-environment setting, support.ts; the API's SUPPORT_EMAIL): the product's
+# real one would put an address that is not an example one in the pictures (found by the stage 07 helper on 07-10, 2026-12-16).
+WEB_ENV=(CATALYST_PORTAL_PORT=5175 CATALYST_PORTAL_API_PROXY_TARGET=http://127.0.0.1:8000 CATALYST_PORTAL_STORAGE_ORIGIN=http://127.0.0.1:$S3_PORT
+  VITE_SUPPORT_EMAIL=support@guide.example.test)
 artisan() { (cd $REPO/apps/api && env -u DB_URL -u AI_PRODUCTION_ROUTE_RULED "${API_ENV[@]}" php -d memory_limit=1G artisan "$@") }
 start() {   # start NAME DIR ENV-ARRAY-NAME CMD...: one process, its pid recorded, its output in $LOGS/NAME.log
   local name=$1 dir=$2 envname=$3; shift 3
