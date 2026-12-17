@@ -579,3 +579,56 @@ describe('AcceptInvitationPage — an editor invitation this account cannot take
     expect(h.wrapper.find('[data-test="accept-invitation-error"]').exists()).toBe(true)
   })
 })
+
+describe('AcceptInvitationPage — a 419 that survived the retry (AH-124)', () => {
+  const SECURITY_CHECK =
+    'We could not check this link in this browser. Open the link from the email again. If it still does not work, copy the link and open it in your usual browser.'
+  const csrf = (): ApiError =>
+    new ApiError({ status: 419, code: 'http.invalid_response_body', message: 'no.' })
+  let teardown: (() => void) | null = null
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  afterEach(() => {
+    teardown?.()
+    teardown = null
+  })
+
+  async function acceptAsSignedIn(error: unknown): Promise<string> {
+    vi.mocked(authApi.me).mockResolvedValue(AUTHENTICATED_USER)
+    vi.mocked(invitationsApi.preview).mockResolvedValue({ data: makePreview() })
+    vi.mocked(invitationsApi.accept).mockRejectedValue(error)
+    const h = await mountAuthPage(AcceptInvitationPage, { initialRoute: ROUTE })
+    teardown = h.unmount
+    await flushPromises()
+    await h.wrapper.find('[data-test="accept-invitation-btn"]').trigger('click')
+    await flushPromises()
+    return h.wrapper.find('[data-test="accept-invitation-error-text"]').text()
+  }
+
+  it('Accept (signed in): the error card says what to do with the link', async () => {
+    expect(await acceptAsSignedIn(csrf())).toBe(SECURITY_CHECK)
+  })
+
+  it("Accept (signed in): any other failure keeps the page's own words", async () => {
+    const other = new ApiError({ status: 500, code: 'http.server_error', message: 'no.' })
+    expect(await acceptAsSignedIn(other)).toBe('Failed to accept invitation.')
+  })
+
+  it('Create account (no account yet): the form says what to do with the link', async () => {
+    await unauthenticated()
+    vi.mocked(invitationsApi.preview).mockResolvedValue({ data: makePreview() })
+    vi.mocked(invitationsApi.createAccount).mockRejectedValue(csrf())
+    const h = await mountAuthPage(AcceptInvitationPage, { initialRoute: ROUTE })
+    teardown = h.unmount
+    await flushPromises()
+
+    await fillCreateAccountForm(h.wrapper)
+    await h.wrapper.find('form').trigger('submit')
+    await flushPromises()
+
+    expect(h.wrapper.find('[data-test="create-account-error"]').text()).toBe(SECURITY_CHECK)
+  })
+})

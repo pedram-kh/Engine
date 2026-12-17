@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Testing\TestResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -195,6 +197,63 @@ it('rejects an invalid token with auth.password.invalid_token', function (): voi
         'password_confirmation' => 'a-brand-new-passphrase-1234',
     ])->assertStatus(400)
         ->assertJsonPath('errors.0.code', 'auth.password.invalid_token');
+});
+
+// AH-124 (tech-debt 226): an expired, an invented and a used link get ONE answer,
+// 400 auth.password.invalid_token pointing at `token`; the web page shows its words.
+/**
+ * @return array<string, string>
+ */
+function resetPayload(string $token): array
+{
+    return [
+        'email' => 'reset@example.com',
+        'token' => $token,
+        'password' => 'a-brand-new-passphrase-1234',
+        'password_confirmation' => 'a-brand-new-passphrase-1234',
+    ];
+}
+
+/**
+ * @param  TestResponse<Response>  $response
+ */
+function assertInvalidResetLink(TestResponse $response): void
+{
+    $response->assertStatus(400)
+        ->assertJsonPath('errors.0.code', 'auth.password.invalid_token')
+        ->assertJsonPath('errors.0.source.pointer', '/data/attributes/token');
+}
+
+it('answers an invented link with invalid_token on the token field (AH-124)', function (): void {
+    User::factory()->createOne(['email' => 'reset@example.com']);
+
+    assertInvalidResetLink($this->postJson('/api/v1/auth/reset-password', resetPayload('totally-bogus-token')));
+});
+
+it('answers an expired link the same way (AH-124)', function (): void {
+    $user = User::factory()->createOne(['email' => 'reset@example.com']);
+    $token = Password::broker()->createToken($user);
+
+    $this->travel(61)->minutes();
+
+    assertInvalidResetLink($this->postJson('/api/v1/auth/reset-password', resetPayload($token)));
+});
+
+it('answers an expired link only once it has expired (AH-124, positive control)', function (): void {
+    $user = User::factory()->createOne(['email' => 'reset@example.com']);
+    $token = Password::broker()->createToken($user);
+
+    $this->travel(59)->minutes();
+
+    $this->postJson('/api/v1/auth/reset-password', resetPayload($token))->assertStatus(204);
+});
+
+it('answers a used link the same way (AH-124)', function (): void {
+    $user = User::factory()->createOne(['email' => 'reset@example.com']);
+    $token = Password::broker()->createToken($user);
+    $this->postJson('/api/v1/auth/reset-password', resetPayload($token))->assertStatus(204);
+
+    assertInvalidResetLink($this->postJson('/api/v1/auth/reset-password', resetPayload($token)));
 });
 
 it('rejects a too-short password with auth.password.too_short', function (): void {

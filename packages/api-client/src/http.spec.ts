@@ -709,6 +709,210 @@ describe('createHttpClient', () => {
  * artefact; the bearer block pins the inverse. Each block is the other's
  * break-revert target.
  */
+describe('createHttpClient — one retry on 419 (AH-124)', () => {
+  let h: Harness
+  const POST_URL = `${BASE_URL}/auth/verify-email`
+  const mismatch = { message: 'CSRF token mismatch.' }
+
+  /** Each preflight sets its own token, as a fresh Laravel session would. */
+  function preflightsSetTokens(...tokens: string[]): void {
+    for (const token of tokens) {
+      h.mock.onGet(CSRF_URL).replyOnce(() => {
+        setXsrfCookie(token)
+        return [204]
+      })
+    }
+  }
+
+  const preflights = (): number => h.mock.history.get.filter((r) => r.url === CSRF_URL).length
+  const posts = (): number => h.mock.history.post.filter((r) => r.url === POST_URL).length
+  const xsrfOf = (i: number): string | undefined =>
+    (h.mock.history.post[i]?.headers as Record<string, string>)['X-XSRF-TOKEN']
+
+  beforeEach(() => {
+    h = makeHarness()
+    clearAllCookies()
+  })
+
+  afterEach(() => {
+    h.mock.reset()
+    h.mock.restore()
+    clearAllCookies()
+  })
+
+  // 2.1, the positive case.
+  it('a 419 is followed by one fresh preflight and one resend, which succeeds', async () => {
+    preflightsSetTokens('token-one', 'token-two')
+    h.mock.onPost(POST_URL).replyOnce(419, mismatch)
+    h.mock.onPost(POST_URL).replyOnce(200, { data: { verified: true } })
+
+    const body = await h.http.post('/auth/verify-email', { token: 'abc' })
+
+    expect(body).toEqual({ data: { verified: true } })
+    expect(preflights()).toBe(2)
+    expect(posts()).toBe(2)
+    expect(xsrfOf(0)).toBe('token-one')
+    expect(xsrfOf(1)).toBe('token-two')
+    expect(h.mock.history.post[1]?.data).toBe(JSON.stringify({ token: 'abc' }))
+  })
+
+  it('the resend keeps the method for PUT, PATCH and DELETE', async () => {
+    preflightsSetTokens('a', 'b', 'c', 'd', 'e', 'f')
+    h.mock.onPut(`${BASE_URL}/x`).replyOnce(419, mismatch)
+    h.mock.onPut(`${BASE_URL}/x`).replyOnce(204)
+    h.mock.onPatch(`${BASE_URL}/x`).replyOnce(419, mismatch)
+    h.mock.onPatch(`${BASE_URL}/x`).replyOnce(204)
+    h.mock.onDelete(`${BASE_URL}/x`).replyOnce(419, mismatch)
+    h.mock.onDelete(`${BASE_URL}/x`).replyOnce(204)
+
+    await h.http.put('/x', { a: 1 })
+    await h.http.patch('/x', { a: 1 })
+    await h.http.delete('/x')
+
+    expect(h.mock.history.put).toHaveLength(2)
+    expect(h.mock.history.patch).toHaveLength(2)
+    expect(h.mock.history.delete).toHaveLength(2)
+  })
+
+  // 2.2
+  it('a second 419 is thrown, and there is never a third attempt', async () => {
+    preflightsSetTokens('token-one', 'token-two', 'token-three')
+    h.mock.onPost(POST_URL).reply(419, mismatch)
+
+    await expect(h.http.post('/auth/verify-email', { token: 'abc' })).rejects.toMatchObject({
+      status: 419,
+    })
+    expect(posts()).toBe(2)
+    expect(preflights()).toBe(2)
+  })
+
+  it('the thrown 419 is an ApiError', async () => {
+    preflightsSetTokens('token-one', 'token-two')
+    h.mock.onPost(POST_URL).reply(419, mismatch)
+
+    await expect(h.http.post('/auth/verify-email', {})).rejects.toBeInstanceOf(ApiError)
+  })
+
+  // 2.3, one value per test.
+  it.each([400, 401, 403, 404, 422, 429, 500])(
+    'a %i is thrown at once, one POST',
+    async (status) => {
+      preflightsSetTokens('token-one', 'token-two')
+      h.mock.onPost(POST_URL).replyOnce(status, {})
+      h.mock.onPost(POST_URL).replyOnce(200, {})
+
+      await expect(h.http.post('/auth/verify-email', {})).rejects.toMatchObject({ status })
+      expect(posts()).toBe(1)
+      expect(preflights()).toBe(1)
+    },
+  )
+
+  it('a network failure is thrown at once, one POST', async () => {
+    preflightsSetTokens('token-one', 'token-two')
+    h.mock.onPost(POST_URL).networkErrorOnce()
+    h.mock.onPost(POST_URL).replyOnce(200, {})
+
+    await expect(h.http.post('/auth/verify-email', {})).rejects.toMatchObject({ status: 0 })
+    expect(posts()).toBe(1)
+  })
+
+  // 2.4
+  it('a GET answered 419 is not retried', async () => {
+    h.mock.onGet(`${BASE_URL}/me`).replyOnce(419, mismatch)
+    h.mock.onGet(`${BASE_URL}/me`).replyOnce(200, {})
+
+    await expect(h.http.get('/me')).rejects.toMatchObject({ status: 419 })
+    expect(h.mock.history.get.filter((r) => r.url === `${BASE_URL}/me`)).toHaveLength(1)
+    expect(preflights()).toBe(0)
+  })
+
+  it('bearer mode does not retry a 419 and makes no preflight', async () => {
+    const instance = axios.create({ xsrfCookieName: undefined, xsrfHeaderName: undefined })
+    const mock = new MockAdapter(instance)
+    const http = createHttpClient({
+      baseUrl: BASE_URL,
+      axiosInstance: instance,
+      auth: { mode: 'bearer', getToken: async () => 'tok' },
+    })
+    mock.onPost(POST_URL).replyOnce(419, mismatch)
+    mock.onPost(POST_URL).replyOnce(200, {})
+
+    await expect(http.post('/auth/verify-email', {})).rejects.toMatchObject({ status: 419 })
+    expect(mock.history.post).toHaveLength(1)
+    expect(mock.history.get.filter((r) => r.url === CSRF_URL)).toHaveLength(0)
+  })
+
+  // 2.5
+  describe('onUnauthorized sees the final answer only', () => {
+    function withHook(): { http: HttpClient; mock: MockAdapter; hook: ReturnType<typeof vi.fn> } {
+      const instance = axios.create({ xsrfCookieName: undefined, xsrfHeaderName: undefined })
+      const mock = new MockAdapter(instance)
+      const hook = vi.fn()
+      const http = createHttpClient({
+        baseUrl: BASE_URL,
+        axiosInstance: instance,
+        onUnauthorized: hook,
+      })
+      mock.onGet(CSRF_URL).reply(204)
+      return { http, mock, hook }
+    }
+
+    it('a 419 then a 401 fires the hook once, with the path', async () => {
+      const { http, mock, hook } = withHook()
+      mock.onPost(POST_URL).replyOnce(419, mismatch)
+      mock.onPost(POST_URL).replyOnce(401, {})
+
+      await expect(http.post('/auth/verify-email', {})).rejects.toMatchObject({ status: 401 })
+      expect(hook).toHaveBeenCalledTimes(1)
+      expect(hook).toHaveBeenCalledWith('/auth/verify-email')
+    })
+
+    it('a 419 then a success fires no hook', async () => {
+      const { http, mock, hook } = withHook()
+      mock.onPost(POST_URL).replyOnce(419, mismatch)
+      mock.onPost(POST_URL).replyOnce(200, {})
+
+      await http.post('/auth/verify-email', {})
+      expect(hook).toHaveBeenCalledTimes(0)
+    })
+  })
+
+  // 2.5 on `pl`, where `onNotFound` exists (PL-7): the same rule.
+  describe('onNotFound sees the final answer only', () => {
+    function withHook(): { http: HttpClient; mock: MockAdapter; hook: ReturnType<typeof vi.fn> } {
+      const instance = axios.create({ xsrfCookieName: undefined, xsrfHeaderName: undefined })
+      const mock = new MockAdapter(instance)
+      const hook = vi.fn()
+      const http = createHttpClient({
+        baseUrl: BASE_URL,
+        axiosInstance: instance,
+        onNotFound: hook,
+      })
+      mock.onGet(CSRF_URL).reply(204)
+      return { http, mock, hook }
+    }
+
+    it('a 419 then a 404 fires the hook once, with the path', async () => {
+      const { http, mock, hook } = withHook()
+      mock.onPost(POST_URL).replyOnce(419, mismatch)
+      mock.onPost(POST_URL).replyOnce(404, {})
+
+      await expect(http.post('/auth/verify-email', {})).rejects.toMatchObject({ status: 404 })
+      expect(hook).toHaveBeenCalledTimes(1)
+      expect(hook).toHaveBeenCalledWith('/auth/verify-email')
+    })
+
+    it('a 419 then a success fires no hook', async () => {
+      const { http, mock, hook } = withHook()
+      mock.onPost(POST_URL).replyOnce(419, mismatch)
+      mock.onPost(POST_URL).replyOnce(200, {})
+
+      await http.post('/auth/verify-email', {})
+      expect(hook).toHaveBeenCalledTimes(0)
+    })
+  })
+})
+
 describe('createHttpClient — auth mode (AH-100)', () => {
   function makeInstance(withCredentials: boolean): AxiosInstance {
     return axios.create({ withCredentials, xsrfCookieName: undefined, xsrfHeaderName: undefined })

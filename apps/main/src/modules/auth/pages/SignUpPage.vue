@@ -219,7 +219,11 @@ async function onSubmit(): Promise<void> {
       fieldErrors.value = extractFieldErrors<SignUpField>(err)
     }
     if (Object.keys(fieldErrors.value).length === 0) {
-      const resolved = resolveErrorMessage(err, (k) => te(k))
+      // AH-124: opened from a creator's invitation mail, a 419 that
+      // survived the retry gets the words about the mail's link.
+      const resolved = resolveErrorMessage(err, (k) => te(k), {
+        fromMailLink: isInvitationFlow.value,
+      })
       errorKey.value = resolved.key
       errorValues.value = resolved.values
     }

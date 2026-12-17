@@ -42,7 +42,10 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
-import { resolveErrorMessage } from '@/modules/auth/composables/useErrorMessage'
+import {
+  resolveErrorMessage,
+  SECURITY_CHECK_ERROR_KEY,
+} from '@/modules/auth/composables/useErrorMessage'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { invitationsApi } from '../api/invitations.api'
 
@@ -81,6 +84,12 @@ const creatingAccount = ref(false)
 const createAccountFieldErrors = ref<Partial<Record<CreateAccountField, readonly string[]>>>({})
 const createAccountErrorKey = ref<string | null>(null)
 const createAccountErrorValues = ref<Record<string, string | number>>({})
+/**
+ * AH-124: the error card's words after Accept failed. A 419 that survived
+ * the client's retry says what to do with the mail's link; anything else
+ * keeps the page's own "failed" words.
+ */
+const acceptErrorKey = ref('app.invitation.accept.errors.failed')
 
 const token = computed(() => {
   const t = route.query.token
@@ -179,6 +188,11 @@ async function acceptInvitation(): Promise<void> {
     } else {
       state.value = 'error'
     }
+    acceptErrorKey.value =
+      resolveErrorMessage(err, (k) => te(k), { fromMailLink: true }).key ===
+      SECURITY_CHECK_ERROR_KEY
+        ? SECURITY_CHECK_ERROR_KEY
+        : 'app.invitation.accept.errors.failed'
   } finally {
     accepting.value = false
   }
@@ -248,7 +262,7 @@ async function createAccountAndAccept(): Promise<void> {
       }
     }
     if (Object.keys(createAccountFieldErrors.value).length === 0) {
-      const resolved = resolveErrorMessage(err, (k) => te(k))
+      const resolved = resolveErrorMessage(err, (k) => te(k), { fromMailLink: true })
       createAccountErrorKey.value = resolved.key
       createAccountErrorValues.value = resolved.values
     }
@@ -546,7 +560,9 @@ onMounted(loadPreview)
     <v-card v-else class="pa-8 text-center" max-width="480" data-test="accept-invitation-error">
       <v-icon icon="mdi-alert-circle-outline" size="64" color="error" class="mb-4" />
       <h2 class="text-h5 mb-2">Something went wrong</h2>
-      <p class="text-body-2 text-medium-emphasis">{{ t('app.invitation.accept.errors.failed') }}</p>
+      <p class="text-body-2 text-medium-emphasis" data-test="accept-invitation-error-text">
+        {{ t(acceptErrorKey) }}
+      </p>
     </v-card>
   </section>
 </template>

@@ -46,6 +46,24 @@ const errorValues = ref<Record<string, string | number>>({})
 type ResetPasswordField = 'password' | 'password_confirmation'
 const fieldErrors = ref<Partial<Record<ResetPasswordField, readonly string[]>>>({})
 
+/**
+ * Only the fields the page draws keep their errors (AH-124, tech-debt 226).
+ * An expired, invalid or used link is answered 400 `auth.password.invalid_token`
+ * with its pointer on `token`, a field the page does not draw: filed under
+ * `token` it hid the message box and the person saw nothing at all.
+ */
+const DRAWN_FIELDS: readonly ResetPasswordField[] = ['password', 'password_confirmation']
+
+function drawnFieldErrors(err: ApiError): Partial<Record<ResetPasswordField, readonly string[]>> {
+  const all = extractFieldErrors<string>(err)
+  const drawn: Partial<Record<ResetPasswordField, readonly string[]>> = {}
+  for (const field of DRAWN_FIELDS) {
+    const messages = all[field]
+    if (messages !== undefined) drawn[field] = messages
+  }
+  return drawn
+}
+
 async function onSubmit(): Promise<void> {
   errorKey.value = null
   errorValues.value = {}
@@ -64,10 +82,10 @@ async function onSubmit(): Promise<void> {
     reset.value = true
   } catch (err) {
     if (err instanceof ApiError) {
-      fieldErrors.value = extractFieldErrors<ResetPasswordField>(err)
+      fieldErrors.value = drawnFieldErrors(err)
     }
     if (Object.keys(fieldErrors.value).length === 0) {
-      const resolved = resolveErrorMessage(err, (k) => te(k))
+      const resolved = resolveErrorMessage(err, (k) => te(k), { fromMailLink: true })
       errorKey.value = resolved.key
       errorValues.value = resolved.values
     }

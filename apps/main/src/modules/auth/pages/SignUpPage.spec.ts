@@ -440,6 +440,36 @@ describe('SignUpPage', () => {
     expect(h.wrapper.find('[data-test="sign-up-error"]').text()).toContain('different email')
   })
 
+  // AH-124: a 419 that survived the client's retry. Opened from a creator's
+  // invitation (the ?token= of /auth/accept-invite) the page speaks of the
+  // mail's link; an ordinary sign-up keeps the generic words.
+  async function signUpRefused419(query: Record<string, string>): Promise<string> {
+    vi.mocked(authApi.signUp).mockRejectedValue(
+      new ApiError({ status: 419, code: 'http.invalid_response_body', message: 'no.' }),
+    )
+    const h = await mountAuthPage(SignUpPage, { initialRoute: { path: '/sign-up', query } })
+    teardown = h.unmount
+    await h.wrapper.find('[data-test="sign-up-name"] input').setValue('Alice')
+    await h.wrapper.find('[data-test="sign-up-email"] input').setValue('a@b.c')
+    await h.wrapper.find('[data-test="sign-up-password"] input').setValue('Pa$$w0rd!12')
+    await h.wrapper
+      .find('[data-test="sign-up-password-confirmation"] input')
+      .setValue('Pa$$w0rd!12')
+    await h.wrapper.find('form').trigger('submit')
+    await flushPromises()
+    return h.wrapper.find('[data-test="sign-up-error"]').text()
+  }
+
+  it('opened from a creator invitation, a surviving 419 says what to do with the link (AH-124)', async () => {
+    expect(await signUpRefused419({ token: 'magic-token' })).toBe(
+      'We could not check this link in this browser. Open the link from the email again. If it still does not work, copy the link and open it in your usual browser.',
+    )
+  })
+
+  it('an ordinary sign-up keeps the generic words for a surviving 419 (AH-124)', async () => {
+    expect(await signUpRefused419({})).toBe('Something went wrong. Please try again.')
+  })
+
   it('submit button shows loading label while isSigningUp is true', async () => {
     let resolveSignUp: (u: typeof USER) => void = () => undefined
     vi.mocked(authApi.signUp).mockImplementation(
