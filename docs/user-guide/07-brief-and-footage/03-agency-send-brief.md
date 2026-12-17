@@ -29,6 +29,7 @@ Reader: the agency · computer width (1600)
 - Other work: a blue line says "Working on another campaign, … – …" when she films for another campaign then. It only informs.
 - Change dates (after the send): the same box titled "Change dates for …", with the dates only and "Save dates".
 - A script with no Slovak text: "No Slovak text. The creator receives English only." beside it.
+- A creator who applied and has not been told yet: one more line under the first, "… applied and has not been told yet. Sending the brief tells them they are confirmed."
 
 Opened in the run, to check that they still open, and closed again: 1, 2, 3.
 

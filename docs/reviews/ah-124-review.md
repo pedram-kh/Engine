@@ -5,6 +5,12 @@
 **Code commits:** `5f6c2033` `fix(api-client): retry a write refused with 419 once, with a fresh csrf token`; `3e323a96` `fix(auth): show the words for a dead reset link and the 419 words on invitations` (2026-12-17).
 **Break-reverts:** `ah-124-break-reverts.md`.
 
+## Push and CI (`main`)
+
+- **Pushed** 2026-12-17 by Pedram's word: `09169b5a..c63fc956` (four commits: `5f6c2033`, `4a0ba694`, `3e323a96`, `c63fc956`). After the push `git rev-list --left-right --count origin/main...HEAD` read `0 0`.
+- **CI run 50058967718** at `c63fc956`: **success**. Jobs: Backend (Pint + Larastan + Pest) success (Pest on SQLite 4776 passed, 36 skipped; Pest on PostgreSQL, the whole suite, 4812 passed; the run with no settings file passed); Frontend (lint + typecheck + unit) success (api-client 246, main 5153, admin 754, ui 47, design-tokens 42); E2E main SPA success, **69 passed** (63 at the previous `main` push, CI run 43989103093, plus the six of the new spec); E2E admin SPA success, 2 passed. No retry.
+- **Merged into `pl`** as `3b03af81` (2026-12-17); the record of that is `pl-6-2-applicant-brief-review.md`.
+
 ## PROD-DATA RISK: NONE
 
 Web only: the shared client package built into the agency/creator web app and the admin app. No migration, no server change, no data command, no feature flag. The retry re-sends only a request the API refused in its CSRF check, before throttling, bindings or the controller ran; its one side effect is at most one more anonymous session row, which expires as any session does.

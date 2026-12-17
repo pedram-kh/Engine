@@ -31,6 +31,17 @@ Every change to a server adds an entry below AND updates this table in the same 
 
 2026-12-07: the colleague added the SPA fallback by hand on the three staging sites (his statement); the same rule ships in the build from the next deploy.
 
+## 2026-12-17 · Staging: fix 1 (the brief for an applicant not told yet) and AH-124 (branch `pl`, web only) — PENDING
+
+- **Status:** PENDING: built; pushed: not yet (the push report and CI run go in `../reviews/pl-6-2-applicant-brief-review.md`); **not deployed**. Pedram's ruling of 2026-12-17: **staging first, for both fixes**; the production deploy of AH-124 waits for Pedram's walk of both on staging (its own entry, PENDING, under PRODUCTION).
+- **What:** (1) on a campaign for a wave, the card of an applicant the agency accepted and has not told shows "Send brief", and the Send dialog says sending tells them they are confirmed; (2) AH-124 from `main`: the web client retries a write refused with 419 once, the mail-link pages say what to do if it fails again, the reset page shows its words for an expired, invalid or used link.
+- **Range:** from `f6bed6ca` (on staging since 2026-12-14) to the pushed `pl` tip. Read by us in git: no migration, no setting, no route, no config file, no worker or scheduled job in the range. The API's only code change is the user guide's seeding command (`walk:seed-guide`), which **never runs on staging**. The phone app's files changed for staging build 7 (already built); they change no web build.
+- **What to deploy:** the agency/creator web app (`apps/main`) and the admin app (`apps/admin`), both rebuilt from the pushed `pl` tip. The portal and the API need nothing for these two fixes (deploying them from the same tip changes nothing either). **Migrations run:** none. **Snapshot:** not needed. **Flags armed:** none. **Settings:** none.
+- **Post-deploy check:** a private browser window, `https://platform-stage.engine-c.com/auth/verify-email?token=abc`: expect at once "This verification link is invalid. Request a new one.", never "Something went wrong. Please try again." Then sign in to the agency web app and the admin app as usual.
+- **To send back:** the commit both builds were made from; that both builds and both deploys finished; the result of the check above.
+- **Then Pedram walks:** `../reviews/ah-124-review.md` steps 1 to 5 and `../reviews/pl-6-2-applicant-brief-review.md` steps 4 to 9.
+- **Operator / anything unexpected:** not yet.
+
 ## 2026-12-15 · TestFlight 1.0.0 (7), the creator phone app (iOS) against staging — BUILT AND UPLOADED (UPLOAD AS REPORTED BY PEDRAM); ON THE PHONE NOT PROVEN YET
 
 - **Status: built and uploaded (2026-12-15; "uploaded" as reported by Pedram).** Sign-in, push, the admin listing and a video upload from the phone are **not proven yet**; this changes when Pedram reports them. Until the same day's build this line read "prepared; not built; not uploaded".

@@ -53,6 +53,7 @@ Above the dashed line: the page's title row, to show where this is (the page goe
 - After the send the card reads "Brief sent", then "Viewed", "Acknowledged", or "Overdue" when the first date has passed, with the dates under it ("Acknowledge by … · Film by … · Upload by …") and Send again, Send update and Change dates; "Declined" with her reason if she declined (07-06).
 - Footage: once a brief is sent, a second line on the card says how far the footage is ("Not started", "Uploading 3 of 7", "Submitted") with Review footage (07-11).
 - A staff member sees the panel shut, without Save, and no Send brief.
+- A creator who applied and was accepted without being told: her card reads "Not told yet" beside the Brief block, and Send brief is there once she is ready; sending tells her she is confirmed (07-03).
 
 Opened in the run, to check that they still open, and closed again: 2, 4, 5, 6, 7, 8, 11, 13 (of these, 4, 11, 13 only to the confirm box, then cancelled).
 

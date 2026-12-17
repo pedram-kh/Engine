@@ -2060,3 +2060,16 @@ Behind `ai_enabled`, and `creators_scripts_enabled` for scripts; both off means 
 - CI runs the two PL-9.2 browser specs, with the pretend provider; the limit of "E2E main" is 60 minutes, it was 50 (tech-debt 194).
 - New texts in 24 languages, 23 of them machine-written by script and not read by a native speaker.
 - The staging list, complete from `d710c0cf`: `pl-9-2-screens-review.md`, "FOR THE STAGING DEPLOY".
+
+### Fix 1 and the merge of AH-124 (2026-12-17; on branch `pl`; not merged, not deployed)
+
+**The brief for an accepted applicant not told yet.** On a campaign for a wave, an applicant the agency accepted is a candidate who has not been told; the server lets the agency send them the brief (that is how they are told), but the card hid the Brief block, so "Send brief" never showed. Now it shows as for any creator (admin and manager send, staff read), and the Send dialog says, for this case: "{name} applied and has not been told yet. Sending the brief tells them they are confirmed." Plan and rulings: `applicant-brief-and-ah124-plan.md`; review: `pl-6-2-applicant-brief-review.md`; break-reverts: `pl-6-2-applicant-brief-break-reverts.md`. Tech-debt 227 opened (the Accept box on a campaign for a wave asks for a fee the server drops).
+
+**AH-124 merged from `main`** (`3b03af81`): the shared web client retries a write refused with 419 once; the mail-link pages say what to do if it fails again; the reset page shows its words for a dead link (tech-debt 226, closed). Review: `ah-124-review.md`.
+
+**Merge checklist, added by this fix:**
+
+- No migration, flag, setting, worker or scheduled job; no server code.
+- One new text in 24 languages, 23 of them machine-written and not read by a native speaker.
+- The new browser spec `apps/portal/playwright/pl62/pl62-applicant.spec.ts` runs locally only (`playwright.pl62.config.ts --project=applicant`), like the other PL-6 portal suites.
+- Staging: the web apps from the pushed `pl` tip; see the STAGING entry of 2026-12-17 in `deploy-log.md`.

@@ -287,6 +287,16 @@ screen, string or server code was changed.
   mark on 08-06 and 08-07, whose colour comes from the brand's id, new at every seeding); 19 read whole (the AI pictures, the strip's
   pictures, 09-05, 10-12 and 10-13). The changed texts (09-05, 10-01, 10-05 to 10-08, 10-10 and stage 10's README) read against their
   pictures. The four PDFs rebuilt and their first ten pages read; that reading found the cut numbers of 1b, fixed and read again.
+- **5. Run again after fix 1 on `pl` (2026-12-17; `pl-6-2-applicant-brief-review.md`).** The wave card now shows the Brief block for
+  a creator who applied and was accepted without being told. Three "Not shown" lines added (05-03, 07-02, 07-03); no seeder, no
+  picture's place changed. Two full runs, both green (558 s, 560 s; the first copied the scripts before the three lines were
+  written, so the second is the one kept). The pictures against the commit before: 86 changed; every one read as before-and-after
+  crops of its changed part. One changed in what it shows: 07-02b, Nina Holub's card now has its Brief block ("Not ready", two
+  reasons). The other 85: dates and times (the example is built on the day of the run), the support code on 07-10, the round mark of
+  08-06 and 08-07. The second run against the first: 46 pictures, times and edge shading only, all read the same way (88 pictures
+  committed; each read). The texts:
+  the three lines, nothing else. The four PDFs rebuilt; the pages with the three lines and 07-02b read (agency.pdf pages 91, 118,
+  119, 121). The locked site was not built (it needs the password): Pedram rebuilds it.
 
 ## 1. Where the example lives (a finding that shapes the plan)
 

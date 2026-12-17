@@ -309,6 +309,7 @@ export const BUILT_07 = {
       'After the send the card reads "Brief sent", then "Viewed", "Acknowledged", or "Overdue" when the first date has passed, with the dates under it ("Acknowledge by … · Film by … · Upload by …") and Send again, Send update and Change dates; "Declined" with her reason if she declined (07-06).',
       'Footage: once a brief is sent, a second line on the card says how far the footage is ("Not started", "Uploading 3 of 7", "Submitted") with Review footage (07-11).',
       'A staff member sees the panel shut, without Save, and no Send brief.',
+      'A creator who applied and was accepted without being told: her card reads "Not told yet" beside the Brief block, and Send brief is there once she is ready; sending tells her she is confirmed (07-03).',
     ],
     read: [
       'apps/main/src/modules/strategy/components/CreatorsStep.vue',
@@ -381,6 +382,7 @@ export const BUILT_07 = {
       'Other work: a blue line says "Working on another campaign, … – …" when she films for another campaign then. It only informs.',
       'Change dates (after the send): the same box titled "Change dates for …", with the dates only and "Save dates".',
       'A script with no Slovak text: "No Slovak text. The creator receives English only." beside it.',
+      'A creator who applied and has not been told yet: one more line under the first, "… applied and has not been told yet. Sending the brief tells them they are confirmed."',
     ],
     read: [
       'apps/main/src/modules/strategy/components/HandoffSendDialog.vue, HandoffDateField.vue',

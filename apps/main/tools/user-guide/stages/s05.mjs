@@ -392,7 +392,7 @@ export const BUILT_05 = {
     notShown: [
       'No creator yet: "Add creators" in the middle of the page (05-04 starts from there).',
       'A wave whose campaign has no applicant and no invitee: the box says "No applicants or invitees yet" and links to the campaign.',
-      'A creator who applied and was accepted by the agency but not yet told: the card reads "Not told yet", and messages to them wait (05-02).',
+      'A creator who applied and was accepted by the agency but not yet told: the card reads "Not told yet", and messages to them wait (05-02). Sending the brief is what tells them (07-02, 07-03).',
       "After the client's answer (stage 06): each card shows it, with History (05-05).",
       'At the most creators a market or a wave may have: "Maximum of … creators reached …", and Add creators is shut.',
     ],
