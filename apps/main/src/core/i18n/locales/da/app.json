@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Send briefen til {name}",
           "who": "{name} får besked, og manuskripterne nedenfor sendes, som brandet godkendte dem.",
+          "untold": "{name} har ansøgt og har endnu ikke fået besked. Når briefet sendes, får vedkommende at vide, at samarbejdet er bekræftet.",
           "scripts": "Manuskripter, der sendes",
           "scriptLine": "Manuskript {number}, version {version}",
           "notApproved": "Endnu ikke godkendt.",

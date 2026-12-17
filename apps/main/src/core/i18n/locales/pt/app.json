@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Enviar o briefing a {name}",
           "who": "{name} é avisado e os guiões abaixo seguem como a marca os aprovou.",
+          "untold": "{name} candidatou-se e ainda não foi avisado. Ao enviar o brief, fica a saber que está confirmado.",
           "scripts": "Guiões que vão ser enviados",
           "scriptLine": "Guião {number}, versão {version}",
           "notApproved": "Ainda não aprovado.",

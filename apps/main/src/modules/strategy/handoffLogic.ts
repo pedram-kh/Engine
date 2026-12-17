@@ -63,11 +63,12 @@ export function chipTone(key: HandoffChipKey): StatusTone {
 
 /**
  * The card shows the hand-off block only with the flag on (the node exists), for a creator who has not been left out (a Declined
- * card has nothing to send, unless the creator declined the brief itself) and who is not an untold applicant.
+ * card has nothing to send, unless the creator declined the brief itself). An applicant who has not been told yet gets the block
+ * too: sending the brief is how they are told (fix of 2026-12-17; the server always allowed it, only the card hid the button).
  */
 export function showsHandoff(row: WaveCreatorSlot): boolean {
   const h = row.handoff
-  if (h === undefined || row.not_told_yet === true) return false
+  if (h === undefined) return false
   return h.state !== 'not_sent' || row.status !== 'declined'
 }
 

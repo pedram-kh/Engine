@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Brief küldése neki: {name}",
           "who": "{name} értesítést kap, az alábbi forgatókönyvek pedig úgy mennek ki, ahogy a márka jóváhagyta őket.",
+          "untold": "{name} jelentkezett, és még nem kapott értesítést. A brief elküldésével megtudja, hogy megerősítették.",
           "scripts": "Elküldendő forgatókönyvek",
           "scriptLine": "{number}. forgatókönyv, {version}. verzió",
           "notApproved": "Még nincs jóváhagyva.",

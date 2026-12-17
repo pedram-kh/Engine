@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Skicka briefen till {name}",
           "who": "{name} får besked och manusen nedan skickas så som varumärket godkände dem.",
+          "untold": "{name} har ansökt och har inte fått besked än. När briefen skickas får hen veta att hen är bekräftad.",
           "scripts": "Manus som skickas",
           "scriptLine": "Manus {number}, version {version}",
           "notApproved": "Inte godkänt ännu.",

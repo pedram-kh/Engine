@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Odeslat brief tvůrci {name}",
           "who": "{name} dostane upozornění a skripty níže odejdou tak, jak je značka schválila.",
+          "untold": "{name} se přihlásil(a) a zatím o tom nic neví. Odesláním briefu se dozví, že je potvrzen(a).",
           "scripts": "Skripty, které odejdou",
           "scriptLine": "Skript {number}, verze {version}",
           "notApproved": "Zatím neschváleno.",

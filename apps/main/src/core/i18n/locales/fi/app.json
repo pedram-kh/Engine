@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Lähetä briefi tekijälle {name}",
           "who": "{name} saa ilmoituksen, ja alla olevat käsikirjoitukset lähtevät sellaisina kuin brändi ne hyväksyi.",
+          "untold": "{name} haki mukaan, eikä hänelle ole vielä kerrottu. Briefin lähettäminen kertoo hänelle, että hänet on vahvistettu.",
           "scripts": "Lähtevät käsikirjoitukset",
           "scriptLine": "Käsikirjoitus {number}, versio {version}",
           "notApproved": "Ei vielä hyväksytty.",

@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Envoyer le brief à {name}",
           "who": "{name} est prévenu, et les scripts ci-dessous partent tels que la marque les a approuvés.",
+          "untold": "{name} a postulé et n'a pas encore été prévenu. L'envoi du brief lui indique qu'il est confirmé.",
           "scripts": "Scripts qui seront envoyés",
           "scriptLine": "Script {number}, version {version}",
           "notApproved": "Pas encore approuvé.",

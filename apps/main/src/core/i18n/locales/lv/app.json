@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Sūtīt brīfu veidotājam {name}",
           "who": "{name} saņem paziņojumu, un tālāk redzamie scenāriji aiziet tādi, kādus apstiprināja zīmols.",
+          "untold": "{name} pieteicās un vēl nav informēts(-a). Nosūtot briefu, viņš(-a) uzzinās, ka ir apstiprināts(-a).",
           "scripts": "Scenāriji, kas tiks nosūtīti",
           "scriptLine": "Scenārijs {number}, versija {version}",
           "notApproved": "Vēl nav apstiprināts.",

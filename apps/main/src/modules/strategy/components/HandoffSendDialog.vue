@@ -237,6 +237,14 @@ async function submit(): Promise<void> {
             <p class="text-body-2 mb-3 text-break" data-test="handoff-who">
               {{ t('app.strategy.handoff.dialog.who', { name }) }}
             </p>
+            <!-- An applicant who has not been told yet: sending the brief is what tells them (fix of 2026-12-17). -->
+            <p
+              v-if="row?.not_told_yet === true"
+              class="text-body-2 text-medium-emphasis mb-3 text-break"
+              data-test="handoff-untold"
+            >
+              {{ t('app.strategy.handoff.dialog.untold', { name }) }}
+            </p>
 
             <h3 class="hd-h">{{ t('app.strategy.handoff.dialog.scripts') }}</h3>
             <ul class="hd-scripts mb-4" data-test="handoff-scripts">

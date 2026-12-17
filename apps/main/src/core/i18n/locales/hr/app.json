@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Pošalji brief kreatoru {name}",
           "who": "{name} dobiva obavijest, a skripte u nastavku odlaze onako kako ih je brend odobrio.",
+          "untold": "{name} se prijavio/la i još nije obaviješten/a. Slanjem briefa saznaje da je potvrđen/a.",
           "scripts": "Skripte koje će biti poslane",
           "scriptLine": "Skripta {number}, verzija {version}",
           "notApproved": "Još nije odobrena.",

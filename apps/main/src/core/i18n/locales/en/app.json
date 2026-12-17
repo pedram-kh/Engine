@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Send the brief to {name}",
           "who": "{name} is told, and the scripts below go out as the brand approved them.",
+          "untold": "{name} applied and has not been told yet. Sending the brief tells them they are confirmed.",
           "scripts": "Scripts that will go",
           "scriptLine": "Script {number}, version {version}",
           "notApproved": "Not approved yet.",

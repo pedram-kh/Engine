@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Enviar el briefing a {name}",
           "who": "Se avisa a {name} y los guiones de abajo salen tal como la marca los aprobó.",
+          "untold": "{name} se postuló y aún no lo sabe. Al enviar el brief, sabrá que está confirmado.",
           "scripts": "Guiones que se enviarán",
           "scriptLine": "Guion {number}, versión {version}",
           "notApproved": "Aún no aprobado.",

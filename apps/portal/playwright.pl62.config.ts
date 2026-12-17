@@ -38,6 +38,12 @@ export default defineConfig({
       testMatch: /pl62\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 900 } },
     },
+    // Fix of 2026-12-17: the brief for an applicant not told yet. Its own seeded world: run it alone, `--project=applicant`.
+    {
+      name: 'applicant',
+      testMatch: /pl62-applicant\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 900 } },
+    },
   ],
   globalSetup: './playwright/pl62/global-setup.ts',
   webServer: [

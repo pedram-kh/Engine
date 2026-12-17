@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "De brief versturen naar {name}",
           "who": "{name} krijgt bericht en de scripts hieronder gaan zoals het merk ze heeft goedgekeurd.",
+          "untold": "{name} heeft zich aangemeld en weet het nog niet. Met de brief hoort {name} dat de deelname bevestigd is.",
           "scripts": "Scripts die worden verstuurd",
           "scriptLine": "Script {number}, versie {version}",
           "notApproved": "Nog niet goedgekeurd.",

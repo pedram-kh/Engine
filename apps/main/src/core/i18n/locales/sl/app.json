@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Pošlji brief ustvarjalcu {name}",
           "who": "{name} prejme obvestilo, spodnji scenariji pa gredo, kot jih je odobrila znamka.",
+          "untold": "{name} se je prijavil(a) in še ni obveščen(a). S pošiljanjem briefa izve, da je potrjen(a).",
           "scripts": "Scenariji, ki bodo poslani",
           "scriptLine": "Scenarij {number}, različica {version}",
           "notApproved": "Še ni odobren.",

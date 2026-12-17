@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Ibgħat il-brief lil {name}",
           "who": "{name} jiġi nnotifikat u l-iskripts hawn taħt jitilqu kif approvathom il-marka.",
+          "untold": "{name} applika u għadu ma ġiex infurmat. Meta jintbagħat il-brief, isir jaf li ġie kkonfermat.",
           "scripts": "Skripts li se jintbagħtu",
           "scriptLine": "Skript {number}, verżjoni {version}",
           "notApproved": "Għadu mhux approvat.",

@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Saada brief loojale {name}",
           "who": "{name} saab teate ja allolevad stsenaariumid lähevad nii, nagu bränd need kinnitas.",
+          "untold": "{name} kandideeris ega ole veel teadet saanud. Briifi saatmisega saab ta teada, et ta on kinnitatud.",
           "scripts": "Saadetavad stsenaariumid",
           "scriptLine": "Stsenaarium {number}, versioon {version}",
           "notApproved": "Pole veel kinnitatud.",

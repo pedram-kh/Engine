@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Boards\Models\BoardCard;
 use App\Modules\Campaigns\Models\AssignmentCandidateMarker;
+use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Enums\BlockType;
 use App\Modules\Creators\Enums\Kind;
 use App\Modules\Creators\Models\CreatorAvailabilityBlock;
@@ -17,6 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Tests\Support\CreatorFixtures;
+use Tests\Support\Pl61Fixtures;
 use Tests\Support\Pl62Fixtures as F;
 use Tests\Support\ScriptFixtures;
 use Tests\TestCase;
@@ -150,4 +152,45 @@ it('Q9: with the e-mail preference off, "brief received" sends no mail and the i
 
     Mail::assertNothingQueued();
     expect(Notification::query()->where('type', 'handoff.brief_sent')->count())->toBe(1);
+});
+
+/*
+ * Fix of 2026-12-17: an applicant accepted on a campaign for a wave (untold, PL-6.1) is sent the brief like any creator. The web card
+ * hid the button; the server always allowed it. This pins the path the card now relies on: accepted through the accept route, ready,
+ * sent, and the marker lifted by the send. Before the send the creator cannot open the brief; after it they can.
+ */
+it('an untold applicant is ready, is sent the brief, and the send is what tells them', function (): void {
+    Mail::fake();
+    $w = CreatorFixtures::world();
+    F::allFlags();
+    $w['campaign']->forceFill(['status' => 'active'])->save();
+    $w['wave']->forceFill(['go_live_on' => now()->addDays(40)->toDateString()])->save();
+    $a = Pl61Fixtures::applicant($w, 'Maria');
+    F::as($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
+    $slot = CreatorFixtures::slot($w, $a['creator']);
+    F::script($w, $slot, 'Hello there');
+    F::approveCreator($w, $slot);
+
+    $row = F::slotRow(F::as($w['admin'])->getJson(CreatorFixtures::url($w))->assertOk()->json('data.markets'), $slot->ulid);
+    expect(data_get($row, 'not_told_yet'))->toBeTrue()
+        ->and(data_get($row, 'handoff.ready'))->toBeTrue()
+        ->and(data_get($row, 'handoff.state'))->toBe('not_sent')
+        ->and(data_get($row, 'handoff.reasons'))->toBe([]);
+    F::as($w['admin'])->getJson(F::url($w, $slot, '/preview'))->assertOk()->assertJsonPath('data.ready', true);
+
+    $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('creator_id', $a['creator']->id)->firstOrFail();
+    $brief = "/api/v1/creators/me/assignments/{$assignment->ulid}/brief";
+    // Before the send: the creator has nothing to open (the negative), and has been told nothing.
+    F::as($a['user'])->getJson($brief)->assertNotFound();
+    expect(Notification::query()->where('type', 'handoff.brief_sent')->count())->toBe(0);
+
+    F::as($w['admin'])->postJson(F::url($w, $slot), [])->assertCreated();
+
+    $marker = AssignmentCandidateMarker::query()->where('assignment_id', $assignment->id)->firstOrFail();
+    expect($marker->revealed_at)->not->toBeNull()
+        ->and($marker->reveal_reason)->toBe('brief_sent')
+        ->and($marker->confirmed_at)->not->toBeNull()
+        ->and(Notification::query()->where('type', 'handoff.brief_sent')->count())->toBe(1);
+    // After the send: the brief opens (the positive control of the negative above).
+    F::as($a['user'])->getJson($brief)->assertOk();
 });

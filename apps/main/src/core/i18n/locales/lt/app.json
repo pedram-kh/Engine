@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Siųsti brifą kūrėjui {name}",
           "who": "{name} gauna pranešimą, o toliau esantys scenarijai išeina tokie, kokius patvirtino prekės ženklas.",
+          "untold": "{name} pateikė paraišką ir dar nėra informuotas (-a). Išsiuntus aprašą, jis (ji) sužinos, kad yra patvirtintas (-a).",
           "scripts": "Scenarijai, kurie bus išsiųsti",
           "scriptLine": "Scenarijus {number}, versija {version}",
           "notApproved": "Dar nepatvirtintas.",

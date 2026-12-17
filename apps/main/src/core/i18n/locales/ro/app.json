@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Trimite brieful către {name}",
           "who": "{name} este înștiințat, iar scenariile de mai jos pleacă așa cum le-a aprobat brandul.",
+          "untold": "{name} a aplicat și nu a fost încă înștiințat. Trimiterea brief-ului îi spune că este confirmat.",
           "scripts": "Scenarii care vor fi trimise",
           "scriptLine": "Scenariul {number}, versiunea {version}",
           "notApproved": "Încă neaprobat.",

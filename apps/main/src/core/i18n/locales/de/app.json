@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Briefing an {name} senden",
           "who": "{name} wird benachrichtigt, und die Skripte unten gehen so hinaus, wie die Marke sie freigegeben hat.",
+          "untold": "{name} hat sich beworben und wurde noch nicht informiert. Mit dem Briefing erfährt {name}, dass die Teilnahme bestätigt ist.",
           "scripts": "Skripte, die gesendet werden",
           "scriptLine": "Skript {number}, Version {version}",
           "notApproved": "Noch nicht freigegeben.",

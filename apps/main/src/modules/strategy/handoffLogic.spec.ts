@@ -93,8 +93,12 @@ describe('showsHandoff', () => {
   it('shows nothing without the node (flag off)', () => {
     expect(showsHandoff(row({}))).toBe(false)
   })
-  it('shows nothing for a not-told applicant', () => {
-    expect(showsHandoff(row({ handoff: h(), not_told_yet: true }))).toBe(false)
+  // Fix of 2026-12-17: sending the brief is how an untold applicant is told, so the card shows the block.
+  it('shows the brief block for a not-told applicant', () => {
+    expect(showsHandoff(row({ handoff: h(), not_told_yet: true }))).toBe(true)
+  })
+  it('a not-told applicant on a Declined card with nothing sent still shows nothing', () => {
+    expect(showsHandoff(row({ handoff: h(), not_told_yet: true, status: 'declined' }))).toBe(false)
   })
   it('hides the block on a Declined card with nothing sent, shows it when the creator declined the brief', () => {
     expect(showsHandoff(row({ handoff: h(), status: 'declined' }))).toBe(false)

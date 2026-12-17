@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Wyślij brief do {name}",
           "who": "{name} dostaje powiadomienie, a skrypty poniżej wychodzą tak, jak zatwierdziła je marka.",
+          "untold": "{name} zgłosił(a) się i jeszcze nie został(a) poinformowany(-a). Wysłanie briefu poinformuje, że udział jest potwierdzony.",
           "scripts": "Skrypty, które zostaną wysłane",
           "scriptLine": "Skrypt {number}, wersja {version}",
           "notApproved": "Jeszcze niezatwierdzony.",

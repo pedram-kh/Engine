@@ -2892,6 +2892,7 @@
         "dialog": {
           "title": "Seol an giorrúchán chuig {name}",
           "who": "Cuirtear {name} ar an eolas agus imíonn na scripteanna thíos mar a cheadaigh an branda iad.",
+          "untold": "Rinne {name} iarratas agus níor cuireadh ar an eolas fós é. Nuair a sheoltar an brief, cuirtear in iúl dó go bhfuil sé deimhnithe.",
           "scripts": "Scripteanna a sheolfar",
           "scriptLine": "Script {number}, leagan {version}",
           "notApproved": "Níl sé ceadaithe fós.",

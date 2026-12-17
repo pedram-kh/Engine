@@ -413,3 +413,61 @@ describe('Sending the brief (PL-6.2 walk fixes F2 and F4)', () => {
     expect(overlay('[data-test="handoff-other-work"]')).toBeNull()
   })
 })
+
+describe('Sending the brief to an applicant who has not been told yet (fix of 2026-12-17)', () => {
+  beforeEach(() => vi.clearAllMocks())
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  const UNTOLD =
+    'Creator 1 applied and has not been told yet. Sending the brief tells them they are confirmed.'
+
+  /** Slot 1: an accepted applicant, untold, ready. Slot 2: a creator told the usual way, ready. */
+  function untoldData(): WaveCreatorsData {
+    return makeCreatorsData([
+      makeCreatorMarket('SK', [
+        makeSlot(1, { ...acc, not_told_yet: true, handoff: ho({ ready: true }) }),
+        makeSlot(2, { ...acc, handoff: ho({ ready: true }) }),
+      ]),
+    ])
+  }
+
+  it('admin and manager see "Not told yet", "Ready to send" and "Send brief" on the untold card', async () => {
+    for (const role of ['agency_admin', 'agency_manager'] as const) {
+      const w = await mountStep(role, true, untoldData())
+      expect(w.find(`[data-test="creator-not-told-${SLOT_ID(1)}"]`).exists()).toBe(true)
+      expect(w.get(`[data-test="creator-handoff-chip-${SLOT_ID(1)}"]`).text()).toBe('Ready to send')
+      expect(w.find(`[data-test="creator-handoff-send-${SLOT_ID(1)}"]`).exists()).toBe(true)
+      document.body.innerHTML = ''
+    }
+  })
+
+  it('staff see the state on the untold card and no "Send brief"', async () => {
+    const w = await mountStep('agency_staff', true, untoldData())
+    expect(w.get(`[data-test="creator-handoff-chip-${SLOT_ID(1)}"]`).text()).toBe('Ready to send')
+    expect(w.find(`[data-test="creator-handoff-send-${SLOT_ID(1)}"]`).exists()).toBe(false)
+  })
+
+  it('the send dialog says the applicant has not been told, and sending is one click', async () => {
+    vi.mocked(strategyApi.briefPreview).mockResolvedValue({ data: preview() })
+    vi.mocked(strategyApi.sendBrief).mockResolvedValue({ data: untoldData() })
+    const w = await mountStep('agency_admin', true, untoldData())
+    await w.get(`[data-test="creator-handoff-send-${SLOT_ID(1)}"]`).trigger('click')
+    await flushPromises()
+    expect(overlay('[data-test="handoff-untold"]')?.textContent?.trim()).toBe(UNTOLD)
+    await click('[data-test="handoff-submit"]')
+    expect(strategyApi.sendBrief).toHaveBeenCalledTimes(1)
+  })
+
+  it('the dialog for a creator told the usual way has no such line', async () => {
+    vi.mocked(strategyApi.briefPreview).mockResolvedValue({
+      data: preview({ slot: SLOT_ID(2), creator: { name: 'Creator 2' } }),
+    })
+    const w = await mountStep('agency_admin', true, untoldData())
+    await w.get(`[data-test="creator-handoff-send-${SLOT_ID(2)}"]`).trigger('click')
+    await flushPromises()
+    expect(overlay('[data-test="handoff-who"]')).not.toBeNull()
+    expect(overlay('[data-test="handoff-untold"]')).toBeNull()
+  })
+})
