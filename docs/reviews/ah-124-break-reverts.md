@@ -34,3 +34,27 @@ Stayed green under every break: "the thrown 419 is an ApiError" (a type check, n
 |     | restored             | 0   | the run before the breaks, on the same files: 5 passed                                                    |                         |
 
 Not break-reverted: the positive control (test 5) has no gate of its own; it passed today and passes under every break above, as it should.
+
+## Additions of 2026-12-17
+
+Same method. Unit and API breaks by script from saved good copies; each file compared with its good copy afterwards (identical).
+
+| #   | Break                                                         | Spec                                | Red | Tests that went red                                                  |
+| --- | ------------------------------------------------------------- | ----------------------------------- | --- | -------------------------------------------------------------------- |
+| R1  | the reset page files every pointed error again (the old line) | `ResetPasswordPage.spec.ts` (12)    | 3   | the expired, the invalid and the used link                           |
+| R2  | Accept always keeps the "failed" words                        | `AcceptInvitationPage.spec.ts` (20) | 1   | Accept (signed in) with a 419                                        |
+| R3  | Create account without `fromMailLink`                         | `AcceptInvitationPage.spec.ts` (20) | 1   | Create account with a 419                                            |
+| R4  | sign-up shows the link words on every sign-up                 | `SignUpPage.spec.ts` (34)           | 1   | an ordinary sign-up keeps the generic words                          |
+| R5  | sign-up never shows the link words                            | `SignUpPage.spec.ts` (34)           | 1   | opened from a creator invitation, the link words                     |
+| P1  | the API answers an invalid link 410, not 400                  | `PasswordResetTest.php` (16)        | 4   | the older invalid-token test and the invented, expired and used link |
+| P2  | the API points at `email`, not `token`                        | `PasswordResetTest.php` (16)        | 3   | the invented, expired and used link                                  |
+| P3  | reset links live 120 minutes, not 60                          | `PasswordResetTest.php` (16)        | 1   | the expired link (the 59-minute positive control stayed green)       |
+|     | restored                                                      |                                     | 0   | 12, 20, 34 passed; Pest 16 tests, 0 failed                           |
+
+P1 to P3 were run twice: before and after the test helpers were retyped for PHPStan; the same tests went red both times.
+
+**The used link has no break of its own:** that a used link is refused is the framework's (Laravel's broker deletes the token on success); P1 and P2 show its test bites on the answer's shape.
+
+**Browser, R1 again** (the old line in `ResetPasswordPage.vue`), `ah124-mail-link-first-visit.spec.ts` (6): red 2, tests 3 (reset, first 419 retried) and 4 (invented link, nothing forced); green 1, 2, 5, 6. Restored; the clean rerun after it: 6 passed.
+
+The three unit tests of R1 are fed the same API answer, because the API gives one answer for the three cases; P1 to P3 are what tell the three cases apart.
