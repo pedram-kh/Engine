@@ -139,6 +139,51 @@ describe('ResetPasswordPage', () => {
     )
   })
 
+  // AH-124 (tech-debt 226). The API's REAL answer for an expired, an invalid
+  // and a used link is one and the same (PasswordResetTest pins all three):
+  // 400 auth.password.invalid_token with its pointer on `token`, a field this
+  // page does not draw. Filed under `token`, it used to hide the message box.
+  function invalidLinkAnswer(): ApiError {
+    const title = 'This password-reset link is invalid or has expired. Request a new one.'
+    return new ApiError({
+      status: 400,
+      code: 'auth.password.invalid_token',
+      message: title,
+      details: [
+        {
+          code: 'auth.password.invalid_token',
+          title,
+          source: { pointer: '/data/attributes/token' },
+        },
+      ],
+    })
+  }
+
+  it.each([['an expired link'], ['an invalid link'], ['a used link']])(
+    'shows the words for %s and the button is usable again',
+    async () => {
+      vi.mocked(authApi.resetPassword).mockRejectedValue(invalidLinkAnswer())
+      const h = await mountAuthPage(ResetPasswordPage, {
+        initialRoute: { path: '/auth/reset-password', query: { token: 't', email: 'a@b.c' } },
+      })
+      teardown = h.unmount
+      await flushPromises()
+      await h.wrapper.find('[data-test="reset-password-password"] input').setValue('Pa$$w0rd!12')
+      await h.wrapper
+        .find('[data-test="reset-password-password-confirmation"] input')
+        .setValue('Pa$$w0rd!12')
+      await h.wrapper.find('form').trigger('submit')
+      await flushPromises()
+
+      expect(h.wrapper.find('[data-test="reset-password-error"]').text()).toBe(
+        'This password-reset link is invalid or has expired. Request a new one.',
+      )
+      expect(
+        h.wrapper.find('[data-test="reset-password-submit"]').attributes('disabled'),
+      ).toBeUndefined()
+    },
+  )
+
   // ---------------------------------------------------------------------
   // Stabilization (post-Sprint 3) — per-field rendering for the real
   // `validation.failed` envelope shape (mirrors SignUpPage). The

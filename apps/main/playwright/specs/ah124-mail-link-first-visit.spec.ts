@@ -33,6 +33,7 @@ const VERIFY_INVALID = 'This verification link is invalid. Request a new one.'
 const SECURITY_CHECK =
   'We could not check this link in this browser. Open the link from the email again. If it still does not work, copy the link and open it in your usual browser.'
 const UNKNOWN = 'Something went wrong. Please try again.'
+const RESET_INVALID = 'This password-reset link is invalid or has expired. Request a new one.'
 
 /** The reset page's ids are not in `testIds`. */
 const T = (id: string): string => `[data-test="${id}"]`
@@ -138,17 +139,23 @@ test.describe('AH-124: a mail link on the first visit of a browser with no cooki
 
     await submitReset(page)
 
-    // The retry reached the API, which answered for the invented token.
-    await expect
-      .poll(() => log.filter((line) => line.startsWith('POST')))
-      .toEqual(['POST reset-password 419', 'POST reset-password 400'])
-    // Neither the 419 words nor the unknown fallback: the 419 was cured.
-    // (The page shows no words at all for this 400 today: its answer
-    // points at the token field, which the page does not draw. Older than
-    // AH-124, recorded in tech-debt; not pinned here.)
-    const error = page.locator(T('reset-password-error'))
-    await expect(error).not.toHaveText(SECURITY_CHECK)
-    await expect(error).not.toHaveText(UNKNOWN)
+    await expect(page.locator(T('reset-password-error'))).toHaveText(RESET_INVALID)
+    expect(log.filter((line) => line.startsWith('POST'))).toEqual([
+      'POST reset-password 419',
+      'POST reset-password 400',
+    ])
+  })
+
+  test('reset password: an invented link, nothing forced, shows its words (tech-debt 226)', async ({
+    page,
+  }) => {
+    const log = watch(page)
+
+    await submitReset(page)
+
+    await expect(page.locator(T('reset-password-error'))).toHaveText(RESET_INVALID)
+    await expect(page.locator(T('reset-password-submit'))).toBeEnabled()
+    expect(log.filter((line) => line.startsWith('POST'))).toEqual(['POST reset-password 400'])
   })
 
   test('reset password: a second 419 shows the words for a link', async ({ page }) => {
