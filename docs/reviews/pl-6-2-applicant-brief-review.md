@@ -1,6 +1,6 @@
 # Fix 1 (pl): the brief for an accepted applicant who has not been told yet — review
 
-**Status:** built on branch `pl`, 2026-12-17, with the merge of `main` (AH-124) under it. Push and CI below once they happen. Not deployed.
+**Status:** built on branch `pl`, 2026-12-17, with the merge of `main` (AH-124) under it. Pushed 2026-12-18 at `66c4a238`: **CI red** (two text checks, German and Dutch); fixed in `2ecb1cef`, **not pushed yet**. See "Push and CI (`pl`)". Not deployed.
 **Plan and rulings:** `docs/reviews/applicant-brief-and-ah124-plan.md` (Q1 to Q7 and a to f of 2026-12-16; the reviewer's additions of 2026-12-17 at its top).
 **Commits:** `3b03af81` `chore(merge): bring main's ah-124 fix into pl`; `5bd6d7f5` `fix(strategy): show the brief block for an accepted applicant not told yet`.
 **Break-reverts:** `pl-6-2-applicant-brief-break-reverts.md`.
@@ -52,6 +52,20 @@ The three containers are removed when this work is done.
 7. After the send, as Katarína at 390 and 1600: the campaign page says "You are confirmed for Bolt Scripts Campaign. Your brief is ready."; the brief opens.
 
 The one mail of the run (the brief notice to Katarína at the send) went to the throwaway sink.
+
+## Push and CI (`pl`)
+
+**First push, 2026-12-18, with Pedram's word.** `git branch --show-current`: `pl`; `a4abc6e2..66c4a238`; `origin/pl...HEAD` = `0 0`.
+
+**CI run 50318220628 at `66c4a238`: completed, failure.** Green: Backend quick (Pint + Larastan); Backend (hermetic Pest + Pest on SQLite); Backend (Pest on PostgreSQL, whole suite); Portal; E2E portal; Walks agency 126 and creator 146. **Red: Frontend**, the unit step of `apps/main`: 2 failed, 7419 passed (519 files, 1 failed). Skipped because Frontend was red: E2E main and E2E admin.
+
+**The two failures:** `src/core/i18n/pl62Keys.spec.ts`, "de: every key has text and keeps its placeholders" and the same for "nl". The test wants each language's placeholders to match the English. The German and Dutch texts of the new dialog line (`app.strategy.handoff.dialog.untold`) named `{name}` twice; English names it once. The page would have shown the name twice, harmlessly, but the rule is the rule. **My miss:** before the push I ran `tests/unit/architecture` (the i18n parity checks there) and the strategy folder, not `src/core/i18n`, where this test lives.
+
+**Fix, `2ecb1cef`:** the second mention reads "die Person" (German) and "deze persoon" (Dutch); still machine-written. Every one of the 24 files now holds `{name}` exactly once in that line (counted).
+
+**Checks after the fix (2026-12-18, `apps/main`, one at a time):** `pl62Keys.spec.ts` red on the old text (2 failed, 49 passed), green on the new (51 passed), `git status` showing only the two files in between (break-revert F5); the folder `src/core/i18n` 428 passed (21 files); the folder `src/modules/strategy` 627 passed (50 files); Prettier clean on both files. **Not run again:** the browser specs (no page, script or English text changed: the two lines are German and Dutch text only; the specs read English).
+
+**Second push:** not yet; waits for Pedram's word. Its CI run is recorded here when it happens.
 
 ## Decided here (for the reviewer)
 
