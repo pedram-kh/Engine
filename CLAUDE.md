@@ -104,6 +104,10 @@ Testing
 - Break-revert every gate: break it, see red, restore, check `git status`. (PROJECT-WORKFLOW §5.35; WORKING-PROCESS §4)
 - No vacuous negations: one negation per value; every "cannot" test has a positive control. (WORKING-PROCESS §4.0; PROJECT-WORKFLOW §5.34)
 - New strings in all 24 locales, said to be machine-written. (WORKING-PROCESS §4; production-line-sprints merge checklists)
+- A change to any locale file runs the whole i18n test folder of that app before a push, not only the
+  architecture checks: `apps/main` `src/core/i18n` (it also reads `packages/client-view`'s locales);
+  `apps/admin` `tests/unit/architecture`; `apps/portal` `tests/unit/i18n.spec.ts`; `packages/client-view`
+  `tests/unit/locales.spec.ts`. (Pedram's ruling 2026-12-19, after CI run 50318220628 went red on `pl62Keys.spec.ts`)
 - With a flag off, pages gain no node and no request; agency and creator walk baselines stay
   unchanged unless the chunk is about them. (production-line-sprints §2 ruling 4; WORKING-PROCESS §4.1)
 - For every screen with a design frame: read it (`get_design_context`), compare in a real browser,
