@@ -1,6 +1,6 @@
 # Fix 1 (pl): the brief for an accepted applicant who has not been told yet — review
 
-**Status:** built on branch `pl`, 2026-12-17, with the merge of `main` (AH-124) under it. Pushed 2026-12-18 at `66c4a238`: **CI red** (two text checks, German and Dutch); fixed in `2ecb1cef`, **not pushed yet**. See "Push and CI (`pl`)". Not deployed.
+**Status:** built on branch `pl`, 2026-12-17, with the merge of `main` (AH-124) under it. Pushed 2026-12-18 at `66c4a238`: **CI red** (two text checks, German and Dutch); fixed in `2ecb1cef` and pushed 2026-12-19 at `d21b27a7`: **CI run 50505446503 green** (attempt 2; attempt 1 red on two known flaky tests, rows 122 and 224). See "Push and CI (`pl`)". Not deployed.
 **Plan and rulings:** `docs/reviews/applicant-brief-and-ah124-plan.md` (Q1 to Q7 and a to f of 2026-12-16; the reviewer's additions of 2026-12-17 at its top).
 **Commits:** `3b03af81` `chore(merge): bring main's ah-124 fix into pl`; `5bd6d7f5` `fix(strategy): show the brief block for an accepted applicant not told yet`.
 **Break-reverts:** `pl-6-2-applicant-brief-break-reverts.md`.
@@ -65,7 +65,25 @@ The one mail of the run (the brief notice to Katarína at the send) went to the 
 
 **Checks after the fix (2026-12-18, `apps/main`, one at a time):** `pl62Keys.spec.ts` red on the old text (2 failed, 49 passed), green on the new (51 passed), `git status` showing only the two files in between (break-revert F5); the folder `src/core/i18n` 428 passed (21 files); the folder `src/modules/strategy` 627 passed (50 files); Prettier clean on both files. **Not run again:** the browser specs (no page, script or English text changed: the two lines are German and Dutch text only; the specs read English).
 
-**Second push:** not yet; waits for Pedram's word. Its CI run is recorded here when it happens.
+**Second push, 2026-12-19, with Pedram's word.** `git branch --show-current`: `pl`; `66c4a238..d21b27a7` (`2ecb1cef`, `d21b27a7`); `origin/pl...HEAD` = `0 0`.
+
+**CI run 50505446503 at `d21b27a7`, attempt 1: failure, two jobs, neither in this work.** (1) Backend (Pest on PostgreSQL, whole suite), job 155837844084: 1 failed, 4 skipped, 7513 passed; the failure is `Pl61NormalCampaignUnchangedTest`, story `wave-four`, step `agency_board`: the same three cards in another order. The board loads its cards with no stated order; tech-debt **122** (open since 2026-12-06 as "unexplained"), now explained, its evidence added there. (2) E2E main SPA, job 155840676633: the PL-8X step, `pl8x-progress.spec.ts:433` failed at line 469 (the pop-up after the pointer's travel), 3 passed, 2 did not run, the later PL-9 steps skipped; tech-debt **224**, its third sighting. Between `66c4a238` (where both jobs were green) and `d21b27a7` only two German/Dutch lines and three records changed.
+
+**Attempt 2 (only the two failed jobs run again, as for row 224 on 2026-12-16; no code changed, nothing pushed): completed, success, all ten jobs green.**
+
+| Job                                       | Result at `d21b27a7`                                                                                                     |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Backend quick (Pint + Larastan)           | success (attempt 1)                                                                                                      |
+| Backend (hermetic Pest + Pest on SQLite)  | success (attempt 1): hermetic 139 passed; SQLite 7292 passed, 226 skipped                                                |
+| Backend (Pest on PostgreSQL, whole suite) | success (attempt 2, job 155854747721): 7514 passed, 4 skipped                                                            |
+| Frontend (lint + typecheck + unit)        | success (attempt 1): main 7421, admin 779, api-client 274, client-view 163, ui 47, design-tokens 42 (+1 todo)            |
+| Portal (lint + typecheck + unit + build)  | success (attempt 1)                                                                                                      |
+| E2E portal                                | success (attempt 1)                                                                                                      |
+| E2E main SPA                              | success (attempt 2, job 155854748196): the main suite 163 passed, every PL step after it passed, PL-8X included, 0 flaky |
+| E2E admin SPA                             | success: 2 passed                                                                                                        |
+| Walks agency 126, creator 146             | success (attempt 1)                                                                                                      |
+
+**The green tip for staging is `d21b27a7`.** Committed after it and not pushed: `309c2725` (the CLAUDE.md rule on locale changes, Pedram's ruling of 2026-12-19) and the commit with this record and rows 122 and 224; they change no build.
 
 ## Decided here (for the reviewer)
 
