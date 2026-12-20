@@ -469,6 +469,45 @@ test('the pop-up: pointing, the keyboard, Escape; it and its line cover no step 
       await expect(pop).toBeVisible()
       await ada.locator(T('wave-progress-legend')).hover()
       await expect(pop).toHaveCount(0)
+
+      // Tech-debt 224, a slow trip: the pointer RESTS on the way, longer than the old 600 ms, and the pop-up is still there.
+      await info.hover()
+      await expect(pop).toBeVisible()
+      // Measured again: pointing at the legend may have scrolled the page.
+      const from = await info.boundingBox()
+      const to = await pop.boundingBox()
+      if (from === null || to === null) throw new Error('no box')
+      const half = {
+        x: (from.x + from.width / 2 + to.x) / 2,
+        y: (from.y + from.height / 2 + to.y + to.height / 2) / 2,
+      }
+      await ada.mouse.move(half.x, half.y, { steps: 5 })
+      await ada.waitForTimeout(1_500)
+      expect(await pop.count(), `${id} at ${width}: resting on the way`).toBe(1)
+      // Nothing of the pop-up lies there: what the pointer rests on is the page's own.
+      const under = await ada.evaluate(
+        ({ x, y }) =>
+          document.elementFromPoint(x, y)?.closest('.pop, .join, .info') === null ? 'page' : 'ours',
+        half,
+      )
+      expect(under, `${id} at ${width}: nothing covers the way`).toBe('page')
+      // The thin line, where it turns, is part of the way too.
+      const turn = await ada.evaluate(() => {
+        const path = document.querySelector<SVGPathElement>('[data-test="progress-join"] path')!
+        const m = path.getScreenCTM()!
+        const p = path.getPointAtLength(path.getTotalLength() * 0.6)
+        return { x: p.x * m.a + m.e, y: p.y * m.d + m.f }
+      })
+      await ada.mouse.move(turn.x, turn.y, { steps: 5 })
+      await ada.waitForTimeout(1_500)
+      expect(await pop.count(), `${id} at ${width}: resting on the line`).toBe(1)
+      await ada.mouse.move(to.x + 20, to.y + to.height / 2, { steps: 5 })
+      await ada.waitForTimeout(900)
+      expect(await pop.count(), `${id} at ${width}: arrived`).toBe(1)
+      // A click elsewhere closes it although the pointer stands on the way.
+      await ada.mouse.move(half.x, half.y, { steps: 5 })
+      await ada.mouse.click(half.x, half.y)
+      await expect(pop).toHaveCount(0)
     }
   }
   await ada.setViewportSize({ width: 1600, height: 1000 })

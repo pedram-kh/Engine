@@ -4,13 +4,16 @@
  * click pins it. A second click, a click elsewhere or Escape closes it, and the focus stays where it was. The pop-up may be pointed at,
  * so its text can be read. The rail holds which one is open: one at a time.
  *
+ * Tech-debt 224: one that pointing opened stays while the pointer is on the "i", on the pop-up or on the way between them, however long
+ * the trip takes. Where the pointer is, is worked out on each move (`onTheWay`); nothing is laid over the steps for it.
+ *
  * PL-8X walk ruling R.X.13 (F): it stands in the free column to the right of the steps, joined to its "i" by a thin line that runs in the
  * strip between two steps, so it covers no step and no step's words.
  */
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 import type { ProgressRound } from '@/modules/editing/api/progress.api'
-import { joinPath, POP_WIDTH } from './progressCurves'
+import { joinPath, joinPoints, onTheWay, POP_WIDTH } from './progressCurves'
 import ProgressRoundStory from './ProgressRoundStory.vue'
 
 const props = defineProps<{
@@ -36,16 +39,12 @@ const popId = computed(() => `progress-pop-${props.id}`)
 const shown = computed(() => props.open === props.id)
 const amber = computed(() => props.rounds.some((r) => r.state === 'open'))
 const pop = ref<HTMLElement | null>(null)
+const button = ref<HTMLElement | null>(null)
+const drawing = ref<SVGElement | null>(null)
 const left = computed(() => Math.max(0, props.width - POP_WIDTH))
 /** The "earlier rounds" button starts at the picture's edge, so its line starts under the button. */
-const line = computed(() =>
-  joinPath(
-    { x: props.wide === true ? props.x + 8 : props.x, y: props.y },
-    props.join,
-    props.rail,
-    left.value,
-  ),
-)
+const start = computed(() => ({ x: props.wide === true ? props.x + 8 : props.x, y: props.y }))
+const line = computed(() => joinPath(start.value, props.join, props.rail, left.value))
 /** The card's own height, measured once it is there: it stands around its line and inside the picture. */
 const tall = ref(0)
 const top = computed(() =>
@@ -61,24 +60,56 @@ watch(
   { immediate: true },
 )
 
-/** The way from the "i" to its pop-up leads across the steps: time enough to make it before it closes. */
-const TRAVEL_MS = 600
+/** Once the pointer has left the "i", the way and the pop-up: a short grace for a slip. It is no limit on the trip itself. */
+const GRACE_MS = 250
 let timer: ReturnType<typeof setTimeout> | undefined
 function stay(): void {
   clearTimeout(timer)
+  timer = undefined
 }
+function leave(): void {
+  timer ??= setTimeout(() => {
+    timer = undefined
+    if (shown.value && !props.pinned) emit('update:open', null)
+  }, GRACE_MS)
+}
+function isNear(e: MouseEvent): boolean {
+  const info = button.value?.getBoundingClientRect()
+  const card = pop.value?.getBoundingClientRect()
+  const picture = drawing.value?.getBoundingClientRect()
+  if (info === undefined || card === undefined || picture === undefined) return false
+  const way = joinPoints(start.value, props.join, props.rail, left.value)
+  return onTheWay(
+    { x: e.clientX, y: e.clientY },
+    info,
+    card,
+    way.map((p) => ({ x: p.x + picture.left, y: p.y + picture.top })),
+  )
+}
+function follow(e: MouseEvent): void {
+  if (isNear(e)) stay()
+  else leave()
+}
+function watchPointer(): void {
+  document.addEventListener('mousemove', follow)
+  document.documentElement.addEventListener('mouseleave', leave)
+}
+function forgetPointer(): void {
+  stay()
+  document.removeEventListener('mousemove', follow)
+  document.documentElement.removeEventListener('mouseleave', leave)
+}
+watch(shown, (on) => {
+  if (!on) forgetPointer()
+})
+onBeforeUnmount(forgetPointer)
+/** The pointer came onto the "i" or the pop-up: from here on it is followed. */
 function enter(): void {
   stay()
   if (props.pinned) return
+  watchPointer()
   emit('update:open', props.id)
 }
-function leave(): void {
-  stay()
-  timer = setTimeout(() => {
-    if (shown.value && !props.pinned) emit('update:open', null)
-  }, TRAVEL_MS)
-}
-onBeforeUnmount(stay)
 
 function press(): void {
   stay()
@@ -106,6 +137,7 @@ function scroll(e: KeyboardEvent, by: number): void {
 
 <template>
   <button
+    ref="button"
     type="button"
     :class="['info', { 'info--amber': amber, 'info--on': shown, 'info--wide': wide }]"
     :style="{ left: `${x}px`, top: `${y}px` }"
@@ -114,7 +146,7 @@ function scroll(e: KeyboardEvent, by: number): void {
     :aria-describedby="shown ? popId : undefined"
     :data-test="`progress-info-${id}`"
     @mouseenter="enter"
-    @mouseleave="leave"
+    @mouseleave="follow"
     @focus="focus"
     @blur="blur"
     @click.stop="press"
@@ -125,6 +157,7 @@ function scroll(e: KeyboardEvent, by: number): void {
   </button>
   <svg
     v-if="shown"
+    ref="drawing"
     class="join"
     :width="width"
     :height="height"
@@ -137,8 +170,8 @@ function scroll(e: KeyboardEvent, by: number): void {
     v-if="shown"
     :class="['pop', { 'pop--amber': amber }]"
     :style="{ left: `${left}px`, top: `${top}px`, width: `${POP_WIDTH}px` }"
-    @mouseenter="stay"
-    @mouseleave="leave"
+    @mouseenter="enter"
+    @mouseleave="follow"
     @click.stop
   >
     <div

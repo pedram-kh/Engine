@@ -15,7 +15,10 @@ import {
   JOIN_TURN,
   joinHeight,
   joinPath,
+  joinPoints,
   layCurves,
+  LINE_REACH,
+  onTheWay,
   roundKey,
   type Foldable,
 } from './progressCurves'
@@ -140,6 +143,34 @@ describe('the line from an "i" to its pop-up (PL-8X walk R.X.13)', () => {
         }
       }
     }
+  })
+})
+
+describe('onTheWay (tech-debt 224)', () => {
+  const info = { left: 168, top: 379, right: 192, bottom: 403 }
+  const card = { left: 640, top: 100, right: 928, bottom: 300 }
+  // The strip lies lower than the pop-up, so the thin line runs outside the straight way to it.
+  const line = joinPoints({ x: 180, y: 391 }, 470, 240, 640)
+  const on = (x: number, y: number): boolean => onTheWay({ x, y }, info, card, line)
+
+  it('the "i", the pop-up, every point of a straight trip between them, and the thin line', () => {
+    expect(on(180, 391)).toBe(true)
+    expect(on(927, 299)).toBe(true)
+    for (let n = 0; n <= 20; n++)
+      for (const [x, y] of [
+        [660, 110],
+        [660, 290],
+      ] as const)
+        expect(on(180 + ((x - 180) * n) / 20, 391 + ((y - 391) * n) / 20)).toBe(true)
+    expect(on(450, 470)).toBe(true)
+    expect(on(450, 470 + LINE_REACH)).toBe(true)
+  })
+
+  it('not beyond them', () => {
+    expect(on(150, 391)).toBe(false) // left of the "i"
+    expect(on(450, 500)).toBe(false) // below the line
+    expect(on(300, 150)).toBe(false) // above the way
+    expect(on(940, 200)).toBe(false) // right of the pop-up
   })
 })
 

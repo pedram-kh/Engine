@@ -153,6 +153,55 @@ export function joinHeight(info: Point, others: Point[], gaps: number[], rail: n
   return free ?? near[0] ?? info.y
 }
 
+export interface Box {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+/** A pointer this near to the thin line is still on it. */
+export const LINE_REACH = 12
+
+/** The smallest shape without dents around these points, in order (monotone chain). */
+function hull(points: Point[]): Point[] {
+  const sorted = [...points].sort((a, b) => a.x - b.x || a.y - b.y)
+  const turn = (o: Point, a: Point, b: Point): number =>
+    (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x)
+  const half = (list: Point[]): Point[] => {
+    const out: Point[] = []
+    for (const p of list) {
+      while (out.length > 1 && turn(out[out.length - 2]!, out[out.length - 1]!, p) <= 0) out.pop()
+      out.push(p)
+    }
+    return out.slice(0, -1)
+  }
+  return [...half(sorted), ...half([...sorted].reverse())]
+}
+const corners = (b: Box): Point[] => [
+  { x: b.left, y: b.top },
+  { x: b.right, y: b.top },
+  { x: b.right, y: b.bottom },
+  { x: b.left, y: b.bottom },
+]
+
+/**
+ * Tech-debt 224: is the pointer on the "i", on its pop-up, or on the way from one to the other? The way is everything a straight move
+ * between the two can touch, and the thin line itself. It is worked out from where they stand; no element lies on the page for it.
+ */
+export function onTheWay(p: Point, info: Box, card: Box, line: Point[]): boolean {
+  const shape = hull([...corners(info), ...corners(card)])
+  const inside = shape.every((a, i) => {
+    const b = shape[(i + 1) % shape.length]!
+    return (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x) >= 0
+  })
+  return inside || line.slice(1).some((b, i) => toSegment(p, line[i]!, b) <= LINE_REACH)
+}
+
+/** The corners of the thin line: from the "i", slanted to the strip, then level to the pop-up's left edge. */
+export function joinPoints(info: Point, height: number, rail: number, popLeft: number): Point[] {
+  return [info, { x: rail - JOIN_TURN, y: height }, { x: popLeft, y: height }]
+}
+
 /** The thin line itself: from the "i", slanted to the strip, then level to the pop-up's left edge. */
 export function joinPath(info: Point, height: number, rail: number, popLeft: number): string {
   return `M${info.x},${info.y} L${rail - JOIN_TURN},${height} H${popLeft}`

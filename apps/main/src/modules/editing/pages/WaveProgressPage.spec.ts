@@ -382,25 +382,65 @@ describe('WaveProgressPage', () => {
     expect(pop.findAll('.story__todo')).toHaveLength(2)
   })
 
-  it('pointing opens and leaving closes, but the pop-up itself may be pointed at', async () => {
+  /** jsdom lays nothing out: the "i" at 100..124, its pop-up at 600..888 x 60..260, the drawing at the page's corner. */
+  function standThere(id: string): void {
+    const box = (node: Element, x: number, y: number, w: number, h: number): void => {
+      node.getBoundingClientRect = () => new DOMRect(x, y, w, h)
+    }
+    box(el(`progress-info-${id}`).element, 100, 100, 24, 24)
+    box(el(`progress-pop-${id}`).element, 600, 60, 288, 200)
+    box(el('progress-join').element, 0, 0, 0, 0)
+  }
+  const pointAt = (x: number, y: number): void => {
+    document.dispatchEvent(new MouseEvent('mousemove', { clientX: x, clientY: y }))
+  }
+  async function after(ms: number): Promise<string[]> {
+    vi.advanceTimersByTime(ms)
+    await flushPromises()
+    return pops()
+  }
+
+  it('tech-debt 224: it stays while the pointer is on the "i", on the way or on the pop-up, however long; it closes once it left all three', async () => {
+    vi.useFakeTimers()
+    await open()
+    const shown = ['progress-pop-agency-1']
+    await el('progress-info-agency-1').trigger('mouseenter')
+    expect(pops()).toEqual(shown)
+    standThere('agency-1')
+    await el('progress-info-agency-1').trigger('mouseleave', { clientX: 126, clientY: 112 })
+    expect(await after(5000)).toEqual(shown) // just off the "i", on the way
+    pointAt(360, 130) // halfway, and resting there
+    expect(await after(5000)).toEqual(shown)
+    pointAt(700, 200) // on the pop-up
+    expect(await after(5000)).toEqual(shown)
+    pointAt(360, 130) // and back again
+    expect(await after(5000)).toEqual(shown)
+
+    pointAt(360, 700) // off all three: a slip is forgiven, staying away is not
+    expect(await after(200)).toEqual(shown)
+    pointAt(360, 130)
+    expect(await after(5000)).toEqual(shown)
+    pointAt(360, 700)
+    pointAt(361, 701) // moving on does not start the grace again
+    expect(await after(200)).toEqual(shown)
+    pointAt(362, 702)
+    expect(await after(60)).toEqual([])
+  })
+
+  it('a click elsewhere closes it on the way too, and the pointer leaving the window closes it', async () => {
     vi.useFakeTimers()
     await open()
     const i = el('progress-info-agency-1')
     await i.trigger('mouseenter')
+    standThere('agency-1')
+    pointAt(360, 130)
+    document.body.click()
+    expect(await after(0)).toEqual([])
+
+    await i.trigger('mouseenter')
     expect(pops()).toEqual(['progress-pop-agency-1'])
-    await i.trigger('mouseleave')
-    await el('progress-pop-agency-1').element.parentElement!.dispatchEvent(new Event('mouseenter'))
-    vi.advanceTimersByTime(500)
-    await flushPromises()
-    expect(pops()).toEqual(['progress-pop-agency-1'])
-    el('progress-pop-agency-1').element.parentElement!.dispatchEvent(new Event('mouseleave'))
-    // R.X.13: the way across the steps takes a moment, so it waits a little before it closes.
-    vi.advanceTimersByTime(400)
-    await flushPromises()
-    expect(pops()).toEqual(['progress-pop-agency-1'])
-    vi.advanceTimersByTime(400)
-    await flushPromises()
-    expect(pops()).toEqual([])
+    document.documentElement.dispatchEvent(new MouseEvent('mouseleave'))
+    expect(await after(300)).toEqual([])
   })
 
   it('a click pins it: leaving or pointing at another does not close it; a second click does', async () => {
