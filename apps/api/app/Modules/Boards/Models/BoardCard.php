@@ -8,6 +8,7 @@ use App\Core\Concerns\HasUlid;
 use App\Core\Tenancy\BelongsToAgency;
 use App\Modules\Boards\Database\Factories\BoardCardFactory;
 use App\Modules\Campaigns\Models\CampaignAssignment;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -24,7 +25,8 @@ use Illuminate\Support\Carbon;
  * The `assignment_id` UNIQUE backs firstOrCreate idempotency across the
  * CreateBoardCard invite listener + the lazy GET card-heal (D-5).
  *
- * `position` is present per §10 but INERT in P1 (intra-column ordering is P2).
+ * `position` is present per §10 but INERT in P1 (intra-column ordering is P2): every card holds 0, so it orders nothing.
+ * The order the board answers in is {@see self::scopeInColumnOrder()}.
  *
  * @property int $id
  * @property string $ulid
@@ -86,6 +88,24 @@ final class BoardCard extends Model
     public function movements(): HasMany
     {
         return $this->hasMany(BoardCardMovement::class, 'card_id');
+    }
+
+    /**
+     * The one fixed order of a column's cards (tech-debt 122): by the time the card entered the column it is in, then by id.
+     * That time is the card's last movement INTO its present column, or, for a card that never moved there (or whose column
+     * a board reset replaced, which writes no movement), the time the card was made. Without a stated order PostgreSQL
+     * answers in the table's physical order, which changes when a row is updated. Read inside the same query: no extra one.
+     *
+     * @param  Builder<BoardCard>  $query
+     */
+    public function scopeInColumnOrder(Builder $query): void
+    {
+        $query
+            ->orderByRaw(
+                'COALESCE((SELECT MAX(m.created_at) FROM board_card_movements m'
+                .' WHERE m.card_id = board_cards.id AND m.to_column_id = board_cards.column_id), board_cards.created_at)',
+            )
+            ->orderBy('board_cards.id');
     }
 
     /**

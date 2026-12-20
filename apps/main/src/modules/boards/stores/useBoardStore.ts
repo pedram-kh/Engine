@@ -112,8 +112,24 @@ export const useBoardStore = defineStore('board', () => {
   // ---------------------------------------------------------------
   // Internal mutators
   // ---------------------------------------------------------------
-  function setCardColumn(cardUlid: string, columnId: string | null): void {
-    cards.value = cards.value.map((c) => (c.id === cardUlid ? withColumn(c, columnId) : c))
+  /**
+   * A dropped card goes to the END of its new column: the server orders a column by the time a card entered it
+   * (`BoardCard::scopeInColumnOrder`), so it stands in the same place after a reload. The spot inside the column is not stored.
+   */
+  function moveToEndOf(cardUlid: string, columnId: string): void {
+    const card = cards.value.find((c) => c.id === cardUlid)
+    if (card === undefined) return
+    cards.value = [...cards.value.filter((c) => c.id !== cardUlid), withColumn(card, columnId)]
+  }
+
+  /** A refused move: back in its column, before the card it stood before. */
+  function putBack(cardUlid: string, columnId: string | null, nextUlid: string | null): void {
+    const card = cards.value.find((c) => c.id === cardUlid)
+    if (card === undefined) return
+    const rest = cards.value.filter((c) => c.id !== cardUlid)
+    const at = nextUlid === null ? -1 : rest.findIndex((c) => c.id === nextUlid)
+    rest.splice(at === -1 ? rest.length : at, 0, withColumn(card, columnId))
+    cards.value = rest
   }
 
   function applyServerCard(card: BoardCardResource): void {
@@ -219,9 +235,12 @@ export const useBoardStore = defineStore('board', () => {
     const originColumnId = cardColumnId(card)
     if (originColumnId === targetColumnUlid) return true // already there — no-op
 
+    const origin = originColumnId === null ? [] : (cardsByColumn.value[originColumnId] ?? [])
+    const nextUlid = origin[origin.findIndex((x) => x.id === cardUlid) + 1]?.id ?? null
+
     lastMoveError.value = null
 
-    setCardColumn(cardUlid, targetColumnUlid) // optimistic
+    moveToEndOf(cardUlid, targetColumnUlid) // optimistic
     markInFlight(cardUlid)
     try {
       const res = await boardApi.moveCard(a, c, cardUlid, { target_column_id: targetColumnUlid })
@@ -229,7 +248,7 @@ export const useBoardStore = defineStore('board', () => {
       return true
     } catch (err) {
       lastMoveError.value = err instanceof ApiError ? err.code : null
-      setCardColumn(cardUlid, originColumnId) // revert to origin (D-3)
+      putBack(cardUlid, originColumnId, nextUlid) // revert to origin (D-3)
       return false
     } finally {
       clearInFlight(cardUlid)

@@ -173,6 +173,42 @@ describe('useBoardStore — optimistic move + revert (load-bearing #1)', () => {
   })
 })
 
+describe('useBoardStore — the order inside a column (tech-debt 122)', () => {
+  const three = () =>
+    board(
+      [col('c1', 1), col('c2', 2)],
+      [card('k1', 'c1'), card('k2', 'c1'), card('k3', 'c2'), card('k4', 'c1')],
+    )
+  const ids = (store: ReturnType<typeof useBoardStore>, c: string): string[] =>
+    (store.cardsByColumn[c] ?? []).map((x) => x.id)
+
+  it('a dropped card stands last in its new column at once, as the server will answer it', async () => {
+    mockApi.show.mockResolvedValue({ data: three() })
+    mockApi.moveCard.mockResolvedValue({ data: card('k1', 'c2') })
+    const store = useBoardStore()
+    await store.load(AGENCY, CAMPAIGN)
+    const move = store.moveCard('k1', 'c2')
+    expect(ids(store, 'c2')).toEqual(['k3', 'k1'])
+    await move
+    expect(ids(store, 'c2')).toEqual(['k3', 'k1'])
+    expect(ids(store, 'c1')).toEqual(['k2', 'k4'])
+  })
+
+  it('a refused card goes back to the place it had', async () => {
+    mockApi.show.mockResolvedValue({ data: three() })
+    mockApi.moveCard.mockRejectedValue(
+      new ApiError({ status: 422, code: 'validation.failed', message: 'no' }),
+    )
+    const store = useBoardStore()
+    await store.load(AGENCY, CAMPAIGN)
+    await store.moveCard('k2', 'c2')
+    expect(ids(store, 'c1')).toEqual(['k1', 'k2', 'k4'])
+    await store.moveCard('k4', 'c2')
+    expect(ids(store, 'c1')).toEqual(['k1', 'k2', 'k4'])
+    expect(ids(store, 'c2')).toEqual(['k3'])
+  })
+})
+
 describe('useBoardStore — reconcile skip-while-pending (load-bearing #2)', () => {
   it('takes the server column for a NON-pending card', async () => {
     mockApi.show.mockResolvedValue({
