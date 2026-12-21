@@ -1,6 +1,6 @@
 # Three small fixes on `pl`, 2026-12-20: the board's card order, the Progress pop-up, the Accept box — review
 
-**Status:** A, B and C built and committed on `pl`, **not pushed, not deployed, not walked**. They go to staging together with the next build, in one deploy (Pedram, 2026-12-21).
+**Status:** A, B and C built and committed on `pl`, **pushed at `e2a44d96`, CI 50760916379 green (2026-12-21); not deployed, not walked**. They go to staging together with the next build, in one deploy (Pedram, 2026-12-21).
 **Rulings:** Pedram, 2026-12-20 (A: tech-debt 227 and 223; B: 224; C: 122) and 2026-12-21 (A: the small version; C: a dropped card at the bottom of its column is accepted).
 
 ## PROD-DATA RISK: NONE
@@ -27,9 +27,9 @@ No migration, no data command, no row written by any part. Part C is server code
 
 **Ruling (2026-12-21): the small version.** Built for a campaign for a wave with the hand-off flag on, the server's own rule (`WaveWording::applies`); with the flag off, and on every normal campaign, the box is the one it was.
 
-- **No fee field.** The box's other offer fields ("per", the description, the attachment) are gone there too: the server reads none of them on this path (`AcceptApplicationRequest`), so what was typed vanished as the fee did. Only `acknowledged` is sent. **The ruling named the fee only; the rest is for Pedram to confirm.**
+- **No fee field.** The box's other offer fields ("per", the description, the attachment) are gone there too: the server reads none of them on this path (`AcceptApplicationRequest`), so what was typed vanished as the fee did. Only `acknowledged` is sent. The ruling named the fee only; Pedram approved the rest on 2026-12-21.
 - **The sentence**, as ruled: "Accepting makes {name} a candidate for this campaign. They are not told now. They are told "Confirmed" when you send the brief, or "Not selected" if you decide against them."
-- **Two words beside it that would have contradicted it:** the button reads "Accept" (an existing text) instead of "Send offer", and the message after it "{name} is now a candidate." (new) instead of "Offer sent to {name}." Not in the ruling's words; for Pedram to confirm.
+- **Two words beside it that would have contradicted it:** the button reads "Accept" (an existing text) instead of "Send offer", and the message after it "{name} is now a candidate." (new) instead of "Offer sent to {name}." Not in the ruling's words; approved by Pedram on 2026-12-21.
 - **The creator's "Fee" line** is not drawn on a campaign for a wave where no fee is stored: the assignment page and the campaigns list, in the web and the phone layout. Where a fee was offered it stays, and normal campaigns are unchanged.
 - **No server code.** Two new texts in 24 languages, English by hand, 23 machine-written and not read by a native speaker; each quotes the very words of the creator's status chips.
 
@@ -90,4 +90,4 @@ The first version of the PostgreSQL test stayed green under C1 and C3: it proved
 
 ## Not run, not proven
 
-The Audit, Erasure and Tenancy folders: CI. The PL-6 to PL-8 browser specs not named above: CI. The phone app itself (its layout was seen in a 390 px browser). The 23 translations by a native speaker. Staging and the walk.
+Not run here, green in CI 50760916379: the Audit, Erasure and Tenancy folders and the browser specs not named above. Not proven: The phone app itself (its layout was seen in a 390 px browser). The 23 translations by a native speaker. Staging and the walk.
