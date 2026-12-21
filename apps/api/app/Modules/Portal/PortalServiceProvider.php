@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Portal;
 
+use App\Modules\Portal\Console\CheckStorageOrigin;
 use App\Modules\Portal\Console\PruneSeenRecords;
 use App\Modules\Portal\Console\SweepOnboardingUploads;
 use App\Modules\Portal\Events\ClientCodeIssued;
@@ -42,7 +43,7 @@ final class PortalServiceProvider extends ServiceProvider
         Feature::define(PortalEnabled::NAME, PortalEnabled::default());
         Feature::define(ClientOnboardingEnabled::NAME, ClientOnboardingEnabled::default());
         if ($this->app->runningInConsole()) {
-            $this->commands([PruneSeenRecords::class, SweepOnboardingUploads::class]);
+            $this->commands([CheckStorageOrigin::class, PruneSeenRecords::class, SweepOnboardingUploads::class]);
         }
 
         Event::listen(ClientPersonInvited::class, SendClientInvitation::class);

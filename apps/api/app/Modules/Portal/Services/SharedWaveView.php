@@ -154,7 +154,7 @@ final class SharedWaveView
                     continue;
                 }
                 $shared = $this->isShared($shares, $section, $market->id);
-                $sections[] = ['section' => $section->value] + ($shared ? $this->counts($wave, $market, $section) : ['shared' => false, 'count' => null, 'approved' => null]);
+                $sections[] = ['section' => $section->value] + ($shared ? $this->counts($wave, $market, $section) : ['shared' => false, 'count' => null, 'approved' => null, 'decision' => null]);
             }
             $out[] = ['id' => $market->ulid, 'code' => $market->code, 'name' => $market->name, 'sections' => $sections];
         }
@@ -163,7 +163,7 @@ final class SharedWaveView
         return ['data' => [
             'id' => $wave->ulid,
             'name' => $wave->name,
-            'usps' => $usps ? ['shared' => true, 'count' => WaveUsp::query()->where('wave_id', $wave->id)->count(), 'approved' => null] : ['shared' => false, 'count' => null, 'approved' => null],
+            'usps' => $usps ? ['shared' => true, 'count' => WaveUsp::query()->where('wave_id', $wave->id)->count(), 'approved' => null, 'decision' => $this->sectionDecision($wave, ShareSection::Usps, null)] : ['shared' => false, 'count' => null, 'approved' => null, 'decision' => null],
             'markets' => $out,
         ]];
     }
@@ -556,16 +556,30 @@ final class SharedWaveView
     }
 
     /**
+     * Staging walk B4 (2026-12-21): the client's current decision on a whole section (USPs, Personas, Messaging matrix), for the step bar:
+     * approved, changes_requested, or null (no answer, or an undone one). The newest answer is the current one, as on the section's own page.
+     * SHOWN ONLY (PL-5.1 ruling 5): it opens and locks nothing. A section answered item by item (concepts, creators, scripts) has none.
+     */
+    private function sectionDecision(Wave $wave, ShareSection $section, ?int $marketId): ?string
+    {
+        $status = (string) ClientAnswers::currentSectionAnswer($wave->id, $section->value, $marketId)?->status;
+
+        return in_array($status, ['approved', 'changes_requested'], true) ? $status : null;
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function counts(Wave $wave, WaveMarket $market, ShareSection $section): array
     {
         $count = 0;
         $approved = null;
+        $decision = null;
         switch ($section) {
             case ShareSection::Personas:
             case ShareSection::Matrix:
                 $count = WavePersona::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->count();
+                $decision = $this->sectionDecision($wave, $section, $market->id);
                 break;
             case ShareSection::Concepts:
                 $ids = WaveClientConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->pluck('concept_id');
@@ -595,7 +609,7 @@ final class SharedWaveView
                 break;
         }
 
-        return ['shared' => true, 'count' => $count, 'approved' => $approved];
+        return ['shared' => true, 'count' => $count, 'approved' => $approved, 'decision' => $decision];
     }
 
     /**

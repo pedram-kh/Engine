@@ -58,9 +58,9 @@ it('answers every route with exactly the decided fields', function (): void {
 
     $header = $a->get("waves/{$wv}")->assertOk()->json('data');
     expect(keysOf($header))->toBe(['id', 'markets', 'name', 'usps'])
-        ->and(keysOf($header['usps']))->toBe(['approved', 'count', 'shared'])
+        ->and(keysOf($header['usps']))->toBe(['approved', 'count', 'decision', 'shared'])
         ->and(keysOf($header['markets'][0]))->toBe(['code', 'id', 'name', 'sections'])
-        ->and(keysOf($header['markets'][0]['sections'][0]))->toBe(['approved', 'count', 'section', 'shared'])
+        ->and(keysOf($header['markets'][0]['sections'][0]))->toBe(['approved', 'count', 'decision', 'section', 'shared'])
         ->and(array_column($header['markets'][0]['sections'], 'section'))->toBe(['personas', 'matrix', 'concepts', 'creators', 'scripts']);
 
     $sections = [$a->get("waves/{$wv}/usps")->json(), $a->get("waves/{$wv}/markets/{$sk}/personas")->json(), $a->get("waves/{$wv}/markets/{$sk}/matrix")->json()];
