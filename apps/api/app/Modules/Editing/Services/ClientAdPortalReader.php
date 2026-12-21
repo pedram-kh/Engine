@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Editing\Services;
 
 use App\Modules\Agencies\Models\Agency;
+use App\Modules\Brands\Models\Brand;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Editing\Models\ClientAdBatch;
 use App\Modules\Editing\Models\ClientAdBatchItem;
@@ -13,6 +14,7 @@ use App\Modules\Editing\Models\EditingAd;
 use App\Modules\Editing\Models\EditingAdVersion;
 use App\Modules\Editing\Models\EditingComment;
 use App\Modules\Editing\Models\EditingJob;
+use App\Modules\Editing\Progress\WaveAdsApproved;
 use App\Modules\Portal\Models\ClientPerson;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\WaveCreator;
@@ -30,7 +32,7 @@ use Illuminate\Support\Collection;
  */
 final class ClientAdPortalReader
 {
-    /** @return array{batches: list<array<string, mixed>>} */
+    /** @return array{batches: list<array<string, mixed>>, approved_waves: list<array<string, mixed>>} */
     public function batches(ClientPerson $person): array
     {
         $batches = ClientAdWall::batches($person);
@@ -52,7 +54,7 @@ final class ClientAdPortalReader
             'send_number' => $b->send_count,
             'item_count' => (int) ($counts->get($b->id)->n ?? 0),
             'creator_count' => (int) ($counts->get($b->id)->j ?? 0),
-        ])->all())];
+        ])->all()), 'approved_waves' => $this->approvedWaves($person, $batches)];
     }
 
     /** @return array<string, mixed> */
@@ -66,8 +68,9 @@ final class ClientAdPortalReader
         $creators = [];
         foreach ($items as $i) {
             $key = $facts['folder'][$i->id];
-            $creators[$key] ??= ['id' => $key, 'name' => $facts['creator'][$i->id], 'market' => $facts['market'][$i->id], 'item_count' => 0, 'decided_count' => 0];
+            $creators[$key] ??= ['id' => $key, 'name' => $facts['creator'][$i->id], 'market' => $facts['market'][$i->id], 'item_count' => 0, 'decided_count' => 0, 'unread_replies' => 0];
             $creators[$key]['item_count']++;
+            $creators[$key]['unread_replies'] += ($facts['replies'][$i->id]['unread'] ?? false) ? 1 : 0;
             $creators[$key]['decided_count'] += isset($facts['drafts'][$i->id]) || isset($facts['decisions'][$i->id]) ? 1 : 0;
         }
         // RQ7: Submit needs a decision on every ad of the CURRENT sending only.
@@ -90,6 +93,8 @@ final class ClientAdPortalReader
             'creators' => array_values($creators),
             'counts' => ['items' => $items->count(), 'approved' => $all['approved'], 'changes_requested' => $all['changes'], 'not_reviewed' => $items->count() - $all['approved'] - $all['changes'], 'earlier' => $items->count() - $current->count()],
             'submitted' => $submitted,
+            // Staging walk C14: the ads where the agency replied and this person has not opened it, earlier sendings included, newest sending first.
+            'unread_replies' => $this->unreadReplies($person, $batch),
             'can_submit' => ! $submitted && $current->isNotEmpty() && $decidedNow === $current->count(),
             // R.6.15 (F15): the approved ads this person may download now: only once the sending is submitted and while downloads are on.
             'downloads' => ! $submitted || ! $batch->downloads_enabled ? [] : array_values($items
@@ -165,6 +170,42 @@ final class ClientAdPortalReader
         ];
     }
 
+    /**
+     * Staging walk C15: the waves where this brand approved EVERY ad ({@see WaveAdsApproved}), with the ads it may download now (approved
+     * ones of a batch with downloads on, by the ids the batch's own download already takes). Newest wave first.
+     *
+     * @param  Collection<int, ClientAdBatch>  $batches
+     * @return list<array<string, mixed>>
+     */
+    private function approvedWaves(ClientPerson $person, Collection $batches): array
+    {
+        $brand = Brand::query()->withoutGlobalScopes()->whereKey($person->brand_id)->first();
+        $out = [];
+        foreach (Wave::query()->withoutGlobalScopes()->whereIn('id', $batches->pluck('wave_id')->unique()->all())->orderByDesc('id')->get() as $wave) {
+            $done = $brand === null ? null : WaveAdsApproved::of($wave, $brand);
+            if ($done === null) {
+                continue;
+            }
+            $free = ClientAdApprovals::library($person->agency_id, $person->brand_id, $wave->id)->filter(static fn (array $e): bool => $e['batch']->downloads_enabled);
+            $out[] = [
+                'wave' => ['id' => $wave->ulid, 'name' => $wave->name], 'count' => $done['count'], 'approved_at' => $done['approved_at'],
+                'downloads' => array_values($free->map(static fn (array $e): array => ['id' => $e['item']->ulid, 'label' => $e['item']->client_label])->all()),
+            ];
+        }
+
+        return $out;
+    }
+
+    /** @return list<array{item: string, label: string}> */
+    private function unreadReplies(ClientPerson $person, ClientAdBatch $batch): array
+    {
+        $items = ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNotIn('ad_id', ClientAdWall::retiredAds())->orderByDesc('id')->get();
+        $replies = ClientAdReplies::of($person, $items);
+
+        return array_values($items->filter(static fn (ClientAdBatchItem $i): bool => $replies[$i->id]['unread'] ?? false)
+            ->map(static fn (ClientAdBatchItem $i): array => ['item' => $i->ulid, 'label' => $i->client_label])->all());
+    }
+
     /** @return Collection<int, ClientAdBatchItem> the items the client sees (R.5.14: never a retired ad's) */
     private function liveItems(ClientAdBatch $batch): Collection
     {
@@ -186,7 +227,7 @@ final class ClientAdPortalReader
      * Everything the cards need, read once for a set of items. `$person` null: the agency's preview, which reads no draft and no comment.
      *
      * @param  Collection<int, ClientAdBatchItem>  $items
-     * @return array{folder: array<int, string>, creator: array<int, string|null>, market: array<int, array{code: string, name: string}|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>, decisions: array<int, string>}
+     * @return array{folder: array<int, string>, creator: array<int, string|null>, market: array<int, array{code: string, name: string}|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, replies: array<int, array{count: int, unread: bool}>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>, decisions: array<int, string>}
      */
     private function facts(?ClientPerson $person, Collection $items): array
     {
@@ -221,13 +262,13 @@ final class ClientAdPortalReader
 
         return [
             'folder' => $folder, 'creator' => $creator, 'market' => $market, 'drafts' => $drafts->all(), 'people' => $people->all(),
-            'comments' => array_map('intval', $comments->all()), 'versions' => $versions, 'thumbs' => ClientAdMedia::thumbnails($items),
+            'comments' => array_map('intval', $comments->all()), 'replies' => $person === null ? [] : ClientAdReplies::of($person, $items), 'versions' => $versions, 'thumbs' => ClientAdMedia::thumbnails($items),
             'decisions' => ClientAdApprovals::decisions($items),
         ];
     }
 
     /**
-     * @param  array{folder: array<int, string>, creator: array<int, string|null>, market: array<int, array{code: string, name: string}|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>, decisions: array<int, string>}  $facts
+     * @param  array{folder: array<int, string>, creator: array<int, string|null>, market: array<int, array{code: string, name: string}|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, replies: array<int, array{count: int, unread: bool}>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>, decisions: array<int, string>}  $facts
      * @return array<string, mixed>
      */
     private function card(ClientAdBatchItem $i, array $facts, ClientAdBatch $batch): array
@@ -244,6 +285,8 @@ final class ClientAdPortalReader
             'thumbnail_url' => $facts['thumbs'][$i->id] ?? null,
             'sent_at' => $i->created_at->toIso8601String(),
             'comment_count' => $facts['comments'][$i->id] ?? 0,
+            // Staging walk C14: how many replies the agency wrote on this ad, and whether this person has one they did not open yet.
+            'replies' => $facts['replies'][$i->id] ?? ['count' => 0, 'unread' => false],
             'draft' => $d === null ? null : [
                 'decision' => $d->decision, 'note' => $d->note, 'revision' => $d->revision, 'decided_at' => $d->decided_at->toIso8601String(),
                 // NULL: the person was deleted ("a former client contact").

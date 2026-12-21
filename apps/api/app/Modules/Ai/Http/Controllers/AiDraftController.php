@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Modules\Ai\Http\Controllers;
 
 use App\Core\Errors\ErrorResponse;
-use App\Core\Tenancy\CurrentAgencyRole;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Ai\Drafting\Asked;
 use App\Modules\Ai\Drafting\Languages;
@@ -68,10 +67,10 @@ final class AiDraftController
 
     public function status(Request $request, Agency $agency, Brand $brand, string $wave): JsonResponse
     {
-        return $this->guarded($request, $agency, $brand, $wave, 'view', function () use ($request, $agency): JsonResponse {
+        return $this->guarded($request, $agency, $brand, $wave, 'view', function () use ($agency): JsonResponse {
             return response()->json(['data' => [
                 'available' => $this->provider->unavailable() === null,
-                'budget' => AiPresenter::budget($this->ledger->overview($agency->id), CurrentAgencyRole::canManage($this->actor($request))),
+                'budget' => AiPresenter::budget($this->ledger->overview($agency->id)),
                 'file_max_bytes' => AiRuns::FILE_MAX_BYTES,
             ]]);
         });

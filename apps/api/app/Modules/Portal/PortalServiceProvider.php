@@ -60,6 +60,12 @@ final class PortalServiceProvider extends ServiceProvider
 
             return Limit::perMinute(30)->by('portal-comments:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
         });
+        // Staging walk C1, C14: "I have read this reply", one small write per opened conversation.
+        RateLimiter::for('portal-replies-read', static function (Request $request): Limit {
+            $person = $request->attributes->get('client_person');
+
+            return Limit::perMinute(120)->by('portal-replies-read:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
+        });
         // PL-6X.1: one person's questionnaire writes (an autosave per field, so a higher ceiling than a comment) and file calls.
         RateLimiter::for('portal-questionnaire', static function (Request $request): Limit {
             $person = $request->attributes->get('client_person');

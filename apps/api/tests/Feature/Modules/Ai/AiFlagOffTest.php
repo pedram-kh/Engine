@@ -60,7 +60,7 @@ it('flag off: every AI route answers 404 not_found and writes nothing; flag on: 
     $w = AI::world(limits: false);
     $platform = User::factory()->platformAdmin()->withTwoFactor()->createOne();
     $routes = aiRoutes($w);
-    expect(array_column($routes, 0))->toHaveCount(20);
+    expect(array_column($routes, 0))->toHaveCount(21);
 
     Feature::deactivate($flag);
     foreach ($routes as [$name, $method, $url]) {

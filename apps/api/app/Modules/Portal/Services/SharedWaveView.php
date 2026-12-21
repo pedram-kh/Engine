@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Portal\Services;
 
+use App\Modules\Agencies\Models\Agency;
 use App\Modules\Creators\Enums\VerificationLevel;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Creators\Models\CreatorPortfolioItem;
@@ -261,11 +262,15 @@ final class SharedWaveView
         $concepts = WaveConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->whereIn('id', $ticked)
             ->orderBy('position')->orderBy('id')->with(['persona', 'chips.usp', 'images', 'links'])->get();
         $newest = ClientAnswers::conceptLatest(array_values(array_map('intval', $concepts->modelKeys())));
-        $copies = ConceptVersions::latestOf(array_values(array_map('intval', $concepts->modelKeys())));
+        $copies = ConceptVersions::latestTwoOf(array_values(array_map('intval', $concepts->modelKeys())));
+        $agency = Agency::query()->withoutGlobalScopes()->whereKey($wave->agency_id)->value('name');
 
-        $rows = $concepts->map(function (WaveConcept $c) use ($newest, $copies, $wave): array {
+        $rows = $concepts->map(function (WaveConcept $c) use ($newest, $copies, $wave, $agency): array {
             $latest = $newest[$c->id] ?? null;
-            $copy = $copies[$c->id] ?? null;
+            $copy = $copies[$c->id]['copy'] ?? null;
+            $before = $copies[$c->id]['before'] ?? null;
+            // Staging walk C2: sent again after a change, and not answered yet: what differs from the copy before. The agency's name, never a person's.
+            $changed = $copy !== null && $before !== null && $c->status->value === 'awaiting' ? ConceptVersions::changedFields($before, $copy) : [];
             // PL-5.1 ruling 6: what the client reads is the newest FROZEN copy (what was put forward), never the live concept; a concept with
             // no copy yet (rows from before copies) reads live.
             $f = $copy === null ? null : (array) $copy->content;
@@ -287,6 +292,7 @@ final class SharedWaveView
                 'cta' => $f === null ? $c->cta : $f['cta'],
                 'usps' => $f === null ? $c->chips->map(static fn ($chip): array => ['title' => $chip->usp->title, 'color_key' => $chip->usp->color_key->value])->values()->all() : array_values((array) $f['usps']),
                 'copy' => $copy === null ? null : (int) $copy->number,
+                'updated' => $copy === null || $changed === [] ? null : ['at' => $copy->made_at->toIso8601String(), 'by' => $agency, 'fields' => $changed],
                 'changed_since_approval' => $c->status->value === 'approved' && ConceptVersions::changedSince($c, $copy),
                 'images' => $f === null
                     ? $c->images->filter(static fn (WaveConceptImage $i): bool => $i->status === WaveConceptImage::READY)->map(static fn (WaveConceptImage $i): array => ['id' => $i->ulid, 'has_thumbnail' => $i->thumb_key !== null])->values()->all()

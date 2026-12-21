@@ -13,6 +13,7 @@ use App\Modules\Editing\Services\ClientAdDrafts;
 use App\Modules\Editing\Services\ClientAdLibrary;
 use App\Modules\Editing\Services\ClientAdMedia;
 use App\Modules\Editing\Services\ClientAdPortalReader;
+use App\Modules\Editing\Services\ClientAdReplies;
 use App\Modules\Editing\Services\ClientAdSubmit;
 use App\Modules\Editing\Services\ClientAdWall;
 use App\Modules\Editing\Services\EditingRefused;
@@ -68,6 +69,16 @@ final class PortalAdsController
     public function comments(Request $request, string $item): JsonResponse
     {
         return $this->onItem($request, $item, fn (ClientPerson $p, ClientAdBatch $b, ClientAdBatchItem $i): array => $this->conversation->list($p, $b, $i));
+    }
+
+    /** Staging walk C14: this person has the ad's conversation open; `reply` is the newest agency reply they were shown. */
+    public function repliesRead(Request $request, string $item): JsonResponse
+    {
+        return $this->onItem($request, $item, function (ClientPerson $p, ClientAdBatch $b, ClientAdBatchItem $i) use ($request): array|JsonResponse {
+            $in = $this->validate($request, ['reply' => ['required', 'string', 'size:26']]);
+
+            return $in instanceof JsonResponse ? $in : ClientAdReplies::read($p, $i, (string) $in['reply']);
+        });
     }
 
     public function addComment(Request $request, string $item): JsonResponse

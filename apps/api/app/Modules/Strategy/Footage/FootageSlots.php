@@ -103,6 +103,7 @@ final class FootageSlots
             }
             $slot->retired_at = Carbon::now();
             $slot->save();
+            FootageKeptClips::release([$slot->id]);
             $out['retired']++;
             $open = FootageClip::query()->withoutGlobalScopes()->where('slot_id', $slot->id)->whereIn('status', FootageClip::OPEN)->lockForUpdate()->first();
             if ($open !== null) {

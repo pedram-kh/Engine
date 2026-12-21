@@ -69,7 +69,7 @@ function qgPortalRoutes(): array
 it('with the flag off every portal questionnaire route is the SAME fixed 404 as a stranger id, and no row is written', function (): void {
     $w = QuestionnaireWorld::build(send: true, flag: true);
     $routes = qgPortalRoutes();
-    expect(count($routes))->toBe(16);
+    expect(count($routes))->toBe(17);
     $stranger = $w['anna']->get('questionnaire/files/01JZZZZZZZZZZZZZZZZZZZZZZZ/download');
     $stranger->assertNotFound();
     $fixed = $stranger->getContent();

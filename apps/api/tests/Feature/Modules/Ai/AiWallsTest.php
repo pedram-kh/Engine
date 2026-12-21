@@ -44,7 +44,7 @@ function aiWall(array $w, User $who, string $run, string $draft): array
     $out = [];
     foreach (Route::getRoutes()->getRoutes() as $r) {
         $name = (string) $r->getName();
-        if (! str_starts_with($name, 'ai.')) {
+        if (! str_starts_with($name, 'ai.') || $name === 'ai.usage') {   // the month's amount is the admin's only: AiUsageTest
             continue;
         }
         $suffix = explode('/ai', $r->uri(), 2)[1];

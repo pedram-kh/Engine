@@ -68,7 +68,8 @@ final class BoardCardResource extends JsonResource
                 // PL-5.1 C8 — the client's current answer on the creator, only for a creator put forward to the client.
                 ...(($client = WaveScriptProgress::clientAnswerFor($request, $card->assignment?->creator_id)) === null ? [] : ['client_answer' => $client]),
                 // PL-6.2 F4 — the brief was sent (and not declined): the agency's chip reads "Confirmed". Flag on and a sent brief only.
-                ...($assignment !== null && HandoffBriefMarker::sent($request, (int) $assignment->campaign_id, (int) $assignment->id) ? ['brief_sent' => true] : []),
+                // Staging walk C6, C12 — `brief`: sent or acknowledged, and its three dates (from the same one query).
+                ...($assignment !== null && ($brief = HandoffBriefMarker::brief($request, (int) $assignment->campaign_id, (int) $assignment->id)) !== null ? ['brief_sent' => true, 'brief' => $brief] : []),
                 ...($assignment !== null && ($footage = HandoffBriefMarker::footage($request, (int) $assignment->campaign_id, (int) $assignment->id)) !== null ? ['footage' => $footage] : []),
                 // PL-7.3 walk C5 — the "Ads: …" chip: a wave board, the editing flag on, and a job of this creator sent for review.
                 ...($assignment !== null && ($ads = EditingBoardMarker::ads($request, (int) $assignment->campaign_id, (int) $assignment->id)) !== null ? ['ads' => $ads] : []),

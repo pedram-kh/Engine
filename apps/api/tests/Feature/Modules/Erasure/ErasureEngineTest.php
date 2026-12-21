@@ -322,6 +322,9 @@ it('keeps every KEEP column of every row it anonymises or scrubs (the other part
         foreach ($rows as $id => $old) {
             $new = (array) DB::table($table)->where('id', $id)->first();
             foreach ($keepColumns[$table] ?? [] as $column) {
+                if ($table === 'footage_clips' && $column === 'purge_after' && $old['refilm_asked_at'] !== null) {
+                    continue;   // staging walk C9: a kept earlier clip is let go; this date is how (FootageKeptClipsTest proves the object goes)
+                }
                 if (($old[$column] ?? null) !== ($new[$column] ?? null)) {
                     $changed[] = "{$table}#{$id}.{$column} was changed";
                 }

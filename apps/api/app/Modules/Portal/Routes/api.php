@@ -96,6 +96,9 @@ Route::prefix('portal')->group(function (): void {
             Route::post('questionnaire/comments/{comment}/reopen', [PortalQuestionnaireController::class, 'reopenComment'])->name('portal.questionnaire.comments.reopen');
         });
 
+        // Staging walk C1: this person has read the agency's replies on a question (the mark on Home goes away for them only).
+        Route::post('questionnaire/questions/{question}/replies-read', [PortalQuestionnaireController::class, 'repliesRead'])->middleware('throttle:portal-replies-read')->name('portal.questionnaire.replies-read');
+
         // PL-6X.2: Team. Behind `client_onboarding_enabled` (the fixed 404 when off). The brand is the person's, never a parameter.
         // PL-6X.2: the Home read: what needs this person (questionnaire, answers to approve, file requests, the kick-off link) and the wave list.
         Route::get('home', [PortalHomeController::class, 'index'])->name('portal.home');
@@ -129,6 +132,8 @@ Route::prefix('portal')->group(function (): void {
             Route::post('client-comments/{comment}/edit', [PortalAdsController::class, 'editComment'])->name('portal.ads.comments.edit');
             Route::post('client-comments/{comment}/delete', [PortalAdsController::class, 'deleteComment'])->name('portal.ads.comments.delete');
         });
+        // Staging walk C14: this person has read the agency's replies on a sent ad.
+        Route::post('ads/items/{item}/replies-read', [PortalAdsController::class, 'repliesRead'])->middleware('throttle:portal-replies-read')->name('portal.ads.replies-read');
         Route::post('ads/items/{item}/decision', [PortalAdsController::class, 'decide'])->middleware('throttle:portal-answers')->name('portal.ads.decision');
         // PL-8 Stage 1 Part 2: Submit (one per sending, retry-safe by request id), the download of an approved item (5 minutes, a neutral
         // file name, the batch's switch), and the brand's ad library (play; download only where the batch's switch allows it, RQ8).

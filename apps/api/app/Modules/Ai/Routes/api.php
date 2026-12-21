@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Ai\Http\Controllers\AdminAiLimitController;
 use App\Modules\Ai\Http\Controllers\AiDraftController;
+use App\Modules\Ai\Http\Controllers\AiUsageController;
 use App\Modules\Identity\Http\Middleware\EnsureMfaForAdmins;
 use Illuminate\Support\Facades\Route;
 
@@ -43,6 +44,9 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
             Route::patch('drafts/{draft}', [AiDraftController::class, 'edit'])->name('drafts.edit');
         });
     });
+
+// Staging walk C3: this month's amount, for the agency's admin (Settings).
+Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])->get('agencies/{agency}/ai/usage', [AiUsageController::class, 'show'])->name('ai.usage');
 
 Route::middleware(['auth:web_admin', EnsureMfaForAdmins::class, 'throttle:ai-write'])
     ->prefix('admin/ai-limits')

@@ -19,6 +19,7 @@ use App\Modules\Portal\Questionnaire\QuestionnaireRefused;
 use App\Modules\Portal\Questionnaire\Services\QuestionnaireComments;
 use App\Modules\Portal\Questionnaire\Services\QuestionnaireFiles;
 use App\Modules\Portal\Questionnaire\Services\QuestionnairePresenter;
+use App\Modules\Portal\Questionnaire\Services\QuestionnaireReplies;
 use App\Modules\Portal\Questionnaire\Services\QuestionnaireService;
 use App\Modules\Strategy\Services\ClientActor;
 use Illuminate\Http\JsonResponse;
@@ -173,6 +174,24 @@ final class PortalQuestionnaireController
 
             return PortalResponse::data(['data' => $this->presentComments($q, collect([$row]), $person)[0]]);
         }, withLivePerson: true);
+    }
+
+    /** Staging walk C1: this person opened the comments of a question; `reply` is the newest agency reply they were shown. */
+    public function repliesRead(Request $request, string $question): JsonResponse
+    {
+        if (QuestionnaireDefinition::find($question) === null) {
+            return PortalResponse::notFound();
+        }
+
+        return $this->run($request, function (ClientPerson $person, BrandQuestionnaire $q) use ($request, $question) {
+            $v = $this->validate($request, ['reply' => ['required', 'string', 'size:26']]);
+            if ($v instanceof JsonResponse) {
+                return $v;
+            }
+            QuestionnaireReplies::read($person, $q, $question, (string) $v['reply']);
+
+            return PortalResponse::data(['data' => ['read' => true]]);
+        });
     }
 
     public function editComment(Request $request, string $comment): JsonResponse

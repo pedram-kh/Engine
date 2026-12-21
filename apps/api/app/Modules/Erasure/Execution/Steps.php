@@ -66,6 +66,7 @@ final class Steps
             'handoff_briefs.decline_reason' => $anon,
             'footage_slots.said_text' => $anon,
             'footage_clips.file_name' => $anon,
+            'footage_clips.kept_refilm' => fn (Selection $sel, SubjectSet $s, ConnectionInterface $db, string $now): int => self::updateEach($sel, $s, $db, fn (stdClass $row): array => ['purge_after' => $now]),
             'editing_ad_versions.file_name' => $anon,
             'footage_extras.words' => $anon,
             'wave_creator_decisions.free_text' => $anon,

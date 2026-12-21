@@ -126,6 +126,37 @@ final class ConceptVersions
         return self::make($locked, $concept, $by, $reason);
     }
 
+    /**
+     * The newest copy of each concept with the one before it (null on a first sending), keyed by concept id.
+     *
+     * @param  list<int>  $conceptIds
+     * @return array<int, array{copy: WaveConceptVersion, before: WaveConceptVersion|null}>
+     */
+    public static function latestTwoOf(array $conceptIds): array
+    {
+        $out = [];
+        if ($conceptIds !== []) {
+            foreach (WaveConceptVersion::query()->whereIn('concept_id', $conceptIds)->orderBy('number')->get() as $v) {
+                $out[(int) $v->concept_id] = ['copy' => $v, 'before' => $out[(int) $v->concept_id]['copy'] ?? null];
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * The fields (their names in `content`) that differ between two copies: what the client sees marked after a new sending.
+     *
+     * @return list<string>
+     */
+    public static function changedFields(WaveConceptVersion $before, WaveConceptVersion $copy): array
+    {
+        $old = (array) self::canonical((array) $before->content);
+        $new = (array) self::canonical((array) $copy->content);
+
+        return array_values(array_filter(array_diff(array_map('strval', array_keys($new)), ['v']), static fn (string $k): bool => ($old[$k] ?? null) !== $new[$k]));
+    }
+
     /** True when the live concept no longer equals the copy the approval belongs to. */
     public static function changedSince(WaveConcept $concept, ?WaveConceptVersion $copy): bool
     {

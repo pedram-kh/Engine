@@ -599,6 +599,7 @@ return [
     'POST api/v1/agencies/{agency}/brands/{brand}/waves/{wave}/ai/usps' => 'agency_editor_refused',
     'DELETE api/v1/admin/ai-limits/agencies/{agency}' => 'admin_panel',
     'GET|HEAD api/v1/admin/ai-limits' => 'admin_panel',
+    'GET|HEAD api/v1/agencies/{agency}/ai/usage' => 'agency_editor_refused',
     'PUT api/v1/admin/ai-limits' => 'admin_panel',
     // PL-7.1 step B: the editing routes, every one on EditorWall::ALLOWED.
     'DELETE api/v1/agencies/{agency}/editing/jobs/{job}/messages/{message}' => 'agency_editor_allowed',
@@ -685,7 +686,9 @@ return [
     // PL-8 Stage 1 Part 2: Submit, the download of an approved item, and the brand's ad library (portal side).
     'POST api/v1/portal/ads/batches/{batch}/submit' => 'client_portal',
     'POST api/v1/portal/ads/items/{item}/download' => 'client_portal',
+    'POST api/v1/portal/ads/items/{item}/replies-read' => 'client_portal',
     'GET|HEAD api/v1/portal/ads/library' => 'client_portal',
     'POST api/v1/portal/ads/library/{item}/play' => 'client_portal',
     'POST api/v1/portal/ads/library/{item}/download' => 'client_portal',
+    'POST api/v1/portal/questionnaire/questions/{question}/replies-read' => 'client_portal',
 ];

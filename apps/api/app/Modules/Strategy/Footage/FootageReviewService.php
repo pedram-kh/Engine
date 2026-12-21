@@ -75,7 +75,7 @@ final class FootageReviewService
      */
     public function play(Wave $wave, string $slotUlid, string $clipUlid): array
     {
-        [, $clip] = $this->currentClip($wave, $slotUlid, $clipUlid);
+        $clip = $this->earlierClip($wave, $slotUlid, $clipUlid) ?? $this->currentClip($wave, $slotUlid, $clipUlid)[1];
 
         return $this->link($clip, FootageLimits::PLAY_URL_MINUTES, null);
     }
@@ -123,6 +123,7 @@ final class FootageReviewService
             $slot->approved_by_user_id = $actor->id;
             $slot->approved_at = Carbon::now();
             $slot->save();
+            FootageKeptClips::release([$slot->id]);   // C9: the new clip is approved, so the earlier one is not needed any more
 
             Audit::log(
                 action: AuditAction::HandoffFootageClipApproved,
@@ -283,6 +284,20 @@ final class FootageReviewService
         }
 
         return [$slot, $clip, $brief, $submission];
+    }
+
+    /** C9: the kept earlier clip of a re-filmed file, to PLAY only (never to download, approve or re-film). Null: not one of those. */
+    private function earlierClip(Wave $wave, string $slotUlid, string $clipUlid): ?FootageClip
+    {
+        $brief = $this->briefOf($wave, $slotUlid);
+        $submission = FootageSubmission::query()->withoutGlobalScopes()->where('brief_id', $brief->id)->first();
+        if ($submission === null || ! $submission->isSubmitted()) {
+            return null;
+        }
+        $clip = FootageContext::clipIn($submission, $clipUlid);
+        $slot = FootageSlot::query()->withoutGlobalScopes()->whereKey($clip->slot_id)->firstOrFail();
+
+        return FootageKeptClips::isLive($clip) && $slot->retired_at === null && $clip->container !== null ? $clip : null;
     }
 
     /** @return array{url: string, expires_in: int} */

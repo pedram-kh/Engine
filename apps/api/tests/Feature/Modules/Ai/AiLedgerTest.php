@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Sleep;
 use Tests\Support\ConceptFixtures;
 use Tests\Support\Pl91Fixtures as AI;
+use Tests\Support\StrategyFixtures as S;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -165,17 +166,16 @@ it('months are counted in UTC, and a run that ends in the next month is counted 
     $done = AI::work($run);
     expect($done->state->value)->toBe('done')->and(AiUsageMonth::query()->pluck('month')->unique()->all())->toBe(['2026-12'])
         ->and(AiUsageMonth::query()->whereNull('agency_id')->sole()->spent_micros)->toBe($done->cost_micros);
-    AI::call($w, 'GET', '', [], $w['admin'])->assertJsonPath('data.budget.used_cents', 0);   // a new month
+    S::call($w['admin'], 'GET', "/api/v1/agencies/{$w['agency']->ulid}/ai/usage")->assertOk()->assertJsonPath('data.used_cents', 0);   // a new month
 });
 
-it('from four fifths on the page is told "nearly used", for the agency\'s limit and for the platform\'s; staff see no amount', function (): void {
+it('from four fifths on the page is told "nearly used", for the agency\'s limit and for the platform\'s', function (): void {
     $w = AI::world(limits: false);
     AiUsageMonth::query()->create(['month' => AiLedger::month(), 'agency_id' => $w['agency']->id, 'spent_micros' => 799_999]);
     AI::limits(AI::MUCH, 1_000_000, AI::MUCH);
     AI::call($w, 'GET')->assertJsonPath('data.budget.nearly_used', false);
     AiUsageMonth::query()->update(['spent_micros' => 800_000]);
-    AI::call($w, 'GET')->assertJsonPath('data.budget.nearly_used', true)->assertJsonPath('data.budget.used_cents', null)->assertJsonPath('data.budget.limit_cents', null);
-    AI::call($w, 'GET', '', [], $w['manager'])->assertJsonPath('data.budget.used_cents', 80)->assertJsonPath('data.budget.limit_cents', 100);
+    AI::call($w, 'GET')->assertJsonPath('data.budget.nearly_used', true);
 
     AiUsageMonth::query()->update(['spent_micros' => 0]);
     AI::call($w, 'GET')->assertJsonPath('data.budget.nearly_used', false);

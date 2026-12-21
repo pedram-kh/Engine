@@ -72,6 +72,7 @@ final class FootagePresenter
         }
         $slots = FootageSubmissions::visibleSlots($submission);
         $clips = self::clipsOf($slots->values()->all());
+        $earlier = FootageKeptClips::of(array_values(array_map('intval', $slots->pluck('id')->all())));
         $numbers = WaveScript::query()->withoutGlobalScopes()->whereIn('id', $slots->pluck('script_id')->unique()->all())->pluck('number', 'id');
         $specs = [];
         foreach (FootageSlots::wanted($brief) as $w) {
@@ -84,8 +85,8 @@ final class FootagePresenter
             $rows[] = self::block($block, (int) ($numbers[$video->script_id] ?? 0)) + [
                 'spec' => $specs[FootageSlots::key((int) $video->script_id, $video->kind, $video->ref)] ?? null,
                 'said_text' => $video->said_text,
-                'video' => self::file($video, false, $clips, null, forAgency: true),
-                'voice' => $block['voice'] === null ? null : self::file($block['voice'], false, $clips, null, forAgency: true),
+                'video' => self::file($video, false, $clips, null, forAgency: true) + ['refilmed' => self::refilmed($earlier[$video->id] ?? null)],
+                'voice' => $block['voice'] === null ? null : self::file($block['voice'], false, $clips, null, forAgency: true) + ['refilmed' => self::refilmed($earlier[$block['voice']->id] ?? null)],
             ];
         }
 
@@ -197,6 +198,21 @@ final class FootagePresenter
         return $out + [
             'editable' => $editable,
             'open_upload' => $openClip === null ? null : ['id' => $openClip->ulid, 'status' => $openClip->status, 'bytes' => $openClip->declared_bytes, 'name' => $openClip->original_filename],
+        ];
+    }
+
+    /**
+     * C9: this file was re-filmed: the agency's note, when it was asked, and the earlier clip while it is kept. Null: never re-filmed
+     * (or before this was kept).
+     *
+     * @return array{note: string|null, asked_at: string|null, clip: array{id: string, bytes: int|null, container: string|null}|null}|null
+     */
+    private static function refilmed(?FootageClip $earlier): ?array
+    {
+        return $earlier === null ? null : [
+            'note' => $earlier->refilm_note,
+            'asked_at' => $earlier->refilm_asked_at?->toIso8601String(),
+            'clip' => FootageKeptClips::isLive($earlier) ? ['id' => $earlier->ulid, 'bytes' => $earlier->actual_bytes, 'container' => $earlier->container] : null,
         ];
     }
 

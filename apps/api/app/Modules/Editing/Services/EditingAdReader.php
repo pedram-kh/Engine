@@ -7,10 +7,13 @@ namespace App\Modules\Editing\Services;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
+use App\Modules\Brands\Models\Brand;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Models\EditingAd;
 use App\Modules\Editing\Models\EditingAdVersion;
 use App\Modules\Editing\Models\EditingJob;
+use App\Modules\Editing\Progress\WaveAdsApproved;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Footage\FootageLimits;
 use App\Modules\Strategy\Footage\FootageStorage;
@@ -301,7 +304,8 @@ final class EditingAdReader
             // The honest reason, as a code and the two numbers it is made of: "0 of 12 ads approved".
             'not_ready_reason' => $ready ? null : ($totals['total'] === 0 ? 'no_ads' : 'not_all_approved'),
             'approved_of_total' => ['approved' => $totals['approved'], 'total' => $totals['total']],
-        ];
+            // Staging walk C15: the team's line "All N ads approved by the client on <date>", only while the client's review of ads is on.
+        ] + ($isTeam && ClientAdReviewEnabled::active() ? ['client_approved' => WaveAdsApproved::of($wave, Brand::query()->withoutGlobalScopes()->whereKey($wave->brand_id)->firstOrFail())] : []);
     }
 
     /**

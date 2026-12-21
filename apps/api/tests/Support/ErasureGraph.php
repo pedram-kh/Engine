@@ -119,6 +119,7 @@ final class ErasureGraph
             // PL-6.3: the subject's footage keeps its objects; only the words she wrote (what she said, her file name) are scrubbed.
             'footage_slots.said_text' => 1,
             'footage_clips.file_name' => 1,
+            'footage_clips.kept_refilm' => 1,
             // PL-6X.1: the subject's extra file holds her file name and a note (scrubbed); a twin with neither is not counted.
             'footage_extras.words' => 1,
             // PL-7.2: the ad version of the subject's editing job that holds a file name; its twin without one is not counted.
@@ -253,6 +254,12 @@ final class ErasureGraph
             'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'slot_id' => $plFootageSlot, 'status' => 'uploaded', 'object_key' => "footage-{$tag}",
             'part_size' => 16777216, 'declared_bytes' => 1000, 'actual_bytes' => 1000, 'container' => 'mp4', 'original_filename' => "my {$tag} holiday.mp4",
             'file_last_modified' => 1700000000000, 'started_at' => now(), 'last_activity_at' => now(), 'expires_at' => now()->addDays(7), 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        // Staging walk C9: the earlier clip kept under a re-filmed one, its file name already gone (so only the kept-clip step counts it).
+        DB::table('footage_clips')->insert([
+            'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'slot_id' => $plFootageSlot, 'status' => 'superseded', 'object_key' => "footage-{$tag}-earlier",
+            'part_size' => 16777216, 'declared_bytes' => 1000, 'actual_bytes' => 1000, 'container' => 'mp4', 'original_filename' => null, 'refilm_note' => "agency note {$tag}", 'refilm_asked_at' => now(),
+            'started_at' => now(), 'last_activity_at' => now(), 'expires_at' => now()->addDays(7), 'created_at' => now(), 'updated_at' => now(),
         ]);
         foreach ([["extra {$tag}.jpg", "note {$tag}"], [null, null]] as $i => [$extraName, $extraNote]) {
             DB::table('footage_extras')->insert([

@@ -39,7 +39,7 @@ it('flag off: the fixed 404; signed out: 401; flag on: 200 with exactly these ke
     expect($fixed)->toBe($off['anna']->get('files')->assertStatus(404)->getContent());
 
     Feature::activate(ClientOnboardingEnabled::NAME);
-    expect(array_keys(homeOf($off['anna'])))->toEqualCanonicalizing(['questionnaire', 'waves', 'awaiting_total', 'requests', 'kickoff_url']);
+    expect(array_keys(homeOf($off['anna'])))->toEqualCanonicalizing(['questionnaire', 'waves', 'awaiting_total', 'requests', 'kickoff_url', 'replies']);
     expect(array_keys(homeOf($off['anna'])['questionnaire']))->toEqualCanonicalizing(['state', 'answered', 'total', 'submitted_at']);
     $nobody->get('home')->assertStatus(401);
 });

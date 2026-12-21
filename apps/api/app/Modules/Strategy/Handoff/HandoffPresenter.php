@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Modules\Strategy\Handoff;
 
 use App\Modules\Agencies\Models\Agency;
+use App\Modules\Campaigns\Models\AssignmentCandidateMarker;
 use App\Modules\Campaigns\Models\CampaignAssignment;
+use App\Modules\Editing\Services\EditingHandoffState;
 use App\Modules\Strategy\Enums\ScriptStatus;
+use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Footage\FootagePresenter;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\HandoffBriefVersion;
@@ -15,8 +18,10 @@ use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveCreatorDecision;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Services\ClientAnswers;
+use App\Modules\Strategy\Services\WaveCreatorSource;
 use App\Modules\Waves\Models\Wave;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 
 /**
@@ -27,6 +32,36 @@ use Illuminate\Support\Collection;
  */
 final class HandoffPresenter
 {
+    /**
+     * Staging walk C4, C8, C10: the same `handoff` node for the Scripts step, so a script says "Ready to send to the creator" and then where
+     * its creator's brief, footage and editing are. Empty with the hand-off off: the answer gains no key and no query. Never the reason a
+     * creator declined (that is on the creator's card, for admins and managers).
+     *
+     * @param  EloquentCollection<int, WaveCreator>  $slots  with `creator`
+     * @return array<int, array<string, mixed>> keyed by slot id: `handoff`, and `not_told_yet` for an applicant nobody told yet
+     */
+    public static function forScripts(Wave $wave, EloquentCollection $slots): array
+    {
+        if ($slots->isEmpty() || ! HandoffEnabled::active()) {
+            return [];
+        }
+        $slots->loadMissing('creator.user');
+        ['assignments' => $assignments] = WaveCreatorSource::maps($wave, WaveCreatorSource::campaign($wave));
+        $untold = $assignments->isEmpty() ? [] : AssignmentCandidateMarker::query()->whereIn('assignment_id', $assignments->pluck('id')->all())
+            ->where('hidden', true)->whereNull('revealed_at')->pluck('assignment_id')->all();
+        /** @var Collection<int, Collection<int, WaveCreatorDecision>> $decisions */
+        $decisions = ClientAnswers::creatorHistoryByWave($wave->id);
+        $nodes = self::forWave($wave, $slots, $assignments, $decisions);
+
+        $out = [];
+        foreach ($slots as $slot) {
+            $assignment = $assignments->get($slot->creator_id);
+            $out[$slot->id] = ['handoff' => $nodes[$slot->id]] + ($assignment !== null && in_array($assignment->id, $untold, true) ? ['not_told_yet' => true] : []);
+        }
+
+        return $out;
+    }
+
     /**
      * @param  Collection<int, WaveCreator>  $slots
      * @param  Collection<int, CampaignAssignment>  $assignments  keyed by creator id
@@ -66,6 +101,9 @@ final class HandoffPresenter
             : (HandoffSettings::of($wave, $agency)['upload_by_on'] ?? max($wave->go_live_on->toDateString(), $now->toDateString()));
 
         $footage = FootagePresenter::summaries($briefs->keys()->map(static fn ($id): int => (int) $id)->values()->all());
+
+        // Staging walk C10: where the editing of each script is, once there is a job (the footage was approved). Nothing with editing off.
+        $editing = EditingHandoffState::forBriefs(array_values(array_map('intval', $briefs->keys()->all())));
 
         $out = [];
         foreach ($slots as $slot) {
@@ -117,7 +155,7 @@ final class HandoffPresenter
                 // A newer approved script is waiting: every live script approved, and the set differs from what the creator holds.
                 'update_pending' => $brief->declined_at === null && $allApproved && $currentSet !== ($sent[$brief->id] ?? []),
                 'other_work' => $otherWork,
-            ] + (isset($footage[$brief->id]) ? ['footage' => $footage[$brief->id]] : []);
+            ] + (isset($footage[$brief->id]) ? ['footage' => $footage[$brief->id]] : []) + (isset($editing[$brief->id]) ? ['editing' => $editing[$brief->id]] : []);
         }
 
         return $out;

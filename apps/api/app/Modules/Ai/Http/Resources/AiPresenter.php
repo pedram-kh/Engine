@@ -62,18 +62,31 @@ final class AiPresenter
     }
 
     /**
+     * What the page asks with. No amount, for nobody (staging walk C3): the figure is on Settings, for the agency's admin ({@see usage()}).
+     *
      * @param  array{limit_set: bool, agency_used: int, agency_limit: int|null, percent: int, used_up: bool}  $overview
-     * @return array<string, mixed>
+     * @return array{limit_set: bool, nearly_used: bool, used_up: bool}
      */
-    public static function budget(array $overview, bool $withAmounts): array
+    public static function budget(array $overview): array
     {
         return [
             'limit_set' => $overview['limit_set'],
             'nearly_used' => $overview['limit_set'] && $overview['percent'] >= 80 && ! $overview['used_up'],
             'used_up' => $overview['used_up'],
-            // Admins and managers see the agency's own amounts; staff see only the two words above.
-            'used_cents' => $withAmounts ? AiMoney::toCents($overview['agency_used']) : null,
-            'limit_cents' => $withAmounts && $overview['agency_limit'] !== null ? intdiv($overview['agency_limit'], AiMoney::MICROS_PER_CENT) : null,
+        ];
+    }
+
+    /**
+     * The agency's own month in money, for its admins only.
+     *
+     * @param  array{limit_set: bool, agency_used: int, agency_limit: int|null, percent: int, used_up: bool}  $overview
+     * @return array{limit_set: bool, nearly_used: bool, used_up: bool, used_cents: int, limit_cents: int|null}
+     */
+    public static function usage(array $overview): array
+    {
+        return self::budget($overview) + [
+            'used_cents' => AiMoney::toCents($overview['agency_used']),
+            'limit_cents' => $overview['agency_limit'] === null ? null : intdiv($overview['agency_limit'], AiMoney::MICROS_PER_CENT),
         ];
     }
 }

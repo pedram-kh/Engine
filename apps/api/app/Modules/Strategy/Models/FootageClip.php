@@ -36,6 +36,8 @@ use Illuminate\Support\Carbon;
  * @property Carbon $expires_at
  * @property Carbon|null $purge_after
  * @property Carbon|null $object_deleted_at
+ * @property string|null $refilm_note
+ * @property Carbon|null $refilm_asked_at
  */
 final class FootageClip extends Model
 {
@@ -58,7 +60,7 @@ final class FootageClip extends Model
     protected $fillable = [
         'agency_id', 'slot_id', 'status', 'object_key', 's3_upload_id', 'part_size', 'declared_bytes', 'actual_bytes', 'container',
         'declared_mime', 'original_filename', 'file_last_modified', 'uploaded_by_user_id', 'started_at', 'last_activity_at', 'completed_at',
-        'expires_at', 'purge_after', 'object_deleted_at',
+        'expires_at', 'purge_after', 'object_deleted_at', 'refilm_note', 'refilm_asked_at',
     ];
 
     public function isOpen(): bool
@@ -76,7 +78,7 @@ final class FootageClip extends Model
     {
         return [
             'started_at' => 'datetime', 'last_activity_at' => 'datetime', 'completed_at' => 'datetime', 'expires_at' => 'datetime',
-            'purge_after' => 'datetime', 'object_deleted_at' => 'datetime',
+            'purge_after' => 'datetime', 'object_deleted_at' => 'datetime', 'refilm_asked_at' => 'datetime',
         ];
     }
 }

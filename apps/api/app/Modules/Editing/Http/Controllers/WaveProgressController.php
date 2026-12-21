@@ -7,7 +7,9 @@ namespace App\Modules\Editing\Http\Controllers;
 use App\Core\Errors\ErrorResponse;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Features\EditingEnabled;
+use App\Modules\Editing\Progress\WaveAdsApproved;
 use App\Modules\Editing\Progress\WaveProgressFacts;
 use App\Modules\Editing\Progress\WaveProgressPicture;
 use App\Modules\Editing\Services\EditingAccess;
@@ -41,9 +43,14 @@ final class WaveProgressController
             return ErrorResponse::single($request, $e->status, $e->errorCode, $e->getMessage());
         }
 
+        $facts = WaveProgressFacts::read($w, $b);
+        $picture = WaveProgressPicture::build($facts, EditingAccess::canManage($user));
+
         return response()->json(['data' => [
             'wave' => ['id' => $w->ulid, 'name' => $w->name],
             'brand' => ['id' => $b->ulid, 'name' => $b->name],
-        ] + WaveProgressPicture::build(WaveProgressFacts::read($w, $b), EditingAccess::canManage($user))]);
+        ] + $picture
+            // Staging walk C15: "All N ads approved by the client on <date>", only while the client's review of ads is on.
+            + (ClientAdReviewEnabled::active() ? ['client_approved' => WaveAdsApproved::from($facts, $picture)] : [])]);
     }
 }

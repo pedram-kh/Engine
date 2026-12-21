@@ -7,6 +7,7 @@ namespace App\Modules\Strategy\Http\Resources;
 use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Strategy\Enums\ScriptTextOrigin;
+use App\Modules\Strategy\Handoff\HandoffPresenter;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WavePersona;
@@ -101,6 +102,8 @@ final class ScriptPresenter
         $approvedOf = ScriptVersionRules::approvedVersions($liveIds);
         $noteOf = NoteService::countsByScript($wave, $liveIds);
 
+        $handoff = HandoffPresenter::forScripts($wave, $slots);
+
         $out = [];
         foreach ($slots as $slot) {
             $mine = $scripts->where('creator_id', $slot->creator_id);
@@ -125,7 +128,7 @@ final class ScriptPresenter
                 ])->all(),
                 // The cap of three counts LIVE scripts only: archiving one frees its place.
                 'can_add_script' => $live->count() < StrategyLimits::SCRIPTS_PER_CREATOR,
-            ];
+            ] + ($handoff[$slot->id] ?? []);
         }
 
         return [

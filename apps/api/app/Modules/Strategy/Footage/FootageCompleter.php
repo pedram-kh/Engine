@@ -239,7 +239,11 @@ final class FootageCompleter
             $previous = $slot->current_clip_id;
             if ($previous !== null) {
                 $old = FootageClip::query()->withoutGlobalScopes()->whereKey($previous)->lockForUpdate()->first();
-                if ($old !== null) {
+                if ($old !== null && $slot->state === FootageSlot::REFILM_ASKED) {
+                    // C9: the clip the agency asked to re-film stays beside the new one until the new one is approved.
+                    FootageKeptClips::keep($slot, $old);
+                    $old = null;
+                } elseif ($old !== null) {
                     $old->status = FootageClip::SUPERSEDED;
                     $old->purge_after = Carbon::now();
                     $old->save();
@@ -280,7 +284,7 @@ final class FootageCompleter
             throw $refusal;
         }
 
-        // After the commit: the replaced clip's object goes only now that the new one is whole. A failure is retried by the sweeper.
+        // After the commit: the replaced clip's object goes only now that the new one is whole (a kept one stays). A failure is retried by the sweeper.
         if ($old instanceof FootageClip) {
             $this->purge($old);
         }

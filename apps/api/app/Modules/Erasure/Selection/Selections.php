@@ -171,6 +171,11 @@ final class Selections
                     ->where(function (Builder $q): void {
                         $q->whereNotNull('original_filename')->orWhereNotNull('file_last_modified');
                     })),
+            // Staging walk C9: an earlier clip kept only so the agency could compare it with its re-film is let go; the footage sweep deletes it.
+            new Selection('footage_clips.kept_refilm', 'footage_clips', Disposition::Anon, '4c', 'earlier clips of the creator still kept beside their re-film',
+                fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('footage_clips')
+                    ->whereIn('slot_id', fn (Builder $q) => $q->select('id')->from('footage_slots')->whereIn('submission_id', fn (Builder $q2) => $q2->select('id')->from('footage_submissions')->where('creator_id', $s->creatorId)))
+                    ->where('status', 'superseded')->whereNotNull('refilm_asked_at')->whereNull('purge_after')->whereNull('object_deleted_at')),
             // PL-7.2: the finished ads of her jobs are KEPT; the file names the editor's machine gave them (they hold her name) go.
             new Selection('editing_ad_versions.file_name', 'editing_ad_versions', Disposition::Anon, '4c', 'ad versions of the creator\'s editing jobs still holding the name or the modified time the editor\'s machine gave the file',
                 fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('editing_ad_versions')

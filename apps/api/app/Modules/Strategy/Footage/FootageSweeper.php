@@ -16,7 +16,8 @@ use Illuminate\Support\Facades\DB;
  *   2  an upload row that never got an id from the store (the process died between the row and the call) is closed after 30 minutes;
  *   3  a clip stuck in `completing` for 30 minutes is finished (or closed) by the same code as the creator's own "finish";
  *   4  the object of every `superseded` or `aborted` clip is deleted once its `purge_after` has come (a replaced clip's object goes only
- *      after the new one finished: the row is made `superseded` in that same transaction).
+ *      after the new one finished: the row is made `superseded` in that same transaction). A clip kept beside its re-film has no
+ *      `purge_after` until it is let go ({@see FootageKeptClips}).
  *
  * Without the scheduler these pile up as invisible objects: see the merge checklist in docs/reviews/pl-6-3-review.md.
  */

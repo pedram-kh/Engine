@@ -43,24 +43,44 @@ final class HandoffBriefMarker
 
     public static function sent(Request $request, int $campaignId, ?int $assignmentId): bool
     {
+        return self::brief($request, $campaignId, $assignmentId) !== null;
+    }
+
+    /**
+     * Staging walk C6 and C12: where the sent brief stands (`sent` or `acknowledged`) and its three dates, for the card and its detail.
+     * Null when there is no sent brief, on a normal campaign and with the flag off.
+     *
+     * @return array{state: string, acknowledge_by: string, film_by: string, upload_by: string}|null
+     */
+    public static function brief(Request $request, int $campaignId, ?int $assignmentId): ?array
+    {
         /** @var array<int, true> $watched */
         $watched = $request->attributes->get(self::WATCHED, []);
         if ($assignmentId === null || ! isset($watched[$campaignId]) || ! HandoffEnabled::active()) {
-            return false;
+            return null;
         }
-        /** @var array<int, array<int, true>> $memo */
+        /** @var array<int, array<int, array{state: string, acknowledge_by: string, film_by: string, upload_by: string}>> $memo */
         $memo = $request->attributes->get(self::ATTRIBUTE, []);
         if (! isset($memo[$campaignId])) {
-            $ids = DB::table('handoff_briefs')
+            $rows = DB::table('handoff_briefs')
                 ->join('waves', 'waves.id', '=', 'handoff_briefs.wave_id')
                 ->where('waves.campaign_id', $campaignId)
                 ->whereNull('handoff_briefs.declined_at')
-                ->pluck('handoff_briefs.assignment_id');
-            $memo[$campaignId] = array_fill_keys(array_map('intval', $ids->all()), true);
+                ->get(['handoff_briefs.assignment_id', 'handoff_briefs.acknowledged_at', 'handoff_briefs.ack_due_on', 'handoff_briefs.film_due_on', 'handoff_briefs.upload_due_on']);
+            $memo[$campaignId] = [];
+            foreach ($rows as $r) {
+                $memo[$campaignId][(int) $r->assignment_id] = [
+                    'state' => $r->acknowledged_at === null ? 'sent' : 'acknowledged',
+                    // A date with no time: SQLite may hold "2026-01-01 00:00:00".
+                    'acknowledge_by' => substr((string) $r->ack_due_on, 0, 10),
+                    'film_by' => substr((string) $r->film_due_on, 0, 10),
+                    'upload_by' => substr((string) $r->upload_due_on, 0, 10),
+                ];
+            }
             $request->attributes->set(self::ATTRIBUTE, $memo);
         }
 
-        return isset($memo[$campaignId][$assignmentId]);
+        return $memo[$campaignId][$assignmentId] ?? null;
     }
 
     /**

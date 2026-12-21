@@ -72,7 +72,7 @@ it('answers every route with exactly the decided fields', function (): void {
     expect(keysOf($usps))->toBe(['audience_title', 'usps'])->and(keysOf($usps['usps'][0]))->toBe(['color_key', 'explainer', 'id', 'position', 'title']);
 
     $concept = $a->get("waves/{$wv}/markets/{$sk}/concepts")->assertOk()->json('data.0');
-    expect(keysOf($concept))->toBe(['angle', 'answer', 'changed_since_approval', 'comments', 'copy', 'cta', 'decided_at', 'format_visual', 'funnel_note', 'funnel_stage', 'history', 'hook', 'id', 'images', 'key_points', 'links', 'number', 'persona', 'primary_message', 'status', 'title', 'usps'])
+    expect(keysOf($concept))->toBe(['angle', 'answer', 'changed_since_approval', 'comments', 'copy', 'cta', 'decided_at', 'format_visual', 'funnel_note', 'funnel_stage', 'history', 'hook', 'id', 'images', 'key_points', 'links', 'number', 'persona', 'primary_message', 'status', 'title', 'updated', 'usps'])
         ->and(keysOf($concept['images'][0]))->toBe(['has_thumbnail', 'id'])
         ->and(keysOf($concept['comments']))->toBe(['open', 'resolved'])
         ->and(keysOf($concept['links'][0]))->toBe(['domain', 'title', 'url']);

@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Modules\Portal\Http\Controllers;
 
+use App\Modules\Agencies\Models\Agency;
 use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Http\PortalResponse;
 use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Portal\Questionnaire\Services\QuestionnaireReplies;
 use App\Modules\Portal\Questionnaire\Services\QuestionnaireService;
 use App\Modules\Portal\Services\FileRequestService;
 use App\Modules\Portal\Services\SharedWaveView;
@@ -23,6 +25,8 @@ use Illuminate\Http\Request;
  *                   not awaiting) and `awaiting_total` over all waves
  *   requests      : the brand's OPEN file requests (id, title, requested_at), no agency person
  *   kickoff_url   : the booking link the agency saved, only when it is https, else null
+ *   replies       : the questions (their codes) where the agency replied to the brand's comment and this person has not opened it yet, newest
+ *                   first, and the agency's name (staging walk C1); never who at the agency wrote it, never the text
  *
  * No raw footage, no file, no agency-only value, no e-mail address of anybody. With the flag off it is the portal's one fixed 404.
  */
@@ -67,6 +71,10 @@ final class PortalHomeController
             'awaiting_total' => $total,
             'requests' => $this->requests->openFor($person->brand_id)->map(static fn ($r): array => FileRequestService::presentForClient($r))->values()->all(),
             'kickoff_url' => is_string($url) && str_starts_with(strtolower($url), 'https://') ? $url : null,
+            'replies' => [
+                'from' => Agency::query()->withoutGlobalScopes()->whereKey($person->agency_id)->value('name'),
+                'questions' => ($questionnaire = $this->questionnaires->forBrand($person->brand_id)) === null ? [] : QuestionnaireReplies::unread($person, $questionnaire),
+            ],
         ]]);
     }
 }
