@@ -12,6 +12,7 @@ use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Enums\ScriptTextOrigin;
 use App\Modules\Strategy\Handoff\HandoffSendService;
+use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptHook;
 use App\Modules\Strategy\Models\WaveScriptLine;
@@ -23,6 +24,7 @@ use App\Modules\Strategy\Services\ScriptService;
 use App\Modules\Strategy\Services\ScriptVersionService;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
+use Database\Seeders\Support\SeedConcept;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -214,7 +216,7 @@ final class Pl92WalkSeeder extends Seeder
 
     private function script(Wave $wave, string $slot): WaveScript
     {
-        $script = app(ScriptService::class)->create($this->brand, $wave, $this->admin, $slot);
+        $script = app(ScriptService::class)->create($this->brand, $wave, $this->admin, $slot, SeedConcept::for(WaveCreator::withoutGlobalScopes()->where('ulid', $slot)->firstOrFail())->ulid);
         app(ScriptService::class)->updateBrief($this->brand, $wave, $this->admin, $script->ulid, ['angle' => 'A morning that is too short', 'setting' => 'A small kitchen, early light', 'duration_seconds' => 30], (int) $script->refresh()->brief_revision);
 
         return $script;

@@ -21,6 +21,7 @@ use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptVersion;
+use App\Modules\Strategy\Services\ScriptConcept;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Support\Carbon;
@@ -105,7 +106,9 @@ final class EditingJobReader
         $works = EditingAccess::worksOn($user, $job);
 
         return $row + [
-            'script' => ['number' => (int) WaveScript::query()->withoutGlobalScopes()->whereKey($job->script_id)->value('number'), 'version' => $version->number, 'content' => $version->content],
+            'script' => ['number' => (int) WaveScript::query()->withoutGlobalScopes()->whereKey($job->script_id)->value('number'), 'version' => $version->number,
+                // Without the concept: the editor works from the script and the edit specification (staging walk, part 2).
+                'content' => array_diff_key($version->content, [ScriptConcept::KEY => 1])],
             'spec' => WaveEditingSpec::present($wave),
             'notes' => $job->notes,
             'notes_updated_at' => $job->notes_updated_at?->toIso8601String(),

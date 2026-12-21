@@ -30,6 +30,7 @@ use App\Modules\Strategy\Services\WaveCreatorService;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Carbon\CarbonImmutable;
+use Database\Seeders\Support\SeedConcept;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\Request;
@@ -259,7 +260,7 @@ final class Pl73WalkSeeder extends Seeder
         if ($to < 2) {
             return $c;
         }
-        $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
+        $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid, SeedConcept::for($slot)->ulid);
         foreach (WaveScriptHook::withoutGlobalScopes()->where('script_id', $script->id)->orderBy('position')->get() as $hook) {
             $texts = ['audio' => [
                 'en' => 'Free delivery on your first order (hook '.$hook->position.')', 'sk' => 'Doprava zadarmo pri prvej objednávke ('.$hook->position.')', 'hu' => 'Ingyenes szállítás ('.$hook->position.')',

@@ -24,6 +24,7 @@ use App\Modules\Strategy\Services\WaveCreatorService;
 use App\Modules\Strategy\StrategyLimits;
 use App\Modules\Waves\Database\Factories\WaveFactory;
 use App\Modules\Waves\Models\Wave;
+use Database\Seeders\Support\SeedConcept;
 use Illuminate\Console\Command;
 use Illuminate\Database\Seeder;
 use RuntimeException;
@@ -167,7 +168,7 @@ final class Pl32bWalkSeeder extends Seeder
     {
         $creator = Creator::query()->where('display_name', 'Katarína Nagy')->firstOrFail();
         $slot = WaveCreator::query()->where('wave_id', $wave->id)->where('creator_id', $creator->id)->firstOrFail();
-        $created = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
+        $created = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid, SeedConcept::for($slot)->ulid);
         $script = WaveScript::query()->withoutGlobalScopes()->whereKey($created->id)->firstOrFail();
         $service = app(ScriptLineService::class);
         $lines = [];
@@ -197,7 +198,7 @@ final class Pl32bWalkSeeder extends Seeder
         $slots = app(WaveCreatorService::class);
         $slots->add($brand, $wave, $admin, WaveFactory::marketUlid($wave, 'SK'), [$creator->ulid], null);
         $slot = WaveCreator::query()->where('wave_id', $wave->id)->where('creator_id', $creator->id)->firstOrFail();
-        $created = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
+        $created = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid, SeedConcept::for($slot)->ulid);
         $script = WaveScript::query()->withoutGlobalScopes()->whereKey($created->id)->firstOrFail();
         $line = $this->addLine($brand, $wave, $admin, $script);
         $this->save($brand, $wave, $admin, $script, $line, ['texts' => ['en' => 'Eva’s archived line: kept for later.']]);

@@ -43,7 +43,7 @@ it('G2: Send makes version 1 and moves the script to Client review; the next Sen
 
     $log = ConceptFixtures::auditMeta('wave_script_version.sent');
     expect($log)->toHaveCount(2)
-        ->and(array_keys($log[0]))->toBe(['wave', 'market', 'script', 'version', 'hooks', 'lines', 'images', 'languages']);
+        ->and(array_keys($log[0]))->toBe(['wave', 'market', 'script', 'version', 'hooks', 'lines', 'images', 'languages', 'concept']);
 });
 
 it('G2: there is no way to make a version but Send (no PUT, PATCH or DELETE on versions)', function (): void {

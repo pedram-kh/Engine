@@ -30,6 +30,7 @@ use App\Modules\Strategy\Services\ConceptImageStorage;
 use App\Modules\Strategy\Services\WaveCreatorService;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
+use Database\Seeders\Support\SeedConcept;
 use Illuminate\Console\Command;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -136,7 +137,7 @@ final class Pl42WalkSeeder extends Seeder
         foreach ([['Martin Kováč', 2, $empty], ['Lucia Horváthová', 2, $full]] as [$name, $number, $body]) {
             $slot = WaveCreator::withoutGlobalScopes()->where('wave_id', $wave->id)->whereIn('creator_id', Creator::query()->where('display_name', $name)->select('id'))->firstOrFail();
             $script = WaveScript::query()->withoutGlobalScopes()->where('wave_creator_id', $slot->id)->where('number', $number)->first()
-                ?? WaveScript::factory()->create(['wave_id' => $wave->id, 'agency_id' => $agency->id, 'market_id' => $slot->market_id, 'creator_id' => $slot->creator_id, 'wave_creator_id' => $slot->id, 'number' => $number]);
+                ?? WaveScript::factory()->create(['wave_id' => $wave->id, 'agency_id' => $agency->id, 'market_id' => $slot->market_id, 'creator_id' => $slot->creator_id, 'wave_creator_id' => $slot->id, 'number' => $number, 'concept_id' => SeedConcept::for($slot)->id]);
             // Idempotent: the version this seeder adds carries a marker.
             $latest = WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $script->id)->orderByDesc('number')->first();
             if (($latest->content['script']['walk'] ?? null) !== 'pl42-fix5') {
@@ -232,7 +233,7 @@ final class Pl42WalkSeeder extends Seeder
             $slot = WaveCreator::withoutGlobalScopes()->where('wave_id', $wave->id)->whereIn('creator_id', Creator::query()->where('display_name', $name)->select('id'))->firstOrFail();
             $svc->setCreator($brand, $wave, $admin, $slot->ulid, true);
         }
-        foreach (WaveConcept::withoutGlobalScopes()->where('wave_id', $wave->id)->where('title', '!=', 'CANARY_UNTICKED_CONCEPT')->get() as $concept) {
+        foreach (WaveConcept::withoutGlobalScopes()->where('wave_id', $wave->id)->whereNotIn('title', ['CANARY_UNTICKED_CONCEPT', SeedConcept::TITLE])->get() as $concept) {
             $svc->setConcept($brand, $wave, $admin, $concept->ulid, true);
         }
     }

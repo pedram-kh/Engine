@@ -235,7 +235,8 @@ final class Pl8xFixtures
         $persona = Pl25Fixtures::personas($w)[0];
         Pl25Fixtures::cell($w, 'SK', $persona, $usp)->assertOk();
         $concept = Pl25Fixtures::concept($w, 'SK', $persona);
-        WaveConcept::query()->withoutGlobalScopes()->where('ulid', $concept)->update(['status' => 'approved']);
+        // Every concept of the wave: the one a script names is there already.
+        WaveConcept::query()->withoutGlobalScopes()->where('wave_id', $w['wave']->id)->update(['status' => 'approved']);
         Pl25Fixtures::mark($w, 'usps')->assertSuccessful();
         Pl25Fixtures::mark($w, 'personas', 'SK')->assertSuccessful();
         Pl25Fixtures::mark($w, 'matrix', 'SK')->assertSuccessful();

@@ -110,13 +110,14 @@ final class ScriptController
         $model = $this->findWave($wave, $agency, $brand);
         Gate::authorize('manageScripts', WaveScript::class);
 
-        /** @var array{slot: string} $data */
-        $data = Validator::make($request->all(), ['slot' => ['required', 'string', 'max:26']])->validate();
+        // The concept may be missing here: the service says "Choose a concept first." in the words the page shows.
+        /** @var array{slot: string, concept?: string|null} $data */
+        $data = Validator::make($request->all(), ['slot' => ['required', 'string', 'max:26'], 'concept' => ['sometimes', 'nullable', 'string', 'max:26']])->validate();
         /** @var User $actor */
         $actor = $request->user();
 
         try {
-            $script = $this->scripts->create($brand, $model, $actor, $data['slot']);
+            $script = $this->scripts->create($brand, $model, $actor, $data['slot'], $data['concept'] ?? null);
         } catch (StrategyRuleViolation $e) {
             return $this->refuse($request, $e);
         }
@@ -134,14 +135,15 @@ final class ScriptController
         Gate::authorize('manageScripts', WaveScript::class);
 
         $input = StrategyText::cleanInput($request->all(), ['angle', 'setting']);
-        /** @var array{angle?: string|null, duration_seconds?: int, setting?: string|null, revision: int} $data */
+        /** @var array{angle?: string|null, duration_seconds?: int, setting?: string|null, concept?: string|null, revision: int} $data */
         $data = Validator::make($input, [
             'angle' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::SCRIPT_ANGLE],
             'setting' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::SCRIPT_SETTING],
             'duration_seconds' => ['sometimes', 'integer', Rule::in(StrategyLimits::SCRIPT_DURATIONS)],
+            'concept' => ['sometimes', 'nullable', 'string', 'max:26'],
             'revision' => ['required', 'integer', 'min:1'],
         ])->validate();
-        $changes = array_intersect_key($data, ['angle' => 1, 'duration_seconds' => 1, 'setting' => 1]);
+        $changes = array_intersect_key($data, ['angle' => 1, 'duration_seconds' => 1, 'setting' => 1, 'concept' => 1]);
         /** @var User $actor */
         $actor = $request->user();
 

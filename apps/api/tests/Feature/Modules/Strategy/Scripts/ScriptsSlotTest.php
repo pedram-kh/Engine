@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveCreator;
+use App\Modules\Strategy\Models\WavePersona;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptHook;
 use App\Modules\Strategy\Models\WaveScriptHookText;
@@ -148,7 +150,7 @@ it('G9f: Replace with the archive choice archives the old creator\'s scripts and
     $all = WaveScript::query()->get();
     expect($all->every(fn ($s) => $s->archived_at !== null && $s->wave_creator_id === null && $s->creator_id === $old->id))->toBeTrue()
         ->and(F::meta('wave_creator.replaced', 'scripts_archived'))->toBe(2)->and(F::meta('wave_creator.replaced', 'scripts_carried'))->toBe(0);
-    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated()->assertJsonPath('data.number', 1);
+    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated()->assertJsonPath('data.number', 1);
     S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/replace"), ['creator' => $new->ulid, 'scripts' => 'bogus'])->assertStatus(422);
 });
 
@@ -219,6 +221,10 @@ it('G9i: Add with more archived scripts than three allow brings back the lowest 
 it('G17: a market with archived scripts is removed only with confirm_scripts_deleted equal to the count; its scripts, hooks and texts go; one audit row per script; creators block first', function (): void {
     $w = SF::world();
     [$slot] = pl32Slot($w, 2, 'CZ');
+    // Scripts from before concepts. With a concept the market is refused one step earlier (it has a persona and a concept): ScriptConceptTest.
+    WaveScript::query()->update(['concept_id' => null]);
+    WaveConcept::query()->delete();
+    WavePersona::query()->where('market_id', $slot->market_id)->delete();
     $url = WaveFixtures::wavesUrl($w['agency'], $w['brand'], $w['wave']->ulid);
     $body = function () use ($w, $url): array {
         $attrs = S::call($w['admin'], 'GET', $url)->assertOk()->json('data.attributes');

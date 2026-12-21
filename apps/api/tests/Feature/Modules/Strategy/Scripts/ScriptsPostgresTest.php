@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptHook;
 use App\Modules\Strategy\Models\WaveScriptHookText;
@@ -111,7 +112,7 @@ it('G14: every script write takes the WAVE lock first, then the SCRIPT row lock,
     $probe = scriptsProbe();
 
     $calls = [
-        'create' => [false, fn () => S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated()],
+        'create' => [false, fn () => S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated()],
         'brief' => [true, fn () => S::call($w['admin'], 'PUT', SF::url($w, "{$script->ulid}/brief"), ['duration_seconds' => 45, 'revision' => 1])->assertOk()],
         'hook edit' => [true, fn () => S::call($w['admin'], 'PUT', SF::url($w, "{$script->ulid}/hooks/{$hook->ulid}"), ['shot_type' => 'wide', 'revision' => 1])->assertOk()],
         'hook add' => [true, fn () => S::call($w['admin'], 'POST', SF::url($w, "{$script->ulid}/hooks"))->assertCreated()],
@@ -167,10 +168,49 @@ it('G4: two creates at the same moment for a creator with two scripts leave thre
     SF::script($slot);
     SF::script($slot);
 
-    $results = scriptsRace($w, ['mode' => 'create', 'slot' => $slot->ulid], [[], []]);
+    $results = scriptsRace($w, ['mode' => 'create', 'slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid], [[], []]);
 
     expect($results)->toBe(['ok', 'wave_script.limit_reached'])
         ->and(WaveScript::query()->where('creator_id', $slot->creator_id)->orderBy('number')->pluck('number')->all())->toBe([1, 2, 3]);
+});
+
+it('staging walk, part 2: two people give one script another concept at the same revision: one wins, one gets the conflict', function (): void {
+    $w = SF::world();
+    [$slot] = SF::slot($w);
+    $script = SF::script($slot);
+    $first = SF::concept($slot);
+    [$b, $c] = [WaveConcept::factory()->create(['persona_id' => $first->persona_id]), WaveConcept::factory()->create(['persona_id' => $first->persona_id])];
+
+    $results = scriptsRace($w, ['mode' => 'concept', 'script' => $script->ulid, 'revision' => 1], [['concept' => $b->ulid], ['concept' => $c->ulid]]);
+
+    $script->refresh();
+    expect($results)->toBe(['ok', 'wave_script.conflict'])->and($script->brief_revision)->toBe(2)->and($script->concept_id)->toBeIn([$b->id, $c->id]);
+});
+
+it('staging walk, part 2: a script is added while its concept is deleted: one of the two is refused, never a script without its concept', function (): void {
+    $w = SF::world();
+    [$slot] = SF::slot($w);
+    $concept = SF::concept($slot);
+
+    $results = scriptsRace($w, ['concept' => $concept->ulid, 'slot' => $slot->ulid], [['mode' => 'create'], ['mode' => 'concept_delete']]);
+
+    $scripts = WaveScript::query()->where('wave_id', $w['wave']->id)->pluck('concept_id')->all();
+    $there = WaveConcept::query()->whereKey($concept->id)->exists();
+    expect($results)->toBeIn([['concept.in_use_by_scripts', 'ok'], ['ok', 'wave_script.concept_invalid']])
+        ->and($scripts)->toBe($there ? [$concept->id] : []);
+});
+
+it('staging walk, part 2: the database itself refuses a concept of another market and the delete of one in use', function (): void {
+    $w = SF::world();
+    [$slot] = SF::slot($w);
+    $script = SF::script($slot);
+    $ro = SF::concept(SF::slot($w, 'RO')[0]);
+    $row = DB::table('wave_scripts')->where('id', $script->id);
+
+    expect(fn () => DB::transaction(fn () => $row->clone()->update(['concept_id' => $ro->id])))->toThrow(QueryException::class)
+        ->and(fn () => DB::transaction(fn () => DB::table('wave_concepts')->where('id', $script->concept_id)->delete()))->toThrow(QueryException::class)
+        ->and(DB::transaction(fn (): int => $row->clone()->update(['concept_id' => null])))->toBe(1)
+        ->and(DB::transaction(fn (): int => DB::table('wave_concepts')->where('id', $ro->id)->delete()))->toBe(1);
 });
 
 it('G4b: the database refuses a fourth number, number 0, a duplicate live number and a duration outside the list', function (): void {

@@ -61,21 +61,21 @@ it('G8: step 6 per market: not started, in progress, done only when every creato
 
     [$slot1] = SF::slot($w, 'SK');
     [$slot2] = SF::slot($w, 'SK');
-    $a = S::call($w['staff'], 'POST', SF::url($w), ['slot' => $slot1->ulid])->assertCreated()->json('data.id');
+    $a = S::call($w['staff'], 'POST', SF::url($w), ['slot' => $slot1->ulid, 'concept' => SF::concept($slot1)->ulid])->assertCreated()->json('data.id');
     expect(ssSk($w))->toBe(['in_progress', 'in_progress'])->and(ssRow($w, 'ugc.scripts'))->toBe(['in_progress', 'system']);
 
     ssApprove($w, $a);
     // The second creator has no script yet: the market is not done although every script is Approved.
     expect(ssSk($w)[0])->toBe('in_progress');
 
-    $b = S::call($w['staff'], 'POST', SF::url($w), ['slot' => $slot2->ulid])->assertCreated()->json('data.id');
+    $b = S::call($w['staff'], 'POST', SF::url($w), ['slot' => $slot2->ulid, 'concept' => SF::concept($slot2)->ulid])->assertCreated()->json('data.id');
     expect(ssSk($w)[0])->toBe('in_progress');
     ssApprove($w, $b);
     // SK is done; the wave is not (the other two markets have nothing).
     expect(ssSk($w))->toBe(['done', 'in_progress'])->and(ssRow($w, 'ugc.scripts')[0])->toBe('in_progress');
 
     // A new, unapproved script takes SK back; archiving that script (archived counts for nothing) makes it done again.
-    $c = S::call($w['staff'], 'POST', SF::url($w), ['slot' => $slot1->ulid])->assertCreated()->json('data.id');
+    $c = S::call($w['staff'], 'POST', SF::url($w), ['slot' => $slot1->ulid, 'concept' => SF::concept($slot1)->ulid])->assertCreated()->json('data.id');
     expect(ssSk($w)[0])->toBe('in_progress');
     S::call($w['admin'], 'POST', SF::url($w, "{$c}/archive"))->assertSuccessful();
     expect(ssSk($w)[0])->toBe('done');

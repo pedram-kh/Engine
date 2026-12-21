@@ -192,7 +192,7 @@ final class StagingOnboardingSeed
 
     private function approvedScript(Brand $brand, Wave $wave, User $admin, WaveCreator $slot, int $n, string $text): void
     {
-        $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
+        $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid, SeedConcept::for($slot)->ulid);
         foreach (WaveScriptHook::withoutGlobalScopes()->where('script_id', $script->id)->orderBy('position')->get() as $hook) {
             app(ScriptHookService::class)->update($brand, $wave, $admin, $script->ulid, $hook->ulid, ['texts' => ['audio' => ['en' => $text]]], (int) $hook->revision);
         }

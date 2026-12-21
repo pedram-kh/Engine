@@ -29,6 +29,7 @@ use App\Modules\Strategy\Services\ScriptService;
 use App\Modules\Strategy\Services\WaveCreatorService;
 use App\Modules\Waves\Database\Factories\WaveFactory;
 use App\Modules\Waves\Models\Wave;
+use Database\Seeders\Support\SeedConcept;
 use Illuminate\Console\Command;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -210,7 +211,7 @@ final class Pl32WalkSeeder extends Seeder
     private function script(Brand $brand, Wave $wave, User $actor, Creator $creator, string $shot, string $visual, string $audio, ?string $overlay): void
     {
         $slot = WaveCreator::query()->where('wave_id', $wave->id)->where('creator_id', $creator->id)->firstOrFail();
-        $script = app(ScriptService::class)->create($brand, $wave, $actor, $slot->ulid);
+        $script = app(ScriptService::class)->create($brand, $wave, $actor, $slot->ulid, SeedConcept::for($slot)->ulid);
         /** @var WaveScriptHook $first */
         $first = WaveScriptHook::query()->where('script_id', $script->id)->orderBy('position')->firstOrFail();
         $changes = ['shot_type' => $shot, 'visual_description' => $visual, 'texts' => ['audio' => ['en' => $audio]]];

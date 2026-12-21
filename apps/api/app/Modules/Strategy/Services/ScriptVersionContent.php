@@ -19,7 +19,7 @@ use Illuminate\Support\Str;
  * The snapshot a SEND freezes (PL-3.3, ruling 6, plan C2). `content` (jsonb, `v: 1`) carries, as sent: the script's number, every
  * language the market shows, each hook (shot type, visual description, audio and overlay text per language, image ids), each line
  * (shot type, visual description, CTA flag, text per language, B-roll rows WITH THEIR CODES AS SENT, image ids) and the brief as read at
- * that moment (persona, USPs, angle, duration, "the overall setting of the video"). `ref` is the live hook or line ulid at send time,
+ * that moment (persona, USPs, angle, duration, "the overall setting of the video"), and beside the brief the concept ({@see ScriptConcept::frozen()}). `ref` is the live hook or line ulid at send time,
  * so a compare can pair blocks. Images are not copied: each ready live image becomes one version-image row naming the SAME stored
  * objects; the content lists the version-image ulids (made here, before the row exists).
  */
@@ -100,6 +100,7 @@ final class ScriptVersionContent
                 'script' => ['number' => $script->number],
                 'languages' => $languages,
                 'brief' => $brief,
+                ScriptConcept::KEY => ScriptConcept::frozen($script),
                 'hooks' => $hooks,
                 'lines' => $lines,
             ],

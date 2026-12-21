@@ -240,7 +240,12 @@ final class ScriptDrafts implements DraftKind
                 throw AiRefused::draftEmpty();
             }
 
-            $script = $place->script ?? $this->newScript($brand, $wave, $place, $actor, $text);
+            $concept = $draft->run->concept;
+            $script = $place->script ?? $this->newScript($brand, $wave, $place, $actor, $text, $concept ?? throw AiRefused::conceptGone());
+            if ($script->concept_id === null) {   // a script from before concepts: the draft's concept is its first
+                $first = $concept ?? throw AiRefused::conceptGone();
+                $script = $this->scripts->updateBrief($brand, $wave, $actor, $script->ulid, ['concept' => $first->ulid], $script->brief_revision);
+            }
             $byPerson = $draft->changedByPerson();
             $this->fillHooks($brand, $wave, $actor, $script, $hooks, $byPerson);
             $this->fillLines($brand, $wave, $actor, $script, $lines, $byPerson);
@@ -262,10 +267,10 @@ final class ScriptDrafts implements DraftKind
     }
 
     /** @param  array<string, mixed>  $text */
-    private function newScript(Brand $brand, Wave $wave, Place $place, User $actor, array $text): WaveScript
+    private function newScript(Brand $brand, Wave $wave, Place $place, User $actor, array $text, WaveConcept $concept): WaveScript
     {
         $slot = $place->slot ?? throw AiRefused::scriptGone();
-        $script = $this->scripts->create($brand, $wave, $actor, $slot->ulid)->refresh();
+        $script = $this->scripts->create($brand, $wave, $actor, $slot->ulid, $concept->ulid)->refresh();
         $seconds = $text['duration_seconds'] ?? null;
 
         return is_int($seconds) && $seconds !== $script->duration_seconds

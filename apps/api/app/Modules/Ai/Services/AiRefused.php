@@ -124,6 +124,12 @@ final class AiRefused extends RuntimeException
         return new self('ai.script_gone', 'This script was archived or deleted.', 409);
     }
 
+    /** A script names one concept: a draft whose concept was deleted cannot become one. */
+    public static function conceptGone(): self
+    {
+        return new self('ai.concept_gone', 'The concept of this draft was deleted. Ask for a new draft.', 409);
+    }
+
     public static function languageNotOffered(): self
     {
         return new self('ai.language_not_offered', 'AI does not translate into this language yet. Write it by hand.', 422);

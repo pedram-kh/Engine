@@ -202,3 +202,15 @@ it('L9: PL-3.2a: the live-number rule is a partial unique index on the scripts, 
         : (string) DB::table('sqlite_master')->where('name', 'unique_wave_scripts_live_wave_creator_number')->value('sql');
     expect(strtolower($sql))->toContain('where')->and(strtolower($sql))->toContain('archived_at is null');
 });
+
+it('staging walk, part 2: a script may name one concept: a nullable column with an index and no default, and the live-number rule still stands', function (): void {
+    $column = collect(Schema::getColumns('wave_scripts'))->firstWhere('name', 'concept_id');
+    expect($column)->not->toBeNull()->and($column['nullable'])->toBeTrue()->and($column['default'])->toBeNull();
+
+    $indexes = collect(Schema::getIndexes('wave_scripts'));
+    expect($indexes->firstWhere('name', 'idx_wave_scripts_concept_id')['columns'] ?? null)->toBe(['concept_id'])
+        ->and($indexes->firstWhere('name', 'unique_wave_scripts_live_wave_creator_number')['unique'] ?? null)->toBeTrue();
+    $key = collect(Schema::getForeignKeys('wave_scripts'))->first(static fn (array $k): bool => in_array('concept_id', $k['columns'], true));
+    expect($key['columns'] ?? null)->toBe(['wave_id', 'market_id', 'concept_id'])->and($key['foreign_table'] ?? null)->toBe('wave_concepts')
+        ->and($key['foreign_columns'] ?? null)->toBe(['wave_id', 'market_id', 'id'])->and($key['on_delete'] ?? null)->toBeIn(['restrict', 'no action']);
+});

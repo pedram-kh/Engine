@@ -26,6 +26,7 @@ use App\Modules\Strategy\Services\ScriptImageStorage;
 use App\Modules\Strategy\Services\ScriptVersionService;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
+use Database\Seeders\Support\SeedConcept;
 use Illuminate\Console\Command;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -97,7 +98,7 @@ final class Pl51WalkSeeder extends Seeder
         $sharing->setConcept($brand, $wave, $admin, $late->ulid, true);
         $half = $concept('Half-written idea');
         // Every put-forward concept has a frozen copy (the walk's older ticks had none): "send new copy" makes it; a client answers on a copy.
-        foreach (WaveConcept::withoutGlobalScopes()->where('wave_id', $wave->id)->where('title', '!=', 'CANARY_UNTICKED_CONCEPT')->get() as $c) {
+        foreach (WaveConcept::withoutGlobalScopes()->where('wave_id', $wave->id)->whereNotIn('title', ['CANARY_UNTICKED_CONCEPT', SeedConcept::TITLE])->get() as $c) {
             if (ConceptVersions::latest($c) === null) {
                 $answers->sendNewConceptVersion($brand, $wave, $c->ulid, $admin);
             }

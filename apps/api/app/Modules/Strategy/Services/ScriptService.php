@@ -9,6 +9,7 @@ use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Enums\ScriptStatus;
 use App\Modules\Strategy\Http\Resources\ScriptPresenter;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
@@ -24,12 +25,15 @@ use App\Modules\Waves\Models\WaveMarket;
  */
 final class ScriptService
 {
-    /** A new script for a slot: the lowest free number 1 to 3 among the creator's LIVE scripts, hooks A, B and C. */
-    public function create(Brand $brand, Wave $wave, User $actor, string $slotUlid): WaveScript
+    /**
+     * A new script for a slot: the lowest free number 1 to 3 among the creator's LIVE scripts, hooks A, B and C, and the ONE concept of
+     * the same market it is written from (any status: chosen, not approved). No concept, no script.
+     */
+    public function create(Brand $brand, Wave $wave, User $actor, string $slotUlid, ?string $conceptUlid): WaveScript
     {
         StrategyGuard::assertBrandWritable($brand);
 
-        return ScriptGuard::transaction($wave, function (Wave $locked) use ($actor, $slotUlid): WaveScript {
+        return ScriptGuard::transaction($wave, function (Wave $locked) use ($actor, $slotUlid, $conceptUlid): WaveScript {
             $slot = WaveCreator::query()->where('wave_id', $locked->id)->where('ulid', $slotUlid)->lockForUpdate()->first();
             if ($slot === null) {
                 throw StrategyRuleViolation::conflict404();
@@ -42,12 +46,15 @@ final class ScriptService
                 throw StrategyRuleViolation::scriptLimitReached();
             }
 
+            $concept = ScriptConcept::pick($locked, $slot->market_id, $conceptUlid);
+
             $script = WaveScript::query()->create([
                 'agency_id' => $locked->agency_id,
                 'wave_id' => $locked->id,
                 'market_id' => $slot->market_id,
                 'creator_id' => $slot->creator_id,
                 'wave_creator_id' => $slot->id,
+                'concept_id' => $concept->id,
                 'number' => $number,
                 'duration_seconds' => StrategyLimits::SCRIPT_DURATION_DEFAULT,
                 'revision' => 1,
@@ -63,7 +70,7 @@ final class ScriptService
                 action: AuditAction::WaveScriptCreated,
                 actor: $actor,
                 subject: $script,
-                metadata: ['wave' => $locked->ulid, 'market' => $market->ulid, 'script' => $script->ulid, 'number' => $number, 'creator_id' => $slot->creator_id, 'hooks' => StrategyLimits::HOOKS_ON_CREATE],
+                metadata: ['wave' => $locked->ulid, 'market' => $market->ulid, 'script' => $script->ulid, 'number' => $number, 'creator_id' => $slot->creator_id, 'concept' => $concept->ulid, 'hooks' => StrategyLimits::HOOKS_ON_CREATE],
                 agencyId: $locked->agency_id,
             );
 
@@ -74,8 +81,9 @@ final class ScriptService
     /**
      * Save the brief: the angle (a text, or null to go back to the live persona angle) and/or the duration. `$changes` holds only
      * the keys the request sent. A save that changes nothing writes nothing. With a stale `$revision` and a real change: 409.
+     * The concept: the FIRST one may be chosen in any status (a script from before concepts); another one only while the script is a Draft.
      *
-     * @param  array{angle?: string|null, duration_seconds?: int, setting?: string|null}  $changes
+     * @param  array{angle?: string|null, duration_seconds?: int, setting?: string|null, concept?: string|null}  $changes
      */
     public function updateBrief(Brand $brand, Wave $wave, User $actor, string $scriptUlid, array $changes, int $revision): WaveScript
     {
@@ -100,11 +108,22 @@ final class ScriptService
                 $fields[] = 'duration_seconds';
                 $duration = $changes['duration_seconds'];
             }
+            $concept = null;
+            if (array_key_exists('concept', $changes)) {
+                $picked = ScriptConcept::pick($locked, $script->market_id, $changes['concept']);
+                if ($picked->id !== $script->concept_id) {
+                    $fields[] = 'concept';
+                    $concept = $picked;
+                }
+            }
             if ($fields === []) {
                 return $script;
             }
             if ($revision !== $script->brief_revision) {
                 throw StrategyRuleViolation::scriptConflict('brief', ScriptPresenter::brief($script));
+            }
+            if ($concept !== null && $script->concept_id !== null && $script->status !== ScriptStatus::Draft) {
+                throw StrategyRuleViolation::scriptConceptLocked();
             }
 
             if (in_array('angle', $fields, true)) {
@@ -116,6 +135,9 @@ final class ScriptService
             if (in_array('setting', $fields, true)) {
                 $script->setting = $setting;
             }
+            if ($concept !== null) {
+                $script->concept_id = $concept->id;
+            }
             $script->brief_revision++;
             $script->revision++;
             $script->updated_by_user_id = $actor->id;
@@ -125,7 +147,7 @@ final class ScriptService
                 action: AuditAction::WaveScriptUpdated,
                 actor: $actor,
                 subject: $script,
-                metadata: ['wave' => $locked->ulid, 'market' => $this->marketUlid($script), 'script' => $script->ulid, 'number' => $script->number, 'fields' => $fields],
+                metadata: ['wave' => $locked->ulid, 'market' => $this->marketUlid($script), 'script' => $script->ulid, 'number' => $script->number, 'fields' => $fields, 'concept' => $concept?->ulid],
                 agencyId: $locked->agency_id,
             );
 

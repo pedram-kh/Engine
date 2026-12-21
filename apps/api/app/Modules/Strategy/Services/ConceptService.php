@@ -244,7 +244,7 @@ final class ConceptService
     /**
      * Object-first delete (plan section 1.8): every stored object goes first (a missing one counts as deleted); if any
      * delete is not confirmed nothing is removed and a retry is safe. Then, in one transaction under the wave and concept
-     * locks, the rows go; if an upload finished meanwhile the whole thing runs once more.
+     * locks, the rows go; a concept that scripts are written from is refused first ({@see StrategyRuleViolation::conceptInUseByScripts()}); if an upload finished meanwhile the whole thing runs once more.
      */
     public function delete(Brand $brand, Wave $wave, string $conceptUlid, User $actor, bool $mayDeleteDecided): void
     {
@@ -255,6 +255,8 @@ final class ConceptService
             if ($concept->status !== ConceptStatus::Awaiting && ! $mayDeleteDecided) {
                 throw StrategyRuleViolation::conceptDeleteDecidedForbidden();
             }
+            // BEFORE the pictures go: a refusal must leave the concept whole.
+            $this->assertNoScripts($concept);
 
             $keys = $this->imageKeys($concept);
             if (! ConceptImageStorage::deleteAll($keys)) {
@@ -267,6 +269,7 @@ final class ConceptService
                 if ($concept->status !== ConceptStatus::Awaiting && ! $mayDeleteDecided) {
                     throw StrategyRuleViolation::conceptDeleteDecidedForbidden();
                 }
+                $this->assertNoScripts($concept);
                 if ($this->imageKeys($concept) !== $keys) {
                     return false;   // an upload finished meanwhile: delete its object too, then try again
                 }
@@ -528,6 +531,14 @@ final class ConceptService
         }
 
         return $out;
+    }
+
+    private function assertNoScripts(WaveConcept $concept): void
+    {
+        $scripts = ScriptConcept::scriptsOf($concept);
+        if ($scripts > 0) {
+            throw StrategyRuleViolation::conceptInUseByScripts($scripts);
+        }
     }
 
     /** @return array{chips_removed: int, images_removed: int, links_removed: int, decisions_removed: int} */

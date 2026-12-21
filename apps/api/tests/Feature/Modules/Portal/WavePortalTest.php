@@ -83,7 +83,7 @@ it('answers every route with exactly the decided fields', function (): void {
         ->and(keysOf($creator['scripts'][0]))->toBe(['answer', 'comments', 'decision', 'id', 'number', 'sent_at', 'version']);
 
     $script = $a->get("waves/{$wv}/markets/{$sk}/creators/{$creator['id']}/scripts/{$creator['scripts'][0]['id']}")->assertOk()->json('data');
-    expect(keysOf($script))->toBe(['answer', 'brief', 'comments', 'creator_name', 'decision', 'history', 'hooks', 'id', 'languages', 'lines', 'number', 'sent_at', 'version'])
+    expect(keysOf($script))->toBe(['answer', 'brief', 'comments', 'concept', 'creator_name', 'decision', 'history', 'hooks', 'id', 'languages', 'lines', 'number', 'sent_at', 'version'])
         ->and(keysOf($script['brief']))->toBe(['angle', 'duration_seconds', 'persona', 'setting', 'usps'])
         ->and(keysOf($script['hooks'][0]))->toBe(['audio', 'images', 'letter', 'overlay', 'ref', 'shot_type', 'visual_description'])
         ->and(keysOf($script['lines'][0]))->toBe(['broll', 'cta', 'images', 'number', 'ref', 'shot_type', 'texts', 'visual_description'])

@@ -59,7 +59,8 @@ it('G8: the payload has exactly the allow-listed keys, at every level', function
     };
     expect($keys($data))->toBe(['acknowledged_at', 'assignment', 'campaign_name', 'dates', 'dates_changed', 'declined_at', 'notes', 'scripts', 'sent_at', 'updated', 'version'])
         ->and($keys($data['dates']))->toBe(['acknowledge_by', 'film_by', 'time_zone', 'upload_by'])
-        ->and($keys($data['scripts'][0]))->toBe(['brief', 'changed', 'hooks', 'languages', 'lines', 'number', 'version'])
+        ->and($keys($data['scripts'][0]))->toBe(['brief', 'changed', 'hooks', 'idea', 'languages', 'lines', 'number', 'version'])
+        ->and($keys($data['scripts'][0]['idea']))->toBe(['angle', 'format_visual', 'title'])
         ->and($keys($data['scripts'][0]['brief']))->toBe(['angle', 'duration_seconds', 'persona', 'setting', 'usps'])
         ->and($keys($data['scripts'][0]['hooks'][0]))->toBe(['id', 'images', 'letter', 'shot_type', 'texts', 'visual_description'])
         ->and($keys($data['scripts'][0]['hooks'][0]['images'][0]))->toBe(['file_url', 'id', 'position', 'thumbnail_url'])

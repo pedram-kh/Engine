@@ -30,6 +30,7 @@ use App\Modules\Strategy\Services\ScriptVersionService;
 use App\Modules\Strategy\Services\WaveCreatorService;
 use App\Modules\Waves\Models\Wave;
 use Database\Seeders\Pl73WalkSeeder;
+use Database\Seeders\Support\SeedConcept;
 use Illuminate\Support\Str;
 use RuntimeException;
 
@@ -224,7 +225,7 @@ trait GuideStage09
 
         $yes = ClientActor::agency($this->admin, 'Vera said yes on a call.');
         app(ClientAnswerService::class)->creator($this->brand, $wave, $slot->ulid, 'approved', $yes);
-        $script = app(ScriptService::class)->create($this->brand, $wave, $this->admin, $slot->ulid);
+        $script = app(ScriptService::class)->create($this->brand, $wave, $this->admin, $slot->ulid, SeedConcept::for($slot)->ulid);
         foreach (WaveScriptHook::withoutGlobalScopes()->where('script_id', $script->id)->orderBy('position')->get() as $i => $hook) {
             [$audio, $overlay] = self::S09_HOOKS[$i] ?? throw new RuntimeException('GuideWalkSeeder: a Summer script has more hooks than texts.');
             $texts = ['audio' => ['en' => $audio]] + ($overlay === null ? [] : ['overlay' => ['en' => $overlay]]);

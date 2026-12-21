@@ -17,7 +17,7 @@ use App\Modules\Waves\Models\Wave;
 
 /**
  * SEND a script to the client (PL-3.3, ruling 6): the ONLY place a version is made. Saving never makes one. A send, in one guarded
- * transaction (wave lock, then script lock): refuses while an upload of the script is still pending, freezes the script as version
+ * transaction (wave lock, then script lock): refuses while an upload of the script is still pending or while the script names no concept, freezes the script as version
  * N (the next number), records the version's images as rows that point at the SAME stored objects (nothing is copied, so the send is
  * database-only and cannot half-fail), and moves the script to Client review. Allowed from every status, a second time too (a
  * version 2 supersedes version 1 as "latest"; "Send new version" after an edit).
@@ -34,6 +34,10 @@ final class ScriptVersionService
             $pending = WaveScriptImage::query()->where('script_id', $script->id)->where('status', WaveScriptImage::PENDING)->where('expires_at', '>', now())->count();
             if ($pending > 0) {
                 throw StrategyRuleViolation::scriptImagesPending($pending);
+            }
+
+            if ($script->concept_id === null) {
+                throw StrategyRuleViolation::scriptConceptRequired();
             }
 
             $built = ScriptVersionContent::build($script);
@@ -61,7 +65,7 @@ final class ScriptVersionService
                 metadata: [
                     'wave' => $locked->ulid, 'market' => ScriptGuard::marketUlid($script), 'script' => $script->ulid, 'version' => $number,
                     'hooks' => count($built['content']['hooks']), 'lines' => count($built['content']['lines']), 'images' => count($built['images']),
-                    'languages' => count($built['content']['languages']),
+                    'languages' => count($built['content']['languages']), 'concept' => $built['content'][ScriptConcept::KEY]['id'] ?? null,
                 ],
                 agencyId: $locked->agency_id,
             );

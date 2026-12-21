@@ -33,7 +33,7 @@ uses(TestCase::class, RefreshDatabase::class);
 /** Create a script through the API for a slot and return its ulid. */
 function pl32Create(array $w, string $slotUlid): string
 {
-    return S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slotUlid])->assertCreated()->json('data.id');
+    return S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slotUlid, 'concept' => SF::concept(WaveCreator::withoutGlobalScopes()->where('ulid', $slotUlid)->firstOrFail())->ulid])->assertCreated()->json('data.id');
 }
 
 it('G1: every scripts route answers 404 not_found with the sprint flag off, and with either prerequisite off; nothing is written', function (): void {
@@ -107,8 +107,8 @@ it('G2b: a slot of another wave is a 404 and writes nothing', function (): void 
     $other = Wave::factory()->forBrand($w['agency']->id, $w['brand']->id)->withMarkets([['name' => 'Slovakia', 'code' => 'SK', 'countries' => ['SK']]])->create();
     $foreign = WaveCreator::factory()->create(['wave_id' => $other->id, 'agency_id' => $w['agency']->id]);
 
-    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $foreign->ulid])->assertNotFound();
-    S::call($w['otherAdmin'], 'POST', SF::url($w), ['slot' => $foreign->ulid])->assertNotFound();
+    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $foreign->ulid, 'concept' => SF::concept($foreign)->ulid])->assertNotFound();
+    S::call($w['otherAdmin'], 'POST', SF::url($w), ['slot' => $foreign->ulid, 'concept' => SF::concept($foreign)->ulid])->assertNotFound();
     expect(WaveScript::query()->count())->toBe(0);
 });
 
@@ -119,7 +119,7 @@ it('G3: roles: admin, manager and staff write; a creator user is refused; deleti
     foreach (['staff', 'manager', 'admin'] as $role) {
         S::call($w[$role], 'GET', SF::url($w))->assertOk();
     }
-    $first = S::call($w['staff'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated()->json('data.id');
+    $first = S::call($w['staff'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated()->json('data.id');
     S::call($w['manager'], 'PUT', SF::url($w, "{$first}/brief"), ['duration_seconds' => 45, 'revision' => 1])->assertOk();
     S::call($w['staff'], 'POST', SF::url($w, "{$first}/hooks"))->assertCreated();
 
@@ -138,14 +138,14 @@ it('G4: a new script takes the lowest free number among the LIVE ones and hooks 
     $w = SF::world();
     [$slot] = SF::slot($w);
 
-    $a = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated();
+    $a = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated();
     $a->assertJsonPath('data.number', 1)->assertJsonPath('data.brief.duration_seconds', 30)->assertJsonPath('data.brief.revision', 1);
     expect(array_column($a->json('data.hooks'), 'letter'))->toBe(['A', 'B', 'C']);
     $b = pl32Create($w, $slot->ulid);
     $c = pl32Create($w, $slot->ulid);
     expect(WaveScript::query()->orderBy('number')->pluck('number')->all())->toBe([1, 2, 3]);
 
-    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])
+    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])
         ->assertStatus(422)->assertJsonPath('errors.0.code', 'wave_script.limit_reached')->assertJsonPath('errors.0.meta.max', 3);
     expect(WaveScript::query()->count())->toBe(3);
     $rail = fn () => S::call($w['admin'], 'GET', SF::url($w).'?market='.$w['mk']['SK'])->assertOk()->json('data.rail.creators.0');
@@ -157,7 +157,7 @@ it('G4: a new script takes the lowest free number among the LIVE ones and hooks 
     $archived = WaveScript::query()->where('ulid', $b)->firstOrFail();
     expect($archived->archived_at)->not->toBeNull()->and($archived->wave_creator_id)->toBeNull()->and($archived->number)->toBe(2)
         ->and(WaveScriptHook::query()->where('script_id', $archived->id)->count())->toBe(3);
-    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated()->assertJsonPath('data.number', 2);
+    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated()->assertJsonPath('data.number', 2);
     expect($c)->not->toBe('')
         ->and(WaveScript::query()->whereNull('archived_at')->pluck('number')->sort()->values()->all())->toBe([1, 2, 3])
         ->and(WaveScript::query()->whereNotNull('archived_at')->pluck('number')->all())->toBe([2]);
@@ -249,7 +249,7 @@ it('G4b: archived scripts do not count toward the three: a creator with archived
     S::call($w['admin'], 'POST', F::url($w), ['market' => $w['mk']['SK'], 'creators' => [$creator->ulid]])->assertCreated();
     $slot = WaveCreator::query()->where('creator_id', $creator->id)->firstOrFail();
     pl32Create($w, $slot->ulid);
-    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertStatus(422)->assertJsonPath('errors.0.code', 'wave_script.limit_reached');
+    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertStatus(422)->assertJsonPath('errors.0.code', 'wave_script.limit_reached');
 
     // all three archived in SK, the creator added to RO: RO has three free places (archived scripts hold none)
     S::call($w['admin'], 'DELETE', F::url($w, $slot->ulid), ['scripts' => 'archive'])->assertOk();
@@ -257,16 +257,16 @@ it('G4b: archived scripts do not count toward the three: a creator with archived
     S::call($w['admin'], 'POST', F::url($w), ['market' => $w['mk']['RO'], 'creators' => [$creator->ulid]])->assertCreated();
     $ro = WaveCreator::query()->where('creator_id', $creator->id)->firstOrFail();
     foreach ([1, 2, 3] as $n) {
-        S::call($w['admin'], 'POST', SF::url($w), ['slot' => $ro->ulid])->assertCreated()->assertJsonPath('data.number', $n);
+        S::call($w['admin'], 'POST', SF::url($w), ['slot' => $ro->ulid, 'concept' => SF::concept($ro)->ulid])->assertCreated()->assertJsonPath('data.number', $n);
     }
-    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $ro->ulid])->assertStatus(422)->assertJsonPath('errors.0.code', 'wave_script.limit_reached');
+    S::call($w['admin'], 'POST', SF::url($w), ['slot' => $ro->ulid, 'concept' => SF::concept($ro)->ulid])->assertStatus(422)->assertJsonPath('errors.0.code', 'wave_script.limit_reached');
     expect(WaveScript::query()->whereNotNull('archived_at')->count())->toBe(3)->and(WaveScript::query()->whereNull('archived_at')->count())->toBe(3);
 });
 
 it('G11: text limits: exactly at the limit saves, one over is 422; control characters are stripped; a blank text removes the row', function (): void {
     $w = SF::world();
     [$slot] = SF::slot($w);
-    $script = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated();
+    $script = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated();
     $id = $script->json('data.id');
     $hook = $script->json('data.hooks.0');
     $url = SF::url($w, "{$id}/hooks/{$hook['id']}");
@@ -293,7 +293,7 @@ it('G11: text limits: exactly at the limit saves, one over is 422; control chara
 it('G11b: a language the market does not have is refused and writes nothing (PL-3.2b: the market languages decide)', function (): void {
     $w = SF::world();
     [$slot] = SF::slot($w);
-    $script = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated();
+    $script = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated();
     $hook = $script->json('data.hooks.0');
 
     S::call($w['admin'], 'PUT', SF::url($w, "{$script->json('data.id')}/hooks/{$hook['id']}"), ['texts' => ['audio' => ['sk' => 'Ahoj']], 'revision' => 1])
@@ -342,7 +342,7 @@ it('G12: loading a script and the rail issue the same number of queries with 3 h
 it('G13: revision: stale is 409 with the current block and writes nothing; the current saves and bumps; a no-change save bumps nothing; blocks do not conflict', function (): void {
     $w = SF::world();
     [$slot] = SF::slot($w);
-    $script = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated();
+    $script = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated();
     $id = $script->json('data.id');
     $hookA = $script->json('data.hooks.0.id');
     $hookB = $script->json('data.hooks.1.id');
@@ -375,7 +375,7 @@ it('G13: revision: stale is 409 with the current block and writes nothing; the c
 it('G13c: a block save without a revision is refused and writes nothing; "keep mine" is one retry on the current revision, and a later stale save is a 409 again', function (): void {
     $w = SF::world();
     [$slot] = SF::slot($w);
-    $script = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated();
+    $script = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated();
     $id = $script->json('data.id');
     $hookA = $script->json('data.hooks.0.id');
 
@@ -400,7 +400,7 @@ it('G13c: a block save without a revision is refused and writes nothing; "keep m
 it('G13b: hooks: at most six, the last cannot be deleted, duplicate lands after the original with its texts, delete closes the gap', function (): void {
     $w = SF::world();
     [$slot] = SF::slot($w);
-    $script = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated();
+    $script = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated();
     $id = $script->json('data.id');
     $a = $script->json('data.hooks.0.id');
 
@@ -439,7 +439,7 @@ it('G20: the brief is read live: persona, USPs (priority first), the persona ang
     WavePersonaAngle::query()->create(['agency_id' => $w['agency']->id, 'wave_id' => $w['wave']->id, 'persona_id' => $persona->id, 'usp_id' => $usp2->id, 'explanation' => 'Save time every morning', 'origin' => 'manual']);
 
     [$slot] = SF::slot($w, 'SK', ['persona_id' => $persona->id]);
-    $created = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated();
+    $created = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated();
     $id = $created->json('data.id');
     $brief = $created->json('data.brief');
     expect($brief['persona']['code'])->toBe('PSK1')
@@ -562,7 +562,7 @@ it('G30: the persona ref carries the persona colour key of its slot, on the scri
     $persona = WavePersona::query()->create(['agency_id' => $w['agency']->id, 'wave_id' => $w['wave']->id, 'market_id' => $w['mkid']['SK'], 'slot' => 2, 'code' => 'PSK2', 'title' => 'Student', 'name' => 'Ben']);
     [$slot] = SF::slot($w, 'SK', ['persona_id' => $persona->id]);
 
-    $created = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid])->assertCreated();
+    $created = S::call($w['admin'], 'POST', SF::url($w), ['slot' => $slot->ulid, 'concept' => SF::concept($slot)->ulid])->assertCreated();
     $expected = $persona->colorKey()->value;
 
     expect($expected)->not->toBe('')

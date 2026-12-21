@@ -29,6 +29,7 @@ use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Strategy\Services\ClientAnswers;
 use App\Modules\Strategy\Services\ConceptLinkRules;
 use App\Modules\Strategy\Services\ConceptVersions;
+use App\Modules\Strategy\Services\ScriptConcept;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Support\Collection;
@@ -840,6 +841,7 @@ final class SharedWaveView
                 'duration_seconds' => isset($brief['duration_seconds']) ? (int) $brief['duration_seconds'] : null,
                 'setting' => $brief['setting'] ?? null,
             ],
+            'concept' => ScriptConcept::forClient($script, $c),
             'hooks' => $hooks,
             'lines' => $lines,
             'decision' => $d === null ? null : ['status' => $d->status, 'decided_at' => $d->recorded_at->toIso8601String()],

@@ -8,6 +8,7 @@ use App\Modules\Ai\Models\AiRun;
 use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Strategy\Enums\ScriptStatus;
 use App\Modules\Strategy\Enums\ShotType;
+use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptHook;
 use App\Modules\Strategy\Models\WaveScriptLine;
@@ -432,4 +433,44 @@ it('an archived script has no page; the page of a place says when the concept ch
     $script->forceFill(['archived_at' => now(), 'wave_creator_id' => null])->save();
     AI::call($w, 'GET', "scripts/{$script->ulid}")->assertNotFound();
     AI::call($w, 'POST', "scripts/{$script->ulid}", X::from($w))->assertNotFound();
+});
+
+it('staging walk, part 2: an accepted new script names the concept its draft was asked with', function (): void {
+    $w = scriptWorld();
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$w['draft']]])->assertOk();
+    $script = WaveScript::query()->withoutGlobalScopes()->sole();
+    expect($script->concept_id)->toBe(WaveConcept::query()->withoutGlobalScopes()->where('ulid', $w['concept'])->value('id'))
+        ->and(S::call($w['staff'], 'GET', S::u($w, "scripts/{$script->ulid}"))->assertOk()->json('data.brief.concept.id'))->toBe($w['concept']);
+});
+
+it('staging walk, part 2: a script that names a concept is not asked for one, and another one that is sent along is not used', function (): void {
+    $w = X::world();
+    $own = F::concept($w['slot']);
+    $own->forceFill(['title' => 'THE SCRIPT ITSELF NAMES THIS', 'angle' => 'Its own angle', 'hook' => 'Its own hook'])->save();
+    $script = F::script($w['slot'], ['concept_id' => $own->id]);
+    $other = WaveConcept::factory()->create(['persona_id' => $own->persona_id, 'title' => 'ANOTHER CONCEPT ALTOGETHER']);
+
+    AI::ask($w, "scripts/{$script->ulid}", ['product' => 'Oat Cup', 'concept' => $other->ulid]);
+    expect(X::run()->concept_id)->toBe($own->id)->and(AI::fake()->requests[0]->data)->toContain('THE SCRIPT ITSELF NAMES THIS');
+    AI::lacks(AI::fake()->requests[0]->data, 'ANOTHER CONCEPT ALTOGETHER');
+});
+
+it('staging walk, part 2: a script from before concepts is asked for one, and accepting the draft makes it the script\'s concept', function (): void {
+    $w = X::world();
+    $script = F::script($w['slot'], ['concept_id' => null]);
+    AI::call($w, 'POST', "scripts/{$script->ulid}", ['product' => 'Oat Cup'])->assertStatus(422);
+    AI::fake()->then(X::scriptAnswer(['A', 'B', 'C'], ['One', 'Two']));
+    AI::ask($w, "scripts/{$script->ulid}", X::from($w));
+    expect($script->refresh()->concept_id)->toBeNull();   // a draft that waits changes nothing
+
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => AI::waiting()])->assertOk();
+    expect($script->refresh()->concept_id)->toBe(WaveConcept::query()->withoutGlobalScopes()->where('ulid', $w['concept'])->value('id'))->and($script->status)->toBe(ScriptStatus::Draft);
+});
+
+it('staging walk, part 2: a draft whose concept was deleted meanwhile does not become a script', function (): void {
+    $w = scriptWorld();
+    S::call($w['admin'], 'DELETE', S::u($w, "concepts/{$w['concept']}"))->assertSuccessful();
+
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$w['draft']]])->assertStatus(409)->assertJsonPath('errors.0.code', 'ai.concept_gone');
+    expect(WaveScript::query()->withoutGlobalScopes()->count())->toBe(0);
 });

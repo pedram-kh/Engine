@@ -18,6 +18,7 @@ use App\Modules\Strategy\Services\ScriptLineService;
 use App\Modules\Strategy\Services\ScriptService;
 use App\Modules\Strategy\Services\WaveCreatorService;
 use App\Modules\Waves\Models\Wave;
+use Database\Seeders\Support\SeedConcept;
 use RuntimeException;
 
 /**
@@ -63,7 +64,7 @@ trait GuideStage05
         $lenaSlot = app(WaveCreatorService::class)->add($this->brand, $wave, $this->admin, $this->market($wave), [$lena->ulid], (string) $personas[1])->first()
             ?? throw new RuntimeException('GuideWalkSeeder: Lena was not put in the wave.');
 
-        $script = app(ScriptService::class)->create($this->brand, $wave, $this->admin, $slot->ulid);
+        $script = app(ScriptService::class)->create($this->brand, $wave, $this->admin, $slot->ulid, SeedConcept::for($slot)->ulid);
         app(ScriptService::class)->updateBrief($this->brand, $wave, $this->admin, $script->ulid, ['angle' => 'A morning that is too short', 'setting' => 'A small kitchen, early light', 'duration_seconds' => 30], (int) $script->refresh()->brief_revision);
         $this->texts($wave, $script);
 
@@ -77,7 +78,7 @@ trait GuideStage05
     private function s05ArchivedScript(Wave $wave, WaveCreator $slot): void
     {
         $scripts = app(ScriptService::class);
-        $script = $scripts->create($this->brand, $wave, $this->admin, (string) $slot->ulid);
+        $script = $scripts->create($this->brand, $wave, $this->admin, (string) $slot->ulid, SeedConcept::for($slot)->ulid);
         $scripts->updateBrief($this->brand, $wave, $this->admin, $script->ulid, ['angle' => self::S05_LENA_SCRIPT['angle']], (int) $script->refresh()->brief_revision);
         $hook = WaveScriptHook::withoutGlobalScopes()->where('script_id', $script->id)->orderBy('position')->firstOrFail();
         app(ScriptHookService::class)->update($this->brand, $wave, $this->admin, $script->ulid, $hook->ulid, ['texts' => ['audio' => ['en' => self::S05_LENA_SCRIPT['hook']]]], (int) $hook->revision);

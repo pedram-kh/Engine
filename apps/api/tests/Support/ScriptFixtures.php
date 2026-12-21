@@ -7,6 +7,7 @@ namespace Tests\Support;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
+use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptBroll;
@@ -14,6 +15,7 @@ use App\Modules\Strategy\Models\WaveScriptHook;
 use App\Modules\Strategy\Models\WaveScriptHookText;
 use App\Modules\Strategy\Models\WaveScriptLine;
 use App\Modules\Strategy\Models\WaveScriptLineText;
+use Database\Seeders\Support\SeedConcept;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
@@ -42,10 +44,16 @@ final class ScriptFixtures
         return [CreatorFixtures::slot($w, $creator, $market, $extra), $creator];
     }
 
-    /** A script on the slot with hooks A, B, C (as the service creates it). */
+    /** The concept a script of this slot names: one the market has, else a new one ({@see SeedConcept}). */
+    public static function concept(WaveCreator $slot): WaveConcept
+    {
+        return SeedConcept::for($slot);
+    }
+
+    /** A script on the slot with a concept and hooks A, B, C (as the service creates it). `'concept_id' => null`: one from before concepts. */
     public static function script(WaveCreator $slot, array $extra = [], int $hooks = 3): WaveScript
     {
-        $script = WaveScript::factory()->create($extra + ['wave_creator_id' => $slot->id]);
+        $script = WaveScript::factory()->create($extra + ['wave_creator_id' => $slot->id, 'concept_id' => self::concept($slot)->id]);
         for ($i = 0; $i < $hooks; $i++) {
             WaveScriptHook::factory()->create(['script_id' => $script->id, 'position' => $i]);
         }
@@ -82,7 +90,7 @@ final class ScriptFixtures
     {
         $slot ??= self::slot($w, $market)[0];
 
-        return StrategyFixtures::call($w['admin'], 'POST', self::url($w), ['slot' => $slot->ulid])->assertCreated()->json('data.id');
+        return StrategyFixtures::call($w['admin'], 'POST', self::url($w), ['slot' => $slot->ulid, 'concept' => self::concept($slot)->ulid])->assertCreated()->json('data.id');
     }
 
     /** A line on a script with the given position (and optionally English text and B-roll rows), written straight to the tables. */

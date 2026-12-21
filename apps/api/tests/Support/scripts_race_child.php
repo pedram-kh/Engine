@@ -14,6 +14,7 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
+use App\Modules\Strategy\Services\ConceptService;
 use App\Modules\Strategy\Services\ScriptHookService;
 use App\Modules\Strategy\Services\ScriptImageService;
 use App\Modules\Strategy\Services\ScriptLineService;
@@ -55,7 +56,11 @@ if ((int) $args['barrier'] > 0) {
 $out = ['side' => $args['side']];
 try {
     if ($args['mode'] === 'create') {
-        app(ScriptService::class)->create($brand, $wave, $actor, (string) $args['slot']);
+        app(ScriptService::class)->create($brand, $wave, $actor, (string) $args['slot'], (string) $args['concept']);
+    } elseif ($args['mode'] === 'concept') {
+        app(ScriptService::class)->updateBrief($brand, $wave, $actor, (string) $args['script'], ['concept' => (string) $args['concept']], (int) $args['revision']);
+    } elseif ($args['mode'] === 'concept_delete') {
+        app(ConceptService::class)->delete($brand, $wave, (string) $args['concept'], $actor, true);
     } elseif ($args['mode'] === 'line_add') {
         app(ScriptLineService::class)->add($brand, $wave, $actor, (string) $args['script']);
     } elseif ($args['mode'] === 'line') {

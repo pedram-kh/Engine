@@ -45,6 +45,7 @@ use App\Modules\Waves\Features\WavesEnabled;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Carbon\CarbonImmutable;
+use Database\Seeders\Support\SeedConcept;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\Request;
@@ -262,7 +263,7 @@ final class Pl62WalkSeeder extends Seeder
     /** One approved script with English text (and Slovak unless asked not to), sent to the client and approved. */
     private function approvedScript(Brand $brand, Wave $wave, User $admin, WaveCreator $slot, bool $slovak, string $suffix = ''): WaveScript
     {
-        $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
+        $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid, SeedConcept::for($slot)->ulid);
         $this->writeHooks($brand, $wave, $admin, $script, 'Lunch for the whole floor, in ten minutes'.$suffix, $slovak ? 'Obed pre celé poschodie, za desať minút'.$suffix : null);
         // "The overall setting of the video": it travels in the version that is sent, so it must be written BEFORE the send.
         app(ScriptService::class)->updateBrief($brand, $wave, $admin, $script->ulid, ['setting' => 'A kitchen at lunchtime, daylight, phone and a delivery bag on the counter'.$suffix], $script->refresh()->brief_revision);

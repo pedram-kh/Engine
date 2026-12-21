@@ -23,6 +23,7 @@ use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptVersion;
 use App\Modules\Strategy\Models\WaveScriptVersionImage;
+use App\Modules\Strategy\Services\ScriptConcept;
 use App\Modules\Strategy\Services\StrategyText;
 use App\Modules\Strategy\Services\WaveCreatorBoardRules;
 use App\Modules\Strategy\Services\WaveCreatorGuard;
@@ -328,6 +329,7 @@ final class HandoffCreatorService
             'version' => $sv->number,
             'languages' => $c['languages'] ?? ['en'],
             'brief' => $c['brief'] ?? null,
+            'idea' => ScriptConcept::forCreator($c),
             'hooks' => $hooks,
             'lines' => $lines,
         ];

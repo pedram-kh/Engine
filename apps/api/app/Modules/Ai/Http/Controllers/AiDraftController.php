@@ -152,10 +152,13 @@ final class AiDraftController
     {
         return $this->guarded($request, $agency, $brand, $wave, 'create', function (Wave $w) use ($request, $brand, $script): JsonResponse {
             $place = $this->scriptPlace($w, $script);
-            /** @var array{concept: string, product?: string|null} $data */
-            $data = Validator::make($request->all(), self::SCRIPT_RULES)->validate();
+            // The script names its concept: that one is used, whatever is sent. Only a script from before concepts is asked for one.
+            $own = $place->script?->concept_id === null ? null : WaveConcept::query()->where('wave_id', $w->id)->find($place->script->concept_id);
+            /** @var array{concept?: string, product?: string|null} $data */
+            $data = Validator::make($request->all(), $own === null ? self::SCRIPT_RULES : ['product' => self::SCRIPT_RULES['product']])->validate();
+            $concept = $own ?? $this->concept($w, $place, (string) ($data['concept'] ?? ''));
 
-            return $this->asked($this->runs->ask(AiKind::Scripts, $brand, $w, $place, new Asked($this->concept($w, $place, $data['concept']), $data['product'] ?? null), $this->actor($request)));
+            return $this->asked($this->runs->ask(AiKind::Scripts, $brand, $w, $place, new Asked($concept, $data['product'] ?? null), $this->actor($request)));
         }, AiKind::Scripts);
     }
 

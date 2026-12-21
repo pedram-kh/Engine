@@ -44,7 +44,8 @@ it('the job page: the frozen script version, the approved clips with "what I sai
     $d = F::as($w['editor'])->getJson(F::jobUrl($w, $w['job']))->assertOk()->json('data');
 
     $version = WaveScriptVersion::query()->withoutGlobalScopes()->whereKey($w['job']->script_version_id)->firstOrFail();
-    expect($d['script']['version'])->toBe($version->number)->and($d['script']['content'])->toEqual($version->content);
+    expect($d['script']['version'])->toBe($version->number)->and($d['script']['content'])->toEqual(array_diff_key($version->content, ['concept' => 1]))
+        ->and($version->content)->toHaveKey('concept')->and($d['script']['content'])->not->toHaveKey('concept');   // an editor is not given the concept
 
     $approved = FootageClip::query()->withoutGlobalScopes()->where('status', 'uploaded')->pluck('ulid')->all();
     $files = F::fileIds($d['footage']);

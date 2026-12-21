@@ -36,6 +36,7 @@ use App\Modules\Waves\Features\WavesEnabled;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Closure;
+use Database\Seeders\Support\SeedConcept;
 use Database\Seeders\Support\WalkBytes;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Seeder;
@@ -182,7 +183,7 @@ final class Pl63WalkSeeder extends Seeder
         app(ClientAnswerService::class)->creator($brand, $wave, $slot->ulid, 'approved', ClientActor::agency($admin, 'The client said yes by phone (walk data).'));
 
         foreach ([1, 2] as $n) {
-            $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
+            $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid, SeedConcept::for($slot)->ulid);
             foreach (WaveScriptHook::withoutGlobalScopes()->where('script_id', $script->id)->orderBy('position')->get() as $hook) {
                 $texts = ['en' => "Script {$n}: lunch for the whole floor", 'sk' => "Skript {$n}: obed pre celé poschodie", 'hu' => "Szkript {$n}: ebéd az egész emeletnek"];
                 app(ScriptHookService::class)->update($brand, $wave, $admin, $script->ulid, $hook->ulid, ['texts' => ['audio' => $texts]], (int) $hook->revision);

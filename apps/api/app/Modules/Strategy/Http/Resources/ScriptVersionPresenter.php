@@ -11,6 +11,7 @@ use App\Modules\Strategy\Models\WaveScriptDecision;
 use App\Modules\Strategy\Models\WaveScriptVersion;
 use App\Modules\Strategy\Models\WaveScriptVersionImage;
 use App\Modules\Strategy\Services\ClientAnswers;
+use App\Modules\Strategy\Services\ScriptConcept;
 use Illuminate\Support\Collection;
 
 /**
@@ -149,6 +150,8 @@ final class ScriptVersionPresenter
             'number' => $c['script']['number'] ?? $script->number,
             'languages' => $c['languages'] ?? ['en'],
             'brief' => $c['brief'] ?? null,
+            // The concept as it was when this version was sent; null on a version from before concepts.
+            'concept' => ScriptConcept::forCreator($c),
             'hooks' => $hooks,
             'lines' => $lines,
         ];

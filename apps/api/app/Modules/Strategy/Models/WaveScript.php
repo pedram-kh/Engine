@@ -30,6 +30,7 @@ use Illuminate\Support\Carbon;
  * @property int $market_id
  * @property int $creator_id
  * @property int|null $wave_creator_id
+ * @property int|null $concept_id the one concept it is written from; null only on a script from before 2026-12-21
  * @property Carbon|null $archived_at
  * @property int $number
  * @property string|null $angle
@@ -62,7 +63,7 @@ final class WaveScript extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'agency_id', 'wave_id', 'market_id', 'creator_id', 'wave_creator_id', 'archived_at', 'number', 'angle', 'setting', 'duration_seconds', 'status',
+        'agency_id', 'wave_id', 'market_id', 'creator_id', 'wave_creator_id', 'concept_id', 'archived_at', 'number', 'angle', 'setting', 'duration_seconds', 'status',
         'revision', 'brief_revision', 'created_by_user_id', 'updated_by_user_id',
     ];
 

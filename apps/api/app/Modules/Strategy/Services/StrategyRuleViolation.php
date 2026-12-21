@@ -323,6 +323,14 @@ final class StrategyRuleViolation extends RuntimeException
         return new self('wave_creator.decision_invalid', $message);
     }
 
+    /** A concept that scripts are written from cannot be deleted, by anyone. Archived scripts count: they can come back. */
+    public static function conceptInUseByScripts(int $count): self
+    {
+        $words = $count === 1 ? '1 script uses' : "{$count} scripts use";
+
+        return new self('concept.in_use_by_scripts', "{$words} this concept (archived scripts count too). Give them another concept, or delete them first.", 422, ['count' => $count]);
+    }
+
     /** A persona that creators are matched to cannot be deleted (the same rule as concepts: unmatch them first). */
     public static function personaInUseByCreators(int $count): self
     {
@@ -469,6 +477,24 @@ final class StrategyRuleViolation extends RuntimeException
     public static function scriptConflict(string $block, array $current): self
     {
         return new self('wave_script.conflict', 'This was changed by someone else. Review the latest version.', 409, ['block' => $block, 'current' => $current]);
+    }
+
+    /** A script names one concept: without one it is not made and not sent to the client. */
+    public static function scriptConceptRequired(): self
+    {
+        return new self('wave_script.concept_required', 'Choose a concept first.');
+    }
+
+    /** Not a concept of the script's market. The same words for one of another wave or agency. */
+    public static function scriptConceptInvalid(): self
+    {
+        return new self('wave_script.concept_invalid', 'This concept is not in the list of this market any more. Choose another one.');
+    }
+
+    /** The concept of a script that is with the client or approved stays: only a Draft takes another one. */
+    public static function scriptConceptLocked(): self
+    {
+        return new self('wave_script.concept_locked', 'The concept can only be changed while the script is a draft.', 409);
     }
 
     /** Remove a creator who has scripts without saying what happens to them. */

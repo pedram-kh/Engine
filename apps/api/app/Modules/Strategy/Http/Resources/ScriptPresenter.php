@@ -20,6 +20,7 @@ use App\Modules\Strategy\Models\WaveScriptVersionImage;
 use App\Modules\Strategy\Notes\NoteService;
 use App\Modules\Strategy\Services\ScriptBriefReader;
 use App\Modules\Strategy\Services\ScriptCodes;
+use App\Modules\Strategy\Services\ScriptConcept;
 use App\Modules\Strategy\Services\ScriptEstimate;
 use App\Modules\Strategy\Services\ScriptLanguages;
 use App\Modules\Strategy\Services\ScriptVersionRules;
@@ -207,7 +208,7 @@ final class ScriptPresenter
             'languages' => $languages,
             'slot' => $slot === null ? null : ['id' => $slot->ulid, 'slot_code' => $slot->slot_code],
             'creator' => self::creator(Creator::query()->findOrFail($script->creator_id)),
-            'brief' => ScriptBriefReader::read($script, $slot?->persona_id),
+            'brief' => ScriptBriefReader::read($script, $slot?->persona_id) + ['concept' => ScriptConcept::forAgency($script)],
             'hooks' => $hookRows,
             'lines' => $lineRows,
             'usage' => [
@@ -333,7 +334,7 @@ final class ScriptPresenter
     {
         $personaId = $script->wave_creator_id === null ? null : WaveCreator::query()->whereKey($script->wave_creator_id)->value('persona_id');
 
-        return ScriptBriefReader::read($script, $personaId === null ? null : (int) $personaId);
+        return ScriptBriefReader::read($script, $personaId === null ? null : (int) $personaId) + ['concept' => ScriptConcept::forAgency($script)];
     }
 
     /**

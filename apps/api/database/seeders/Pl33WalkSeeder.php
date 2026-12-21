@@ -28,6 +28,7 @@ use App\Modules\Strategy\Services\ScriptStatusService;
 use App\Modules\Strategy\Services\ScriptVersionService;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
+use Database\Seeders\Support\SeedConcept;
 use Illuminate\Console\Command;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -122,7 +123,7 @@ final class Pl33WalkSeeder extends Seeder
         $send->send($brand, $wave, $admin, $a1->ulid);
         $decide->record($brand, $wave, $admin, $a1->ulid, 1, ['status' => 'approved', 'reason' => 'Recorded for the walk', 'client_name' => 'Anna K.', 'expected_latest_number' => 1]);
         $slot = WaveCreator::query()->where('wave_id', $wave->id)->whereIn('creator_id', Creator::query()->where('display_name', 'Astrid Lindqvist')->select('id'))->firstOrFail();
-        $a2 = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
+        $a2 = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid, SeedConcept::for($slot)->ulid);
 
         // Astrid 2: sent and sent back with a long, multi-line comment (the banner scrolls after about eight lines).
         $send->send($brand, $wave, $admin, $a2->ulid);

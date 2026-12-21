@@ -43,7 +43,7 @@ it('S1: seeds the logins, leaves ALL flags off, and is idempotent', function ():
     expect([Wave::query()->count(), DB::table('wave_scripts')->count()])->toBe($before);
 });
 
-it('S2: the scripts are as the walk describes: 2, 3, 0, 1 with no persona, one archived, one in the Nordics; no concepts', function (): void {
+it('S2: the scripts are as the walk describes: 2, 3, 0, 1 with no persona, one archived, one in the Nordics; each script names a concept of its market', function (): void {
     $this->seed(Pl32WalkSeeder::class);
     $wave = pl32Wave();
 
@@ -58,7 +58,8 @@ it('S2: the scripts are as the walk describes: 2, 3, 0, 1 with no persona, one a
         ->and(DB::table('wave_creators')->where('wave_id', $wave->id)->count())->toBe(5)
         ->and(DB::table('wave_creators')->where('wave_id', $wave->id)->whereNull('persona_id')->count())->toBe(1)
         ->and(DB::table('wave_markets')->where('wave_id', $wave->id)->count())->toBe(2)
-        ->and(DB::table('wave_concepts')->where('wave_id', $wave->id)->count())->toBe(0);
+        ->and(DB::table('wave_concepts')->where('wave_id', $wave->id)->count())->toBe(2)
+        ->and(DB::table('wave_scripts')->where('wave_id', $wave->id)->whereNull('concept_id')->count())->toBe(0);
 });
 
 it('S3: the hostile text is stored exactly as typed', function (): void {
