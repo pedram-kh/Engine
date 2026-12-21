@@ -146,7 +146,8 @@ helpers' other choices. Built first, before batch C:
   (as in production): it does not open, and the guide turns on no flag beyond its list. The board card's Messages tab shows the same line
   (named in 05-02's "Not shown"). **A finding for the reviewer (no string was changed):** the Accept box says "Accepting sends a
   standard invitation with your offer…" on a campaign for a wave too, where the server sends nothing (`AcceptApplicationDialog.vue` has
-  no wave case); 02-09's text says what happens.
+  no wave case); 02-09's text says what happens. **Fixed 2026-12-21** (tech-debt 223 and 227): the box has words of its own there and
+  asks for no fee.
 - **c. No picture smaller than about 600 by 300.** As built (`shoot.mjs`, `MIN_SIZE`): a part shorter than about 300 takes in the page's
   own space below its content where the page has it, else its top is raised (a form's last fields at the page's end); at a computer's
   width a picture narrower than about 600 is widened evenly within the page. The run is red ("the picture is W by H; at least about 600

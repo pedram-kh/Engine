@@ -20,7 +20,7 @@ Reader: the agency · computer width (1600) · 2 pictures (a, b), the numbers co
 2. **A creator's card**: One card per invited creator: the name and where they stand ("Invited", "Accepted invite", "Declined"). Drag it to another column; only a creator who has accepted can go into Selected or further. Next: Pressed: the creator's window opens, with the messages, the offer and the work.
 3. **Message**: Opens the messages with this creator (05-02 shows them once she is accepted). Next: The Messages page opens on her conversation.
 4. **Reject**: Turns the application down. Next: A box asks first: "Reject this application?" She is told she was not selected; it cannot be undone, and she cannot apply again.
-5. **Accept**: Accepts the application. On a campaign for a wave, applying was her yes: she becomes a candidate at once, with no offer, and is not told (the brand still chooses; 05-02). Next: A box asks first ("Accept Nina Holub", with her note). Then her card moves to Invited as accepted, and she is one of the creators the agency can put in the wave (05-04).
+5. **Accept**: Accepts the application. On a campaign for a wave, applying was her yes: she becomes a candidate at once, with no offer, and is not told (the brand still chooses; 05-02). Next: A box asks first ("Accept Nina Holub", with her note): it asks for no fee, and says she is not told now. Then her card moves to Invited as accepted, and she is one of the creators the agency can put in the wave (05-04).
 
 ## Picture b: From Submitted / in review to Dropped
 

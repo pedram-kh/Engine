@@ -2073,3 +2073,14 @@ Behind `ai_enabled`, and `creators_scripts_enabled` for scripts; both off means 
 - One new text in 24 languages, 23 of them machine-written and not read by a native speaker.
 - The new browser spec `apps/portal/playwright/pl62/pl62-applicant.spec.ts` runs locally only (`playwright.pl62.config.ts --project=applicant`), like the other PL-6 portal suites.
 - Staging: the web apps from the pushed `pl` tip; see the STAGING entry of 2026-12-17 in `deploy-log.md`.
+
+### Three small fixes (2026-12-20 and 21; on branch `pl`; not merged, not deployed)
+
+**The Accept box on a campaign for a wave** asks for no fee and says what happens; the creator sees no "Fee" line where none was offered (tech-debt 223 and 227 closed; 228 opened: invites and offers still store a fee). **The Progress pop-up** stays open while the pointer is on its way (224 closed). **The board** answers a column's cards in one fixed order, and a dropped card goes to the bottom of its column (122 closed; 229 opened: the exact spot). Review, rulings, tests and break-reverts: `pl-board-order-and-popup-review.md`.
+
+**Merge checklist, added by these fixes:**
+
+- **Server code, for normal campaigns too:** the order of a board's cards (`BoardCard::scopeInColumnOrder`). PROD-DATA RISK: NONE (a read; no row changes). No migration, flag, setting, worker or scheduled job.
+- The deploy needs the API as well as the agency/creator web app; the admin app and the portal need nothing for it.
+- Two new texts in 24 languages, 23 of them machine-written and not read by a native speaker.
+- Staging: together with the next build, in one deploy (Pedram, 2026-12-21). No message of its own.

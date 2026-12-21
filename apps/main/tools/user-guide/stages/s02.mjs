@@ -867,7 +867,7 @@ export const BUILT_02 = {
         sel: '[data-test^="board-application-accept-"]',
         label: 'Accept',
         does: 'Accepts the application. On a campaign for a wave, applying was her yes: she becomes a candidate at once, with no offer, and is not told (the brand still chooses; 05-02).',
-        next: 'A box asks first ("Accept Nina Holub", with her note). Then her card moves to Invited as accepted, and she is one of the creators the agency can put in the wave (05-04).',
+        next: 'A box asks first ("Accept Nina Holub", with her note): it asks for no fee, and says she is not told now. Then her card moves to Invited as accepted, and she is one of the creators the agency can put in the wave (05-04).',
         opens: {
           sel: '[data-test="accept-application-dialog"]',
           what: 'the box "Accept Nina Holub"',
