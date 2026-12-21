@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Choisissez de conserver ou de remplacer les USP.",
         "conceptUspInvalid": "Une pastille USP doit être un USP de cette vague.",
         "decisionInvalid": "Vérifiez le nom du client et la note ou le commentaire.",
-        "conceptDeleteFailed": "Une image enregistrée n'a pas pu être supprimée. Rien n'a été retiré. Réessayez.",
         "conceptDuplicateFailed": "Les images n'ont pas pu être copiées. Aucune copie n'a été créée. Réessayez.",
         "conceptMarketFull": "Un marché compte au plus {max} concepts.",
         "imageInvalid": "Ce fichier n'est pas une image JPG, PNG ou WebP valide.",

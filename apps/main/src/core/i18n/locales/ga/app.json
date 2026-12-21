@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Roghnaigh an gcoinneofar nó an gcuirfear na USPanna in ionad.",
         "conceptUspInvalid": "Caithfidh sliseanna USP a bheith ina USP den tonn seo.",
         "decisionInvalid": "Seiceáil ainm an chliaint agus an nóta nó an trácht.",
-        "conceptDeleteFailed": "Níorbh fhéidir íomhá stóráilte a scriosadh. Níor baineadh aon rud. Bain triail eile as.",
         "conceptDuplicateFailed": "Níorbh fhéidir na híomhánna a chóipeáil. Níor cruthaíodh cóip. Bain triail eile as.",
         "conceptMarketFull": "Tá {max} coincheap ar a mhéad i margadh.",
         "imageInvalid": "Ní íomhá bhailí JPG, PNG ná WebP é an comhad seo.",

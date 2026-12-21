@@ -23,7 +23,6 @@ const CODE_KEYS: Record<string, string> = {
   'concept.usp_mode_required': 'app.strategy.errors.conceptUspModeRequired',
   'concept.usp_invalid': 'app.strategy.errors.conceptUspInvalid',
   'concept.decision_invalid': 'app.strategy.errors.decisionInvalid',
-  'concept.delete_failed': 'app.strategy.errors.conceptDeleteFailed',
   'concept.duplicate_failed': 'app.strategy.errors.conceptDuplicateFailed',
   'concept_image.invalid': 'app.strategy.errors.imageInvalid',
   'concept_image.unknown_upload': 'app.strategy.errors.imageUnknownUpload',

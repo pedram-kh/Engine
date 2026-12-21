@@ -153,11 +153,6 @@ final class StrategyRuleViolation extends RuntimeException
         return new self('forbidden', 'Only an admin or manager can delete a concept the client has decided on.', 403);
     }
 
-    public static function conceptDeleteFailed(): self
-    {
-        return new self('concept.delete_failed', 'A stored image could not be deleted; nothing was removed. Try again.', 500);
-    }
-
     public static function conceptDuplicateFailed(): self
     {
         return new self('concept.duplicate_failed', 'The images could not be copied; no copy was made. Try again.', 500);

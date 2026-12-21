@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Alege dacă păstrezi sau înlocuiești USP-urile.",
         "conceptUspInvalid": "Un chip USP trebuie să fie un USP al acestui val.",
         "decisionInvalid": "Verifică numele clientului și nota sau comentariul.",
-        "conceptDeleteFailed": "O imagine stocată nu a putut fi ștearsă. Nu s-a eliminat nimic. Încearcă din nou.",
         "conceptDuplicateFailed": "Imaginile nu au putut fi copiate. Nu s-a creat nicio copie. Încearcă din nou.",
         "conceptMarketFull": "O piață are cel mult {max} concepte.",
         "imageInvalid": "Acest fișier nu este o imagine JPG, PNG sau WebP validă.",

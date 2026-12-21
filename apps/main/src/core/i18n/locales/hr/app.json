@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Odaberite hoće li se USP-ovi zadržati ili zamijeniti.",
         "conceptUspInvalid": "USP čip mora biti USP ovog vala.",
         "decisionInvalid": "Provjerite ime klijenta te bilješku ili komentar.",
-        "conceptDeleteFailed": "Pohranjena slika nije se mogla izbrisati. Ništa nije uklonjeno. Pokušajte ponovno.",
         "conceptDuplicateFailed": "Slike se nisu mogle kopirati. Kopija nije napravljena. Pokušajte ponovno.",
         "conceptMarketFull": "Tržište ima najviše {max} koncepata.",
         "imageInvalid": "Ova datoteka nije valjana slika JPG, PNG ili WebP.",

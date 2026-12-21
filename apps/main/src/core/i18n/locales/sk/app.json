@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Vyberte, či USP ponechať, alebo nahradiť.",
         "conceptUspInvalid": "Čip USP musí byť USP tejto vlny.",
         "decisionInvalid": "Skontrolujte meno klienta a poznámku alebo komentár.",
-        "conceptDeleteFailed": "Uložený obrázok sa nepodarilo odstrániť. Nič sa neodstránilo. Skúste to znova.",
         "conceptDuplicateFailed": "Obrázky sa nepodarilo skopírovať. Kópia nevznikla. Skúste to znova.",
         "conceptMarketFull": "Trh má najviac {max} konceptov.",
         "imageInvalid": "Tento súbor nie je platný obrázok JPG, PNG ani WebP.",

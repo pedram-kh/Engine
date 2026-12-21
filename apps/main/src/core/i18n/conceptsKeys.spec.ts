@@ -125,7 +125,6 @@ const KEYS = [
   'app.strategy.errors.conceptUspModeRequired',
   'app.strategy.errors.conceptUspInvalid',
   'app.strategy.errors.decisionInvalid',
-  'app.strategy.errors.conceptDeleteFailed',
   'app.strategy.errors.conceptDuplicateFailed',
   'app.strategy.errors.conceptMarketFull',
   'app.strategy.errors.imageInvalid',
@@ -268,7 +267,7 @@ function tokens(text: string): string[] {
 
 describe('PL-2.3 concepts strings', () => {
   it('checks 133 keys across 24 locales', () => {
-    expect(KEYS).toHaveLength(133)
+    expect(KEYS).toHaveLength(132)
     expect(new Set(KEYS).size).toBe(KEYS.length)
     expect(UI_LOCALES).toHaveLength(24)
   })

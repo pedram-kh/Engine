@@ -12,11 +12,13 @@ use App\Modules\Strategy\Enums\ConceptOrigin;
 use App\Modules\Strategy\Enums\ConceptStatus;
 use App\Modules\Strategy\Enums\FunnelStage;
 use App\Modules\Strategy\Enums\MatrixLevel;
+use App\Modules\Strategy\Jobs\RemoveConceptObjects;
 use App\Modules\Strategy\Models\WaveClientComment;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptImage;
 use App\Modules\Strategy\Models\WaveConceptLink;
 use App\Modules\Strategy\Models\WaveConceptUsp;
+use App\Modules\Strategy\Models\WaveConceptVersionImage;
 use App\Modules\Strategy\Models\WaveMatrixCell;
 use App\Modules\Strategy\Models\WavePersona;
 use App\Modules\Strategy\Models\WaveUsp;
@@ -242,58 +244,38 @@ final class ConceptService
     }
 
     /**
-     * Object-first delete (plan section 1.8): every stored object goes first (a missing one counts as deleted); if any
-     * delete is not confirmed nothing is removed and a retry is safe. Then, in one transaction under the wave and concept
-     * locks, the rows go; a concept that scripts are written from is refused first ({@see StrategyRuleViolation::conceptInUseByScripts()}); if an upload finished meanwhile the whole thing runs once more.
+     * One transaction under the wave and concept locks: the checks, then the rows. A script takes its concept under the same wave lock
+     * ({@see ScriptConcept::pick()}), so either the script is there and the delete is refused, or the concept is gone and the pick is.
+     * The pictures go only AFTER the commit (tech-debt 233): a concept that stays, for whatever reason, keeps them.
      */
     public function delete(Brand $brand, Wave $wave, string $conceptUlid, User $actor, bool $mayDeleteDecided): void
     {
         StrategyGuard::assertBrandWritable($brand);
 
-        for ($attempt = 1; $attempt <= 2; $attempt++) {
-            $concept = $this->find($wave, $conceptUlid);
+        StrategyTrackerSync::transaction($wave, $actor, [StrategyStepState::CONCEPTS], function () use ($wave, $conceptUlid, $actor, $mayDeleteDecided): void {
+            $locked = StrategyGuard::lockWave($wave);
+            $concept = $this->lockedConcept($locked, $conceptUlid);
             if ($concept->status !== ConceptStatus::Awaiting && ! $mayDeleteDecided) {
                 throw StrategyRuleViolation::conceptDeleteDecidedForbidden();
             }
-            // BEFORE the pictures go: a refusal must leave the concept whole.
             $this->assertNoScripts($concept);
 
             $keys = $this->imageKeys($concept);
-            if (! ConceptImageStorage::deleteAll($keys)) {
-                throw StrategyRuleViolation::conceptDeleteFailed();
+            $counts = $this->purgeRows($concept);
+            $this->renumber($locked->id, $concept->market_id);
+
+            Audit::log(
+                action: AuditAction::WaveConceptDeleted,
+                actor: $actor,
+                subject: $concept,
+                metadata: ['wave' => $locked->ulid, 'concept' => $concept->ulid, 'market' => $concept->market->ulid, 'chips_removed' => $counts['chips_removed'], 'images_removed' => $counts['images_removed'], 'links_removed' => $counts['links_removed'], 'decisions_removed' => $counts['decisions_removed']],
+                agencyId: $locked->agency_id,
+            );
+
+            if ($keys !== []) {
+                RemoveConceptObjects::dispatch($keys)->afterCommit();
             }
-
-            $done = StrategyTrackerSync::transaction($wave, $actor, [StrategyStepState::CONCEPTS], function () use ($wave, $conceptUlid, $actor, $mayDeleteDecided, $keys): bool {
-                $locked = StrategyGuard::lockWave($wave);
-                $concept = $this->lockedConcept($locked, $conceptUlid);
-                if ($concept->status !== ConceptStatus::Awaiting && ! $mayDeleteDecided) {
-                    throw StrategyRuleViolation::conceptDeleteDecidedForbidden();
-                }
-                $this->assertNoScripts($concept);
-                if ($this->imageKeys($concept) !== $keys) {
-                    return false;   // an upload finished meanwhile: delete its object too, then try again
-                }
-
-                $counts = $this->purgeRows($concept);
-                $this->renumber($locked->id, $concept->market_id);
-
-                Audit::log(
-                    action: AuditAction::WaveConceptDeleted,
-                    actor: $actor,
-                    subject: $concept,
-                    metadata: ['wave' => $locked->ulid, 'concept' => $concept->ulid, 'market' => $concept->market->ulid, 'chips_removed' => $counts['chips_removed'], 'images_removed' => $counts['images_removed'], 'links_removed' => $counts['links_removed'], 'decisions_removed' => $counts['decisions_removed']],
-                    agencyId: $locked->agency_id,
-                );
-
-                return true;
-            });
-
-            if ($done) {
-                return;
-            }
-        }
-
-        throw StrategyRuleViolation::conflict();
+        });
     }
 
     /**
@@ -553,18 +535,22 @@ final class ConceptService
         return ['chips_removed' => $chips, 'images_removed' => $images, 'links_removed' => $links, 'decisions_removed' => $decisions];
     }
 
-    /** Every object key of every image row of a concept (pending ones too), sorted: the set a delete must remove. @return list<string> */
+    /**
+     * Every object of a concept: of its image rows (pending ones too) and of the pictures that only a sent copy still points at.
+     *
+     * @return list<string>
+     */
     private function imageKeys(WaveConcept $concept): array
     {
         $keys = [];
         foreach (WaveConceptImage::query()->where('concept_id', $concept->id)->get() as $image) {
-            foreach (ConceptImageStorage::keysOf($image) as $key) {
-                $keys[] = $key;
-            }
+            array_push($keys, ...ConceptImageStorage::keysOf($image));
         }
-        sort($keys);
+        foreach (WaveConceptVersionImage::query()->where('concept_id', $concept->id)->get(['storage_key', 'thumb_key']) as $held) {
+            array_push($keys, ...array_filter([$held->storage_key, $held->thumb_key]));
+        }
 
-        return $keys;
+        return array_values(array_unique($keys));
     }
 
     /** Positions 1..n in a market, after a delete (not a unique key: a renumber never collides). */

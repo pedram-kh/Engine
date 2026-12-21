@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Izberite, ali USP-je obdržite ali zamenjate.",
         "conceptUspInvalid": "Čip USP mora biti USP tega vala.",
         "decisionInvalid": "Preverite ime stranke ter opombo ali komentar.",
-        "conceptDeleteFailed": "Shranjene slike ni bilo mogoče izbrisati. Nič ni bilo odstranjeno. Poskusite znova.",
         "conceptDuplicateFailed": "Slik ni bilo mogoče kopirati. Kopija ni bila ustvarjena. Poskusite znova.",
         "conceptMarketFull": "Trg ima lahko največ {max} konceptov.",
         "imageInvalid": "Ta datoteka ni veljavna slika JPG, PNG ali WebP.",

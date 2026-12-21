@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Izvēlieties, vai USP paturēt vai aizstāt.",
         "conceptUspInvalid": "USP žetonam jābūt šī viļņa USP.",
         "decisionInvalid": "Pārbaudiet klienta vārdu un piezīmi vai komentāru.",
-        "conceptDeleteFailed": "Saglabāto attēlu neizdevās dzēst. Nekas nav noņemts. Mēģiniet vēlreiz.",
         "conceptDuplicateFailed": "Attēlus neizdevās nokopēt. Kopija netika izveidota. Mēģiniet vēlreiz.",
         "conceptMarketFull": "Tirgū var būt ne vairāk kā {max} konceptu.",
         "imageInvalid": "Šis fails nav derīgs JPG, PNG vai WebP attēls.",

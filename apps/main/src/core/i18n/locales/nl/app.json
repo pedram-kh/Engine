@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Kies of de USP's behouden of vervangen worden.",
         "conceptUspInvalid": "Een USP-chip moet een USP van deze wave zijn.",
         "decisionInvalid": "Controleer de naam van de klant en de notitie of opmerking.",
-        "conceptDeleteFailed": "Een opgeslagen afbeelding kon niet worden verwijderd. Er is niets verwijderd. Probeer het opnieuw.",
         "conceptDuplicateFailed": "De afbeeldingen konden niet worden gekopieerd. Er is geen kopie gemaakt. Probeer het opnieuw.",
         "conceptMarketFull": "Een markt heeft maximaal {max} concepten.",
         "imageInvalid": "Dit bestand is geen geldige JPG-, PNG- of WebP-afbeelding.",

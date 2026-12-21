@@ -48,6 +48,11 @@ $brand = Brand::withoutGlobalScopes()->whereKey($args['brand_id'])->firstOrFail(
 $wave = Wave::withoutGlobalScopes()->whereKey($args['wave_id'])->firstOrFail();
 $actor = User::query()->whereKey($args['user_id'])->firstOrFail();
 
+// Tech-debt 233: the parent's own (fake) picture disk, so that both sides see the same objects; a dispatched job runs at once.
+if (is_string($args['media_root'] ?? null)) {
+    config(['filesystems.disks.media' => ['driver' => 'local', 'root' => $args['media_root'], 'throw' => false], 'queue.default' => 'sync']);
+}
+
 if ((int) $args['barrier'] > 0) {
     DB::select('select pg_advisory_lock(?)', [(int) $args['barrier']]);
     DB::select('select pg_advisory_unlock(?)', [(int) $args['barrier']]);

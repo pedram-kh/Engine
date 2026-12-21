@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Strategy\Enums\ConceptStatus;
 use App\Modules\Strategy\Enums\ScriptStatus;
+use App\Modules\Strategy\Handoff\HandoffRefused;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptImage;
 use App\Modules\Strategy\Models\WavePersona;
@@ -225,3 +226,49 @@ it('a version sent before concepts gives the creator no idea, and the brief stil
     Pl62Fixtures::as($w['admin'])->postJson(Pl62Fixtures::url($w, $w['slot']), [])->assertCreated();
     expect(Pl62Fixtures::as($w['creator']->user)->getJson("/api/v1/creators/me/assignments/{$w['assignment']->ulid}/brief")->assertOk()->json('data.scripts.0'))->toHaveKey('idea', null);
 });
+
+it('an APPROVED script from before concepts gets its first one: the approval stays, the approved version is not touched, the brief is sent as approved', function (bool $sentBefore): void {
+    $w = Pl62Fixtures::ready();
+    $script = $w['script'];
+    // As on staging before the deploy: no concept on the script, none in the version the client approved.
+    $version = WaveScriptVersion::query()->where('script_id', $script->id)->sole();
+    DB::table('wave_script_versions')->where('id', $version->id)->update(['content' => json_encode(array_diff_key($version->content, ['concept' => 1]))]);
+    DB::table('wave_scripts')->where('id', $script->id)->update(['concept_id' => null]);
+    $concept = SF::concept($w['slot']);
+    $send = fn () => Pl62Fixtures::as($w['admin'])->postJson(Pl62Fixtures::url($w, $w['slot']), []);
+    if ($sentBefore) {
+        $send()->assertCreated();
+    }
+    $versions = fn (): array => DB::table('wave_script_versions')->where('script_id', $script->id)->get()->map(fn ($r): array => (array) $r)->all();
+    $answers = fn (): array => DB::table('wave_client_answers')->orderBy('id')->get()->map(fn ($r): array => (array) $r)->all();
+    [$versionsBefore, $answersBefore] = [$versions(), $answers()];
+    expect($versionsBefore)->toHaveCount(1)->and($answersBefore)->not->toBeEmpty();
+    $read = function () use ($w, $script): array {
+        Pl62Fixtures::allFlags();
+
+        return S::call($w['admin'], 'GET', SF::url($w, $script->ulid))->assertOk()->json('data');
+    };
+    expect($read())->toMatchArray(['status' => 'approved'])->and($read()['review'])->toMatchArray(['approved_version' => 1, 'edited_since_version' => false]);
+
+    S::call($w['admin'], 'PUT', SF::url($w, "{$script->ulid}/brief"), ['concept' => $concept->ulid, 'revision' => $read()['brief']['revision']])->assertOk();
+
+    // 1 the approval stays; 2 the approved version is the same row, byte for byte, and no other was made; "edited since" may show
+    expect($read()['status'])->toBe('approved')->and($read()['brief']['concept']['id'])->toBe($concept->ulid)
+        ->and($read()['review'])->toMatchArray(['approved_version' => 1, 'latest_version' => 1, 'versions' => 1, 'edited_since_version' => true])
+        ->and($answers())->toBe($answersBefore)->and($versions())->toBe($versionsBefore);
+
+    // 3 the brief is sent as the client approved it, so without "The idea". One that was sent already stands: there is nothing new in it
+    //   to send, until the client approves a newer version, which goes out as always and brings "The idea".
+    if (! $sentBefore) {
+        $send()->assertCreated();
+    } else {
+        Pl62Fixtures::as($w['admin'])->postJson(Pl62Fixtures::url($w, $w['slot'], '/update'), [])->assertStatus(409)->assertJsonPath('errors.0.code', HandoffRefused::NO_UPDATE_PENDING);
+    }
+    $brief = fn () => Pl62Fixtures::as($w['creator']->user)->getJson("/api/v1/creators/me/assignments/{$w['assignment']->ulid}/brief")->assertOk();
+    expect($brief()->json('data.scripts'))->toHaveCount(1)->and($brief()->json('data.scripts.0'))->toHaveKey('idea', null)
+        ->and((string) $brief()->getContent())->toContain('Hello there');
+
+    Pl62Fixtures::newApprovedVersion($w, $script->refresh(), 'Newer words');
+    Pl62Fixtures::as($w['admin'])->postJson(Pl62Fixtures::url($w, $w['slot'], '/update'), [])->assertSuccessful();
+    expect($brief()->json('data.scripts.0.idea.title'))->toBe($concept->title)->and((string) $brief()->getContent())->toContain('Newer words');
+})->with(['the brief not sent yet' => [false], 'the brief sent already' => [true]]);

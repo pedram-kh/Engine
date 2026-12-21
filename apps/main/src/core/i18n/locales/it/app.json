@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Scegli se mantenere o sostituire gli USP.",
         "conceptUspInvalid": "Un chip USP deve essere un USP di questa wave.",
         "decisionInvalid": "Controlla il nome del cliente e la nota o il commento.",
-        "conceptDeleteFailed": "Non è stato possibile eliminare un'immagine salvata. Non è stato rimosso nulla. Riprova.",
         "conceptDuplicateFailed": "Non è stato possibile copiare le immagini. Nessuna copia creata. Riprova.",
         "conceptMarketFull": "Un mercato ha al massimo {max} concept.",
         "imageInvalid": "Questo file non è un'immagine JPG, PNG o WebP valida.",

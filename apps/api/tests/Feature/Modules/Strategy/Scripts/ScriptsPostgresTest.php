@@ -4,19 +4,25 @@ declare(strict_types=1);
 
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Strategy\Models\WaveConcept;
+use App\Modules\Strategy\Models\WaveConceptImage;
+use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptHook;
 use App\Modules\Strategy\Models\WaveScriptHookText;
 use App\Modules\Strategy\Models\WaveScriptImage;
 use App\Modules\Strategy\Models\WaveScriptLine;
+use App\Modules\Strategy\Services\ConceptService;
+use App\Modules\Strategy\Services\ScriptService;
 use App\Modules\Strategy\StrategyLimits;
 use Illuminate\Database\Connection;
+use Illuminate\Database\DatabaseTransactionsManager;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Tests\PostgresCommittedTestCase;
+use Tests\Support\ConceptFixtures as C;
 use Tests\Support\CreatorFixtures as F;
 use Tests\Support\ScriptFixtures as SF;
 use Tests\Support\StrategyFixtures as S;
@@ -103,6 +109,48 @@ function scriptsRace(array $w, array $base, array $sides): array
     return $results;
 }
 
+/**
+ * Do `$first` on this connection and leave its transaction open; start one child and wait until the database says it waits for a lock;
+ * commit. The order is certain, unlike in {@see scriptsRace()}.
+ *
+ * @param  array<string, mixed>  $side
+ * @return array{0: string, 1: bool} the child's result, and whether it was seen waiting
+ */
+function whileOpen(array $w, Closure $first, array $side): array
+{
+    $config = config('database.connections.'.config('database.default'));
+    $database = (string) $config['database'];
+    expect($database)->toEndWith('_test')->and($database)->not->toBe('catalyst');
+    $env = array_merge(getenv(), ['DB_CONNECTION' => 'pgsql', 'DB_DATABASE' => $database, 'DB_HOST' => (string) $config['host'], 'DB_PORT' => (string) $config['port'], 'DB_USERNAME' => (string) $config['username'], 'DB_PASSWORD' => (string) $config['password'], 'PENNANT_STORE' => 'array', 'APP_ENV' => 'testing']);
+    $args = ['agency_id' => $w['agency']->id, 'brand_id' => $w['brand']->id, 'wave_id' => $w['wave']->id, 'user_id' => $w['admin']->id, 'barrier' => 0, 'side' => 0];
+
+    // The test helper's manager takes an INNER commit for the last one; here the outer transaction is real, so the app's own is used.
+    $manager = new DatabaseTransactionsManager;
+    app()->instance('db.transactions', $manager);
+    DB::connection()->setTransactionManager($manager);
+
+    DB::beginTransaction();
+    $first();
+    $pipes = [];
+    $proc = proc_open([PHP_BINARY, base_path('tests/Support/scripts_race_child.php'), base64_encode((string) json_encode($args + $side))], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, base_path(), $env) ?: throw new RuntimeException('The other side did not start.');
+    try {
+        $deadline = microtime(true) + 30;
+        do {
+            usleep(100_000);
+            $waited = (int) DB::selectOne('select count(*) as n from pg_locks where not granted and pid <> pg_backend_pid()')->n > 0;
+        } while (! $waited && microtime(true) < $deadline && proc_get_status($proc)['running']);
+        DB::commit();
+        $out = json_decode((string) stream_get_contents($pipes[1]), true) ?? ['error' => stream_get_contents($pipes[2])];
+    } finally {
+        if (DB::transactionLevel() > 0) {
+            DB::rollBack();
+        }
+        proc_close($proc);
+    }
+
+    return [(string) ($out['result'] ?? json_encode($out)), $waited];
+}
+
 it('G14: every script write takes the WAVE lock first, then the SCRIPT row lock, and holds the wave lock against a second connection', function (): void {
     $w = SF::world();
     [$slot] = SF::slot($w);
@@ -187,17 +235,68 @@ it('staging walk, part 2: two people give one script another concept at the same
     expect($results)->toBe(['ok', 'wave_script.conflict'])->and($script->brief_revision)->toBe(2)->and($script->concept_id)->toBeIn([$b->id, $c->id]);
 });
 
-it('staging walk, part 2: a script is added while its concept is deleted: one of the two is refused, never a script without its concept', function (): void {
+/** A concept with one stored picture. @return array{0: WaveConcept, 1: list<string>, 2: string} the concept, its object keys, the disk's folder */
+function conceptWithPicture(array $w, WaveCreator $slot): array
+{
+    Storage::fake('media');
+    $concept = SF::concept($slot);
+    C::upload($w, $concept->ulid, C::png())->assertSuccessful();
+    SF::rearm();
+    $image = WaveConceptImage::query()->where('concept_id', $concept->id)->sole();
+    $keys = array_values(array_filter([$image->storage_key, $image->thumb_key]));
+    expect($keys)->toHaveCount(2);
+
+    return [$concept, $keys, Storage::disk('media')->path('')];
+}
+
+/** Tech-debt 233: the only two endings. Either the concept is there WITH its pictures, or it is gone, with them, and no script holds it. */
+function expectWholeOrGone(WaveConcept $concept, array $keys, bool $there): void
+{
+    expect(WaveConcept::query()->whereKey($concept->id)->exists())->toBe($there)
+        ->and(WaveScript::query()->where('wave_id', $concept->wave_id)->pluck('concept_id')->all())->toBe($there ? [$concept->id] : [])
+        ->and(WaveConceptImage::query()->where('concept_id', $concept->id)->count())->toBe($there ? 1 : 0);
+    foreach ($keys as $key) {
+        expect(Storage::disk('media')->exists($key))->toBe($there, $key);
+    }
+}
+
+it('tech-debt 233: a script is added while its concept is deleted, at the same moment: the concept stays with its pictures, or goes and no script holds it', function (): void {
     $w = SF::world();
     [$slot] = SF::slot($w);
-    $concept = SF::concept($slot);
+    [$concept, $keys, $root] = conceptWithPicture($w, $slot);
 
-    $results = scriptsRace($w, ['concept' => $concept->ulid, 'slot' => $slot->ulid], [['mode' => 'create'], ['mode' => 'concept_delete']]);
+    $results = scriptsRace($w, ['concept' => $concept->ulid, 'slot' => $slot->ulid, 'media_root' => $root], [['mode' => 'create'], ['mode' => 'concept_delete']]);
 
-    $scripts = WaveScript::query()->where('wave_id', $w['wave']->id)->pluck('concept_id')->all();
-    $there = WaveConcept::query()->whereKey($concept->id)->exists();
-    expect($results)->toBeIn([['concept.in_use_by_scripts', 'ok'], ['ok', 'wave_script.concept_invalid']])
-        ->and($scripts)->toBe($there ? [$concept->id] : []);
+    expect($results)->toBeIn([['concept.in_use_by_scripts', 'ok'], ['ok', 'wave_script.concept_invalid']]);
+    expectWholeOrGone($concept, $keys, $results[0] !== 'ok');
+});
+
+it('tech-debt 233: the pick is first and not yet committed when the delete starts: the delete waits, is refused, and every picture is still there', function (): void {
+    $w = SF::world();
+    [$slot] = SF::slot($w);
+    [$concept, $keys, $root] = conceptWithPicture($w, $slot);
+
+    // This connection adds the script and keeps its transaction open; the delete runs on the other one until it waits for the lock.
+    [$result, $waited] = whileOpen($w, fn () => app(ScriptService::class)->create($w['brand'], $w['wave'], $w['admin'], $slot->ulid, $concept->ulid),
+        ['mode' => 'concept_delete', 'concept' => $concept->ulid, 'media_root' => $root]);
+
+    expect($waited)->toBeTrue()->and($result)->toBe('concept.in_use_by_scripts');
+    expectWholeOrGone($concept, $keys, there: true);
+});
+
+it('tech-debt 233: the delete is first and not yet committed when the pick starts: the pictures are there until the commit, the pick is refused', function (): void {
+    $w = SF::world();
+    [$slot] = SF::slot($w);
+    [$concept, $keys, $root] = conceptWithPicture($w, $slot);
+
+    $before = null;
+    [$result, $waited] = whileOpen($w, function () use ($w, $concept, $keys, &$before): void {
+        app(ConceptService::class)->delete($w['brand'], $w['wave'], $concept->ulid, $w['admin'], true);
+        $before = array_map(static fn (string $k): bool => Storage::disk('media')->exists($k), $keys);
+    }, ['mode' => 'create', 'slot' => $slot->ulid, 'concept' => $concept->ulid, 'media_root' => $root]);
+
+    expect($before)->toBe([true, true])->and($waited)->toBeTrue()->and($result)->toBe('wave_script.concept_invalid');
+    expectWholeOrGone($concept, $keys, there: false);
 });
 
 it('staging walk, part 2: the database itself refuses a concept of another market and the delete of one in use', function (): void {

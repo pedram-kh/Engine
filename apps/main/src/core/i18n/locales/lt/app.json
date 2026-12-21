@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Pasirinkite, ar USP palikti, ar pakeisti.",
         "conceptUspInvalid": "USP žetonas turi būti šios bangos USP.",
         "decisionInvalid": "Patikrinkite kliento vardą ir pastabą ar komentarą.",
-        "conceptDeleteFailed": "Išsaugoto paveikslėlio nepavyko ištrinti. Niekas nepašalinta. Bandykite dar kartą.",
         "conceptDuplicateFailed": "Paveikslėlių nepavyko nukopijuoti. Kopija nesukurta. Bandykite dar kartą.",
         "conceptMarketFull": "Rinkoje gali būti ne daugiau kaip {max} konceptų.",
         "imageInvalid": "Šis failas nėra tinkamas JPG, PNG ar WebP paveikslėlis.",

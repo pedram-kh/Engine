@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Agħżel jekk l-USPs jinżammux jew jinbidlux.",
         "conceptUspInvalid": "Chip tal-USP irid ikun USP ta' din il-mewġa.",
         "decisionInvalid": "Iċċekkja l-isem tal-klijent u n-nota jew il-kumment.",
-        "conceptDeleteFailed": "Immaġni maħżuna ma setgħetx titħassar. Ma tneħħa xejn. Erġa' pprova.",
         "conceptDuplicateFailed": "L-immaġnijiet ma setgħux jiġu kkupjati. Ma saret l-ebda kopja. Erġa' pprova.",
         "conceptMarketFull": "Suq jista' jkollu l-aktar {max} kunċetti.",
         "imageInvalid": "Dan il-fajl mhuwiex immaġni JPG, PNG jew WebP valida.",

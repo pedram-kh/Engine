@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Vali, kas USP-d säilitada või asendada.",
         "conceptUspInvalid": "USP-kiip peab olema selle laine USP.",
         "decisionInvalid": "Kontrolli kliendi nime ning märkust või kommentaari.",
-        "conceptDeleteFailed": "Salvestatud pilti ei õnnestunud kustutada. Midagi ei eemaldatud. Proovi uuesti.",
         "conceptDuplicateFailed": "Pilte ei õnnestunud kopeerida. Koopiat ei loodud. Proovi uuesti.",
         "conceptMarketFull": "Turul võib olla kuni {max} kontseptsiooni.",
         "imageInvalid": "See fail ei ole kehtiv JPG-, PNG- ega WebP-pilt.",

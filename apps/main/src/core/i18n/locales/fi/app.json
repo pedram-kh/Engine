@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Valitse, säilytetäänkö vai korvataanko USP:t.",
         "conceptUspInvalid": "USP-sirun on oltava tämän aallon USP.",
         "decisionInvalid": "Tarkista asiakkaan nimi sekä muistiinpano tai kommentti.",
-        "conceptDeleteFailed": "Tallennettua kuvaa ei voitu poistaa. Mitään ei poistettu. Yritä uudelleen.",
         "conceptDuplicateFailed": "Kuvia ei voitu kopioida. Kopiota ei luotu. Yritä uudelleen.",
         "conceptMarketFull": "Markkinalla voi olla enintään {max} konseptia.",
         "imageInvalid": "Tämä tiedosto ei ole kelvollinen JPG-, PNG- tai WebP-kuva.",

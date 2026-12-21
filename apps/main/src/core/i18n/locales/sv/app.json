@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Välj om USP:erna ska behållas eller ersättas.",
         "conceptUspInvalid": "Ett USP-chip måste vara en USP i den här vågen.",
         "decisionInvalid": "Kontrollera kundens namn och anteckningen eller kommentaren.",
-        "conceptDeleteFailed": "En sparad bild kunde inte tas bort. Inget har tagits bort. Försök igen.",
         "conceptDuplicateFailed": "Bilderna kunde inte kopieras. Ingen kopia skapades. Försök igen.",
         "conceptMarketFull": "En marknad har högst {max} koncept.",
         "imageInvalid": "Den här filen är inte en giltig JPG-, PNG- eller WebP-bild.",

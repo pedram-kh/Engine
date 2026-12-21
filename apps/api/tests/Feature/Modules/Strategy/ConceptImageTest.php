@@ -5,17 +5,21 @@ declare(strict_types=1);
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Console\SweepPendingConceptImages;
 use App\Modules\Strategy\Jobs\GenerateConceptImageThumbnail;
+use App\Modules\Strategy\Jobs\RemoveConceptObjects;
 use App\Modules\Strategy\Models\WaveConceptImage;
 use App\Modules\Strategy\Services\ConceptThumbnailer;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\Support\ConceptFixtures as C;
+use Tests\Support\ScriptFixtures as SF;
 use Tests\Support\StrategyFixtures as S;
 use Tests\TestCase;
 
@@ -302,6 +306,63 @@ it('delete: the object and its thumbnail go first, then the row; a decided conce
     S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$image}"))->assertNotFound();
 });
 
+it('tech-debt 233: a delete that fails half-way leaves the concept with every picture; a delete that commits hands them to the clean-up', function (): void {
+    $w = S::world();
+    $id = C::make($w, C::persona($w));
+    C::upload($w, $id, C::png())->assertCreated();
+    $row = WaveConceptImage::query()->firstOrFail();
+    $keys = [$row->storage_key, $row->thumb_key];
+
+    // The write of the audit row, the last step, fails: everything is rolled back.
+    $state = (object) ['fail' => true];
+    DB::listen(function ($q) use ($state): void {
+        if ($state->fail && str_contains($q->sql, 'insert into "audit_logs"')) {
+            throw new RuntimeException('the database went away');
+        }
+    });
+    S::call($w['admin'], 'DELETE', S::u($w, "concepts/{$id}"))->assertStatus(500);
+    $state->fail = false;
+    expect(DB::table('wave_concepts')->where('ulid', $id)->exists())->toBeTrue()->and(WaveConceptImage::query()->count())->toBe(1);
+    foreach ($keys as $key) {
+        Storage::disk('media')->assertExists((string) $key);
+    }
+
+    Queue::fake([RemoveConceptObjects::class]);
+    S::call($w['admin'], 'DELETE', S::u($w, "concepts/{$id}"))->assertNoContent();
+    Queue::assertPushed(RemoveConceptObjects::class, static fn (RemoveConceptObjects $job): bool => $job->keys === $keys);
+});
+
+it('tech-debt 233: the clean-up tries again when the storage refuses, and says no key; a picture that is gone already is no failure', function (): void {
+    Storage::disk('media')->put('a/images/KEY_CANARY.png', 'x');
+    (new RemoveConceptObjects(['a/images/KEY_CANARY.png', 'a/thumbs/not-there.jpg']))->handle();
+    Storage::disk('media')->assertMissing('a/images/KEY_CANARY.png');
+
+    $disk = Mockery::mock(Filesystem::class);
+    $disk->shouldReceive('delete')->andReturn(false);
+    Storage::set('media', $disk);
+    $job = new RemoveConceptObjects(['a/images/KEY_CANARY.png']);
+    expect($job->tries)->toBe(5)->and($job->backoff)->toHaveCount(4);
+    try {
+        $job->handle();
+        $said = null;
+    } catch (RuntimeException $e) {
+        $said = $e->getMessage();
+    }
+    expect($said)->toContain('tries again')->and(str_contains((string) $said, 'KEY_CANARY'))->toBeFalse();
+});
+
+it('deleting a concept also removes a picture that only a sent copy still held', function (): void {
+    $w = S::world();
+    $id = C::make($w, C::persona($w));
+    $image = C::upload($w, $id, C::png())->assertCreated()->json('data.id');
+    C::decide($w, $id, 'approved')->assertOk();
+    S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$image}"))->assertOk();
+    expect(Storage::disk('media')->allFiles())->toHaveCount(2);
+
+    S::call($w['admin'], 'DELETE', S::u($w, "concepts/{$id}"))->assertNoContent();
+    expect(Storage::disk('media')->allFiles())->toBe([]);
+});
+
 it('Q6 (PL-5.1 D5): adding an image never changes an approval; Changes requested stays', function (): void {
     $w = S::world();
     $p = C::persona($w);
@@ -339,6 +400,7 @@ it('delete concept removes every object; duplicate shares no object with its sou
     foreach ($sourceKeys as $key) {
         Storage::disk('media')->assertMissing($key);
     }
+    SF::rearm();   // the clean-up job ran on the sync queue
     foreach ($copyKeys as $key) {
         Storage::disk('media')->assertExists($key);
     }

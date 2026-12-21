@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Wybierz, czy zachować, czy zastąpić USP.",
         "conceptUspInvalid": "Chip USP musi być USP tej fali.",
         "decisionInvalid": "Sprawdź imię i nazwisko klienta oraz notatkę lub komentarz.",
-        "conceptDeleteFailed": "Nie udało się usunąć zapisanego obrazu. Nic nie usunięto. Spróbuj ponownie.",
         "conceptDuplicateFailed": "Nie udało się skopiować obrazów. Nie utworzono kopii. Spróbuj ponownie.",
         "conceptMarketFull": "Rynek ma najwyżej {max} konceptów.",
         "imageInvalid": "Ten plik nie jest prawidłowym obrazem JPG, PNG ani WebP.",

@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Válaszd ki, hogy az USP-k maradjanak vagy cserélődjenek.",
         "conceptUspInvalid": "Az USP-chipnek ennek a hullámnak az USP-jének kell lennie.",
         "decisionInvalid": "Ellenőrizd az ügyfél nevét és a megjegyzést vagy a hozzászólást.",
-        "conceptDeleteFailed": "Egy tárolt képet nem sikerült törölni. Semmi sem lett eltávolítva. Próbáld újra.",
         "conceptDuplicateFailed": "A képeket nem sikerült másolni. Másolat nem készült. Próbáld újra.",
         "conceptMarketFull": "Egy piacon legfeljebb {max} koncepció lehet.",
         "imageInvalid": "Ez a fájl nem érvényes JPG, PNG vagy WebP kép.",

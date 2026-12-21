@@ -2028,7 +2028,6 @@
         "conceptUspModeRequired": "Vælg, om USP'erne skal beholdes eller erstattes.",
         "conceptUspInvalid": "Et USP-chip skal være en USP i denne bølge.",
         "decisionInvalid": "Tjek kundens navn og noten eller kommentaren.",
-        "conceptDeleteFailed": "Et gemt billede kunne ikke slettes. Intet blev fjernet. Prøv igen.",
         "conceptDuplicateFailed": "Billederne kunne ikke kopieres. Der blev ikke oprettet en kopi. Prøv igen.",
         "conceptMarketFull": "Et marked har højst {max} koncepter.",
         "imageInvalid": "Denne fil er ikke et gyldigt JPG-, PNG- eller WebP-billede.",
