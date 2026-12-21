@@ -240,16 +240,25 @@ const theirsLines = computed(() => {
       }}</router-link>
     </div>
 
-    <div class="sbrief__row sbrief__row--top" data-test="script-brief-concept">
-      <span class="sbrief__label">{{ t('app.strategy.concepts.decision.concept') }}</span>
-      <div v-if="concept" class="sbrief__concept">
+    <!-- One box for everything that is the concept's (row 234): its "Angle" is not the script's own, which stands under the box. -->
+    <div
+      class="sbrief__concept"
+      role="group"
+      :aria-labelledby="`concept-${script.id}`"
+      data-test="script-brief-concept"
+    >
+      <span :id="`concept-${script.id}`" class="sbrief__concept-box">{{
+        t('app.strategy.concepts.decision.concept')
+      }}</span>
+      <template v-if="concept">
         <div class="sbrief__concept-head">
           <router-link
             :to="conceptLink"
             class="sbrief__concept-title"
             data-test="script-concept-link"
-            >{{ concept.number }}. {{ concept.title }}</router-link
-          >
+            >{{ concept.number }}. {{ concept.title
+            }}<v-icon icon="mdi-arrow-top-right" size="13" class="ml-1" aria-hidden="true"
+          /></router-link>
           <ConceptStatusPill :status="concept.status" data-test="script-concept-status" />
           <button
             v-if="mayPick"
@@ -261,16 +270,16 @@ const theirsLines = computed(() => {
             {{ t('app.strategy.scripts.concept.change') }}
           </button>
         </div>
-        <p
+        <div
           v-for="r in conceptRows"
           :key="r.key"
-          class="sbrief__concept-row"
+          class="sbrief__row sbrief__row--top"
           :data-test="`script-concept-${r.key}`"
         >
-          <span class="sbrief__concept-label">{{ t(`app.strategy.concepts.field.${r.key}`) }}</span>
-          {{ r.text }}
-        </p>
-      </div>
+          <span class="sbrief__label">{{ t(`app.strategy.concepts.field.${r.key}`) }}</span>
+          <span class="sbrief__concept-text">{{ r.text }}</span>
+        </div>
+      </template>
       <div v-else class="sbrief__prompt" data-test="script-concept-missing">
         <v-icon icon="mdi-lightbulb-outline" size="16" aria-hidden="true" />
         <span>{{ t('app.strategy.scripts.concept.missing') }}</span>
@@ -571,11 +580,20 @@ const theirsLines = computed(() => {
   color: rgb(var(--v-theme-on-surface-variant));
 }
 .sbrief__concept {
-  flex: 1 1 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
+  padding: 12px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 8px;
+  background: rgb(var(--v-theme-surface));
+}
+.sbrief__concept-box {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: normal;
+  color: rgb(var(--v-theme-on-surface));
 }
 .sbrief__concept-head {
   display: flex;
@@ -591,17 +609,13 @@ const theirsLines = computed(() => {
   color: rgb(var(--v-theme-on-surface));
   overflow-wrap: anywhere;
 }
-.sbrief__concept-row {
-  margin: 0;
+.sbrief__concept-text {
+  flex: 1 1 0;
+  min-width: 0;
   font-size: 13px;
   line-height: 19px;
   color: rgb(var(--v-theme-on-surface));
   overflow-wrap: anywhere;
-}
-.sbrief__concept-label {
-  margin-inline-end: 6px;
-  font-size: 12px;
-  color: rgb(var(--v-theme-text-tertiary, var(--v-theme-on-surface-variant)));
 }
 .sbrief__angle {
   flex: 1 1 0;

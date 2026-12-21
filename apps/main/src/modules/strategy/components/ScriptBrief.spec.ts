@@ -243,6 +243,17 @@ describe('ScriptBrief (PL-3.2a)', () => {
       expect(w.find('[data-test="script-concept-missing"]').exists()).toBe(false)
     })
 
+    it('one box titled Concept holds its title, status, link and three texts; the script’s own angle stands outside it', async () => {
+      const w = await mountBrief()
+      const box = w.get('[data-test="script-brief-concept"]')
+      expect(box.element.firstElementChild?.textContent).toBe('Concept')
+      expect(box.attributes('role')).toBe('group')
+      for (const inside of ['link', 'status', 'angle', 'hook', 'primary_message'])
+        expect(box.find(`[data-test="script-concept-${inside}"]`).exists(), inside).toBe(true)
+      expect(box.find('[data-test="script-angle"]').exists()).toBe(false)
+      expect(w.find('[data-test="script-angle"]').exists()).toBe(true)
+    })
+
     it('Change is there in Draft and gone after it; without a concept Choose stays in any status', async () => {
       const draft = await mountBrief()
       expect(draft.find('[data-test="script-concept-change"]').exists()).toBe(true)
