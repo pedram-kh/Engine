@@ -343,8 +343,16 @@ test.describe('Scripts: lines, B-roll, languages, images', () => {
 
     // The menu: "Move up" on the last line, and the first line's "Move up" is off.
     await page.locator(`[data-test="script-line-menu-${ids[2]}"]`).click()
+    // Saved before the reload below (the answer to THIS order, not to the first move's): without this the reload could cut it off.
+    const moved = page.waitForResponse(
+      (r) =>
+        r.request().method() === 'PUT' &&
+        /\/lines\/order$/.test(new URL(r.url()).pathname) &&
+        (r.request().postDataJSON() as { ids: string[] }).ids[2] === ids[0],
+    )
     await page.locator(`[data-test="script-line-up-${ids[2]}"]`).click()
     await expect.poll(() => order(page)).toEqual([ids[1], ids[2], ids[0]])
+    expect((await moved).status()).toBeLessThan(300)
     await page.locator(`[data-test="script-line-menu-${ids[1]}"]`).click()
     await expect(page.locator(`[data-test="script-line-up-${ids[1]}"]`)).toHaveClass(
       /v-list-item--disabled/,
