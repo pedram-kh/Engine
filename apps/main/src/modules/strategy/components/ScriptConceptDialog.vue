@@ -79,7 +79,7 @@ function close(): void {
   if (!props.busy) emit('update:modelValue', false)
 }
 function confirm(): void {
-  if (picked.value !== null && ready.value && !props.busy) emit('pick', picked.value)
+  if (picked.value !== null && !props.busy) emit('pick', picked.value)
 }
 </script>
 
