@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Models\ClientAdBatchItem;
+use App\Modules\Editing\Models\EditingComment;
 use App\Modules\Portal\Models\ClientReplyRead;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -73,9 +74,13 @@ it('the card counts the replies and marks a new one; the folder and the batch na
     expect($after['card']['replies'])->toBe(['count' => 1, 'unread' => false])->and($after['folder']['unread_replies'])->toBe(0)->and($after['overview']->json('data.unread_replies'))->toBe([]);
     expect(adPage(P::client($s['w'], P::BEN), $s['batch'])['card']['replies'])->toBe(['count' => 1, 'unread' => true]);
 
-    agencyReplies($s['w'], $s['top'], 'One more thing.');
+    $newer = agencyReplies($s['w'], $s['top'], 'One more thing.');
     $z = P::client($s['w']);
     expect(adPage($z, $s['batch'])['card']['replies'])->toBe(['count' => 2, 'unread' => true]);
+
+    // A removed reply is neither counted nor new.
+    EditingComment::query()->withoutGlobalScopes()->where('ulid', $newer)->update(['body' => null, 'deleted_at' => now()]);
+    expect(adPage($z, $s['batch'])['card']['replies'])->toBe(['count' => 1, 'unread' => false]);
 });
 
 it('only a real agency reply of that ad can be marked: the client\'s own comment, another ad, another brand and a made-up id are the same 404', function (): void {

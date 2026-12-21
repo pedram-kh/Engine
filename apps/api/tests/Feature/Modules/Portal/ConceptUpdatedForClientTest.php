@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Modules\Strategy\Models\WaveConcept;
+use App\Modules\Strategy\Models\WaveConceptVersion;
+use App\Modules\Strategy\Services\ConceptVersions;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\Support\Pick;
@@ -64,4 +66,10 @@ it('stays on a second visit and goes when the client answers; the next sending i
 
     changeAndSend($w, ['title' => 'One Order, Still No Drama']);
     expect(updatedConcept($w)['updated']['fields'])->toBe(['title']);
+});
+
+it('the number of the copy\'s format is not a field the client sees change', function (): void {
+    $copy = static fn (int $v, string $hook): WaveConceptVersion => (new WaveConceptVersion)->forceFill(['content' => ['v' => $v, 'hook' => $hook]]);
+    expect(ConceptVersions::changedFields($copy(1, 'Same'), $copy(2, 'Same')))->toBe([])
+        ->and(ConceptVersions::changedFields($copy(1, 'Same'), $copy(2, 'Other')))->toBe(['hook']);
 });

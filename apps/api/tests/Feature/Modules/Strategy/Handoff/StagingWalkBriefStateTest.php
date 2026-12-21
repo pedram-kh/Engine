@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Core\Tenancy\TenancyContext;
+use App\Modules\Campaigns\Models\AssignmentCandidateMarker;
 use App\Modules\Editing\Features\EditingEnabled;
 use App\Modules\Strategy\Features\HandoffEnabled;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -67,6 +68,16 @@ it('the Scripts step says ready, then sent, then acknowledged, exactly as the cr
     expect(railRow($w)['handoff']['state'])->toBe('acknowledged');
 
     expect(railRow($w, off: HandoffEnabled::NAME))->not->toHaveKey('handoff')->and(railRow($w, off: HandoffEnabled::NAME))->not->toHaveKey('not_told_yet');
+});
+
+it('the Scripts step says that an applicant was not told yet, until they are told', function (): void {
+    $w = H::ready();
+    expect(railRow($w))->not->toHaveKey('not_told_yet');
+    $marker = AssignmentCandidateMarker::query()->firstOrNew(['assignment_id' => $w['assignment']->id]);
+    $marker->forceFill(['agency_id' => $w['agency']->id, 'creator_id' => $w['assignment']->creator_id, 'hidden' => true, 'revealed_at' => null])->save();
+    expect(railRow($w)['not_told_yet'])->toBeTrue()->and(cardRow($w)['not_told_yet'])->toBeTrue();
+    $marker->forceFill(['revealed_at' => now()])->save();
+    expect(railRow($w))->not->toHaveKey('not_told_yet');
 });
 
 it('the Scripts step never carries why a creator declined, not even for an admin', function (): void {

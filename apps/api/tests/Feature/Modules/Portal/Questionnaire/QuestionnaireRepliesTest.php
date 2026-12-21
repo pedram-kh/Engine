@@ -62,26 +62,38 @@ it('a reply of the agency shows for both people of the brand; opening it clears 
     $w['anna']->post('questionnaire/questions/pain_point/replies-read', ['reply' => $reply])->assertOk()->assertJsonPath('data', ['read' => true]);
     expect(homeReplies($w)['questions'])->toBe([])->and(homeReplies($w, 'ben')['questions'])->toHaveCount(1);
 
-    qrPost($w, 'agency', 'pain_point', 'One more thing.', $thread);
+    $newer = qrPost($w, 'agency', 'pain_point', 'One more thing.', $thread);
     expect(homeReplies($w)['questions'])->toHaveCount(1);
     // Saying again that the OLD one was read never marks the newer one.
     app('auth')->forgetGuards();
     $w['anna']->post('questionnaire/questions/pain_point/replies-read', ['reply' => $reply])->assertOk();
     expect(homeReplies($w)['questions'])->toHaveCount(1)->and(ClientReplyRead::query()->withoutGlobalScopes()->count())->toBe(1);
+    // And a late word about the old one never brings the newer one back.
+    foreach ([$newer, $reply] as $ulid) {
+        app('auth')->forgetGuards();
+        $w['anna']->post('questionnaire/questions/pain_point/replies-read', ['reply' => $ulid])->assertOk();
+        expect(homeReplies($w)['questions'])->toBe([]);
+    }
 });
 
-it('newest first; not counted: a reply of the client, a removed reply, an agency comment that is not a reply', function (): void {
+it('newest first; not counted: a reply of the client, a removed or blanked reply, an agency comment that is not a reply, an answer in the agency\'s own thread', function (): void {
     $w = repliesWorld();
     $a = qrPost($w, 'anna', 'pain_point', 'One');
     $b = qrPost($w, 'anna', 'goal_primary', 'Two');
     qrPost($w, 'ben', 'pain_point', 'A colleague\'s reply', $a);
-    qrPost($w, 'agency', 'goal_primary', 'The agency starts a thread of its own');
+    $own = qrPost($w, 'agency', 'goal_primary', 'The agency starts a thread of its own');
+    qrPost($w, 'agency', 'goal_primary', 'And adds to it', $own);
     expect(homeReplies($w)['questions'])->toBe([]);
 
     qrPost($w, 'agency', 'pain_point', 'First answer', $a);
     $gone = qrPost($w, 'agency', 'goal_primary', 'Second answer', $b);
     expect(array_column(homeReplies($w)['questions'], 'question'))->toBe(['goal_primary', 'pain_point']);
     StrategyFixtures::call($w['admin'], 'POST', QuestionnaireWorld::url($w, "questionnaire/comments/{$gone}/delete"))->assertSuccessful();
+    expect(array_column(homeReplies($w)['questions'], 'question'))->toBe(['pain_point']);
+
+    $blanked = qrPost($w, 'agency', 'goal_primary', 'Third answer', $b);
+    expect(homeReplies($w)['questions'])->toHaveCount(2);
+    StrategyFixtures::call($w['admin'], 'POST', QuestionnaireWorld::url($w, "questionnaire/comments/{$blanked}/remove-text"))->assertOk();
     expect(array_column(homeReplies($w)['questions'], 'question'))->toBe(['pain_point']);
 });
 

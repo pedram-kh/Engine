@@ -61,7 +61,7 @@ final class ClientAdReplies
     /** @return Builder<EditingComment> */
     private static function replies(ClientPerson $person): Builder
     {
-        return EditingCommentScope::visibleTo(Viewer::client($person))->where('audience', EditingComment::CLIENT)
+        return EditingCommentScope::visibleTo(Viewer::client($person))
             ->where('author_kind', EditingComment::BY_AGENCY)->whereNotNull('parent_id')->whereNull('deleted_at');
     }
 }

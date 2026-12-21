@@ -6,7 +6,11 @@ use App\Modules\Erasure\Execution\ErasureEngine;
 use App\Modules\Erasure\Subject\SubjectSet;
 use App\Modules\Strategy\Footage\FootageSweeper;
 use App\Modules\Strategy\Models\FootageClip;
+use App\Modules\Strategy\Models\FootageSlot;
+use App\Modules\Strategy\Models\WaveScriptLine;
+use App\Modules\Strategy\Models\WaveScriptLineText;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\Pl62Fixtures;
 use Tests\Support\Pl63Fixtures as F;
 use Tests\TestCase;
 
@@ -14,7 +18,7 @@ uses(TestCase::class, RefreshDatabase::class);
 
 /*
  * Staging walk C9 (Pedram, 2026-12-21, Q12): the clip the agency asked to re-film stays beside the new one, with the note, until the new
- * one is approved, its block leaves the brief, the creator declines or is erased. A clip the creator replaced on their own goes at once.
+ * one is approved, its block leaves the brief or the creator is erased. A clip the creator replaced on their own goes at once.
  */
 
 /**
@@ -99,6 +103,33 @@ it('after a re-film was asked, a second try of the creator\'s own replaces the f
     $b = (string) F::upload($w, $slot)['clip'];
     F::upload($w, $slot);   // she filmed it again before sending: her own replacement
     expect(objectOf($w, $b))->toBeFalse()->and(objectOf($w, $asked))->toBeTrue();
+});
+
+it('the block leaves the brief while a clip is kept: the next sweep deletes the kept one, the current clip stays', function (): void {
+    $w = F::sent(lines: 2);
+    F::fillAndSubmit($w);
+    $line = WaveScriptLine::query()->where('script_id', $w['script']->id)->where('position', 2)->firstOrFail();
+    $slot = FootageSlot::query()->withoutGlobalScopes()->where('kind', 'line')->where('ref', $line->ulid)->where('lane', FootageSlot::VIDEO)->firstOrFail();
+    $old = (string) FootageClip::query()->withoutGlobalScopes()->where('slot_id', $slot->id)->where('status', 'uploaded')->value('ulid');
+    F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$old}/refilm"), ['note' => 'Too dark.'])->assertOk();
+    $new = (string) F::upload($w, $slot->ulid)['clip'];
+    F::as($w['user'])->postJson(F::creatorUrl($w, '/submit'), [])->assertOk();
+    app(FootageSweeper::class)->run();
+    expect(objectOf($w, $old))->toBeTrue();   // control: kept until now
+
+    WaveScriptLineText::query()->where('line_id', $line->id)->delete();
+    $line->delete();
+    Pl62Fixtures::newApprovedVersion($w, $w['script'], 'A different hook text');
+    F::as($w['admin'])->postJson(Pl62Fixtures::url($w, $w['slot'], '/update'))->assertOk();
+    expect($slot->refresh()->retired_at)->not->toBeNull();
+    app(FootageSweeper::class)->run();
+    expect(objectOf($w, $old))->toBeFalse()->and(objectOf($w, $new))->toBeTrue();
+});
+
+it('a creator whose clip is asked to be re-filmed cannot decline, so a decline never meets a kept clip', function (): void {
+    [$w] = refilmAsked();
+    F::as($w['user'])->postJson("/api/v1/creators/me/assignments/{$w['assignment']->ulid}/brief/decline", ['reason' => 'x'])
+        ->assertStatus(409)->assertJsonPath('errors.0.code', 'brief.footage_submitted');
 });
 
 it('the creator is erased while a clip is kept: the next sweep deletes the object, the current clips stay', function (): void {

@@ -13,8 +13,8 @@ use Illuminate\Support\Carbon;
  * Staging walk, part 3 (C9, ruling Q12): the EARLIER clip of a file the agency asked to re-film.
  *
  * It is kept when the new clip arrives, with the agency's note and when it was asked, so the reviewer can compare. One per file: the
- * newest one asked for; an older one goes. It is deleted when the new clip is approved, when its block leaves the brief, when the
- * creator declines, and when the creator's account is erased. Deleting is a `purge_after` on the row: {@see FootageSweeper} removes the
+ * newest one asked for; an older one goes. It is deleted when the new clip is approved, when its block leaves the brief, and
+ * when the creator's account is erased. (A creator cannot decline once footage was submitted, so a decline never meets one.) Deleting is a `purge_after` on the row: {@see FootageSweeper} removes the
  * object on its next run (every 15 minutes) and tries again on a failure. A clip the creator replaced on their own is never kept.
  *
  * What stays after that is the row with its note (`refilm_asked_at` set): the review still says "Re-filmed" and why.

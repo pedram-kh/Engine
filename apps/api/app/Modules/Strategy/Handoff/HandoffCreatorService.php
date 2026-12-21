@@ -12,11 +12,9 @@ use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Campaigns\Services\CampaignAssignmentStateMachine;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
-use App\Modules\Strategy\Footage\FootageKeptClips;
 use App\Modules\Strategy\Footage\FootageStorage;
 use App\Modules\Strategy\Footage\FootageStorageFailed;
 use App\Modules\Strategy\Models\FootageClip;
-use App\Modules\Strategy\Models\FootageSlot;
 use App\Modules\Strategy\Models\FootageSubmission;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\HandoffBriefVersion;
@@ -199,7 +197,6 @@ final class HandoffCreatorService
                     $clip->purge_after = now();
                     $clip->save();
                 }
-                FootageKeptClips::release(array_values(array_map('intval', FootageSlot::query()->withoutGlobalScopes()->where('submission_id', $footage->id)->pluck('id')->all())));
             }
 
             $this->machine->endDeclinedAfterConfirmed($assignment, $actor, ['wave_id' => $locked->id, 'slot' => $slot->slot]);
