@@ -105,7 +105,7 @@ onMounted(load)
 
 <template>
   <v-card data-test="editing-job-panel">
-    <v-card-title class="d-flex align-center ga-2 pa-4">
+    <v-card-title class="d-flex align-center ga-2 pa-4 text-wrap panel__head">
       <span class="text-h6 panel__title" data-test="editing-job-panel-title">{{ title }}</span>
       <EditingJobPill v-if="job" :job="job" />
       <v-spacer />
@@ -248,8 +248,17 @@ onMounted(load)
   gap: 8px;
   align-items: center;
 }
-.panel__title {
+/* A long name wraps; the stage and the close button keep their place. (They stood outside the window on a phone.) */
+.panel__head > * {
+  flex: none;
+}
+.panel__head > .panel__title {
+  flex: 0 1 auto;
+  min-width: 0;
   overflow-wrap: anywhere;
+}
+.panel__head > .v-spacer {
+  flex: 1 1 0;
 }
 .panel__notes {
   white-space: pre-wrap;

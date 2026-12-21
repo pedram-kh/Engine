@@ -230,6 +230,17 @@ test('Assign gives a held job to one editor without the pool', async () => {
   await ada.locator(T(`held-job-open-${first}`)).click({ timeout: 30_000 })
   await expect(ada.locator(T('editing-job-panel-held'))).toBeVisible({ timeout: 20_000 })
   await shots(ada, 'p4-assign')
+  // On a phone the window's close button is inside the window, whatever the length of the name.
+  await ada.setViewportSize(PHONE)
+  await expect(ada.locator(T('editing-job-panel-close'))).toBeInViewport({ ratio: 1 })
+  const inside = await ada.evaluate(() => {
+    const r = (s: string) => document.querySelector(s)!.getBoundingClientRect()
+    return (
+      r('[data-test="editing-job-panel"]').right - r('[data-test="editing-job-panel-close"]').right
+    )
+  })
+  expect(inside).toBeGreaterThanOrEqual(0)
+  await ada.setViewportSize(WIDE)
   await ada.locator(T('editing-job-panel-editor')).click()
   await ada.locator('.v-overlay .v-list-item', { hasText: 'Edna' }).click()
   await ada.locator(T('editing-job-panel-assign-btn')).click()
