@@ -48,7 +48,7 @@ use Illuminate\Support\Collection;
  *
  * @phpstan-type CreatorFact array{slot: int, name: string|null, market: string|null, agreed: bool, scripts: int, scripts_approved: int, scripts_with_client: int, ready_for_brief: bool, briefed: bool, footage: string|null}
  * @phpstan-type AdFact array{id: int|null, state: string, made: bool, hook_changed: bool}
- * @phpstan-type JobFact array{id: int, ulid: string, slot: int, state: string, pool: bool, ads: list<AdFact>}
+ * @phpstan-type JobFact array{id: int, ulid: string, slot: int, state: string, pool: bool, held: bool, ads: list<AdFact>}
  * @phpstan-type RoundFact array{id: int, job: int, number: int, open: bool, reason: string, opened_at: string, resubmitted_at: string|null, submission: int|null}
  * @phpstan-type DecisionFact array{id: int, job: int, ad: int, round: int|null, approved: bool, at: string}
  * @phpstan-type SubmissionFact array{id: int, send: int, at: string, approved: int, changes: int, forwarded_at: string|null, changed: list<array{ad: int, job: int}>}
@@ -119,7 +119,7 @@ final class WaveProgressFacts
         $jobs = [];
         foreach ($jobRows as $job) {
             $jobs[] = [
-                'id' => $job->id, 'ulid' => $job->ulid, 'slot' => $briefSlot[$job->brief_id], 'state' => $job->state, 'pool' => EditingJobs::inPool($job),
+                'id' => $job->id, 'ulid' => $job->ulid, 'slot' => $briefSlot[$job->brief_id], 'state' => $job->state, 'pool' => EditingJobs::inPool($job), 'held' => EditingJobs::isHeld($job),
                 'ads' => array_map(static fn (array $r): array => [
                     'id' => $r['ad']?->id, 'state' => $r['state'], 'made' => $r['ad']?->current_version_id !== null, 'hook_changed' => $r['ad'] !== null && $r['ad']->changed_since_upload,
                 ], $view[$job->id] ?? []),

@@ -9,6 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Laravel\Pennant\Feature;
 use Tests\Support\CreatorFixtures;
 use Tests\Support\Pl61Current;
@@ -36,26 +37,26 @@ function pl71AllRoutes(array $w, string $message, string $upload, string $file):
     $out = [];
     /** @var RoutingRoute $route */
     foreach (Route::getRoutes()->getRoutes() as $route) {
-        if (! str_starts_with((string) $route->getName(), 'editing.') || ! str_starts_with($route->uri(), 'api/v1/')) {
+        if (! Str::startsWith((string) $route->getName(), ['editing.', 'editing-hold.']) || ! str_starts_with($route->uri(), 'api/v1/')) {
             continue;
         }
         $uri = '/'.preg_replace_callback('/\{(\w+)\}/', static fn (array $m): string => $ids[$m[1]], $route->uri());
         $method = collect($route->methods())->reject(static fn (string $m): bool => $m === 'HEAD')->first();
         $out[] = [(string) $method, $uri, ['revision' => 0, 'body' => 'x', 'request_id' => 'req-off-0001', 'editor' => $w['editor2']->ulid, 'files' => [$w['job']->ulid], 'parts' => [1], 'notes' => 'x', 'due_on' => null,
             'filename' => 'a.mp3', 'size' => 10, 'mime' => null, 'kind' => 'music', 'aspect_ratios' => ['9:16'], 'min_seconds' => null, 'max_seconds' => null, 'subtitles' => null, 'placement' => null, 'end_card' => null, 'edits_due_days_before_go_live' => 10,
-            'at_ms' => 0, 'version' => $w['job']->ulid, 'note' => null]];
+            'jobs' => [$w['job']->ulid], 'at_ms' => 0, 'version' => $w['job']->ulid, 'note' => null]];
     }
 
     return $out;
 }
 
-it('with the flag off every one of the 48 editing routes (23 of PL-7.1, 13 of PL-7.2, 12 of PL-7.3 with the walk\'s replies) is 404 not_found for every role, writes nothing and reads no editing table', function (): void {
+it('with the flag off every one of the 50 editing routes (23 of PL-7.1, 13 of PL-7.2, 12 of PL-7.3 with the walk\'s replies, 2 of the hold) is 404 not_found for every role, writes nothing and reads no editing table', function (): void {
     $w = F::approved();
     F::claim($w, $w['job'])->assertOk();
     $message = (string) F::as($w['editor'])->postJson(F::jobUrl($w, $w['job'], '/messages'), ['body' => 'q', 'request_id' => 'req-off-0000'])->assertOk()->json('data.id');
     $upload = (string) F::as($w['manager'])->postJson(F::url($w, "/brands/{$w['brand']->ulid}/kit/uploads"), ['filename' => 'a.mp3', 'size' => 10, 'mime' => null, 'kind' => 'music'])->assertCreated()->json('data.upload');
     $routes = pl71AllRoutes($w, $message, $upload, $upload);
-    expect($routes)->toHaveCount(48);
+    expect($routes)->toHaveCount(50);
     $before = [DB::table('editing_jobs')->get()->toJson(), EditingJobMessage::query()->withoutGlobalScopes()->get()->toJson(), BrandEditingKitFile::query()->withoutGlobalScopes()->get()->toJson()];
 
     Feature::deactivate(EditingEnabled::NAME);
@@ -65,7 +66,11 @@ it('with the flag off every one of the 48 editing routes (23 of PL-7.1, 13 of PL
     });
     foreach (['admin', 'manager', 'staff', 'editor'] as $who) {
         foreach ($routes as [$method, $uri, $body]) {
-            Pl61Current::test()->actingAs($w[$who])->json($method, $uri, $body)->assertNotFound()->assertJsonPath('errors.0.code', 'not_found');
+            $r = Pl61Current::test()->actingAs($w[$who])->json($method, $uri, $body)->assertNotFound();
+            // The two hold routes are not for an editor at all: the editor wall answers first, with its own 404.
+            if ($who !== 'editor' || ! str_ends_with($uri, '/release')) {
+                $r->assertJsonPath('errors.0.code', 'not_found');
+            }
         }
     }
     expect(array_values(array_filter($sql, static fn (string $s): bool => (bool) preg_match('/editing_job|editing_ad|editing_round|editing_comment|wave_editing|brand_editing/', $s))))->toBe([])
@@ -76,7 +81,7 @@ it('with the flag off every one of the 48 editing routes (23 of PL-7.1, 13 of PL
     F::as($w['admin'])->getJson(F::url($w, '/jobs'))->assertOk();
 });
 
-it('the footage review, the board and the wave\'s creators answer byte-identically with the flag on and off (a job exists)', function (): void {
+it('the footage review, the board and the wave\'s creators answer the same with the flag on and off (a job exists), but for the job\'s own word (staging walk C10)', function (): void {
     $w = F::approved();
     $urls = [
         Pl63Fixtures::agencyUrl($w),
@@ -96,5 +101,9 @@ it('the footage review, the board and the wave\'s creators answer byte-identical
     F::allFlags();
     Feature::deactivate(EditingEnabled::NAME);
     $off = $read();
+    $creators = CreatorFixtures::url($w);
+    $word = '/,"editing":\[\{"job":"[0-9A-Z]{26}","script":"[0-9A-Z]{26}","script_number":1,"state":"pool","editor":null\}\]/';
+    expect(preg_match_all($word, $on[$creators]))->toBe(1)->and($off[$creators])->not->toContain('"editing"');
+    $on[$creators] = (string) preg_replace($word, '', $on[$creators]);
     expect($off)->toBe($on);
 });

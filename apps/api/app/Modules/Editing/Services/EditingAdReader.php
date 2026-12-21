@@ -230,7 +230,10 @@ final class EditingAdReader
                 throw EditingRefused::notFound();
             }
         }
-        $all = EditingJob::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->orderBy('creator_id')->orderBy('id')->get();
+        $all = EditingJob::query()->withoutGlobalScopes()->where('wave_id', $wave->id)
+            // Staging walk, part 4: no editor hears of a held job, not even as a number.
+            ->when(! $isTeam, EditingJobs::whereNotHeld(...))
+            ->orderBy('creator_id')->orderBy('id')->get();
         // PL-7.2 walk fix B3 (Pedram's ruling 2026-12-08, replacing "every job of a wave where they hold a job"): an editor's answer holds
         // ONLY the jobs that editor holds. Every other job of the wave is in the wave's totals as numbers and in nothing else: no
         // creator's or editor's name, no job id, no ad, thumbnail or state. The team sees every job.

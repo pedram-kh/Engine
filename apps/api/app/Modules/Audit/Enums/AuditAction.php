@@ -761,6 +761,8 @@ enum AuditAction: string
     case EditingJobUnassigned = 'editing.job_unassigned';
     case EditingJobClaimed = 'editing.job_claimed';
     case EditingJobReleased = 'editing.job_released';
+    // Staging walk, part 4: the agency gave a held job out (`job_released`, above, is the editor giving a job back).
+    case EditingJobReleasedToPool = 'editing.job_released_to_pool';
     case EditingJobNotesSaved = 'editing.job_notes_saved';
     case EditingJobDueChanged = 'editing.job_due_changed';
     case EditingWaveSettingsSaved = 'editing.wave_settings_saved';

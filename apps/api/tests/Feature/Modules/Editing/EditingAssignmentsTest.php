@@ -57,7 +57,7 @@ it('admin and manager assign and reassign with the revision they saw; the audit 
         ->assertJsonPath('errors.0.code', 'editing.stale')->assertJsonPath('errors.0.meta.revision', 1);
     F::as($w['admin'])->postJson($url, ['editor' => $w['editor2']->ulid, 'revision' => 1])->assertOk();
     expect(F::fresh($w['job'])->editor_user_id)->toBe($w['editor2']->id)
-        ->and(F::meta(pl71Audit('editing.job_assigned')))->toBe(['job_id' => $job->id, 'wave_id' => $job->wave_id, 'assignment_source' => 'assigned', 'editor_user_id' => $w['editor2']->id, 'previous_editor_user_id' => $w['editor']->id]);
+        ->and(F::meta(pl71Audit('editing.job_assigned')))->toBe(['job_id' => $job->id, 'wave_id' => $job->wave_id, 'assignment_source' => 'assigned', 'editor_user_id' => $w['editor2']->id, 'previous_editor_user_id' => $w['editor']->id, 'was_held' => false]);
 });
 
 it('staff and editors cannot assign (404); the target must be an editor of THIS agency (422)', function (): void {

@@ -653,6 +653,9 @@ return [
     'POST api/v1/agencies/{agency}/editing/comments/{comment}/replies' => 'agency_editor_allowed',
     'POST api/v1/agencies/{agency}/editing/ads/{ad}/approve' => 'agency_editor_allowed',
     'POST api/v1/agencies/{agency}/editing/ads/{ad}/changes' => 'agency_editor_allowed',
+    // Staging walk, part 4: a held job goes to the pool. NOT on EditorWall::ALLOWED: an editor gets 404.
+    'POST api/v1/agencies/{agency}/editing/jobs/{job}/release' => 'agency_editor_refused',
+    'POST api/v1/agencies/{agency}/editing/waves/{waveUlid}/release' => 'agency_editor_refused',
     // PL-8 Stage 1 Part 1: client batches (agency side). Under the editing prefix but NOT on EditorWall::ALLOWED: an editor gets 404.
     'GET|HEAD api/v1/agencies/{agency}/editing/waves/{wave}/client-batches' => 'agency_editor_refused',
     'POST api/v1/agencies/{agency}/editing/waves/{wave}/client-batches' => 'agency_editor_refused',

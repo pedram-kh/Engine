@@ -13,7 +13,7 @@ use App\Modules\Strategy\Models\WaveScript;
  * Staging walk C10: after the footage is approved, where each script's editing job is, for the agency's creator card and its script page.
  * One word per job:
  *
- *   `pool` (any editor may claim it), `with_editor` (an editor has it, changes included), `in_review` and `approved` (the agency's review),
+ *   `held` (it waits for the agency to release it or assign an editor: staging walk, part 4), `pool` (any editor may claim it), `with_editor` (an editor has it, changes included), `in_review` and `approved` (the agency's review),
  *   `on_hold` (it waits for a re-filmed clip).
  *
  * A job whose script left the brief is not shown. Two queries for a whole wave and one for the names; nothing is read with `editing_enabled`
@@ -56,6 +56,7 @@ final class EditingHandoffState
         return match (true) {
             EditingJobs::inPool($job) => 'pool',
             in_array($job->state, [EditingJob::ON_HOLD, EditingJob::IN_REVIEW, EditingJob::APPROVED], true) => $job->state,
+            EditingJobs::isHeld($job) => 'held',
             default => 'with_editor',
         };
     }

@@ -189,7 +189,7 @@ it('flag off: the 13 PL-7.2 routes are 404 for every role with real ids, write n
     A::deliverables($w, $w['admin'])->assertOk();
 });
 
-it('flag on and off: the footage review, the board and the wave\'s creators answer byte-identically, for a wave with no job and one with ads', function (string $world): void {
+it('flag on and off: the footage review, the board and the wave\'s creators answer the same but for the job\'s own word (staging walk C10), for a wave with no job and one with ads', function (string $world): void {
     if ($world === 'no_job') {
         $w = F::sent();
     } else {
@@ -224,7 +224,11 @@ it('flag on and off: the footage review, the board and the wave\'s creators answ
     foreach ($onBoard['data']['cards'] as $i => $card) {
         unset($onBoard['data']['cards'][$i]['attributes']['ads']);
     }
+    $word = '/,"editing":\[\{"job":"[0-9A-Z]{26}","script":"[0-9A-Z]{26}","script_number":1,"state":"in_review","editor":"[^"]+"\}\]/';
+    expect(preg_match_all($word, $on[$urls[2]]))->toBe($world === 'no_job' ? 0 : 1);
+    $same = $on;
+    $same[$urls[2]] = (string) preg_replace($word, '', $on[$urls[2]]);
     expect(json_decode($off[$board], true, 512, JSON_THROW_ON_ERROR))->toBe($onBoard)
-        ->and(array_diff_key($off, [$board => true]))->toBe(array_diff_key($on, [$board => true]))
+        ->and(array_diff_key($off, [$board => true]))->toBe(array_diff_key($same, [$board => true]))
         ->and(array_values(array_filter($sql, static fn (string $s): bool => str_contains($s, 'editing_'))))->toBe([]);
 })->with(['no_job', 'with_ads']);

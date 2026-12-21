@@ -70,7 +70,8 @@ final class EditingJobReader
             $waveId = Wave::query()->withoutGlobalScopes()->where('agency_id', $agency->id)->where('ulid', $waveUlid)->value('id');
             $q->where('wave_id', $waveId ?? 0);
         }
-        $jobs = $q->orderBy('due_on')->orderBy('id')->limit(500)->get();
+        // The held jobs first (staging walk, part 4): they wait for the agency. An editor's list never holds one.
+        $jobs = $q->orderByRaw('case when held_at is not null and released_at is null then 0 else 1 end')->orderBy('due_on')->orderBy('id')->limit(500)->get();
 
         return $this->rows($jobs, $user);
     }
@@ -119,6 +120,7 @@ final class EditingJobReader
                 'download' => $works,
                 'claim' => EditingAccess::isEditor($user) && EditingJobs::inPool($job),
                 'release' => $job->editor_user_id !== null && (EditingAccess::canManage($user) || ($job->editor_user_id === $user->id && ! EditingJobs::cutExists($job))),
+                'release_to_pool' => EditingAccess::canManage($user) && EditingJobs::canRelease($job),
                 'assign' => EditingAccess::canManage($user) && $job->state !== EditingJob::ON_HOLD && $job->script_removed_at === null,
                 'edit_notes' => EditingAccess::isTeam($user),
                 'edit_due' => EditingAccess::canManage($user),
@@ -251,6 +253,7 @@ final class EditingJobReader
                 'id' => $job->ulid,
                 'state' => $job->state,
                 'in_pool' => EditingJobs::inPool($job),
+                'held' => EditingJobs::isHeld($job),
                 'script_removed' => $job->script_removed_at !== null,
                 'script_changed_at' => $job->script_changed_at?->toIso8601String(),
                 'script_number' => (int) ($numbers[$job->script_id] ?? 0),

@@ -22,6 +22,9 @@ final class EditingRefused extends RuntimeException
 
     public const string RELEASE_AFTER_UPLOAD = 'editing.release_after_upload';
 
+    /** Staging walk, part 4: the job is not held (any more): someone released or assigned it. */
+    public const string NOT_HELD = 'editing.not_held';
+
     public const string NOT_ASSIGNED = 'editing.not_assigned';
 
     public const string STALE = 'editing.stale';

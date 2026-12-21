@@ -122,6 +122,8 @@ final class Pl72WalkSeeder extends Seeder
             $this->flagsOn();
         }
         $emilJob = $this->job($emil);
+        // Staging walk, part 4: the new job is held; the admin releases it to the pool.
+        $this->request($admin, 'POST', "{$base}/jobs/{$emilJob->ulid}/release", ['revision' => $emilJob->revision]);
         $this->request($eli, 'POST', "{$base}/jobs/{$emilJob->ulid}/claim");
         foreach ($this->ads($eli, $base, $emilJob) as $adId) {
             $this->upload($eli, $base, $adId, self::MATCHES, 180, 320, 18_000, true);

@@ -79,7 +79,7 @@ final class WaveProgressPicture
         'open_scripts' => 'scripts', 'client_reads_scripts' => 'scripts',
         'send_brief' => 'filming', 'creators_film' => 'filming',
         'review_footage' => 'footage',
-        'assign_editor' => 'editing', 'editor_makes' => 'editing',
+        'release_jobs' => 'editing', 'assign_editor' => 'editing', 'editor_makes' => 'editing',
         'review_ads' => 'agency_review', 'editor_fixes' => 'agency_review',
         'send_to_client' => 'client_review', 'invite_client' => 'client_review', 'client_reviews' => 'client_review', 'send_to_editor' => 'client_review',
         'editor_fixes_client' => 'client_review', 'review_client_fixes' => 'client_review', 'send_again' => 'client_review',
@@ -619,6 +619,10 @@ final class WaveProgressPicture
             }
         }
         array_push($out, ...($reviews['agency'] ?? []));
+        $held = count(array_filter($this->jobs, static fn (array $j): bool => $j['held'] && $j['state'] === EditingJob::READY));
+        if ($held > 0) {
+            $out[] = self::item('release_jobs', $held, self::target('editing'), allowed: $this->canManage);
+        }
         $pool = count(array_filter($this->jobs, static fn (array $j): bool => $j['pool']));
         if ($pool > 0) {
             $out[] = self::item('assign_editor', $pool, self::target('editing'), allowed: $this->canManage);
@@ -688,7 +692,7 @@ final class WaveProgressPicture
             if ($job['state'] === EditingJob::CHANGES_REQUESTED && ! isset($inBatch[$job['id']])) {
                 $out[] = self::item('editor_fixes', $this->withEditor($job['id']), self::target('review', $job['ulid']), $this->creatorOf[$job['id']]);
             }
-            $making += in_array($job['state'], [EditingJob::READY, EditingJob::EDITING], true) && ! $job['pool'] ? 1 : 0;
+            $making += in_array($job['state'], [EditingJob::READY, EditingJob::EDITING], true) && ! $job['pool'] && ! $job['held'] ? 1 : 0;
         }
         if ($making > 0) {
             $out[] = self::item('editor_makes', $making, self::target('editing'));

@@ -71,6 +71,27 @@ final class EditingController
         });
     }
 
+    /** Staging walk, part 4: a held job goes to the pool. */
+    public function release(Request $request, Agency $agency, string $job): JsonResponse
+    {
+        return $this->run($request, function (User $u) use ($request, $agency, $job): array {
+            EditingAccess::assertManager($u);
+            $in = $this->validate($request, ['revision' => ['required', 'integer', 'min:0']]);
+
+            return $this->jobOut($agency, $u, $this->assignments->release($agency, $u, $job, (int) $in['revision']));
+        });
+    }
+
+    public function releaseMany(Request $request, Agency $agency, string $waveUlid): JsonResponse
+    {
+        return $this->run($request, function (User $u) use ($request, $agency, $waveUlid): array {
+            EditingAccess::assertManager($u);
+            $in = $this->validate($request, ['jobs' => ['required', 'array', 'min:1', 'max:500'], 'jobs.*' => ['required', 'string', 'size:26']]);
+
+            return $this->assignments->releaseMany($agency, $u, $waveUlid, array_values(array_map('strval', (array) $in['jobs'])));
+        });
+    }
+
     public function unassign(Request $request, Agency $agency, string $job): JsonResponse
     {
         return $this->run($request, function (User $u) use ($request, $agency, $job): array {

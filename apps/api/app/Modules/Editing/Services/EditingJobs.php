@@ -133,7 +133,6 @@ final class EditingJobs
         if (! $approved) {
             return;
         }
-        $made = 0;
         foreach ($current as $scriptId => $versionId) {
             if ($jobs->has($scriptId)) {
                 continue;
@@ -142,12 +141,12 @@ final class EditingJobs
                 $job = DB::transaction(static fn (): EditingJob => EditingJob::query()->create([
                     'agency_id' => $brief->agency_id, 'wave_id' => $brief->wave_id, 'brief_id' => $brief->id, 'script_id' => $scriptId,
                     'script_version_id' => $versionId, 'creator_id' => $brief->creator_id, 'state' => EditingJob::READY,
-                    'due_on' => self::dueOn($brief->wave_id), 'revision' => 0,
+                    // Staging walk, part 4: held. No bell and no place in the pool before the agency releases it.
+                    'held_at' => $now, 'due_on' => self::dueOn($brief->wave_id), 'revision' => 0,
                 ]));
             } catch (UniqueConstraintViolationException) {
                 continue;   // E8: already made (the unique key); never a 500
             }
-            $made++;
             Audit::log(
                 action: AuditAction::EditingJobCreated,
                 actor: $actor,
@@ -155,10 +154,6 @@ final class EditingJobs
                 metadata: ['job_id' => $job->id, 'wave_id' => $job->wave_id, 'brief_id' => $brief->id, 'script_id' => $scriptId, 'script_version_id' => $versionId],
                 agencyId: $brief->agency_id,
             );
-        }
-        if ($made > 0) {
-            $waveId = $brief->wave_id;
-            DB::afterCommit(static fn () => app(EditingNotifier::class)->poolGrew($waveId));
         }
     }
 
@@ -204,18 +199,42 @@ final class EditingJobs
     }
 
     /**
-     * In the pool: no editor, not waiting for footage, script still in the brief. `editing` with no editor is a job whose editor's account
+     * Staging walk, part 4 (Pedram's ruling 2026-12-21): made, and not yet given out by the agency. No editor sees it, on any route. A
+     * re-film while it is held leaves it held; once released or assigned it is never held again, whatever happens to it later (Q13).
+     */
+    public static function isHeld(EditingJob $job): bool
+    {
+        return $job->held_at !== null && $job->released_at === null;
+    }
+
+    /** @param  Builder<EditingJob>  $q */
+    public static function whereNotHeld(Builder $q): void
+    {
+        $q->where(static function (Builder $w): void {
+            $w->whereNull('held_at')->orWhereNotNull('released_at');
+        });
+    }
+
+    /** Held, with its footage and its script there: what "Release to the pool" takes. */
+    public static function canRelease(EditingJob $job): bool
+    {
+        return self::isHeld($job) && $job->state !== EditingJob::ON_HOLD && $job->script_removed_at === null;
+    }
+
+    /**
+     * In the pool: released, no editor, not waiting for footage, script still in the brief. `editing` with no editor is a job whose editor's account
      * was deleted (the foreign key sets NULL): it goes back to the pool too.
      */
     public static function inPool(EditingJob $job): bool
     {
-        return $job->editor_user_id === null && in_array($job->state, [EditingJob::READY, EditingJob::EDITING], true) && $job->script_removed_at === null;
+        return $job->editor_user_id === null && in_array($job->state, [EditingJob::READY, EditingJob::EDITING], true) && $job->script_removed_at === null && ! self::isHeld($job);
     }
 
     /** @param  Builder<EditingJob>  $q */
     public static function wherePool(Builder $q): void
     {
         $q->whereNull('editor_user_id')->whereIn('state', [EditingJob::READY, EditingJob::EDITING])->whereNull('script_removed_at');
+        self::whereNotHeld($q);
     }
 
     /** "Edits due": the wave's go-live date less the spec's days (10 when the wave has no spec). NULL when the wave has no go-live date. */

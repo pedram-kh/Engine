@@ -100,11 +100,14 @@ it('the board card says sent, then acknowledged, with the three dates of the bri
     expect(boardCard($w, HandoffEnabled::NAME))->not->toHaveKey('brief');
 });
 
-it('after the footage is approved the card and the script say where the editing is: the pool, then the editor by name', function (): void {
-    $w = F::approved();
+it('after the footage is approved the card and the script say where the editing is: waiting for release, the pool, then the editor by name', function (): void {
+    $w = F::held();
     $w['editor']->forceFill(['name' => 'Yorick Vane'])->save();
     $job = F::job($w);
     $one = static fn (string $state, ?string $editor): array => [['job' => $job->ulid, 'script' => $w['script']->ulid, 'script_number' => $w['script']->number, 'state' => $state, 'editor' => $editor]];
+    expect(cardRow($w)['handoff']['editing'])->toBe($one('held', null))->and(railRow($w)['handoff']['editing'])->toBe($one('held', null));
+
+    F::as($w['admin'])->postJson(F::jobUrl($w, $job, '/release'), ['revision' => 0])->assertOk();
     expect(cardRow($w)['handoff']['editing'])->toBe($one('pool', null))->and(railRow($w)['handoff']['editing'])->toBe($one('pool', null));
 
     F::claim($w, $job)->assertOk();

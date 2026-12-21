@@ -68,7 +68,7 @@ function pl8xJob(array $over = [], string $ads = 'approved'): array
 {
     $id = $over['id'] ?? 10;
 
-    return $over + ['id' => $id, 'ulid' => "JOB{$id}", 'slot' => 1, 'state' => 'approved', 'pool' => false, 'ads' => [
+    return $over + ['id' => $id, 'ulid' => "JOB{$id}", 'slot' => 1, 'state' => 'approved', 'pool' => false, 'held' => false, 'ads' => [
         ['id' => $id * 10 + 1, 'state' => $ads, 'made' => $ads !== 'empty', 'hook_changed' => false],
         ['id' => $id * 10 + 2, 'state' => $ads, 'made' => $ads !== 'empty', 'hook_changed' => false],
     ]];
@@ -271,6 +271,12 @@ it('R.X.17: the Next bar leads with the action at the amber step, wherever that 
             'creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'footage' => 'submitted']), pl8xCreator(['slot' => 3, 'footage' => null, 'briefed' => false, 'ready_for_brief' => true]), pl8xCreator(['slot' => 4] + $late)],
             'jobs' => [pl8xJob(), $review, pl8xJob(['id' => 15, 'state' => 'ready', 'pool' => true], 'empty')], 'batches' => [],
         ], 'scripts', ['open_scripts', 'send_to_client', 'review_ads', 'assign_editor', 'review_footage', 'send_brief'], ['scripts', 'client_review', 'agency_review', 'editing', 'footage', 'filming']],
+        'held jobs: release or assign them, before a job that is in the pool already; a held job is not the editor\'s work' => [[
+            'jobs' => [pl8xJob(['id' => 14, 'state' => 'ready', 'held' => true], 'empty'), pl8xJob(['id' => 15, 'state' => 'ready', 'pool' => true], 'empty'), pl8xJob(['id' => 16, 'state' => 'editing'], 'empty')], 'batches' => [],
+        ], 'editing', ['release_jobs', 'assign_editor', 'editor_makes'], ['editing', 'editing', 'editing']],
+        'a held job that waits for a re-filmed clip cannot be released yet, so nobody is asked to' => [[
+            'creators' => [pl8xCreator(['footage' => 'refilm_asked'])], 'jobs' => [pl8xJob(['id' => 14, 'state' => 'on_hold', 'held' => true], 'empty')], 'batches' => [],
+        ], 'footage', ['creators_film'], ['footage']],
     ];
 });
 

@@ -331,6 +331,11 @@ final class Pl73WalkSeeder extends Seeder
             app(FootageReviewService::class)->approve($wave, $admin, $who['slot']->ulid, $file['clip']['id']);
             $this->flagsOn();
         }
+        // Staging walk, part 4: the new jobs are held; the admin releases them to the pool, as "Release all" does.
+        $brief = HandoffBrief::query()->withoutGlobalScopes()->where('wave_creator_id', $who['slot']->id)->firstOrFail();
+        $jobs = EditingJob::query()->withoutGlobalScopes()->where('brief_id', $brief->id)->pluck('ulid')->all();
+        $agency = Agency::query()->withoutGlobalScopes()->findOrFail($wave->agency_id);
+        $this->request($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/editing/waves/{$wave->ulid}/release", ['jobs' => $jobs]);
     }
 
     /**

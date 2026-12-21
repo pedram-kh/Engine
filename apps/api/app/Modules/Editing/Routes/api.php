@@ -81,6 +81,18 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
     });
 
 /*
+| Staging walk, part 4 (2026-12-21): a held job goes to the pool. The same tenant stack and prefix, but NOT on the editor wall's
+| allow-list: an editor gets 404 before the controller (route class `agency_editor_refused`), so names start `editing-hold.`, never
+| `editing.`. Admin and manager only, checked in the controller after the flag.
+*/
+Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
+    ->prefix('agencies/{agency}/editing')
+    ->group(function (): void {
+        Route::post('jobs/{job}/release', [EditingController::class, 'release'])->middleware('throttle:editing-write')->name('editing-hold.release');
+        Route::post('waves/{waveUlid}/release', [EditingController::class, 'releaseMany'])->middleware('throttle:editing-write')->name('editing-hold.release-many');
+    });
+
+/*
 | PL-8 (plan §4.1): client batches, AGENCY side. The same tenant stack and prefix, but NOT on the editor wall's allow-list: an editor
 | gets 404 before the controller (route class `agency_editor_refused`). Names start `client-batches.`, never `editing.`. Each action
 | checks `client_ad_review_enabled` (and everything it needs) first: 404 `not_found` when off.

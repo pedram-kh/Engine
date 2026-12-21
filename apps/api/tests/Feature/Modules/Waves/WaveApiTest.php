@@ -8,6 +8,7 @@ use App\Modules\Waves\Database\Factories\WaveFactory;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Services\WaveMarketService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\Support\WaveFixtures;
 use Tests\TestCase;
 
@@ -37,7 +38,7 @@ it('B1: every wave route answers 404 not_found while the flag is OFF, writes not
 
 it('B1: route table: every route in the waves route file is covered by the flag gate test above', function (): void {
     $routes = collect(app('router')->getRoutes()->getRoutes())
-        ->filter(static fn ($r): bool => str_contains($r->uri(), '/waves') && ! str_contains($r->uri(), '/waves/{wave}/strategy') && ! str_contains($r->uri(), '/client-') && ! str_contains($r->uri(), '/questionnaire') && ! str_starts_with($r->uri(), 'api/v1/portal/') && ! str_starts_with((string) $r->getName(), 'editing.') && $r->getName() !== 'wave-progress.show' && ! str_starts_with((string) $r->getName(), 'ai.'))
+        ->filter(static fn ($r): bool => str_contains($r->uri(), '/waves') && ! str_contains($r->uri(), '/waves/{wave}/strategy') && ! str_contains($r->uri(), '/client-') && ! str_contains($r->uri(), '/questionnaire') && ! str_starts_with($r->uri(), 'api/v1/portal/') && ! Str::startsWith((string) $r->getName(), ['editing.', 'editing-hold.']) && $r->getName() !== 'wave-progress.show' && ! str_starts_with((string) $r->getName(), 'ai.'))
         ->map(static fn ($r): string => implode('|', $r->methods()).' '.$r->uri())
         ->values()->all();
 
@@ -57,6 +58,8 @@ it('B1: route table: every route in the waves route file is covered by the flag 
     // tests (Editing/Pl8x/WaveProgressRouteTest); it is left out by its one exact name.
     // PL-9.1: the nine AI draft routes (`.../waves/{wave}/ai/...`, route names `ai.*`) belong to the Ai module, with their own flag-off pin
     // (Ai/AiFlagOffTest); they are not counted here.
+    // Staging walk, part 4: `POST .../editing/waves/{waveUlid}/release` (route names `editing-hold.*`) is the Editing module's too: flag-off pin in
+    // Editing/EditingFlagOffTest, roles in Editing/EditingHoldTest.
     expect($routes)->toHaveCount(13);
 });
 

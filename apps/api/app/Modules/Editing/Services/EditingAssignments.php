@@ -20,7 +20,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 /**
- * PL-7.1 (plan §2, §4): who edits a job. Claim from the pool (an editor), assign and reassign (admin, manager), give back (the agency, or
+ * PL-7.1 (plan §2, §4): who edits a job. Staging walk, part 4: a new job is held; {@see self::release()} (admin, manager) puts it in the pool. Claim from the pool (an editor), assign and reassign (admin, manager), give back (the agency, or
  * the editor before their first upload), the due date (admin, manager) and the strategist's notes (admin, manager, staff).
  *
  * LOCKS, in the plan's order: (claim and assign: the editor's live membership FOR SHARE, PL-7.1 Part R), wave, then job (the card moves under the wave lock; `moveByRule` asserts the transaction). The footage code
@@ -37,6 +37,9 @@ final class EditingAssignments
         $found = $this->find($agency, $jobUlid);
 
         return $this->underWave($found, function (EditingJob $job, Wave $wave) use ($editor): EditingJob {
+            if (EditingJobs::isHeld($job)) {
+                throw EditingRefused::notFound();   // the same answer as a job that does not exist
+            }
             if (! EditingJobs::inPool($job)) {
                 throw $job->state === EditingJob::ON_HOLD || $job->script_removed_at !== null
                     ? new EditingRefused(EditingRefused::ON_HOLD, 'This job is waiting for footage.', 409)
@@ -71,8 +74,14 @@ final class EditingAssignments
                 return $job;
             }
             $previous = $job->editor_user_id;
+            // Putting an editor on a held job gives it out: it is released with the same write (Q13).
+            $held = EditingJobs::isHeld($job);
+            if ($held) {
+                $job->released_at = Carbon::now();
+                $job->released_by_user_id = $actor->id;
+            }
             $this->putOn($job, $wave, $target, EditingJob::SOURCE_ASSIGNED, $actor);
-            Audit::log(action: AuditAction::EditingJobAssigned, actor: $actor, subject: $job, metadata: ['job_id' => $job->id, 'wave_id' => $job->wave_id, 'assignment_source' => EditingJob::SOURCE_ASSIGNED, 'editor_user_id' => $target->id, 'previous_editor_user_id' => $previous], agencyId: $job->agency_id);
+            Audit::log(action: AuditAction::EditingJobAssigned, actor: $actor, subject: $job, metadata: ['job_id' => $job->id, 'wave_id' => $job->wave_id, 'assignment_source' => EditingJob::SOURCE_ASSIGNED, 'editor_user_id' => $target->id, 'previous_editor_user_id' => $previous, 'was_held' => $held], agencyId: $job->agency_id);
             $id = $job->id;
             $targetId = $target->id;
             $actorId = $actor->id;
@@ -85,6 +94,66 @@ final class EditingAssignments
 
             return $job;
         }, $target->id, new EditingRefused(EditingRefused::NOT_AN_EDITOR, 'Choose an editor of your agency.', 422));
+    }
+
+    /**
+     * Staging walk, part 4: the agency (admin, manager) gives a held job out: it is in the pool, and the editors hear it.
+     *
+     * @throws EditingRefused
+     */
+    public function release(Agency $agency, User $actor, string $jobUlid, int $revision): EditingJob
+    {
+        EditingAccess::assertManager($actor);
+        $found = $this->find($agency, $jobUlid);
+
+        return $this->underWave($found, function (EditingJob $job, Wave $wave) use ($actor, $revision): EditingJob {
+            $this->assertRevision($job, $revision);
+            if (! EditingJobs::isHeld($job)) {
+                throw new EditingRefused(EditingRefused::NOT_HELD, 'This job was released already.', 409);
+            }
+            if (! EditingJobs::canRelease($job)) {
+                throw new EditingRefused(EditingRefused::ON_HOLD, 'This job is waiting for footage.', 409);
+            }
+            $this->letGo($job, $actor);
+            $waveId = $wave->id;
+            DB::afterCommit(static fn () => app(EditingNotifier::class)->poolGrew($waveId));
+
+            return $job;
+        });
+    }
+
+    /**
+     * "Release all": the held jobs the person saw, named by id, so a job made meanwhile is not given out unseen. One that was released,
+     * assigned or is waiting for footage by now is passed over, never refused. One audit row per job, one bell for them all.
+     *
+     * @param  list<string>  $jobUlids
+     * @return array{released: int, passed_over: int}
+     *
+     * @throws EditingRefused
+     */
+    public function releaseMany(Agency $agency, User $actor, string $waveUlid, array $jobUlids): array
+    {
+        EditingAccess::assertManager($actor);
+        $wave = Wave::query()->withoutGlobalScopes()->where('agency_id', $agency->id)->where('ulid', $waveUlid)->whereNull('deleted_at')->first() ?? throw EditingRefused::notFound();
+        $ulids = array_values(array_unique($jobUlids));
+
+        return DB::transaction(function () use ($wave, $actor, $ulids): array {
+            $locked = StrategyGuard::lockWave($wave);
+            $jobs = EditingJob::query()->withoutGlobalScopes()->where('wave_id', $locked->id)->whereIn('ulid', $ulids)->orderBy('id')->lockForUpdate()->get();
+            if ($jobs->count() !== count($ulids)) {
+                throw EditingRefused::notFound();
+            }
+            $go = $jobs->filter(EditingJobs::canRelease(...));
+            foreach ($go as $job) {
+                $this->letGo($job, $actor);
+            }
+            if ($go->isNotEmpty()) {
+                $waveId = $locked->id;
+                DB::afterCommit(static fn () => app(EditingNotifier::class)->poolGrew($waveId));
+            }
+
+            return ['released' => $go->count(), 'passed_over' => $jobs->count() - $go->count()];
+        });
     }
 
     /**
@@ -201,6 +270,15 @@ final class EditingAssignments
     public function find(Agency $agency, string $jobUlid): EditingJob
     {
         return EditingJob::query()->withoutGlobalScopes()->where('agency_id', $agency->id)->where('ulid', $jobUlid)->first() ?? throw EditingRefused::notFound();
+    }
+
+    private function letGo(EditingJob $job, User $actor): void
+    {
+        $job->released_at = Carbon::now();
+        $job->released_by_user_id = $actor->id;
+        $job->revision++;
+        $job->save();
+        Audit::log(action: AuditAction::EditingJobReleasedToPool, actor: $actor, subject: $job, metadata: ['job_id' => $job->id, 'wave_id' => $job->wave_id], agencyId: $job->agency_id);
     }
 
     /**

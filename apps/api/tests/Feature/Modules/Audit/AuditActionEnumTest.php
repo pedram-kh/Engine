@@ -371,6 +371,7 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'editing.job_unassigned',
         'editing.job_claimed',
         'editing.job_released',
+        'editing.job_released_to_pool',
         'editing.job_notes_saved',
         'editing.job_due_changed',
         'editing.wave_settings_saved',

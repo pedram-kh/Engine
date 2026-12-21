@@ -166,8 +166,11 @@ it('(h) a question also rings the staff member who assigned the job (staff canno
     expect(pl71Bells($w['staff'], NotificationType::EditingQuestionPosted))->toBe(1);
 });
 
-it('(h) new jobs ring every editor of the agency, once per wave per day; nobody else', function (): void {
-    $w = F::approved();
+it('(h) released jobs ring every editor of the agency, once per wave per day; nobody else; a held job rings nobody', function (): void {
+    $w = F::held();
+    app(EditingNotifier::class)->poolGrew($w['wave']->id);
+    expect(pl71Bells($w['editor'], NotificationType::EditingPoolGrew))->toBe(0);
+    F::as($w['admin'])->postJson(F::jobUrl($w, $w['job'], '/release'), ['revision' => 0])->assertOk();
     expect(pl71Bells($w['editor'], NotificationType::EditingPoolGrew))->toBe(1)
         ->and(pl71Bells($w['editor2'], NotificationType::EditingPoolGrew))->toBe(1)
         ->and(pl71Bells($w['admin'], NotificationType::EditingPoolGrew))->toBe(0);

@@ -67,14 +67,17 @@ final class EditingNotifier
         }
     }
 
-    /** New jobs in the pool of a wave: every editor of the agency, at most one notice per wave per day. Bell only. */
+    /** Jobs released to the pool of a wave (staging walk, part 4: no longer when they are made): every editor of the agency, at most one notice per wave per day. Bell only. */
     public function poolGrew(int $waveId): void
     {
         $wave = Wave::query()->withoutGlobalScopes()->whereKey($waveId)->first();
         if ($wave === null) {
             return;
         }
-        $job = EditingJob::query()->withoutGlobalScopes()->where('wave_id', $waveId)->orderByDesc('id')->first();
+        // The bell names a job of the POOL: never a held one, which no editor may know of.
+        $pool = EditingJob::query()->withoutGlobalScopes()->where('wave_id', $waveId);
+        EditingJobs::wherePool($pool);
+        $job = $pool->orderByDesc('id')->first();
         if ($job === null) {
             return;
         }

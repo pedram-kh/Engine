@@ -85,19 +85,40 @@ final class Pl71Fixtures
     }
 
     /** @param  array<string, mixed>  $w */
-    public static function submitAndApprove(array $w): void
+    public static function submitAndApprove(array $w, bool $held = false): void
     {
         Pl63Fixtures::fillAndSubmit($w);
-        self::approveAll($w);
+        self::approveAll($w, $held);
     }
 
-    /** @param  array<string, mixed>  $w */
-    public static function approveAll(array $w): void
+    /**
+     * Staging walk, part 4: like {@see self::approved()}, with the new job as the product makes it: HELD, for the agency to give out.
+     *
+     * @return array<string, mixed>
+     */
+    public static function held(int $lines = 0, int $broll = 0): array
+    {
+        $w = self::sent($lines, $broll);
+        self::submitAndApprove($w, held: true);
+
+        return $w + ['job' => self::job($w)];
+    }
+
+    /**
+     * The jobs of this world are then as jobs made BEFORE the hold (no `held_at`: in the pool at once), which is what every test of the pool,
+     * the editor's work and the review starts from. With `held: true` they stay as the product makes them.
+     *
+     * @param  array<string, mixed>  $w
+     */
+    public static function approveAll(array $w, bool $held = false): void
     {
         foreach (Pl63Fixtures::reviewFiles($w) as $file) {
             if ($file['clip'] !== null && $file['state'] === 'uploaded') {
                 self::as($w['admin'])->postJson(Pl63Fixtures::agencyUrl($w, "/clips/{$file['clip']['id']}/approve"))->assertOk();
             }
+        }
+        if (! $held) {
+            EditingJob::query()->withoutGlobalScopes()->where('brief_id', $w['brief']->id)->whereNull('released_at')->update(['held_at' => null]);
         }
     }
 

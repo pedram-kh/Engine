@@ -206,6 +206,12 @@ try {
         case 'editing_assign':
             app(EditingAssignments::class)->assign($agency, $actor, (string) $args['job'], (string) $args['editor'], (int) $args['revision']);
             break;
+        case 'editing_release':
+            app(EditingAssignments::class)->release($agency, $actor, (string) $args['job'], (int) $args['revision']);
+            break;
+        case 'editing_release_many':
+            $out['out'] = app(EditingAssignments::class)->releaseMany($agency, $actor, $wave->ulid ?? throw new RuntimeException('wave_id needed'), [(string) $args['job']]);
+            break;
         case 'editing_unassign':
             app(EditingAssignments::class)->unassign($agency, $actor, (string) $args['job'], (int) $args['revision']);
             break;
