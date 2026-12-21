@@ -76,7 +76,7 @@ it('the Scripts step says that an applicant was not told yet, until they are tol
     $marker = AssignmentCandidateMarker::query()->firstOrNew(['assignment_id' => $w['assignment']->id]);
     $marker->forceFill(['agency_id' => $w['agency']->id, 'creator_id' => $w['assignment']->creator_id, 'hidden' => true, 'revealed_at' => null])->save();
     expect(railRow($w)['not_told_yet'])->toBeTrue()->and(cardRow($w)['not_told_yet'])->toBeTrue();
-    $marker->forceFill(['revealed_at' => now()])->save();
+    $marker->forceFill(['revealed_at' => now(), 'reveal_reason' => 'brief_sent'])->save();
     expect(railRow($w))->not->toHaveKey('not_told_yet');
 });
 
