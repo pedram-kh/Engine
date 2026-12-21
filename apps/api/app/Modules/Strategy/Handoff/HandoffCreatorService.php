@@ -108,7 +108,7 @@ final class HandoffCreatorService
     }
 
     /**
-     * Idempotent: a second acknowledge changes nothing and says the same thing.
+     * Idempotent: a second acknowledge changes nothing and says the same thing. The first one tells the agency, once (staging walk B11).
      *
      * @throws HandoffRefused
      */
@@ -116,12 +116,14 @@ final class HandoffCreatorService
     {
         $found = $this->briefOf($creator, $assignmentUlid);
 
-        return DB::transaction(function () use ($found, $actor): HandoffBrief {
+        $first = false;
+        $brief = DB::transaction(function () use ($found, $actor, &$first): HandoffBrief {
             $brief = HandoffBrief::query()->withoutGlobalScopes()->whereKey($found->id)->lockForUpdate()->firstOrFail();
             if ($brief->declined_at !== null) {
                 throw new HandoffRefused(HandoffRefused::DECLINED, 'You declined this brief.', 409);
             }
             if ($brief->acknowledged_at === null) {
+                $first = true;
                 $brief->acknowledged_at = now();
                 if ($brief->viewed_at === null) {
                     $brief->viewed_at = now();
@@ -139,6 +141,11 @@ final class HandoffCreatorService
 
             return $brief;
         });
+        if ($first) {
+            $this->notifier->agencyAcknowledged($brief);
+        }
+
+        return $brief;
     }
 
     /**

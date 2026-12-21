@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Modules\Agencies\Http\Resources;
 
+use App\Modules\Creators\Enums\Kind;
 use App\Modules\Creators\Http\Resources\AvailabilityOccurrenceResource;
 use App\Modules\Creators\Services\Availability\AvailabilityOccurrence;
+use App\Modules\Strategy\Handoff\CampaignWorkEntry;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -36,10 +38,14 @@ final class AgencyAvailabilityResource extends JsonResource
 
         $block = $occurrence->block;
 
+        // Staging walk B8: an entry of a sent brief also carries its plain first and last day, so the agency's calendar shows the same days as
+        // the creator's own, whatever the time zones of the two people. Dates only: whose work it is stays unsaid.
+        $span = $block->kind === Kind::CampaignWork ? CampaignWorkEntry::span($block) : [];
+
         return [
             'id' => $block->ulid,
             'type' => 'availability_blocks',
-            'attributes' => [
+            'attributes' => $span + [
                 'starts_at' => $occurrence->startsAt->toIso8601String(),
                 'ends_at' => $occurrence->endsAt->toIso8601String(),
                 'is_all_day' => $block->is_all_day,

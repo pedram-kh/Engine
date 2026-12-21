@@ -8,6 +8,7 @@ use App\Core\Tenancy\BelongsToAgencyScope;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Enums\Kind;
 use App\Modules\Creators\Services\Availability\AvailabilityOccurrence;
+use App\Modules\Strategy\Handoff\CampaignWorkEntry;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -48,6 +49,11 @@ final class AvailabilityOccurrenceResource extends JsonResource
             'is_recurring' => $block->is_recurring,
             'recurrence_rule' => $block->recurrence_rule,
         ];
+
+        // Staging walk B8: the entry of a sent brief covers whole days, in HER time zone, the upload-by day being the last one.
+        if ($block->kind === Kind::CampaignWork) {
+            $attributes = CampaignWorkEntry::span($block) + $attributes;
+        }
 
         // PL-6.2 F1: the entry a sent brief makes names its campaign and brand to the creator it is about (her OWN view only; the agency
         // resource never reads this), and carries the assignment ulid the entry opens. Absent on every other kind: nothing new for them.

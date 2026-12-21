@@ -413,6 +413,7 @@ final class HandoffSendService
 
     /**
      * The three dates a send would use: what the agent typed, else what the wave holds, else the agency rule applied today (level 1 and 2).
+     * A film-by or upload-by date nobody chose, whose usual date has passed, is '' (staging walk B3): the dialog asks for it.
      *
      * @param  array<string, mixed>  $input
      * @return array{ack_due_on: string, film_due_on: string, upload_due_on: string}
@@ -422,14 +423,14 @@ final class HandoffSendService
         $held = HandoffSettings::of($wave, $agency);
         $rule = HandoffDates::fromRule($agency, $wave->go_live_on, $today);
 
-        $pick = static fn (string $field, ?string $fromWave, string $fromRule): string => isset($input[$field]) && is_string($input[$field])
+        $pick = static fn (string $field, ?string $fromWave, ?string $fromRule): string => isset($input[$field]) && is_string($input[$field])
             ? CarbonImmutable::parse($input[$field])->toDateString()
-            : ($fromWave ?? $fromRule);
+            : ($fromWave ?? $fromRule ?? '');
 
         return [
             'ack_due_on' => $pick('ack_due_on', $held['ack_by_on'], $rule['ack']->toDateString()),
-            'film_due_on' => $pick('film_due_on', $held['film_by_on'], $rule['film']->toDateString()),
-            'upload_due_on' => $pick('upload_due_on', $held['upload_by_on'], $rule['upload']->toDateString()),
+            'film_due_on' => $pick('film_due_on', $held['film_by_on'], null),
+            'upload_due_on' => $pick('upload_due_on', $held['upload_by_on'], null),
         ];
     }
 
@@ -440,6 +441,9 @@ final class HandoffSendService
     private function validatedDates(array $dates, CarbonImmutable $now): array
     {
         $today = $now->toDateString();
+        if (in_array('', $dates, true)) {
+            throw new HandoffRefused(HandoffRefused::DATE_IN_THE_PAST, 'The usual dates have passed for this go-live. Please choose new ones.');
+        }
         foreach ($dates as $date) {
             if ($date < $today) {
                 throw new HandoffRefused(HandoffRefused::DATE_IN_THE_PAST, 'A date for the creator cannot be in the past. Please change the dates.');
@@ -467,13 +471,19 @@ final class HandoffSendService
 
         $warnings = [];
         foreach ($this->exclusivity->holdEndsFor($campaign, $creator->id) as $endsOn) {
-            if ($endsOn === null || $endsOn >= $dates['film_due_on']) {
+            // No film-by date yet (B3): only a hold without an end blocks for certain; the send checks again with the chosen dates.
+            if ($endsOn === null || ($dates['film_due_on'] !== '' && $endsOn >= $dates['film_due_on'])) {
                 throw new HandoffRefused(
                     HandoffRefused::EXCLUSIVE_ELSEWHERE,
                     'This creator is held exclusively by another brand for these dates, so the brief cannot be sent.',
                 );
             }
-            $warnings[] = ['code' => 'exclusive_hold_ends_before_film'];
+            if ($dates['film_due_on'] !== '') {
+                $warnings[] = ['code' => 'exclusive_hold_ends_before_film'];
+            }
+        }
+        if ($dates['film_due_on'] === '' || $dates['upload_due_on'] === '') {
+            return ['blocked' => null, 'warnings' => $warnings];
         }
 
         $conflict = $this->availability->detect($creator, CarbonImmutable::parse($dates['film_due_on'])->startOfDay(), CarbonImmutable::parse($dates['upload_due_on'])->endOfDay());

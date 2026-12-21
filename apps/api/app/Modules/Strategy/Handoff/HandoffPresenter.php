@@ -63,7 +63,7 @@ final class HandoffPresenter
 
         $agency = Agency::query()->withoutGlobalScopes()->find($wave->agency_id);
         $windowEnd = $agency === null ? $now->addDays(60)->toDateString()
-            : (HandoffSettings::of($wave, $agency)['upload_by_on'] ?? HandoffDates::fromRule($agency, $wave->go_live_on ?? $now, $now)['upload']->toDateString());
+            : (HandoffSettings::of($wave, $agency)['upload_by_on'] ?? max($wave->go_live_on->toDateString(), $now->toDateString()));
 
         $footage = FootagePresenter::summaries($briefs->keys()->map(static fn ($id): int => (int) $id)->values()->all());
 

@@ -18,6 +18,10 @@ use Illuminate\Support\Facades\DB;
  * looks at HARD blocks only (`BlockType::Hard`). Discovery's own filter, the job board and the creator's apply do not read availability at
  * all. So a soft entry changes none of them; `Pl62CalendarEntryTest` proves it for discovery, apply, invite, accept and send.
  *
+ * WHICH DAYS IT COVERS (staging walk B8, 2026-12-21). The row holds the first and the last day as UTC instants (00:00:00 to 23:59:59), so
+ * east of London the last instant falls on the next local day. The rows are not rewritten: {@see self::span()} reads the two plain days
+ * back and places them in the creator's own time zone, for every entry, new, moved or old. A calendar shows the span, never the raw instants.
+ *
  * Another agency reads it through the agency availability view, which serves the dates, `kind` and `block_type` and never the
  * assignment, the campaign or the brand. It is deleted EXPLICITLY on decline and on "not selected" (nothing else deletes it).
  */
@@ -41,6 +45,25 @@ final class CampaignWorkEntry
     {
         CreatorAvailabilityBlock::query()->where('assignment_id', $assignmentId)->where('kind', Kind::CampaignWork->value)
             ->update(['ends_at' => $uploadBy->copy()->endOfDay()]);
+    }
+
+    /**
+     * The days of an entry, as the two calendars show them: the plain first and last day, and the same days as instants in the creator's zone.
+     *
+     * @return array{first_day: string, last_day: string, starts_at: string, ends_at: string}
+     */
+    public static function span(CreatorAvailabilityBlock $block): array
+    {
+        $first = CarbonImmutable::instance($block->starts_at)->utc()->toDateString();
+        $last = CarbonImmutable::instance($block->ends_at)->utc()->toDateString();
+        $zone = $block->creator === null ? 'UTC' : HandoffClock::zoneOf($block->creator);
+
+        return [
+            'first_day' => $first,
+            'last_day' => $last,
+            'starts_at' => CarbonImmutable::parse($first, $zone)->startOfDay()->utc()->toIso8601String(),
+            'ends_at' => CarbonImmutable::parse($last, $zone)->endOfDay()->utc()->toIso8601String(),
+        ];
     }
 
     public static function remove(int $assignmentId): int

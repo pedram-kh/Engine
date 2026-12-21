@@ -13,7 +13,9 @@ use App\Modules\Notifications\Enums\NotificationType;
 use App\Modules\Notifications\Services\NotificationService;
 use App\Modules\Strategy\Handoff\Mail\HandoffBriefMail;
 use App\Modules\Strategy\Models\HandoffBrief;
+use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Waves\Models\Wave;
+use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Support\Facades\Mail;
 
 /**
@@ -25,8 +27,9 @@ use Illuminate\Support\Facades\Mail;
  *    (the preference matrix cannot make a channel unavailable, so the code path simply does not exist). Pinned by a source test.
  *  - "Overdue" (not acknowledged in time): in-app, push, and mail (preference applies).
  *  - The agency alert: in-app only, to the person who sent the brief (or, when they are gone, the agency's admins).
+ *  - "The creator has read the brief" (staging walk B11, 2026-12-21): the same alert, kind `acknowledged`: in-app only, once per brief.
  *
- * Every data bag holds ids and the campaign name only: never a date, a script text, the notes, or the creator's reason. A creator who
+ * Every data bag holds ids and the campaign name only (and, on `acknowledged`, the creator's name, which an erasure removes): never a date, a script text, the notes, or the creator's reason. A creator who
  * is scheduled for deletion, in an erasure claim or erased is told nothing (the rule of every creator notice).
  */
 final class HandoffNotifier
@@ -86,6 +89,37 @@ final class HandoffNotifier
                 actor: null,
                 data: ['kind' => $kind, 'brand_ulid' => $wave->brand->ulid, 'wave_ulid' => $wave->ulid],
             );
+            $told++;
+        }
+
+        return $told;
+    }
+
+    /**
+     * Staging walk B11: the creator acknowledged the brief. In the bell only (no mail, no push), to the same people as the other alerts.
+     * It names the creator, so its subject is the ASSIGNMENT and not the brief: an account erasure finds rows by that subject and takes the
+     * name out (`Selections::notificationsAboutSubject`). The slot and the market let the bell open the creator's card.
+     */
+    public function agencyAcknowledged(HandoffBrief $brief): int
+    {
+        $wave = Wave::query()->withoutGlobalScope(BelongsToAgencyScope::class)->find($brief->wave_id);
+        $assignment = $brief->assignment()->withoutGlobalScopes()->first();
+        $slot = WaveCreator::query()->withoutGlobalScope(BelongsToAgencyScope::class)->find($brief->wave_creator_id);
+        $name = $brief->creator()->first()?->display_name;
+        if ($wave === null || $assignment === null || $slot === null) {
+            return 0;
+        }
+        $data = ['kind' => 'acknowledged', 'brand_ulid' => $wave->brand->ulid, 'wave_ulid' => $wave->ulid, 'item' => $slot->ulid];
+        $market = WaveMarket::query()->whereKey($slot->market_id)->value('ulid');
+        if (is_string($market)) {
+            $data['market'] = $market;
+        }
+        if ($name !== null && $name !== '') {
+            $data['creator_name'] = $name;
+        }
+        $told = 0;
+        foreach ($this->agencyRecipients($brief) as $user) {
+            $this->notifications->notify(recipient: $user, type: NotificationType::HandoffAgencyAlert, subject: $assignment, actor: null, data: $data);
             $told++;
         }
 
