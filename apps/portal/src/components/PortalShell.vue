@@ -310,7 +310,8 @@ async function signOut(): Promise<void> {
   }
   .portal-header__user {
     order: 3;
-    padding-bottom: 4px;
+    /* Room above the language box: its label stands half above the box, and the tabs end where this row begins. */
+    padding: 6px 0 4px;
   }
   .portal-header__name {
     display: none;

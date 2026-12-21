@@ -35,4 +35,9 @@ function onChange(next: string): void {
   flex: none;
   width: 120px;
 }
+/* The small label stands on the box's top edge, half outside it. The look's darker field fill made its lower half another colour, so
+   the word read as cut (staging walk): in the header the box has no fill of its own. */
+.portal-language :deep(.v-field) {
+  background: transparent;
+}
 </style>

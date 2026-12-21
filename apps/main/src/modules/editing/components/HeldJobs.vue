@@ -6,7 +6,7 @@
  * With empty editing settings the page asks once before a release (a warning, never a block). "Release all" always asks once, and
  * sends the jobs that are on the screen: one held a moment later is not given out unseen.
  */
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { EditingJobRow, EditingSpec } from '@catalyst/api-client'
 
@@ -83,8 +83,10 @@ async function send(jobs: EditingJobRow[]): Promise<void> {
   }
 }
 
-function toSettings(): void {
+/** The open window holds the page still: it scrolls to the settings only once the window has let go. */
+async function toSettings(): Promise<void> {
   asking.value = null
+  await nextTick()
   emit('settings')
 }
 </script>
