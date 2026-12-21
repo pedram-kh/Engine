@@ -797,7 +797,11 @@
           "removed": "Removed assignment",
           "daysLeft": "{n}d left",
           "dueToday": "Due today",
-          "overdue": "Overdue"
+          "overdue": "Overdue",
+          "brief": {
+            "sent": "Brifas išsiųstas",
+            "acknowledged": "Brifas patvirtintas"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Kvietimas priimtas",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Klientų prašoma dalytis Figma failais šiuo adresu.",
         "invalidPartner": "Naudokite nuo 5 iki 24 skaitmenų.",
         "invalidEmail": "Įveskite galiojantį el. pašto adresą."
+      },
+      "ai": {
+        "title": "DI",
+        "used": "Panaudota šį mėnesį: {used} iš {limit}",
+        "usedNoLimit": "Šį mėnesį panaudota: {used}. Mėnesio limitas nenustatytas."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Scenarijai: {approved} iš {count} patvirtinta",
           "none": "Scenarijai: dar nėra",
           "client": {
-            "approved": "Klientas: patvirtinta",
-            "not_this_one": "Klientas: ne šis",
-            "awaiting": "Klientas: laukiama"
+            "approved": "Kūrėjas: klientas patvirtino",
+            "not_this_one": "Kūrėjas: klientas nepasirinko",
+            "awaiting": "Kūrėjas: laukiama kliento"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Siųsti brifą kūrėjui {name}",
           "who": "{name} gauna pranešimą, o toliau esantys scenarijai išeina tokie, kokius patvirtino prekės ženklas.",
-          "untold": "{name} pateikė paraišką ir dar nėra informuotas (-a). Išsiuntus aprašą, jis (ji) sužinos, kad yra patvirtintas (-a).",
+          "untold": "{name} pateikė paraišką ir dar nėra informuotas (-a). Išsiuntus aprašą, jis (ji) sužinos, kad yra patvirtintas (-a), ir gaus toliau esančius scenarijus tokius, kokius patvirtino prekės ženklas.",
           "scripts": "Scenarijai, kurie bus išsiųsti",
           "scriptLine": "Scenarijus {number}, versija {version}",
           "notApproved": "Dar nepatvirtintas.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Brifas ką tik išsiųstas. Palaukite kelias minutes prieš siųsdami dar kartą.",
           "locked": "Užrakinta nuo brifo išsiuntimo."
         },
-        "otherWork": "Dirba su kita kampanija, {from} – {to}"
+        "otherWork": "Dirba su kita kampanija, {from} – {to}",
+        "script": {
+          "ready": "Paruošta siųsti kūrėjui",
+          "send": "Siųsti brifą: {name}"
+        },
+        "editing": {
+          "label": "Montažas",
+          "script": "Scenarijus {n}",
+          "pool": "Atvirame telkinyje",
+          "withEditor": "Dirba: {name}",
+          "withEditorUnnamed": "Pas montuotoją",
+          "inReview": "Montažai peržiūrai",
+          "approved": "Montažai patvirtinti",
+          "onHold": "Laukiama naujo klipo",
+          "open": "Atidaryti montažą"
+        },
+        "detail": {
+          "adsEditor": "Reklamos iš montuotojo",
+          "adsClient": "Reklamos pas klientą",
+          "client": {
+            "with_client": "Laukiama kliento: {count} | Laukiama kliento: {count}",
+            "changes": "Paprašyta pakeitimų: {count} | Paprašyta pakeitimų: {count}",
+            "approved": "Klientas patvirtino: {count} | Klientas patvirtino: {count}"
+          }
+        }
       },
       "footage": {
         "title": "{name} · medžiaga",
@@ -3051,7 +3084,15 @@
           "video": "Vaizdo įrašas",
           "voice": "Balsas"
         },
-        "approvedCount": "Patvirtinta {approved} iš {total}"
+        "approvedCount": "Patvirtinta {approved} iš {total}",
+        "refilmed": {
+          "tag": "Perfilmuota",
+          "asked": "Jūs prašėte:",
+          "earlier": "Ankstesnis klipas",
+          "askedOn": "Perfilmuoti paprašyta {date}",
+          "play": "Paleisti ankstesnį klipą",
+          "cannotPlay": "Ši naršyklė negali paleisti ankstesnio klipo."
+        }
       },
       "ai": {
         "button": "DI juodraštis",
@@ -3098,7 +3139,6 @@
           "upload": "Įkelti PDF",
           "uploading": "Įkeliama {percent}%",
           "replaces": "Juodraščiai, dėl kurių niekas nesprendė, pakeičiami naujais.",
-          "used": "Panaudota šį mėnesį: {used} iš {limit}",
           "nearlyUsed": "Didžioji šio mėnesio DI biudžeto dalis panaudota.",
           "submit": "Paprašyti",
           "titleConcepts": "Paprašyti DI koncepcijų juodraščių · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Atviras telkinys",
         "pageSubtitle": "Paimkite darbą, kad pradėtumėte jį montuoti. Tada jis pereis į Mano darbai.",
         "open": "Atvirų: {count}",
-        "claim": "Paimti",
+        "claim": "Paimti darbą",
         "due": "Terminas {date}",
         "empty": "Telkinys tuščias. Nauji darbai atsiranda čia, kai patvirtinama filmuota medžiaga.",
         "viewAll": "Žiūrėti visus atvirus darbus"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Kur esate",
         "back": "Atgal",
         "steps": "Šio darbo etapai",
-        "start": "Pradėti montuoti",
         "giveBack": "Grąžinti",
         "downloadAll": "Atsisiųsti viską · {size}",
         "download": "Atsisiųsti",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Scenarijus pakeistas {date}. Čia matote naują versiją.",
         "onHold": "Sustabdyta: laukiama, kol kūrėjo filmuota medžiaga vėl bus patvirtinta.",
         "scriptRemoved": "Šis scenarijus išimtas iš kūrėjo užduoties. Darbas sustabdytas.",
-        "preview": "Žiūrite darbą iš atviro telkinio. Pradėkite montuoti, kad atsisiųstumėte jo failus.",
+        "preview": "Žiūrite atviro telkinio darbą. Paimkite darbą, kad atsisiųstumėte jo failus.",
         "clips": "Klipai: {count}",
         "adsToDeliver": "Pateiktinos reklamos: {count}",
         "scriptTitle": "Scenarijus ir patvirtinta medžiaga",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Šio darbo failai",
-        "claimFirst": "Pradėkite montuoti šį darbą, kad atsisiųstumėte jo failus.",
+        "claimFirst": "Paimkite darbą, kad atsisiųstumėte jo failus.",
         "extras": "Papildomi kūrėjo failai",
         "noExtras": "Papildomų failų nėra.",
         "kit": "Prekės ženklo rinkinys",
@@ -3601,7 +3640,8 @@
           "photo": "Nuotrauka",
           "audio": "Garsas",
           "video": "Vaizdo įrašas"
-        }
+        },
+        "hidden": "Paimkite darbą, kad matytumėte klipus"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Pašalinti",
         "label": "Jūsų klausimas",
         "send": "Siųsti",
-        "claimFirst": "Pradėkite montuoti šį darbą, kad galėtumėte užduoti klausimą.",
+        "claimFirst": "Paimkite darbą, kad galėtumėte užduoti klausimą.",
         "sharedWithEditor": "Bendrinama su montuotoju",
         "sharedWithAgency": "Bendrinama su agentūra"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Pateikiami darbai",
+        "partEditor": "1. Iš montuotojo",
+        "partClient": "2. Klientui",
         "editorSub": "Jūsų pačių užduočių reklamos su kiekvienos bangos bendrais skaičiais. Tik skaitoma.",
         "agencySub": "Visos šios bangos reklamos, sugrupuotos pagal kūrėjus.",
         "wave": "Banga",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} kūrėjas | kūrėjai: {count}"
       },
       "review": {
-        "title": "Peržiūrėti reklamas",
+        "title": "Montažo peržiūra",
         "back": "Atgal į bangos montavimą",
         "approvedOf": "Patvirtintos reklamos: {approved} iš {total}",
         "allApproved": "Visos šio darbo reklamos patvirtintos.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Reklamos: peržiūrimos",
           "changes_requested": "Reklamos: paprašyta pakeitimų",
-          "partly": "Reklamos: patvirtinta {approved} iš {total}",
-          "approved": "Reklamos: patvirtintos"
+          "partly": "Reklamos: agentūra patvirtino {approved} iš {total}",
+          "approved": "Reklamos: agentūra patvirtino"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Nenuspręsta"
         },
         "batch": {
-          "title": "Kliento rinkinys",
+          "title": "Kliento peržiūra",
+          "pageTitle": "Kliento peržiūra: {batch}",
           "sub": "Ką turi prekės ženklas ir ką jis pasakė.",
           "back": "Atgal į rezultatus",
           "sentLine": "Išsiųsta {when}, siuntė {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Tai skaito tik {name} (montažas) ir jūsų komanda. Klientas to niekada nemato.",
           "answerNoteNoName": "Tai skaito tik montuotojas ir jūsų komanda. Klientas to niekada nemato."
         },
-        "openBatch": "Atidaryti paketą {batch}"
+        "openBatch": "Atidaryti paketą {batch}",
+        "allApproved": "Klientas patvirtino reklamą ({count}) {date} | Klientas patvirtino visas reklamas ({count}) {date}"
       },
       "progress": {
         "title": "Eiga",

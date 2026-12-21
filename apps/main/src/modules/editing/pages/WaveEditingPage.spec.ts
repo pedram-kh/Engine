@@ -217,6 +217,11 @@ describe('WaveEditingPage', () => {
       expect(field.find('input[type="number"]').exists()).toBe(true)
       expect(field.find('textarea').exists()).toBe(false)
     }
+    // Staging walk: its label is a sentence, so it stands above the field and is not cut off in it.
+    const label = numbers.get('label[for="wave-editing-due-days"]')
+    expect(label.text()).toContain('Edits due (days before')
+    expect(numbers.find('[data-test="wave-editing-due-days"] .v-field-label').exists()).toBe(false)
+    expect(numbers.find('input#wave-editing-due-days').exists()).toBe(true)
     for (const test of [
       'wave-editing-subtitles',
       'wave-editing-placement',

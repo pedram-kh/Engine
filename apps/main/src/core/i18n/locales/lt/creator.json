@@ -762,13 +762,26 @@
         "said": "Pastaba agentūrai",
         "saidHint": "Pavyzdžiui, jei repliką pasakėte kitaip.",
         "submit": "Pateikti medžiagą",
+        "submitAgain": "Siųsti dar kartą",
+        "confirm": {
+          "title": "Pateikti {count} klipą? | Pateikti klipus ({count})?",
+          "titleAgain": "Siųsti {count} naują klipą? | Siųsti naujus klipus ({count})?",
+          "body": "Vėliau jų pakeisti nebegalėsite.",
+          "bodyOne": "Vėliau jo pakeisti nebegalėsite."
+        },
+        "done": {
+          "title": "Medžiaga pateikta",
+          "titleAgain": "Nauji klipai išsiųsti",
+          "count": "Klipų agentūroje: {count}. | Klipų agentūroje: {count}.",
+          "next": "Agentūra peržiūrės kiekvieną klipą. Jei kuriam reikės naujo dublio, gausite pranešimą ir galėsite jį įkelti čia.",
+          "close": "Atlikta"
+        },
         "need": "Prieš pateikdami pridėkite vaizdo įrašą arba balso failą prie kiekvieno įžangos ir kiekvienos eilutės ({count} dar tuščia).",
         "submittedNotice": "Medžiaga pateikta. Agentūra ją peržiūrės.",
         "approvedNotice": "Jūsų medžiaga patvirtinta. Ačiū.",
         "refilmNotice": "Agentūra prašo kai kuriuos klipus perfilmuoti. Atidarykite pažymėtus klipus ir įkelkite naują dublį.",
         "loadFailed": "Jūsų medžiagos nepavyko įkelti.",
         "broll": {
-          "title": "Kai kurie B-roll kadrai tušti",
           "body": "{count} B-roll kadrų dar neturi klipo. Vis tiek galite pateikti.",
           "back": "Atgal",
           "confirm": "Vis tiek pateikti"

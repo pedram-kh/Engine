@@ -762,13 +762,26 @@
         "said": "Nota per l'agenzia",
         "saidHint": "Ad esempio, se hai detto la battuta in modo diverso.",
         "submit": "Invia il girato",
+        "submitAgain": "Invia di nuovo",
+        "confirm": {
+          "title": "Inviare {count} clip? | Inviare {count} clip?",
+          "titleAgain": "Inviare {count} nuova clip? | Inviare {count} nuove clip?",
+          "body": "Dopo non potrai più sostituirle.",
+          "bodyOne": "Dopo non potrai più sostituirla."
+        },
+        "done": {
+          "title": "Girato inviato",
+          "titleAgain": "Nuove clip inviate",
+          "count": "{count} clip è in mano all'agenzia. | {count} clip sono in mano all'agenzia.",
+          "next": "Guarderanno ogni clip. Se una richiede un'altra ripresa, riceverai un avviso e potrai caricarla qui.",
+          "close": "Fatto"
+        },
         "need": "Aggiungi un video o un file vocale per ogni hook e ogni riga prima di inviare ({count} ancora vuoti).",
         "submittedNotice": "Girato inviato. L'agenzia lo guarderà.",
         "approvedNotice": "Il tuo girato è approvato. Grazie.",
         "refilmNotice": "L'agenzia ti chiede di rigirare alcune clip. Apri le clip segnalate e carica una nuova ripresa.",
         "loadFailed": "Non è stato possibile caricare il tuo girato.",
         "broll": {
-          "title": "Alcune inquadrature B-roll sono vuote",
           "body": "{count} inquadrature B-roll non hanno ancora una clip. Puoi inviare comunque.",
           "back": "Indietro",
           "confirm": "Invia comunque"

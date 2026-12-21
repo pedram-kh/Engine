@@ -797,7 +797,11 @@
           "removed": "Removed assignment",
           "daysLeft": "{n}d left",
           "dueToday": "Due today",
-          "overdue": "Overdue"
+          "overdue": "Overdue",
+          "brief": {
+            "sent": "Brief trimis",
+            "acknowledged": "Brief confirmat"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Invitație acceptată",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Clienții sunt rugați să partajeze fișierele Figma la această adresă.",
         "invalidPartner": "Folosiți de la 5 la 24 de cifre.",
         "invalidEmail": "Introduceți o adresă de e-mail validă."
+      },
+      "ai": {
+        "title": "Inteligență artificială",
+        "used": "Folosit luna aceasta: {used} din {limit}",
+        "usedNoLimit": "Folosit luna aceasta: {used}. Nu este setată o limită lunară."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Scripturi: {approved} din {count} aprobate",
           "none": "Scripturi: încă niciunul",
           "client": {
-            "approved": "Client: aprobat",
-            "not_this_one": "Client: nu acesta",
-            "awaiting": "Client: în așteptare"
+            "approved": "Creator: aprobat de client",
+            "not_this_one": "Creator: neales de client",
+            "awaiting": "Creator: așteaptă clientul"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Trimite brieful către {name}",
           "who": "{name} este înștiințat, iar scenariile de mai jos pleacă așa cum le-a aprobat brandul.",
-          "untold": "{name} a aplicat și nu a fost încă înștiințat. Trimiterea brief-ului îi spune că este confirmat.",
+          "untold": "{name} a aplicat și nu a fost încă înștiințat. Trimiterea brief-ului îi spune că este confirmat și îi trimite scenariile de mai jos așa cum le-a aprobat brandul.",
           "scripts": "Scenarii care vor fi trimise",
           "scriptLine": "Scenariul {number}, versiunea {version}",
           "notApproved": "Încă neaprobat.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Brieful a fost trimis chiar acum. Așteaptă câteva minute înainte să-l retrimiți.",
           "locked": "Blocat de când brieful a fost trimis."
         },
-        "otherWork": "Lucrează la o altă campanie, {from} – {to}"
+        "otherWork": "Lucrează la o altă campanie, {from} – {to}",
+        "script": {
+          "ready": "Gata de trimis creatorului",
+          "send": "Trimite brieful către {name}"
+        },
+        "editing": {
+          "label": "Montaj",
+          "script": "Scenariul {n}",
+          "pool": "Printre lucrările disponibile",
+          "withEditor": "La {name}",
+          "withEditorUnnamed": "La un editor",
+          "inReview": "Montaje de revizuit",
+          "approved": "Montaje aprobate",
+          "onHold": "Așteaptă un clip nou",
+          "open": "Deschide montajul"
+        },
+        "detail": {
+          "adsEditor": "Reclame de la editor",
+          "adsClient": "Reclame la client",
+          "client": {
+            "with_client": "Așteaptă clientul: {count} | Așteaptă clientul: {count}",
+            "changes": "Modificări cerute: {count} | Modificări cerute: {count}",
+            "approved": "Aprobate de client: {count} | Aprobate de client: {count}"
+          }
+        }
       },
       "footage": {
         "title": "{name} · material",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Voce"
         },
-        "approvedCount": "{approved} din {total} aprobate"
+        "approvedCount": "{approved} din {total} aprobate",
+        "refilmed": {
+          "tag": "Refilmat",
+          "asked": "Ai cerut:",
+          "earlier": "Clipul anterior",
+          "askedOn": "Refilmare cerută pe {date}",
+          "play": "Redă clipul anterior",
+          "cannotPlay": "Acest browser nu poate reda clipul anterior."
+        }
       },
       "ai": {
         "button": "Propunere AI",
@@ -3098,7 +3139,6 @@
           "upload": "Încarcă un PDF",
           "uploading": "Se încarcă {percent}%",
           "replaces": "Propunerile asupra cărora nimeni nu a decis sunt înlocuite cu cele noi.",
-          "used": "Folosit luna aceasta: {used} din {limit}",
           "nearlyUsed": "Cea mai mare parte din bugetul AI al acestei luni este folosită.",
           "submit": "Cere",
           "titleConcepts": "Cere AI propuneri de concepte · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Lucrări disponibile",
         "pageSubtitle": "Preia o lucrare ca să începi editarea. Apoi trece la Lucrările mele.",
         "open": "Disponibile: {count}",
-        "claim": "Preia",
+        "claim": "Preia lucrarea",
         "due": "Termen {date}",
         "empty": "Nu există lucrări disponibile. Lucrările noi apar aici când filmările sunt aprobate.",
         "viewAll": "Vezi toate lucrările disponibile"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Unde te afli",
         "back": "Înapoi",
         "steps": "Pașii acestei lucrări",
-        "start": "Începe editarea",
         "giveBack": "Renunță",
         "downloadAll": "Descarcă tot · {size}",
         "download": "Descarcă",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Scenariul s-a schimbat pe {date}. Ce vezi aici este versiunea nouă.",
         "onHold": "În așteptare: se așteaptă o nouă aprobare a filmărilor creatorului.",
         "scriptRemoved": "Acest scenariu a fost scos din brieful creatorului. Lucrarea este în așteptare.",
-        "preview": "Te uiți la o lucrare disponibilă. Începe editarea ca să-i descarci fișierele.",
+        "preview": "Vezi o lucrare disponibilă. Preia lucrarea ca să îi descarci fișierele.",
         "clips": "Clipuri: {count}",
         "adsToDeliver": "Reclame de livrat: {count}",
         "scriptTitle": "Scenariu și filmări aprobate",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Fișierele acestei lucrări",
-        "claimFirst": "Începe editarea acestei lucrări ca să-i descarci fișierele.",
+        "claimFirst": "Preia lucrarea ca să îi descarci fișierele.",
         "extras": "Fișiere suplimentare de la creator",
         "noExtras": "Niciun fișier suplimentar.",
         "kit": "Kit de brand",
@@ -3601,7 +3640,8 @@
           "photo": "Fotografie",
           "audio": "Audio",
           "video": "Video"
-        }
+        },
+        "hidden": "Preia lucrarea ca să vezi clipurile"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Elimină",
         "label": "Întrebarea ta",
         "send": "Trimite",
-        "claimFirst": "Începe editarea acestei lucrări ca să pui o întrebare.",
+        "claimFirst": "Preia lucrarea ca să pui o întrebare.",
         "sharedWithEditor": "Partajat cu editorul",
         "sharedWithAgency": "Partajat cu agenția"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Livrabile",
+        "partEditor": "1. De la editor",
+        "partClient": "2. Către client",
         "editorSub": "Reclamele propriilor tale lucrări, cu totalurile fiecărui val. Doar pentru citire.",
         "agencySub": "Toate reclamele acestui val, grupate după creator.",
         "wave": "Val",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} creator | creatori: {count}"
       },
       "review": {
-        "title": "Revizuiește reclamele",
+        "title": "Revizuirea montajului",
         "back": "Înapoi la editarea valului",
         "approvedOf": "Reclame aprobate: {approved} din {total}",
         "allApproved": "Toate reclamele acestei lucrări sunt aprobate.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Reclame: în verificare",
           "changes_requested": "Reclame: modificări cerute",
-          "partly": "Reclame: aprobate {approved} din {total}",
-          "approved": "Reclame: aprobate"
+          "partly": "Reclame: aprobate de agenție {approved} din {total}",
+          "approved": "Reclame: aprobate de agenție"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Nedecis"
         },
         "batch": {
-          "title": "Lot client",
+          "title": "Revizuirea clientului",
+          "pageTitle": "Revizuirea clientului: {batch}",
           "sub": "Ce are brandul și ce a spus.",
           "back": "Înapoi la livrabile",
           "sentLine": "Trimis {when} de {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Doar {name} (montaj) și echipa voastră citesc asta. Clientul nu vede niciodată asta.",
           "answerNoteNoName": "Doar editorul și echipa voastră citesc asta. Clientul nu vede niciodată asta."
         },
-        "openBatch": "Deschide lotul {batch}"
+        "openBatch": "Deschide lotul {batch}",
+        "allApproved": "Clientul a aprobat reclama ({count}) pe {date} | Clientul a aprobat toate reclamele ({count}) pe {date}"
       },
       "progress": {
         "title": "Progres",

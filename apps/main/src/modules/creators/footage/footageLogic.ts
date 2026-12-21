@@ -132,6 +132,22 @@ export function submitCheck(footage: CreatorFootage, busy: boolean): SubmitCheck
   }
 }
 
+/**
+ * How many clips a submit sends (staging walk C7): the first time every uploaded file; after a re-film only the takes that came in since the
+ * last submit, never a clip the agency already has.
+ */
+export function clipsToSend(footage: CreatorFootage): number {
+  const last = footage.resubmitted_at ?? footage.submitted_at
+  return footage.slots
+    .flatMap((s) => [s.video, s.voice])
+    .filter(
+      (f) =>
+        f?.clip != null &&
+        f.state === 'uploaded' &&
+        (last === null || f.clip.completed_at === null || f.clip.completed_at > last),
+    ).length
+}
+
 export interface SlotGroup {
   script: number
   slots: CreatorFootageSlot[]

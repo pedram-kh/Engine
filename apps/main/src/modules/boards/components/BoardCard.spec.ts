@@ -68,11 +68,31 @@ function isoInDays(days: number): string {
 }
 
 describe('BoardCard', () => {
+  it('staging walk C6: the brief has its own chip (sent, acknowledged), and without a brief there is no node for it', () => {
+    for (const [state, text] of [
+      ['sent', 'Brief sent'],
+      ['acknowledged', 'Brief acknowledged'],
+    ] as const) {
+      const c = card(assignmentData())
+      c.attributes.brief_sent = true
+      c.attributes.brief = {
+        state,
+        acknowledge_by: '2027-01-08',
+        film_by: '2027-01-12',
+        upload_by: '2027-01-15',
+      }
+      expect(mountCard(c).get('[data-test="board-card-brief-k1"]').text()).toBe(text)
+    }
+    const none = mountCard(card(assignmentData()))
+    expect(none.find('[data-test="board-card-brief-k1"]').exists()).toBe(false)
+    expect((none.html().match(/<!--/g) ?? []).length).toBe(19)
+  })
+
   it.each([
     [{ state: 'in_review', approved: 0, total: 3 }, 'Ads: in review'],
     [{ state: 'changes_requested', approved: 1, total: 3 }, 'Ads: changes requested'],
-    [{ state: 'partly', approved: 2, total: 3 }, 'Ads: 2 of 3 approved'],
-    [{ state: 'approved', approved: 3, total: 3 }, 'Ads: approved'],
+    [{ state: 'partly', approved: 2, total: 3 }, 'Ads: 2 of 3 approved by agency'],
+    [{ state: 'approved', approved: 3, total: 3 }, 'Ads: approved by agency'],
   ] as const)('PL-7.3 walk C5: the ads line %o reads "%s"', (ads, label) => {
     const c = card(assignmentData())
     c.attributes.ads = { ...ads }
@@ -227,9 +247,9 @@ describe('BoardCard', () => {
 
   it("PL-5.1 C8: a small separate label shows the client's answer on the creator, only when the server sends it", () => {
     for (const [answer, text] of [
-      ['approved', 'Client: approved'],
-      ['not_this_one', 'Client: not this one'],
-      ['awaiting', 'Client: awaiting'],
+      ['approved', 'Creator: approved by client'],
+      ['not_this_one', 'Creator: not chosen by client'],
+      ['awaiting', 'Creator: waiting for client'],
     ] as const) {
       const c = card(assignmentData())
       c.attributes.client_answer = answer

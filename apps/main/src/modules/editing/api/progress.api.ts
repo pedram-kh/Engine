@@ -3,6 +3,8 @@
  * while off). The server decides every state, count, round and line (`WaveProgressPicture`); the page only draws them.
  */
 
+import type { AdsClientApproved } from '@catalyst/api-client'
+
 import { http } from '@/core/api'
 
 export type ProgressStepKey =
@@ -91,6 +93,8 @@ export interface WaveProgressPicture {
   steps: ProgressStep[]
   rounds: ProgressRound[]
   next: { main: ProgressItem; also: ProgressItem[] }
+  /** Staging walk C15: only with client ad review on; null until the client approved every ad. */
+  client_approved?: AdsClientApproved | null
 }
 
 export const progressApi = {

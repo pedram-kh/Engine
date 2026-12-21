@@ -137,7 +137,7 @@ test('walk C5: the wave board shows each in-review job as an "Ads" chip', async 
     await chips.evaluateAll((els) => els.map((e) => e.getAttribute('data-ads')))
   ).sort()
   expect(states).toEqual(['changes_requested', 'in_review', 'in_review', 'partly'])
-  await expect(page.locator('[data-ads="partly"]')).toHaveText('Ads: 1 of 3 approved')
+  await expect(page.locator('[data-ads="partly"]')).toHaveText('Ads: 1 of 3 approved by agency')
   await expect(page.locator('[data-ads="changes_requested"]')).toHaveText('Ads: changes requested')
 })
 

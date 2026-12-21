@@ -535,3 +535,44 @@ describe('PL-6X.1 audio takes and extra files', () => {
     expect(q('footage-extras')).toBeNull()
   })
 })
+
+describe('staging walk C9: a clip filmed again', () => {
+  const refilmed = (over: object) => ({
+    ...fileOf('s1', 'uploaded', { ...clip, id: 'new' })!,
+    refilmed: {
+      note: 'Hold the bottle higher',
+      asked_at: '2026-12-19T10:00:00+00:00',
+      clip: { id: 'old', bytes: 5, container: 'mp4' },
+      ...over,
+    },
+  })
+  const withFile = (file: unknown) => data([mk('s1', { video: file as never })])
+
+  it('says Re-filmed, what was asked, and plays the earlier clip, which can only be played', async () => {
+    vi.mocked(strategyApi.footagePlayLink).mockResolvedValue({ url: 'https://x.test/old' } as never)
+    await open(withFile(refilmed({})))
+    expect(q('footage-file-refilmed-s1')?.textContent).toContain('Re-filmed')
+    expect(q('footage-refilmed-note-s1')?.textContent).toContain('Hold the bottle higher')
+    const box = q('footage-refilmed-s1')
+    expect(box?.textContent).toContain('Re-film asked on')
+    expect(box?.querySelectorAll('button')).toHaveLength(1)
+    q('footage-earlier-play-s1')?.click()
+    await flushPromises()
+    expect(strategyApi.footagePlayLink).toHaveBeenCalledWith(scope, 'row1', 'old')
+    expect(q('footage-earlier-video-s1')?.getAttribute('src')).toBe('https://x.test/old')
+  })
+
+  it('the earlier clip is no longer kept: the tag and the note stay, there is nothing to play', async () => {
+    await open(withFile(refilmed({ clip: null })))
+    expect(q('footage-file-refilmed-s1')).not.toBeNull()
+    expect(q('footage-refilmed-note-s1')).not.toBeNull()
+    expect(q('footage-earlier-play-s1')).toBeNull()
+  })
+
+  it('a clip filmed once has neither', async () => {
+    await open(withFile({ ...fileOf('s1', 'uploaded', clip)!, refilmed: null }))
+    expect(q('footage-slot-s1')).not.toBeNull()
+    expect(q('footage-file-refilmed-s1')).toBeNull()
+    expect(q('footage-refilmed-s1')).toBeNull()
+  })
+})

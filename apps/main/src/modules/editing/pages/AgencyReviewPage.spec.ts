@@ -98,7 +98,7 @@ describe('AgencyReviewPage', () => {
   it('the ads side by side with their states; the first is shown with its player and its comments in time order', async () => {
     const { wrapper } = await open()
     expect(editingApi.review).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A')
-    expect(wrapper.find('[data-test="review-heading"]').text()).toBe('Review ads')
+    expect(wrapper.find('[data-test="review-heading"]').text()).toBe('Editor review')
     const ad1 = wrapper.find('[data-test="review-ad-AD1"]')
     expect(ad1.text()).toContain('Ad 1 · Hook A')
     expect(ad1.text()).toContain('In review')

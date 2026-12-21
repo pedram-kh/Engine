@@ -149,9 +149,9 @@ describe('with a flag off the scripts page is what it was', () => {
     const off = await open({ ...flags, script: plain, query: `?draft=${RAIL_SLOT(1)}` })
     for (const call of Object.values(aiApi)) expect(call).not.toHaveBeenCalled()
     expect(nodesOf(off.element)).toEqual(before)
-    // The comments a `v-if` leaves: 129 on this page before PL-9.2 (`0b5ababc`), and five from the concept a script names (staging walk,
-    // part 2: the dialogs of the rail and the Brief, the notice and its parts). None of them is from the AI part.
-    expect(before.filter((n) => n.startsWith('#'))).toHaveLength(134)
+    // The comments a `v-if` leaves: 129 on this page before PL-9.2 (`0b5ababc`), and six from the concept a script names (staging walk,
+    // part 2: the dialogs of the rail and the Brief, the notice and its parts, and the Brief's own concept box, tech-debt 234). None of them is from the AI part.
+    expect(before.filter((n) => n.startsWith('#'))).toHaveLength(135)
     expect(off.html()).not.toContain('data-test="rail-ai-')
     expect(off.html()).not.toContain('data-test="ai-')
     expect(off.find('[data-test="script-editor"]').exists()).toBe(true)

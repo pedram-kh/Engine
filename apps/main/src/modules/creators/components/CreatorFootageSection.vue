@@ -15,6 +15,7 @@ import { VDialog } from 'vuetify/components/VDialog'
 import { useNativeLook } from '@/composables/useNativeLook'
 import { isNativePlatform } from '@/core/platform/isNativePlatform'
 import {
+  clipsToSend,
   overall,
   scriptProgress,
   slotOf,
@@ -135,19 +136,24 @@ function viewOf(script: number, kind: Slot['kind'], key: string): SlotView | nul
   return slot === null ? null : view(slot)
 }
 
-const warnOpen = ref(false)
-async function submit(): Promise<void> {
+// Staging walk C7: Submit always asks first (how many clips, that they cannot be replaced afterwards, and which B-roll is missing, in one box);
+// what was sent is then said on a screen of its own, not only in a line at the top of the page.
+const confirmOpen = ref(false)
+const doneOpen = ref(false)
+const again = ref(false)
+const sending = ref(0)
+const brollMissing = ref(0)
+function submit(): void {
   const c = check.value
-  if (c === null || !c.canSubmit) return
-  if (c.needsBrollWarning) {
-    warnOpen.value = true
-    return
-  }
-  await f.submit(false)
+  if (c === null || !c.canSubmit || footage.value === null) return
+  again.value = footage.value.state === 'refilm_asked'
+  sending.value = clipsToSend(footage.value)
+  brollMissing.value = c.needsBrollWarning ? c.brollMissing : 0
+  confirmOpen.value = true
 }
-async function submitAnyway(): Promise<void> {
-  warnOpen.value = false
-  await f.submit(true)
+async function confirmSubmit(): Promise<void> {
+  confirmOpen.value = false
+  if (await f.submit(brollMissing.value > 0)) doneOpen.value = true
 }
 </script>
 
@@ -305,44 +311,89 @@ async function submitAnyway(): Promise<void> {
           data-testid="creator-footage-submit"
           @click="submit"
         >
-          {{ t('creator.ui.footage.submit') }}
+          {{
+            t(`creator.ui.footage.${footage.state === 'refilm_asked' ? 'submitAgain' : 'submit'}`)
+          }}
         </v-btn>
       </div>
     </template>
 
     <component
       :is="isNative ? VBottomSheet : VDialog"
-      v-model="warnOpen"
+      v-model="confirmOpen"
       max-width="440"
-      data-testid="creator-footage-broll-warning"
+      data-testid="creator-footage-confirm"
     >
       <v-card>
-        <v-card-title class="text-h6 text-wrap pt-4 px-6">{{
-          t('creator.ui.footage.broll.title')
-        }}</v-card-title>
+        <v-card-title
+          class="text-h6 text-wrap pt-4 px-6"
+          data-testid="creator-footage-confirm-title"
+          >{{
+            t(
+              again ? 'creator.ui.footage.confirm.titleAgain' : 'creator.ui.footage.confirm.title',
+              sending,
+            )
+          }}</v-card-title
+        >
         <v-card-text class="px-6">
           <p class="text-body-2">
-            {{ t('creator.ui.footage.broll.body', check?.brollMissing ?? 0) }}
+            {{
+              sending === 1
+                ? t('creator.ui.footage.confirm.bodyOne')
+                : t('creator.ui.footage.confirm.body')
+            }}
+          </p>
+          <p
+            v-if="brollMissing > 0"
+            class="text-body-2 mt-3"
+            data-testid="creator-footage-broll-warning"
+          >
+            {{ t('creator.ui.footage.broll.body', brollMissing) }}
           </p>
         </v-card-text>
         <v-card-actions class="px-6 pb-4">
           <v-spacer />
           <v-btn
             variant="text"
-            data-testid="creator-footage-broll-back"
-            @click="warnOpen = false"
+            data-testid="creator-footage-confirm-back"
+            @click="confirmOpen = false"
             >{{ t('creator.ui.footage.broll.back') }}</v-btn
           >
           <v-btn
             color="primary"
             variant="flat"
-            data-testid="creator-footage-broll-confirm"
-            @click="submitAnyway"
-            >{{ t('creator.ui.footage.broll.confirm') }}</v-btn
+            data-testid="creator-footage-confirm-submit"
+            @click="confirmSubmit"
+            >{{
+              brollMissing > 0
+                ? t('creator.ui.footage.broll.confirm')
+                : t(again ? 'creator.ui.footage.submitAgain' : 'creator.ui.footage.submit')
+            }}</v-btn
           >
         </v-card-actions>
       </v-card>
     </component>
+
+    <v-dialog v-model="doneOpen" fullscreen data-testid="creator-footage-done">
+      <v-card class="cfsec__done">
+        <v-icon icon="mdi-check-circle" size="72" color="success" aria-hidden="true" />
+        <h2 class="cfsec__done-title" data-testid="creator-footage-done-title">
+          {{ t(again ? 'creator.ui.footage.done.titleAgain' : 'creator.ui.footage.done.title') }}
+        </h2>
+        <p class="cfsec__done-text" role="status" data-testid="creator-footage-done-count">
+          {{ t('creator.ui.footage.done.count', sending) }}
+        </p>
+        <p class="cfsec__done-text">{{ t('creator.ui.footage.done.next') }}</p>
+        <v-btn
+          color="primary"
+          size="large"
+          class="cfsec__done-btn"
+          data-testid="creator-footage-done-close"
+          @click="doneOpen = false"
+          >{{ t('creator.ui.footage.done.close') }}</v-btn
+        >
+      </v-card>
+    </v-dialog>
   </section>
 </template>
 
@@ -367,6 +418,32 @@ async function submitAnyway(): Promise<void> {
 }
 .cfsec__need {
   margin-bottom: 8px;
+}
+.cfsec__done.v-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.cfsec__done-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+}
+.cfsec__done-text {
+  max-width: 380px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+.cfsec__done-btn {
+  width: 100%;
+  max-width: 380px;
+  margin-top: 12px;
 }
 .cfsec__overall {
   display: flex;

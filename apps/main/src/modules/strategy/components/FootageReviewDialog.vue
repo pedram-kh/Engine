@@ -15,6 +15,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { creatorLabel } from '@/core/creators/creatorLabel'
+import FootageEarlierClip from './FootageEarlierClip.vue'
 import FootageExtrasReview from './FootageExtrasReview.vue'
 import { strategyApi, type WaveScope } from '../api/strategy.api'
 import {
@@ -403,6 +404,12 @@ function langName(code: string): string {
                       :data-test="`footage-file-state-${f.file.id}`"
                       >{{ t(`app.strategy.footage.state.${f.file.state}`) }}</span
                     >
+                    <span
+                      v-if="f.file.refilmed"
+                      class="fr__tag fr__tag--refilmed"
+                      :data-test="`footage-file-refilmed-${f.file.id}`"
+                      >{{ t('app.strategy.footage.refilmed.tag') }}</span
+                    >
                   </div>
                   <!-- PL-6X.2 0.3: a voice take is an audio row (name, length, play), not a video-sized black frame. -->
                   <div
@@ -478,6 +485,14 @@ function langName(code: string): string {
                     <strong>{{ t('app.strategy.footage.yourNote') }}</strong>
                     {{ f.file.refilm_note }}
                   </p>
+                  <FootageEarlierClip
+                    v-if="f.file.refilmed && slotId !== null"
+                    :key="f.file.refilmed.clip?.id ?? f.file.id"
+                    :refilmed="f.file.refilmed"
+                    :scope="scope"
+                    :slot-id="slotId"
+                    :file-id="f.file.id"
+                  />
                   <p
                     v-if="actionError[f.file.id]"
                     class="fr__err"
@@ -738,6 +753,9 @@ function langName(code: string): string {
 }
 .fr__tag--warn {
   color: rgb(var(--v-theme-warning));
+}
+.fr__tag--refilmed {
+  color: rgb(var(--v-theme-info-text, var(--v-theme-info)));
 }
 .fr__label {
   font-size: 11px;

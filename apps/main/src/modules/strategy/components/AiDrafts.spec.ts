@@ -104,8 +104,6 @@ function status(budget: Record<string, unknown> = {}, available = true): void {
         limit_set: true,
         nearly_used: false,
         used_up: false,
-        used_cents: 120,
-        limit_cents: 5000,
         ...budget,
       },
       file_max_bytes: 20 * 1024 * 1024,
@@ -400,20 +398,20 @@ describe('refusals, as a sentence in place', () => {
     w.unmount()
   })
 
-  it('an amount is written only when the server sent one: staff get none', async () => {
-    const manager = await mountUsps({ ai: true })
-    await openAsk(manager)
-    expect(overlay('[data-test="ai-ask-used"]')?.textContent).toContain('$1.20 of $50.00')
-    manager.unmount()
-    document.body.innerHTML = ''
-    status({ used_cents: null, limit_cents: null, nearly_used: true })
-    const staff = await mountUsps({ ai: true, role: 'agency_staff' })
-    await openAsk(staff)
-    expect(overlay('[data-test="ai-ask-nearly"]')).not.toBeNull()
-    expect(
-      overlay('[data-test="ai-ask-dialog"]')?.textContent ?? document.body.textContent,
-    ).not.toContain('$')
-    staff.unmount()
+  it('no amount is written, for an admin or for staff, also when an older server still sends one', async () => {
+    for (const role of ['agency_admin', 'agency_staff'] as const) {
+      status({ nearly_used: true, ...{ used_cents: 120, limit_cents: 5000 } })
+      const w = await mountUsps({ ai: true, role })
+      await openAsk(w)
+      expect(overlay('[data-test="ai-ask-nearly"]')).not.toBeNull()
+      const text =
+        overlay('[data-test="ai-ask-dialog"]')?.textContent ?? document.body.textContent ?? ''
+      expect(text).toContain('Most of this month')
+      expect(text).not.toContain('$')
+      expect(text).not.toContain('1.20')
+      w.unmount()
+      document.body.innerHTML = ''
+    }
   })
 
   it('a run that ended without drafts says why; the line can be closed', async () => {

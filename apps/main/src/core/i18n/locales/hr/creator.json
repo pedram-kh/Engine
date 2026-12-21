@@ -762,13 +762,26 @@
         "said": "Bilješka za agenciju",
         "saidHint": "Na primjer, ako ste repliku rekli drukčije.",
         "submit": "Pošalji materijal",
+        "submitAgain": "Pošalji ponovno",
+        "confirm": {
+          "title": "Poslati {count} isječak? | Poslati isječke ({count})?",
+          "titleAgain": "Poslati {count} novi isječak? | Poslati nove isječke ({count})?",
+          "body": "Nakon toga ih ne možete zamijeniti.",
+          "bodyOne": "Nakon toga ga ne možete zamijeniti."
+        },
+        "done": {
+          "title": "Materijal poslan",
+          "titleAgain": "Novi isječci poslani",
+          "count": "Isječci kod agencije: {count}. | Isječci kod agencije: {count}.",
+          "next": "Pogledat će svaki isječak. Ako neki treba novi snimak, dobit ćete obavijest i ovdje ga možete prenijeti.",
+          "close": "Gotovo"
+        },
         "need": "Prije slanja dodajte video ili glasovnu datoteku za svaki hook i svaki redak (još prazno: {count}).",
         "submittedNotice": "Materijal je poslan. Agencija će ga pregledati.",
         "approvedNotice": "Vaš materijal je odobren. Hvala.",
         "refilmNotice": "Agencija traži da neke isječke snimite ponovno. Otvorite označene isječke i prenesite novi snimak.",
         "loadFailed": "Vaš materijal nije bilo moguće učitati.",
         "broll": {
-          "title": "Neki B-roll kadrovi su prazni",
           "body": "{count} B-roll kadrova još nema isječak. Ipak možete poslati.",
           "back": "Natrag",
           "confirm": "Ipak pošalji"

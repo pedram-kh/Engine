@@ -159,18 +159,24 @@ onMounted(load)
           hide-details
           data-test="wave-editing-max"
         />
-        <v-text-field
-          v-model="form.edits_due_days_before_go_live"
-          type="number"
-          min="0"
-          max="365"
-          :label="t('app.editing.agency.spec.dueDays')"
-          :readonly="!canManage"
-          density="compact"
-          variant="outlined"
-          hide-details
-          data-test="wave-editing-due-days"
-        />
+        <!-- Its label is a sentence and was cut off inside the field (staging walk): it stands above and may take two lines. -->
+        <div class="spec__due">
+          <label class="spec__duelabel" for="wave-editing-due-days">{{
+            t('app.editing.agency.spec.dueDays')
+          }}</label>
+          <v-text-field
+            id="wave-editing-due-days"
+            v-model="form.edits_due_days_before_go_live"
+            type="number"
+            min="0"
+            max="365"
+            :readonly="!canManage"
+            density="compact"
+            variant="outlined"
+            hide-details
+            data-test="wave-editing-due-days"
+          />
+        </div>
       </div>
       <div class="spec__texts">
         <v-textarea
@@ -237,6 +243,16 @@ onMounted(load)
   grid-template-columns: repeat(3, minmax(0, 180px));
   gap: 12px;
   margin-bottom: 16px;
+}
+.spec__numbers {
+  align-items: end;
+}
+.spec__duelabel {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(var(--v-theme-on-surface-variant));
 }
 .spec__texts {
   display: flex;

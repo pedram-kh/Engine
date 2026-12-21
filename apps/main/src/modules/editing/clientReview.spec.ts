@@ -681,3 +681,39 @@ describe('staging walk B9: "Send to client" only when there is something to send
     expect(wrapper.find('[data-test="send-to-client-none-ready"]').exists()).toBe(false)
   })
 })
+
+describe('staging walk C13 and C15: the two parts of Deliverables and the green line', () => {
+  const done = { count: 4, approved_at: '2026-12-21T10:00:00Z' }
+  const page = (features: typeof ON) =>
+    mountEditing(WaveDeliverablesPage, { role: 'agency_admin', path: DELIVERABLES, features })
+
+  it('two titled parts, and one line once the client approved every ad', async () => {
+    vi.mocked(editingApi.deliverables).mockResolvedValue({
+      ...approvedDeliverables(),
+      client_approved: done,
+    })
+    const { wrapper } = await page(ON)
+    expect(wrapper.get('[data-test="deliverables-part-editor"]').text()).toBe('1. From the editor')
+    expect(wrapper.get('[data-test="deliverables-part-client"]').text()).toBe('2. To the client')
+    expect(wrapper.get('[data-test="ads-client-approved"]').text()).toBe(
+      'All 4 ads approved by the client on Dec 21, 2026',
+    )
+  })
+
+  it('not every ad is approved by the client: no line', async () => {
+    vi.mocked(editingApi.deliverables).mockResolvedValue({
+      ...approvedDeliverables(),
+      client_approved: null,
+    })
+    const { wrapper } = await page(ON)
+    expect(wrapper.find('[data-test="deliverables-part-client"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="ads-client-approved"]').exists()).toBe(false)
+  })
+
+  it('client ad review off: the page has no parts', async () => {
+    const { wrapper } = await page(OFF)
+    expect(wrapper.find('[data-test="deliverables-view"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="deliverables-part-editor"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="deliverables-part-client"]').exists()).toBe(false)
+  })
+})

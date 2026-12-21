@@ -762,13 +762,26 @@
         "said": "Notă pentru agenție",
         "saidHint": "De exemplu, dacă ai spus replica altfel.",
         "submit": "Trimite materialul",
+        "submitAgain": "Trimite din nou",
+        "confirm": {
+          "title": "Trimiți {count} clip? | Trimiți {count} clipuri?",
+          "titleAgain": "Trimiți {count} clip nou? | Trimiți {count} clipuri noi?",
+          "body": "După aceea nu le mai poți înlocui.",
+          "bodyOne": "După aceea nu îl mai poți înlocui."
+        },
+        "done": {
+          "title": "Materialul a fost trimis",
+          "titleAgain": "Clipurile noi au fost trimise",
+          "count": "Clipuri la agenție: {count}. | Clipuri la agenție: {count}.",
+          "next": "Agenția se uită la fiecare clip. Dacă unul are nevoie de o nouă filmare, primești o notificare și o poți încărca aici.",
+          "close": "Gata"
+        },
         "need": "Adaugă un video sau un fișier cu vocea pentru fiecare hook și linie înainte de trimitere ({count} încă goale).",
         "submittedNotice": "Materialul a fost trimis. Agenția îl va vedea.",
         "approvedNotice": "Materialul tău a fost aprobat. Mulțumim.",
         "refilmNotice": "Agenția îți cere să refilmezi unele clipuri. Deschide clipurile marcate și încarcă o nouă filmare.",
         "loadFailed": "Materialul tău nu a putut fi încărcat.",
         "broll": {
-          "title": "Unele cadre B-roll sunt goale",
           "body": "{count} cadre B-roll nu au încă un clip. Poți trimite și fără ele.",
           "back": "Înapoi",
           "confirm": "Trimite oricum"

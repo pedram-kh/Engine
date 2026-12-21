@@ -762,13 +762,26 @@
         "said": "Piezīme aģentūrai",
         "saidHint": "Piemēram, ja jūs teicāt frāzi citādi.",
         "submit": "Iesniegt materiālu",
+        "submitAgain": "Sūtīt vēlreiz",
+        "confirm": {
+          "title": "Vai iesniegt {count} klipu? | Vai iesniegt klipus ({count})?",
+          "titleAgain": "Vai sūtīt {count} jaunu klipu? | Vai sūtīt jaunus klipus ({count})?",
+          "body": "Pēc tam jūs tos vairs nevarēsiet nomainīt.",
+          "bodyOne": "Pēc tam jūs to vairs nevarēsiet nomainīt."
+        },
+        "done": {
+          "title": "Materiāls iesniegts",
+          "titleAgain": "Jaunie klipi nosūtīti",
+          "count": "Klipi pie aģentūras: {count}. | Klipi pie aģentūras: {count}.",
+          "next": "Aģentūra apskatīs katru klipu. Ja kādam vajadzēs jaunu dublu, saņemsiet paziņojumu un varēsiet to augšupielādēt šeit.",
+          "close": "Gatavs"
+        },
         "need": "Pirms iesniegšanas pievienojiet videoklipu vai balss failu katram āķim un rindai (vēl tukši: {count}).",
         "submittedNotice": "Materiāls iesniegts. Aģentūra to apskatīs.",
         "approvedNotice": "Jūsu materiāls ir apstiprināts. Paldies.",
         "refilmNotice": "Aģentūra lūdz dažus klipus filmēt vēlreiz. Atveriet atzīmētos klipus un augšupielādējiet jaunu dublu.",
         "loadFailed": "Jūsu materiālu neizdevās ielādēt.",
         "broll": {
-          "title": "Daži B-roll kadri ir tukši",
           "body": "{count} B-roll kadriem vēl nav klipa. Varat iesniegt arī bez tiem.",
           "back": "Atpakaļ",
           "confirm": "Tomēr iesniegt"

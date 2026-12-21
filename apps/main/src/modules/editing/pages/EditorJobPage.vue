@@ -417,7 +417,7 @@ onMounted(load)
             data-test="editor-job-start"
             @click="claim"
           >
-            {{ t('app.editing.job.start') }}
+            {{ t('app.editing.pool.claim') }}
           </v-btn>
         </div>
       </header>
@@ -675,6 +675,7 @@ onMounted(load)
                     :file="f"
                     :label="clipLabel(b, i)"
                     :can-download="job.can.download"
+                    :hidden-text="isPoolPreview ? t('app.editing.files.hidden') : undefined"
                     :fetch-link="fileLink"
                     @download="downloadFile"
                   />

@@ -762,13 +762,26 @@
         "said": "Notiz für die Agentur",
         "saidHint": "Zum Beispiel, wenn du den Satz anders gesagt hast.",
         "submit": "Footage absenden",
+        "submitAgain": "Erneut senden",
+        "confirm": {
+          "title": "{count} Clip absenden? | {count} Clips absenden?",
+          "titleAgain": "{count} neuen Clip senden? | {count} neue Clips senden?",
+          "body": "Danach kannst du sie nicht mehr ersetzen.",
+          "bodyOne": "Danach kannst du ihn nicht mehr ersetzen."
+        },
+        "done": {
+          "title": "Footage abgesendet",
+          "titleAgain": "Neue Clips gesendet",
+          "count": "{count} Clip ist bei der Agentur. | {count} Clips sind bei der Agentur.",
+          "next": "Sie sieht sich jeden Clip an. Braucht einer eine neue Aufnahme, bekommst du eine Mitteilung und kannst sie hier hochladen.",
+          "close": "Fertig"
+        },
         "need": "Füge vor dem Einreichen für jeden Hook und jede Zeile ein Video oder eine Sprachdatei hinzu ({count} noch leer).",
         "submittedNotice": "Footage abgesendet. Die Agentur sieht es sich an.",
         "approvedNotice": "Dein Footage ist freigegeben. Danke.",
         "refilmNotice": "Die Agentur bittet dich, einige Clips neu zu drehen. Öffne die markierten Clips und lade eine neue Aufnahme hoch.",
         "loadFailed": "Dein Footage konnte nicht geladen werden.",
         "broll": {
-          "title": "Einige B-Roll-Einstellungen sind leer",
           "body": "{count} B-Roll-Einstellungen haben noch keinen Clip. Du kannst trotzdem absenden.",
           "back": "Zurück",
           "confirm": "Trotzdem absenden"

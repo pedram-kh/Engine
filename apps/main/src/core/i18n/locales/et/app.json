@@ -797,7 +797,11 @@
           "removed": "Removed assignment",
           "daysLeft": "{n}d left",
           "dueToday": "Due today",
-          "overdue": "Overdue"
+          "overdue": "Overdue",
+          "brief": {
+            "sent": "Brief saadetud",
+            "acknowledged": "Brief kinnitatud"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Kutse vastu võetud",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Kliente palutakse jagada Figma faile sellele aadressile.",
         "invalidPartner": "Kasuta 5 kuni 24 numbrit.",
         "invalidEmail": "Sisesta kehtiv e-posti aadress."
+      },
+      "ai": {
+        "title": "Tehisaru",
+        "used": "Kasutatud sel kuul: {used} / {limit}",
+        "usedNoLimit": "Sel kuul kasutatud: {used}. Kuulimiiti pole määratud."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Stsenaariumid: {approved} / {count} kinnitatud",
           "none": "Stsenaariumid: veel pole",
           "client": {
-            "approved": "Klient: kinnitatud",
-            "not_this_one": "Klient: mitte see",
-            "awaiting": "Klient: ootab"
+            "approved": "Looja: kliendi kinnitatud",
+            "not_this_one": "Looja: klient ei valinud",
+            "awaiting": "Looja: ootab klienti"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Saada brief loojale {name}",
           "who": "{name} saab teate ja allolevad stsenaariumid lähevad nii, nagu bränd need kinnitas.",
-          "untold": "{name} kandideeris ega ole veel teadet saanud. Briifi saatmisega saab ta teada, et ta on kinnitatud.",
+          "untold": "{name} kandideeris ega ole veel teadet saanud. Briifi saatmisega saab ta teada, et ta on kinnitatud, ja saab allolevad stsenaariumid nii, nagu bränd need kinnitas.",
           "scripts": "Saadetavad stsenaariumid",
           "scriptLine": "Stsenaarium {number}, versioon {version}",
           "notApproved": "Pole veel kinnitatud.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Brief saadeti äsja. Oota paar minutit enne uuesti saatmist.",
           "locked": "Lukus alates brief’i saatmisest."
         },
-        "otherWork": "Töötab teise kampaania kallal, {from} – {to}"
+        "otherWork": "Töötab teise kampaania kallal, {from} – {to}",
+        "script": {
+          "ready": "Valmis loojale saatmiseks",
+          "send": "Saada brief: {name}"
+        },
+        "editing": {
+          "label": "Montaaž",
+          "script": "Stsenaarium {n}",
+          "pool": "Avatud tööde seas",
+          "withEditor": "Töös: {name}",
+          "withEditorUnnamed": "Monteerija käes",
+          "inReview": "Montaažid ülevaatamiseks",
+          "approved": "Montaažid kinnitatud",
+          "onHold": "Ootab uut klippi",
+          "open": "Ava montaaž"
+        },
+        "detail": {
+          "adsEditor": "Reklaamid monteerijalt",
+          "adsClient": "Reklaamid kliendi käes",
+          "client": {
+            "with_client": "Ootab klienti: {count} | Ootab klienti: {count}",
+            "changes": "Muudatusi palutud: {count} | Muudatusi palutud: {count}",
+            "approved": "Kliendi kinnitatud: {count} | Kliendi kinnitatud: {count}"
+          }
+        }
       },
       "footage": {
         "title": "{name} · materjal",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Hääl"
         },
-        "approvedCount": "{approved} / {total} kinnitatud"
+        "approvedCount": "{approved} / {total} kinnitatud",
+        "refilmed": {
+          "tag": "Uuesti filmitud",
+          "asked": "Teie palve:",
+          "earlier": "Varasem klipp",
+          "askedOn": "Uuesti filmimist paluti {date}",
+          "play": "Esita varasem klipp",
+          "cannotPlay": "See brauser ei saa varasemat klippi esitada."
+        }
       },
       "ai": {
         "button": "TI mustand",
@@ -3098,7 +3139,6 @@
           "upload": "Laadi PDF üles",
           "uploading": "Üleslaadimine {percent}%",
           "replaces": "Mustandid, mille kohta pole otsust tehtud, asendatakse uutega.",
-          "used": "Kasutatud sel kuul: {used} / {limit}",
           "nearlyUsed": "Suurem osa selle kuu TI eelarvest on kasutatud.",
           "submit": "Küsi",
           "titleConcepts": "Küsi TI-lt kontseptsioonide mustandeid · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Avatud tööd",
         "pageSubtitle": "Võta töö, et seda monteerima hakata. Siis liigub see sinu töödesse.",
         "open": "Avatud: {count}",
-        "claim": "Võta",
+        "claim": "Võta töö",
         "due": "Tähtaeg {date}",
         "empty": "Avatud töid pole. Uued tööd ilmuvad siia, kui materjal on kinnitatud.",
         "viewAll": "Vaata kõiki avatud töid"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Kus sa oled",
         "back": "Tagasi",
         "steps": "Selle töö sammud",
-        "start": "Alusta monteerimist",
         "giveBack": "Anna tagasi",
         "downloadAll": "Laadi kõik alla · {size}",
         "download": "Laadi alla",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Stsenaarium muutus {date}. Siin näed uut versiooni.",
         "onHold": "Ootel: ootab, et looja materjal uuesti kinnitataks.",
         "scriptRemoved": "See stsenaarium eemaldati looja lähteülesandest. Töö on ootel.",
-        "preview": "Vaatad avatud töödes olevat tööd. Alusta monteerimist, et selle failid alla laadida.",
+        "preview": "Vaatate avatud tööd. Võtke töö, et selle failid alla laadida.",
         "clips": "Klipid: {count}",
         "adsToDeliver": "Tarnitavad reklaamid: {count}",
         "scriptTitle": "Stsenaarium ja kinnitatud materjal",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Selle töö failid",
-        "claimFirst": "Alusta selle töö monteerimist, et selle failid alla laadida.",
+        "claimFirst": "Võtke töö, et selle failid alla laadida.",
         "extras": "Looja lisafailid",
         "noExtras": "Lisafaile pole.",
         "kit": "Brändikomplekt",
@@ -3601,7 +3640,8 @@
           "photo": "Foto",
           "audio": "Heli",
           "video": "Video"
-        }
+        },
+        "hidden": "Võtke töö, et klippe näha"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Eemalda",
         "label": "Sinu küsimus",
         "send": "Saada",
-        "claimFirst": "Alusta selle töö monteerimist, et küsimus esitada.",
+        "claimFirst": "Võtke töö, et küsimus esitada.",
         "sharedWithEditor": "Jagatud monteerijaga",
         "sharedWithAgency": "Jagatud agentuuriga"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Üleantavad tööd",
+        "partEditor": "1. Monteerijalt",
+        "partClient": "2. Kliendile",
         "editorSub": "Sinu enda tööde reklaamid koos iga laine koondnumbritega. Ainult lugemiseks.",
         "agencySub": "Selle laine kõik reklaamid, rühmitatud sisuloojate kaupa.",
         "wave": "Laine",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} sisulooja | {count} sisuloojat"
       },
       "review": {
-        "title": "Vaata reklaamid üle",
+        "title": "Montaaži ülevaatus",
         "back": "Tagasi laine monteerimisse",
         "approvedOf": "Kinnitatud reklaamid: {approved}/{total}",
         "allApproved": "Kõik selle töö reklaamid on kinnitatud.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Reklaamid: ülevaatusel",
           "changes_requested": "Reklaamid: muudatusi palutud",
-          "partly": "Reklaamid: kinnitatud {approved}/{total}",
-          "approved": "Reklaamid: kinnitatud"
+          "partly": "Reklaamid: agentuur kinnitas {approved}/{total}",
+          "approved": "Reklaamid: agentuuri kinnitatud"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Otsustamata"
         },
         "batch": {
-          "title": "Kliendi partii",
+          "title": "Kliendi ülevaatus",
+          "pageTitle": "Kliendi ülevaatus: {batch}",
           "sub": "Mis brändil on ja mida nad ütlesid.",
           "back": "Tagasi tulemuste juurde",
           "sentLine": "Saadetud {when}, saatja {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Seda loevad ainult {name} (montaaž) ja teie meeskond. Klient ei näe seda kunagi.",
           "answerNoteNoName": "Seda loevad ainult monteerija ja teie meeskond. Klient ei näe seda kunagi."
         },
-        "openBatch": "Ava partii {batch}"
+        "openBatch": "Ava partii {batch}",
+        "allApproved": "Klient kinnitas reklaami ({count}) {date} | Klient kinnitas kõik reklaamid ({count}) {date}"
       },
       "progress": {
         "title": "Edenemine",

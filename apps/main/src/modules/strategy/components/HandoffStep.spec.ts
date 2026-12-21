@@ -423,7 +423,7 @@ describe('Sending the brief to an applicant who has not been told yet (fix of 20
   })
 
   const UNTOLD =
-    'Creator 1 applied and has not been told yet. Sending the brief tells them they are confirmed.'
+    'Creator 1 applied and has not been told yet. Sending the brief tells them they are confirmed and sends the scripts below as the brand approved them.'
 
   /** Slot 1: an accepted applicant, untold, ready. Slot 2: a creator told the usual way, ready. */
   function untoldData(): WaveCreatorsData {

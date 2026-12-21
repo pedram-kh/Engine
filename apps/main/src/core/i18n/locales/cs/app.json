@@ -797,7 +797,11 @@
           "removed": "Odstraněný úkol",
           "daysLeft": "{n}d zbývá",
           "dueToday": "Splatné dnes",
-          "overdue": "Po termínu"
+          "overdue": "Po termínu",
+          "brief": {
+            "sent": "Brief odeslán",
+            "acknowledged": "Brief potvrzen"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Pozvánka přijata",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Klienti jsou žádáni, aby soubory Figma sdíleli na tuto adresu.",
         "invalidPartner": "Použijte 5 až 24 číslic.",
         "invalidEmail": "Zadejte platnou e-mailovou adresu."
+      },
+      "ai": {
+        "title": "Umělá inteligence",
+        "used": "Využito tento měsíc: {used} z {limit}",
+        "usedNoLimit": "Tento měsíc využito: {used}. Měsíční limit není nastaven."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Skripty: {approved} z {count} schváleno",
           "none": "Skripty: zatím žádné",
           "client": {
-            "approved": "Klient: schváleno",
-            "not_this_one": "Klient: ne tento",
-            "awaiting": "Klient: čeká"
+            "approved": "Tvůrce: schválen klientem",
+            "not_this_one": "Tvůrce: klient ho nevybral",
+            "awaiting": "Tvůrce: čeká na klienta"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Odeslat brief tvůrci {name}",
           "who": "{name} dostane upozornění a skripty níže odejdou tak, jak je značka schválila.",
-          "untold": "{name} se přihlásil(a) a zatím o tom nic neví. Odesláním briefu se dozví, že je potvrzen(a).",
+          "untold": "{name} se přihlásil(a) a zatím o tom nic neví. Odesláním briefu se dozví, že je potvrzen(a), a dostane skripty níže tak, jak je značka schválila.",
           "scripts": "Skripty, které odejdou",
           "scriptLine": "Skript {number}, verze {version}",
           "notApproved": "Zatím neschváleno.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Brief byl odeslán před chvílí. Před dalším odesláním počkejte několik minut.",
           "locked": "Uzamčeno od odeslání briefu."
         },
-        "otherWork": "Pracuje na jiné kampani, {from} – {to}"
+        "otherWork": "Pracuje na jiné kampani, {from} – {to}",
+        "script": {
+          "ready": "Připraveno k odeslání tvůrci",
+          "send": "Odeslat brief: {name}"
+        },
+        "editing": {
+          "label": "Střih",
+          "script": "Scénář {n}",
+          "pool": "V otevřeném poolu",
+          "withEditor": "U: {name}",
+          "withEditorUnnamed": "U střihače",
+          "inReview": "Sestřihy ke kontrole",
+          "approved": "Sestřihy schváleny",
+          "onHold": "Čeká se na nový klip",
+          "open": "Otevřít střih"
+        },
+        "detail": {
+          "adsEditor": "Reklamy od střihače",
+          "adsClient": "Reklamy u klienta",
+          "client": {
+            "with_client": "Čeká na klienta: {count} | Čeká na klienta: {count}",
+            "changes": "Vyžádané změny: {count} | Vyžádané změny: {count}",
+            "approved": "Schváleno klientem: {count} | Schváleno klientem: {count}"
+          }
+        }
       },
       "footage": {
         "title": "{name} · záběry",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Hlas"
         },
-        "approvedCount": "Schváleno {approved} z {total}"
+        "approvedCount": "Schváleno {approved} z {total}",
+        "refilmed": {
+          "tag": "Natočeno znovu",
+          "asked": "Požádali jste:",
+          "earlier": "Předchozí klip",
+          "askedOn": "Nové natočení vyžádáno {date}",
+          "play": "Přehrát předchozí klip",
+          "cannotPlay": "Tento prohlížeč předchozí klip nepřehraje."
+        }
       },
       "ai": {
         "button": "Návrh od AI",
@@ -3098,7 +3139,6 @@
           "upload": "Nahrát PDF",
           "uploading": "Nahrávání {percent} %",
           "replaces": "Návrhy, o kterých nikdo nerozhodl, se nahradí novými.",
-          "used": "Využito tento měsíc: {used} z {limit}",
           "nearlyUsed": "Většina rozpočtu AI na tento měsíc je vyčerpána.",
           "submit": "Požádat",
           "titleConcepts": "Požádat AI o návrhy konceptů · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Otevřený pool",
         "pageSubtitle": "Převezměte zakázku a začněte ji stříhat. Pak se přesune do Moje zakázky.",
         "open": "Otevřené: {count}",
-        "claim": "Převzít",
+        "claim": "Převzít zakázku",
         "due": "Termín {date}",
         "empty": "Pool je prázdný. Nové zakázky se tu objeví po schválení záběrů.",
         "viewAll": "Zobrazit všechny otevřené zakázky"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Kde jste",
         "back": "Zpět",
         "steps": "Kroky této zakázky",
-        "start": "Začít stříhat",
         "giveBack": "Vrátit",
         "downloadAll": "Stáhnout vše · {size}",
         "download": "Stáhnout",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Scénář se změnil {date}. Zde vidíte novou verzi.",
         "onHold": "Pozastaveno: čeká se na opětovné schválení záběrů tvůrce.",
         "scriptRemoved": "Tento scénář byl odebrán z briefu tvůrce. Zakázka je pozastavena.",
-        "preview": "Prohlížíte zakázku v otevřeném poolu. Začněte stříhat, abyste mohli stáhnout její soubory.",
+        "preview": "Díváte se na zakázku v otevřeném poolu. Převezměte ji, abyste mohli stáhnout její soubory.",
         "clips": "Klipy: {count}",
         "adsToDeliver": "Reklamy k dodání: {count}",
         "scriptTitle": "Scénář a schválené záběry",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Soubory k této zakázce",
-        "claimFirst": "Začněte stříhat tuto zakázku, abyste mohli stáhnout její soubory.",
+        "claimFirst": "Převezměte zakázku, abyste mohli stáhnout její soubory.",
         "extras": "Další soubory tvůrce",
         "noExtras": "Žádné další soubory.",
         "kit": "Brand kit",
@@ -3601,7 +3640,8 @@
           "photo": "Fotka",
           "audio": "Zvuk",
           "video": "Video"
-        }
+        },
+        "hidden": "Převezměte zakázku a uvidíte klipy"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Odebrat",
         "label": "Váš dotaz",
         "send": "Odeslat",
-        "claimFirst": "Začněte stříhat tuto zakázku, abyste mohli položit dotaz.",
+        "claimFirst": "Převezměte zakázku, abyste mohli položit otázku.",
         "sharedWithEditor": "Sdíleno se střihačem",
         "sharedWithAgency": "Sdíleno s agenturou"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Výstupy",
+        "partEditor": "1. Od střihače",
+        "partClient": "2. Ke klientovi",
         "editorSub": "Reklamy vašich vlastních zakázek s celkovými čísly každé vlny. Jen pro čtení.",
         "agencySub": "Všechny reklamy této vlny, seskupené podle tvůrců.",
         "wave": "Vlna",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} tvůrce | tvůrci: {count}"
       },
       "review": {
-        "title": "Zkontrolovat reklamy",
+        "title": "Kontrola střihu",
         "back": "Zpět na střih vlny",
         "approvedOf": "Schválené reklamy: {approved} z {total}",
         "allApproved": "Všechny reklamy této zakázky jsou schválené.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Reklamy: v kontrole",
           "changes_requested": "Reklamy: požadovány změny",
-          "partly": "Reklamy: schváleno {approved} z {total}",
-          "approved": "Reklamy: schváleno"
+          "partly": "Reklamy: agentura schválila {approved} z {total}",
+          "approved": "Reklamy: schváleno agenturou"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Nerozhodnuto"
         },
         "batch": {
-          "title": "Dávka klienta",
+          "title": "Kontrola klientem",
+          "pageTitle": "Kontrola klientem: {batch}",
           "sub": "Co značka má a co řekla.",
           "back": "Zpět na výstupy",
           "sentLine": "Odesláno {when}, odeslal(a) {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Tohle čte jen {name} (střih) a váš tým. Klient to nikdy neuvidí.",
           "answerNoteNoName": "Tohle čte jen střihač a váš tým. Klient to nikdy neuvidí."
         },
-        "openBatch": "Otevřít dávku {batch}"
+        "openBatch": "Otevřít dávku {batch}",
+        "allApproved": "Klient schválil reklamu ({count}) {date} | Klient schválil všechny reklamy ({count}) {date}"
       },
       "progress": {
         "title": "Postup",

@@ -899,6 +899,10 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
     flex-direction: column;
     align-items: flex-start;
   }
+  /* In a column its 320 px would be a height: an empty band above and below the title. */
+  .sed__who {
+    flex: none;
+  }
   .sed__tools {
     flex-wrap: wrap;
   }

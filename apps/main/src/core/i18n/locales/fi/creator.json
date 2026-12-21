@@ -762,13 +762,26 @@
         "said": "Huomautus toimistolle",
         "saidHint": "Esimerkiksi jos sanoit repliikin toisin.",
         "submit": "Lähetä materiaali",
+        "submitAgain": "Lähetä uudelleen",
+        "confirm": {
+          "title": "Lähetetäänkö {count} klippi? | Lähetetäänkö {count} klippiä?",
+          "titleAgain": "Lähetetäänkö {count} uusi klippi? | Lähetetäänkö {count} uutta klippiä?",
+          "body": "Et voi vaihtaa niitä sen jälkeen.",
+          "bodyOne": "Et voi vaihtaa sitä sen jälkeen."
+        },
+        "done": {
+          "title": "Materiaali lähetetty",
+          "titleAgain": "Uudet klipit lähetetty",
+          "count": "Toimistolla on {count} klippi. | Toimistolla on {count} klippiä.",
+          "next": "He katsovat jokaisen klipin. Jos jokin tarvitsee uuden oton, saat ilmoituksen ja voit ladata sen tähän.",
+          "close": "Valmis"
+        },
         "need": "Lisää video tai ääni­tiedosto jokaiseen koukkuun ja riviin ennen lähettämistä ({count} vielä tyhjänä).",
         "submittedNotice": "Materiaali lähetetty. Toimisto katsoo sen.",
         "approvedNotice": "Materiaalisi on hyväksytty. Kiitos.",
         "refilmNotice": "Toimisto pyytää kuvaamaan joitakin klippejä uudelleen. Avaa merkityt klipit ja lataa uusi otto.",
         "loadFailed": "Materiaalia ei voitu ladata.",
         "broll": {
-          "title": "Joitakin B-roll-kuvia puuttuu",
           "body": "{count} B-roll-kuvalla ei ole vielä klippiä. Voit lähettää ilman niitäkin.",
           "back": "Takaisin",
           "confirm": "Lähetä silti"

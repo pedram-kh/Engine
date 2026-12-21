@@ -19,6 +19,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { creatorLabel } from '@/core/creators/creatorLabel'
 import { strategyApi } from '../api/strategy.api'
+import { showsOnScript } from '../handoffLogic'
 import { useAiScriptsOn } from '../composables/useAiDrafts'
 import { useStrategyContext } from '../composables/useStrategyContext'
 import { languageListLabel } from '../scriptsLogic'
@@ -32,6 +33,7 @@ import NotesPanel from './NotesPanel.vue'
 import NotesSheet from './NotesSheet.vue'
 import ScriptConceptDialog from './ScriptConceptDialog.vue'
 import ScriptEditor from './ScriptEditor.vue'
+import ScriptHandoffPanel from './ScriptHandoffPanel.vue'
 import ScriptLanguagesDialog from './ScriptLanguagesDialog.vue'
 import ScriptsLeaveDialog from './ScriptsLeaveDialog.vue'
 import ScriptsRail from './ScriptsRail.vue'
@@ -87,6 +89,12 @@ const archivedCount = computed(
 const noteCount = computed(() => rail.value?.notes ?? 0)
 const selectedScript = computed(
   () => allScripts.value.find((s) => s.id === selectedId.value) ?? null,
+)
+// Staging walk C4, C8, C10: the brief of the open script's creator. Zero or one: before there is something to say, the page has no extra node.
+const briefItems = computed(() =>
+  (rail.value?.creators ?? []).filter(
+    (c) => c.scripts.some((s) => s.id === selectedId.value) && showsOnScript(c.handoff),
+  ),
 )
 const scriptNoteCount = computed(() => selectedScript.value?.notes ?? 0)
 
@@ -476,6 +484,15 @@ watch(notesSheet, async (open, was) => {
             :market-id="market"
             @accepted="onDraftAccepted"
             @back="closeDraft"
+          />
+          <ScriptHandoffPanel
+            v-for="c in scope === null ? [] : briefItems"
+            :key="`brief:${c.id}`"
+            :creator="c"
+            :script-id="selectedId!"
+            :scope="scope!"
+            :can-manage="canDecide"
+            @changed="reload"
           />
           <ScriptEditor
             v-if="selectedId !== null && scope !== null"

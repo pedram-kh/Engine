@@ -57,8 +57,6 @@ export function aiStatus(over: Partial<AiStatus['budget']> = {}): AiStatus {
       limit_set: true,
       nearly_used: false,
       used_up: false,
-      used_cents: 120,
-      limit_cents: 5000,
       ...over,
     },
     file_max_bytes: 20 * 1024 * 1024,

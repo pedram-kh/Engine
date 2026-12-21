@@ -17,6 +17,7 @@ import { useAgencyStore } from '@/core/stores/useAgencyStore'
 import AgencyPageHeader from '@/modules/agency/components/AgencyPageHeader.vue'
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
+import WaveAdsApproved from '@/modules/editing/components/WaveAdsApproved.vue'
 import { wavesApi } from '../api/waves.api'
 import MarketCountriesInfo from '../components/MarketCountriesInfo.vue'
 import NewWaveDialog from '../components/NewWaveDialog.vue'
@@ -69,6 +70,12 @@ const editingEntries = computed(() =>
       ]
     : [],
 )
+// Staging walk C15: the green line once the client approved every ad. Zero or one: with a flag off, no node and no request.
+const approvedLine = computed(() => {
+  const f = authStore.user?.attributes.features
+  const agency = agencyStore.currentAgencyId
+  return f?.editing === true && f.client_ad_review === true && agency !== null ? [agency] : []
+})
 // PL-3.3: "Copied from <wave>", zero-or-one list (not a `v-if`) so a wave that was not copied, or strategy off, adds no node.
 const copiedFromItems = computed(() =>
   strategyOn.value && wave.value?.attributes.created_from ? [1] : [],
@@ -206,108 +213,119 @@ onMounted(async () => {
       {{ t('app.waves.detail.notFound') }}
     </v-alert>
 
-    <section v-else-if="wave" class="agency-card" data-test="wave-detail-card">
-      <dl class="agency-fields">
-        <div class="agency-field" data-test="wave-field-brand">
-          <dt class="agency-field__label">{{ t('app.waves.detail.brand') }}</dt>
-          <dd class="agency-field__value">
-            <router-link :to="{ name: 'brands.detail', params: { ulid: brandUlid } }">
-              {{ wave.relationships.brand.data.attributes.name }}
-            </router-link>
-          </dd>
-        </div>
-        <div class="agency-field" data-test="wave-field-go-live">
-          <dt class="agency-field__label">{{ t('app.waves.dialog.goLive') }}</dt>
-          <dd class="agency-field__value">
-            {{
-              formatDateTime(`${wave.attributes.go_live_on}T00:00:00`, locale, {
-                dateStyle: 'medium',
-              })
-            }}
-          </dd>
-        </div>
-        <div class="agency-field" data-test="wave-field-progress">
-          <dt class="agency-field__label">{{ t('app.waves.table.progress') }}</dt>
-          <dd class="agency-field__value"><WaveProgressSegments :progress="progress" /></dd>
-        </div>
-      </dl>
+    <template v-else-if="wave">
+      <WaveAdsApproved
+        v-for="a in approvedLine"
+        :key="`approved-${a}`"
+        :agency-id="a"
+        :brand-id="brandUlid"
+        :wave-id="waveUlid"
+      />
+      <section class="agency-card" data-test="wave-detail-card">
+        <dl class="agency-fields">
+          <div class="agency-field" data-test="wave-field-brand">
+            <dt class="agency-field__label">{{ t('app.waves.detail.brand') }}</dt>
+            <dd class="agency-field__value">
+              <router-link :to="{ name: 'brands.detail', params: { ulid: brandUlid } }">
+                {{ wave.relationships.brand.data.attributes.name }}
+              </router-link>
+            </dd>
+          </div>
+          <div class="agency-field" data-test="wave-field-go-live">
+            <dt class="agency-field__label">{{ t('app.waves.dialog.goLive') }}</dt>
+            <dd class="agency-field__value">
+              {{
+                formatDateTime(`${wave.attributes.go_live_on}T00:00:00`, locale, {
+                  dateStyle: 'medium',
+                })
+              }}
+            </dd>
+          </div>
+          <div class="agency-field" data-test="wave-field-progress">
+            <dt class="agency-field__label">{{ t('app.waves.table.progress') }}</dt>
+            <dd class="agency-field__value"><WaveProgressSegments :progress="progress" /></dd>
+          </div>
+        </dl>
 
-      <hr class="agency-card__rule" />
+        <hr class="agency-card__rule" />
 
-      <div class="agency-field" data-test="wave-field-markets">
-        <h3 class="agency-field__label">{{ t('app.waves.dialog.markets') }}</h3>
-        <div class="d-flex flex-wrap ga-2">
-          <span
-            v-for="m in wave.attributes.markets"
-            :key="m.id"
-            class="wave-market"
-            :data-test="`wave-market-${m.code}`"
+        <div class="agency-field" data-test="wave-field-markets">
+          <h3 class="agency-field__label">{{ t('app.waves.dialog.markets') }}</h3>
+          <div class="d-flex flex-wrap ga-2">
+            <span
+              v-for="m in wave.attributes.markets"
+              :key="m.id"
+              class="wave-market"
+              :data-test="`wave-market-${m.code}`"
+            >
+              <v-chip size="small" class="wave-market__chip">
+                <span class="wave-market__name">{{ m.name }}</span>
+              </v-chip>
+              <MarketCountriesInfo :id="m.code" :name="m.name" :countries="m.countries" />
+            </span>
+          </div>
+        </div>
+
+        <hr class="agency-card__rule" />
+
+        <dl class="agency-fields">
+          <div class="agency-field" data-test="wave-field-campaign">
+            <dt class="agency-field__label">{{ t('app.waves.detail.campaign') }}</dt>
+            <dd :class="['agency-field__value', { 'wave-campaign': creatorsOn }]">
+              <router-link
+                v-if="wave.relationships.campaign"
+                :to="{
+                  name: 'campaigns.detail',
+                  params: { ulid: wave.relationships.campaign.data.id },
+                }"
+                data-test="wave-campaign-link"
+              >
+                {{ wave.relationships.campaign.data.attributes.name }}
+              </router-link>
+              <span v-else class="text-medium-emphasis">{{
+                t('app.waves.detail.noCampaign')
+              }}</span>
+              <div
+                v-if="wave.attributes.link_locked === true"
+                :class="
+                  creatorsOn
+                    ? 'wave-campaign__locked text-caption text-medium-emphasis'
+                    : 'text-caption text-medium-emphasis mt-1'
+                "
+                data-test="wave-link-locked"
+              >
+                {{ t('app.waves.detail.linkLocked') }}
+              </div>
+            </dd>
+          </div>
+          <div
+            v-for="n in copiedFromItems"
+            :key="`from-${n}`"
+            class="agency-field"
+            data-test="wave-field-copied-from"
           >
-            <v-chip size="small" class="wave-market__chip">
-              <span class="wave-market__name">{{ m.name }}</span>
-            </v-chip>
-            <MarketCountriesInfo :id="m.code" :name="m.name" :countries="m.countries" />
-          </span>
-        </div>
-      </div>
-
-      <hr class="agency-card__rule" />
-
-      <dl class="agency-fields">
-        <div class="agency-field" data-test="wave-field-campaign">
-          <dt class="agency-field__label">{{ t('app.waves.detail.campaign') }}</dt>
-          <dd :class="['agency-field__value', { 'wave-campaign': creatorsOn }]">
-            <router-link
-              v-if="wave.relationships.campaign"
-              :to="{
-                name: 'campaigns.detail',
-                params: { ulid: wave.relationships.campaign.data.id },
-              }"
-              data-test="wave-campaign-link"
-            >
-              {{ wave.relationships.campaign.data.attributes.name }}
-            </router-link>
-            <span v-else class="text-medium-emphasis">{{ t('app.waves.detail.noCampaign') }}</span>
-            <div
-              v-if="wave.attributes.link_locked === true"
-              :class="
-                creatorsOn
-                  ? 'wave-campaign__locked text-caption text-medium-emphasis'
-                  : 'text-caption text-medium-emphasis mt-1'
-              "
-              data-test="wave-link-locked"
-            >
-              {{ t('app.waves.detail.linkLocked') }}
-            </div>
-          </dd>
-        </div>
-        <div
-          v-for="n in copiedFromItems"
-          :key="`from-${n}`"
-          class="agency-field"
-          data-test="wave-field-copied-from"
-        >
-          <dt class="agency-field__label">{{ t('app.waves.copy.fieldLabel') }}</dt>
-          <dd class="agency-field__value">
-            {{
-              t('app.waves.copy.copiedFrom', { name: wave?.attributes.created_from?.name ?? '' })
-            }}
-          </dd>
-        </div>
-        <div class="agency-field" data-test="wave-field-created-by">
-          <dt class="agency-field__label">{{ t('app.waves.detail.createdBy') }}</dt>
-          <dd class="agency-field__value">
-            {{ wave.relationships.created_by.data.attributes.name }}
-          </dd>
-        </div>
-        <div class="agency-field" data-test="wave-field-updated">
-          <dt class="agency-field__label">{{ t('app.waves.table.updated') }}</dt>
-          <dd class="agency-field__value">
-            {{ formatDateTime(wave.attributes.updated_at, locale, { dateStyle: 'medium' }) }}
-          </dd>
-        </div>
-      </dl>
-    </section>
+            <dt class="agency-field__label">{{ t('app.waves.copy.fieldLabel') }}</dt>
+            <dd class="agency-field__value">
+              {{
+                t('app.waves.copy.copiedFrom', { name: wave?.attributes.created_from?.name ?? '' })
+              }}
+            </dd>
+          </div>
+          <div class="agency-field" data-test="wave-field-created-by">
+            <dt class="agency-field__label">{{ t('app.waves.detail.createdBy') }}</dt>
+            <dd class="agency-field__value">
+              {{ wave.relationships.created_by.data.attributes.name }}
+            </dd>
+          </div>
+          <div class="agency-field" data-test="wave-field-updated">
+            <dt class="agency-field__label">{{ t('app.waves.table.updated') }}</dt>
+            <dd class="agency-field__value">
+              {{ formatDateTime(wave.attributes.updated_at, locale, { dateStyle: 'medium' }) }}
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </template>
 
     <WaveTrackerSection
       v-if="wave && agencyStore.currentAgencyId"

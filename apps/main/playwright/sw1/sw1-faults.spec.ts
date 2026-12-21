@@ -475,6 +475,16 @@ test('B10: the open footage page follows the agency: on the notice, on coming ba
     await expect(cards.nth(i)).toHaveAttribute('data-state', 'uploaded', { timeout: 60_000 })
   }
   await phone.getByTestId('creator-footage-submit').click()
+  // C7: it asks first, and then says so on a screen of its own.
+  await expect(phone.getByTestId('creator-footage-confirm-title')).toHaveText('Submit 3 clips?')
+  await shot(phone, 'c7-confirm-390')
+  await phone.getByTestId('creator-footage-confirm-submit').click()
+  await expect(phone.getByTestId('creator-footage-done-count')).toHaveText(
+    '3 clips are with the agency.',
+    { timeout: 30_000 },
+  )
+  await shot(phone, 'c7-done-390')
+  await phone.getByTestId('creator-footage-done-close').click()
   await expect(phone.getByTestId('creator-footage-submitted')).toBeVisible({ timeout: 30_000 })
   await phone.evaluate(() => ((window as unknown as { kept: boolean }).kept = true))
   const base = `/api/v1/agencies/${ids().agency}/brands/${ids().bolt}/waves/${ids().wave1}/strategy/creators/${ids().oskar.slot}/footage`

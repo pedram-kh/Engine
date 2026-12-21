@@ -12,6 +12,7 @@ import type {
   AiKind,
   AiRunEnvelope,
   AiStatusEnvelope,
+  AiUsageEnvelope,
 } from '@catalyst/api-client'
 
 import { http } from '@/core/api'
@@ -44,6 +45,10 @@ function section(kind: AiKind, place: string | null): string {
 }
 
 export const aiApi = {
+  /** The agency's month in money: its admins only, on Settings. */
+  usage(agencyId: string): Promise<AiUsageEnvelope> {
+    return http.get<AiUsageEnvelope>(`/agencies/${agencyId}/ai/usage`)
+  },
   status(s: WaveScope): Promise<AiStatusEnvelope> {
     return http.get<AiStatusEnvelope>(base(s))
   },

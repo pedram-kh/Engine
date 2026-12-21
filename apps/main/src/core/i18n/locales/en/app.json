@@ -797,7 +797,11 @@
           "removed": "Removed assignment",
           "daysLeft": "{n}d left",
           "dueToday": "Due today",
-          "overdue": "Overdue"
+          "overdue": "Overdue",
+          "brief": {
+            "sent": "Brief sent",
+            "acknowledged": "Brief acknowledged"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Accepted invite",
@@ -1489,6 +1493,11 @@
         "designContactHint": "Clients are asked to share Figma files with this address.",
         "invalidPartner": "Use 5 to 24 digits.",
         "invalidEmail": "Enter a valid email address."
+      },
+      "ai": {
+        "title": "AI",
+        "used": "Used this month: {used} of {limit}",
+        "usedNoLimit": "Used this month: {used}. No monthly limit is set."
       }
     },
     "creatorErased": "Deleted creator",
@@ -2824,9 +2833,9 @@
           "approved": "Scripts: {approved} of {count} approved",
           "none": "Scripts: none yet",
           "client": {
-            "approved": "Client: approved",
-            "not_this_one": "Client: not this one",
-            "awaiting": "Client: awaiting"
+            "approved": "Creator: approved by client",
+            "not_this_one": "Creator: not chosen by client",
+            "awaiting": "Creator: waiting for client"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Send the brief to {name}",
           "who": "{name} is told, and the scripts below go out as the brand approved them.",
-          "untold": "{name} applied and has not been told yet. Sending the brief tells them they are confirmed.",
+          "untold": "{name} applied and has not been told yet. Sending the brief tells them they are confirmed and sends the scripts below as the brand approved them.",
           "scripts": "Scripts that will go",
           "scriptLine": "Script {number}, version {version}",
           "notApproved": "Not approved yet.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "The brief was sent a moment ago. Wait a few minutes before sending it again.",
           "locked": "Locked since the brief was sent."
         },
-        "otherWork": "Working on another campaign, {from} – {to}"
+        "otherWork": "Working on another campaign, {from} – {to}",
+        "script": {
+          "ready": "Ready to send to the creator",
+          "send": "Send brief to {name}"
+        },
+        "editing": {
+          "label": "Editing",
+          "script": "Script {n}",
+          "pool": "In the open pool",
+          "withEditor": "With {name}",
+          "withEditorUnnamed": "With an editor",
+          "inReview": "Edits to review",
+          "approved": "Edits approved",
+          "onHold": "Waiting for a new clip",
+          "open": "Open Editing"
+        },
+        "detail": {
+          "adsEditor": "Ads from the editor",
+          "adsClient": "Ads with the client",
+          "client": {
+            "with_client": "Waiting for the client: {count} ad | Waiting for the client: {count} ads",
+            "changes": "Changes asked on {count} ad | Changes asked on {count} ads",
+            "approved": "Approved by the client: {count} ad | Approved by the client: {count} ads"
+          }
+        }
       },
       "footage": {
         "title": "{name} · footage",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Voice"
         },
-        "approvedCount": "{approved} of {total} approved"
+        "approvedCount": "{approved} of {total} approved",
+        "refilmed": {
+          "tag": "Re-filmed",
+          "asked": "You asked:",
+          "earlier": "Earlier clip",
+          "askedOn": "Re-film asked on {date}",
+          "play": "Play earlier clip",
+          "cannotPlay": "This browser can't play the earlier clip."
+        }
       },
       "ai": {
         "button": "AI draft",
@@ -3098,7 +3139,6 @@
           "upload": "Upload a PDF",
           "uploading": "Uploading {percent}%",
           "replaces": "The drafts nobody has decided on are replaced by the new ones.",
-          "used": "Used this month: {used} of {limit}",
           "nearlyUsed": "Most of this month's AI budget is used.",
           "submit": "Ask",
           "titleConcepts": "Ask the AI for concept drafts · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Open pool",
         "pageSubtitle": "Claim a job to start editing it. It then moves to My jobs.",
         "open": "Open: {count}",
-        "claim": "Claim",
+        "claim": "Claim job",
         "due": "Due {date}",
         "empty": "The pool is empty. New jobs appear here when footage is approved.",
         "viewAll": "View all open jobs"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Where you are",
         "back": "Back",
         "steps": "Steps of this job",
-        "start": "Start editing",
         "giveBack": "Give back",
         "downloadAll": "Download everything · {size}",
         "download": "Download",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "The script changed on {date}. What you see here is the new version.",
         "onHold": "On hold: waiting for the creator's footage to be approved again.",
         "scriptRemoved": "This script was taken out of the creator's brief. The job is on hold.",
-        "preview": "You are looking at a job in the open pool. Start editing to download its files.",
+        "preview": "You are looking at a job in the open pool. Claim the job to download its files.",
         "clips": "Clips: {count}",
         "adsToDeliver": "Ads to deliver: {count}",
         "scriptTitle": "Script and approved footage",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Files for this job",
-        "claimFirst": "Start editing this job to download its files.",
+        "claimFirst": "Claim the job to download its files.",
         "extras": "Creator's extra files",
         "noExtras": "No extra files.",
         "kit": "Brand kit",
@@ -3601,7 +3640,8 @@
           "photo": "Photo",
           "audio": "Audio",
           "video": "Video"
-        }
+        },
+        "hidden": "Claim the job to see the clips"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Remove",
         "label": "Your question",
         "send": "Send",
-        "claimFirst": "Start editing this job to ask a question.",
+        "claimFirst": "Claim the job to ask a question.",
         "sharedWithEditor": "Shared with the editor",
         "sharedWithAgency": "Shared with the agency"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Deliverables",
+        "partEditor": "1. From the editor",
+        "partClient": "2. To the client",
         "editorSub": "The ads of your own jobs, with each wave's totals. Read only.",
         "agencySub": "Every ad of this wave, grouped by creator.",
         "wave": "Wave",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} creator | {count} creators"
       },
       "review": {
-        "title": "Review ads",
+        "title": "Editor review",
         "back": "Back to the wave's editing",
         "approvedOf": "Ads approved: {approved} of {total}",
         "allApproved": "Every ad of this job is approved.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Ads: in review",
           "changes_requested": "Ads: changes requested",
-          "partly": "Ads: {approved} of {total} approved",
-          "approved": "Ads: approved"
+          "partly": "Ads: {approved} of {total} approved by agency",
+          "approved": "Ads: approved by agency"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Not decided"
         },
         "batch": {
-          "title": "Client batch",
+          "title": "Client review",
+          "pageTitle": "Client review: {batch}",
           "sub": "What the brand has, and what they said.",
           "back": "Back to the deliverables",
           "sentLine": "Sent {when} by {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Only {name}, the editor, and your team read this. The client never sees it.",
           "answerNoteNoName": "Only the editor and your team read this. The client never sees it."
         },
-        "openBatch": "Open batch {batch}"
+        "openBatch": "Open batch {batch}",
+        "allApproved": "{count} ad approved by the client on {date} | All {count} ads approved by the client on {date}"
       },
       "progress": {
         "title": "Progress",

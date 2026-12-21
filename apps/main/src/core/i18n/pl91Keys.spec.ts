@@ -56,7 +56,7 @@ function used(): string[] {
 describe('PL-9.1 and PL-9.2 texts', () => {
   it('there are 24 locales and the English set is the one the screens were built with', () => {
     expect(UI_LOCALES).toHaveLength(24)
-    expect(Object.keys(en)).toHaveLength(145) // PL-9.1: 78, and the three of fix F6; PL-9.2: 63; staging walk part 2: conceptGone
+    expect(Object.keys(en)).toHaveLength(144) // PL-9.1: 78, and the three of fix F6; PL-9.2: 63; staging walk part 2: conceptGone; part 3 (C3): ask.used moved to Settings
   })
 
   it.each([...UI_LOCALES])(

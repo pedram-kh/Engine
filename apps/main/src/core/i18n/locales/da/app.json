@@ -797,7 +797,11 @@
           "removed": "Fjernet opgave",
           "daysLeft": "{n}d tilbage",
           "dueToday": "Deadline i dag",
-          "overdue": "Overskredet"
+          "overdue": "Overskredet",
+          "brief": {
+            "sent": "Brief sendt",
+            "acknowledged": "Brief bekræftet"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Invitation accepteret",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Kunder bliver bedt om at dele Figma-filer med denne adresse.",
         "invalidPartner": "Brug 5 til 24 cifre.",
         "invalidEmail": "Angiv en gyldig e-mailadresse."
+      },
+      "ai": {
+        "title": "Kunstig intelligens",
+        "used": "Brugt denne måned: {used} af {limit}",
+        "usedNoLimit": "Brugt denne måned: {used}. Der er ingen månedlig grænse."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Manuskripter: {approved} af {count} godkendt",
           "none": "Manuskripter: endnu ingen",
           "client": {
-            "approved": "Kunde: godkendt",
-            "not_this_one": "Kunde: ikke denne",
-            "awaiting": "Kunde: afventer"
+            "approved": "Creator: godkendt af kunden",
+            "not_this_one": "Creator: ikke valgt af kunden",
+            "awaiting": "Creator: afventer kunden"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Send briefen til {name}",
           "who": "{name} får besked, og manuskripterne nedenfor sendes, som brandet godkendte dem.",
-          "untold": "{name} har ansøgt og har endnu ikke fået besked. Når briefet sendes, får vedkommende at vide, at samarbejdet er bekræftet.",
+          "untold": "{name} har ansøgt og har endnu ikke fået besked. Når briefet sendes, får vedkommende at vide, at samarbejdet er bekræftet, og modtager manuskripterne nedenfor, som brandet godkendte dem.",
           "scripts": "Manuskripter, der sendes",
           "scriptLine": "Manuskript {number}, version {version}",
           "notApproved": "Endnu ikke godkendt.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Briefen blev sendt for lidt siden. Vent et par minutter, før du sender den igen.",
           "locked": "Låst, siden briefen blev sendt."
         },
-        "otherWork": "Arbejder på en anden kampagne, {from} – {to}"
+        "otherWork": "Arbejder på en anden kampagne, {from} – {to}",
+        "script": {
+          "ready": "Klar til at blive sendt til creatoren",
+          "send": "Send brief til {name}"
+        },
+        "editing": {
+          "label": "Redigering",
+          "script": "Manuskript {n}",
+          "pool": "I den åbne pulje",
+          "withEditor": "Hos {name}",
+          "withEditorUnnamed": "Hos en redaktør",
+          "inReview": "Klip til gennemsyn",
+          "approved": "Redigeringen er godkendt",
+          "onHold": "Venter på et nyt klip",
+          "open": "Åbn redigering"
+        },
+        "detail": {
+          "adsEditor": "Annoncer fra redaktøren",
+          "adsClient": "Annoncer hos kunden",
+          "client": {
+            "with_client": "Afventer kunden: {count} annonce | Afventer kunden: {count} annoncer",
+            "changes": "Ændringer ønsket på {count} annonce | Ændringer ønsket på {count} annoncer",
+            "approved": "Godkendt af kunden: {count} annonce | Godkendt af kunden: {count} annoncer"
+          }
+        }
       },
       "footage": {
         "title": "{name} · materiale",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Stemme"
         },
-        "approvedCount": "{approved} af {total} godkendt"
+        "approvedCount": "{approved} af {total} godkendt",
+        "refilmed": {
+          "tag": "Optaget igen",
+          "asked": "Du bad om:",
+          "earlier": "Tidligere klip",
+          "askedOn": "Ny optagelse ønsket {date}",
+          "play": "Afspil tidligere klip",
+          "cannotPlay": "Denne browser kan ikke afspille det tidligere klip."
+        }
       },
       "ai": {
         "button": "AI-udkast",
@@ -3098,7 +3139,6 @@
           "upload": "Upload en PDF",
           "uploading": "Uploader {percent} %",
           "replaces": "De udkast, ingen har taget stilling til, erstattes af de nye.",
-          "used": "Brugt denne måned: {used} af {limit}",
           "nearlyUsed": "Det meste af denne måneds AI-budget er brugt.",
           "submit": "Bed om",
           "titleConcepts": "Bed AI om udkast til koncepter · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Åben pulje",
         "pageSubtitle": "Tag en opgave for at begynde at redigere den. Den flytter derefter til Mine opgaver.",
         "open": "Åbne: {count}",
-        "claim": "Tag",
+        "claim": "Tag opgaven",
         "due": "Frist {date}",
         "empty": "Puljen er tom. Nye opgaver vises her, når optagelser er godkendt.",
         "viewAll": "Se alle åbne opgaver"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Her er du",
         "back": "Tilbage",
         "steps": "Trin i denne opgave",
-        "start": "Begynd at redigere",
         "giveBack": "Giv tilbage",
         "downloadAll": "Download alt · {size}",
         "download": "Download",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Manuskriptet blev ændret den {date}. Det, du ser her, er den nye version.",
         "onHold": "På pause: venter på, at creatorens optagelser bliver godkendt igen.",
         "scriptRemoved": "Dette manuskript blev taget ud af creatorens brief. Opgaven er på pause.",
-        "preview": "Du ser en opgave i den åbne pulje. Begynd at redigere for at downloade dens filer.",
+        "preview": "Du ser på en opgave i den åbne pulje. Tag opgaven for at downloade dens filer.",
         "clips": "Klip: {count}",
         "adsToDeliver": "Annoncer der skal leveres: {count}",
         "scriptTitle": "Manuskript og godkendte optagelser",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Filer til denne opgave",
-        "claimFirst": "Begynd at redigere denne opgave for at downloade dens filer.",
+        "claimFirst": "Tag opgaven for at downloade dens filer.",
         "extras": "Creatorens ekstra filer",
         "noExtras": "Ingen ekstra filer.",
         "kit": "Brandkit",
@@ -3601,7 +3640,8 @@
           "photo": "Foto",
           "audio": "Lyd",
           "video": "Video"
-        }
+        },
+        "hidden": "Tag opgaven for at se klippene"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Fjern",
         "label": "Dit spørgsmål",
         "send": "Send",
-        "claimFirst": "Begynd at redigere denne opgave for at stille et spørgsmål.",
+        "claimFirst": "Tag opgaven for at stille et spørgsmål.",
         "sharedWithEditor": "Delt med redigereren",
         "sharedWithAgency": "Delt med bureauet"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Leverancer",
+        "partEditor": "1. Fra redaktøren",
+        "partClient": "2. Til kunden",
         "editorSub": "Annoncerne fra dine egne opgaver, med hver bølges samlede tal. Skrivebeskyttet.",
         "agencySub": "Alle annoncer i denne bølge, grupperet efter creator.",
         "wave": "Bølge",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} creator | {count} creatorer"
       },
       "review": {
-        "title": "Gennemgå annoncer",
+        "title": "Gennemsyn af redigering",
         "back": "Tilbage til bølgens redigering",
         "approvedOf": "Godkendte annoncer: {approved} af {total}",
         "allApproved": "Alle annoncer i denne opgave er godkendt.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Annoncer: til gennemsyn",
           "changes_requested": "Annoncer: ændringer ønsket",
-          "partly": "Annoncer: {approved} af {total} godkendt",
-          "approved": "Annoncer: godkendt"
+          "partly": "Annoncer: {approved} af {total} godkendt af bureauet",
+          "approved": "Annoncer: godkendt af bureauet"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Ikke besluttet"
         },
         "batch": {
-          "title": "Kundepakke",
+          "title": "Kundens gennemsyn",
+          "pageTitle": "Kundens gennemsyn: {batch}",
           "sub": "Hvad brandet har, og hvad de sagde.",
           "back": "Tilbage til leverancerne",
           "sentLine": "Sendt {when} af {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Kun {name}, klipperen, og jeres team læser dette. Kunden ser det aldrig.",
           "answerNoteNoName": "Kun klipperen og jeres team læser dette. Kunden ser det aldrig."
         },
-        "openBatch": "Åbn pakken {batch}"
+        "openBatch": "Åbn pakken {batch}",
+        "allApproved": "{count} annonce godkendt af kunden {date} | Alle {count} annoncer godkendt af kunden {date}"
       },
       "progress": {
         "title": "Fremskridt",

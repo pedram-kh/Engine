@@ -797,7 +797,11 @@
           "removed": "Removed assignment",
           "daysLeft": "{n}d left",
           "dueToday": "Due today",
-          "overdue": "Overdue"
+          "overdue": "Overdue",
+          "brief": {
+            "sent": "Seoladh an giorrúchán",
+            "acknowledged": "Giorrúchán deimhnithe"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Glacadh leis an gcuireadh",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Iarrtar ar chliaint comhaid Figma a roinnt leis an seoladh seo.",
         "invalidPartner": "Úsáid 5 go 24 dhigit.",
         "invalidEmail": "Cuir isteach seoladh ríomhphoist bailí."
+      },
+      "ai": {
+        "title": "Intleacht shaorga",
+        "used": "Úsáidte an mhí seo: {used} as {limit}",
+        "usedNoLimit": "Úsáidte an mhí seo: {used}. Níl teorainn mhíosúil socraithe."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Scripteanna: {approved} as {count} ceadaithe",
           "none": "Scripteanna: aon cheann fós",
           "client": {
-            "approved": "Cliant: ceadaithe",
-            "not_this_one": "Cliant: ní seo",
-            "awaiting": "Cliant: ag fanacht"
+            "approved": "Cruthaitheoir: ceadaithe ag an gcliant",
+            "not_this_one": "Cruthaitheoir: níor roghnaigh an cliant é",
+            "awaiting": "Cruthaitheoir: ag fanacht leis an gcliant"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Seol an giorrúchán chuig {name}",
           "who": "Cuirtear {name} ar an eolas agus imíonn na scripteanna thíos mar a cheadaigh an branda iad.",
-          "untold": "Rinne {name} iarratas agus níor cuireadh ar an eolas fós é. Nuair a sheoltar an brief, cuirtear in iúl dó go bhfuil sé deimhnithe.",
+          "untold": "Rinne {name} iarratas agus níor cuireadh ar an eolas fós é. Nuair a sheoltar an brief, cuirtear in iúl dó go bhfuil sé deimhnithe agus seoltar na scripteanna thíos mar a cheadaigh an branda iad.",
           "scripts": "Scripteanna a sheolfar",
           "scriptLine": "Script {number}, leagan {version}",
           "notApproved": "Níl sé ceadaithe fós.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Seoladh an giorrúchán tamall beag ó shin. Fan cúpla nóiméad sula seolfaidh tú arís é.",
           "locked": "Faoi ghlas ó seoladh an giorrúchán."
         },
-        "otherWork": "Ag obair ar fheachtas eile, {from} – {to}"
+        "otherWork": "Ag obair ar fheachtas eile, {from} – {to}",
+        "script": {
+          "ready": "Réidh le seoladh chuig an gcruthaitheoir",
+          "send": "Seol an giorrúchán chuig {name}"
+        },
+        "editing": {
+          "label": "Eagarthóireacht",
+          "script": "Script {n}",
+          "pool": "Sna jabanna oscailte",
+          "withEditor": "Ag {name}",
+          "withEditorUnnamed": "Ag eagarthóir",
+          "inReview": "Eagair le hathbhreithniú",
+          "approved": "Eagair ceadaithe",
+          "onHold": "Ag fanacht le clip nua",
+          "open": "Oscail an eagarthóireacht"
+        },
+        "detail": {
+          "adsEditor": "Fógraí ón eagarthóir",
+          "adsClient": "Fógraí ag an gcliant",
+          "client": {
+            "with_client": "Ag fanacht leis an gcliant: {count} | Ag fanacht leis an gcliant: {count}",
+            "changes": "Athruithe iarrtha: {count} | Athruithe iarrtha: {count}",
+            "approved": "Ceadaithe ag an gcliant: {count} | Ceadaithe ag an gcliant: {count}"
+          }
+        }
       },
       "footage": {
         "title": "{name} · scannáin",
@@ -3051,7 +3084,15 @@
           "video": "Físeán",
           "voice": "Guth"
         },
-        "approvedCount": "{approved} as {total} ceadaithe"
+        "approvedCount": "{approved} as {total} ceadaithe",
+        "refilmed": {
+          "tag": "Athscannánaithe",
+          "asked": "D'iarr tú:",
+          "earlier": "Clip níos luaithe",
+          "askedOn": "Iarradh athscannánú ar {date}",
+          "play": "Seinn an clip níos luaithe",
+          "cannotPlay": "Ní féidir leis an mbrabhsálaí seo an clip níos luaithe a sheinm."
+        }
       },
       "ai": {
         "button": "Dréacht IS",
@@ -3098,7 +3139,6 @@
           "upload": "Uaslódáil PDF",
           "uploading": "Ag uaslódáil {percent}%",
           "replaces": "Cuirtear dréachtaí nach bhfuil cinneadh déanta orthu in ionad na gcinn nua.",
-          "used": "Úsáidte an mhí seo: {used} as {limit}",
           "nearlyUsed": "Tá formhór bhuiséad IS na míosa seo úsáidte.",
           "submit": "Iarr",
           "titleConcepts": "Iarr dréachtaí coincheap ar an IS · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Jabanna oscailte",
         "pageSubtitle": "Tóg jab chun tosú á chur in eagar. Bogann sé ansin go Mo jabanna.",
         "open": "Oscailte: {count}",
-        "claim": "Tóg",
+        "claim": "Tóg an jab",
         "due": "Spriocdháta {date}",
         "empty": "Níl aon jab oscailte. Taispeántar jabanna nua anseo nuair a cheadaítear píosaí scannáin.",
         "viewAll": "Féach ar gach jab oscailte"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Cá bhfuil tú",
         "back": "Siar",
         "steps": "Céimeanna an jab seo",
-        "start": "Tosaigh ag eagarthóireacht",
         "giveBack": "Tabhair ar ais",
         "downloadAll": "Íoslódáil gach rud · {size}",
         "download": "Íoslódáil",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Athraíodh an script ar {date}. Is é an leagan nua atá le feiceáil anseo.",
         "onHold": "Ar fionraí: ag fanacht go gceadófar píosaí scannáin an chruthaitheora arís.",
         "scriptRemoved": "Baineadh an script seo as treoir an chruthaitheora. Tá an jab ar fionraí.",
-        "preview": "Tá tú ag féachaint ar jab sna jabanna oscailte. Tosaigh ag eagarthóireacht chun a chomhaid a íoslódáil.",
+        "preview": "Tá tú ag féachaint ar jab oscailte. Tóg an jab chun a chomhaid a íoslódáil.",
         "clips": "Gearrthóga: {count}",
         "adsToDeliver": "Fógraí le seachadadh: {count}",
         "scriptTitle": "Script agus píosaí scannáin ceadaithe",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Comhaid don jab seo",
-        "claimFirst": "Tosaigh ag eagarthóireacht an jab seo chun a chomhaid a íoslódáil.",
+        "claimFirst": "Tóg an jab chun a chomhaid a íoslódáil.",
         "extras": "Comhaid bhreise an chruthaitheora",
         "noExtras": "Níl aon chomhaid bhreise.",
         "kit": "Trealamh branda",
@@ -3601,7 +3640,8 @@
           "photo": "Grianghraf",
           "audio": "Fuaim",
           "video": "Físeán"
-        }
+        },
+        "hidden": "Tóg an jab chun na clipeanna a fheiceáil"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Bain",
         "label": "Do cheist",
         "send": "Seol",
-        "claimFirst": "Tosaigh ag eagarthóireacht an jab seo chun ceist a chur.",
+        "claimFirst": "Tóg an jab chun ceist a chur.",
         "sharedWithEditor": "Roinnte leis an eagarthóir",
         "sharedWithAgency": "Roinnte leis an ngníomhaireacht"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Seachadtaí",
+        "partEditor": "1. Ón eagarthóir",
+        "partClient": "2. Chuig an gcliant",
         "editorSub": "Fógraí do phoist féin, le hiomláin gach toinne. Inléite amháin.",
         "agencySub": "Gach fógra den tonn seo, grúpáilte de réir cruthaitheora.",
         "wave": "Tonn",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} chruthaitheoir | cruthaitheoirí: {count}"
       },
       "review": {
-        "title": "Athbhreithnigh na fógraí",
+        "title": "Athbhreithniú ar an eagar",
         "back": "Ar ais chuig eagarthóireacht na toinne",
         "approvedOf": "Fógraí ceadaithe: {approved} as {total}",
         "allApproved": "Tá gach fógra den jab seo ceadaithe.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Fógraí: á n-athbhreithniú",
           "changes_requested": "Fógraí: athruithe iarrtha",
-          "partly": "Fógraí: {approved} as {total} ceadaithe",
-          "approved": "Fógraí: ceadaithe"
+          "partly": "Fógraí: {approved} as {total} ceadaithe ag an ngníomhaireacht",
+          "approved": "Fógraí: ceadaithe ag an ngníomhaireacht"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Gan chinneadh"
         },
         "batch": {
-          "title": "Baisc cliaint",
+          "title": "Athbhreithniú an chliaint",
+          "pageTitle": "Athbhreithniú an chliaint: {batch}",
           "sub": "Cad atá ag an mbranda, agus cad a dúirt siad.",
           "back": "Ar ais chuig na seachadáin",
           "sentLine": "Seolta {when} ag {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Ní léann ach {name}, an t-eagarthóir, agus bhur bhfoireann é seo. Ní fheiceann an cliant riamh é.",
           "answerNoteNoName": "Ní léann ach an t-eagarthóir agus bhur bhfoireann é seo. Ní fheiceann an cliant riamh é."
         },
-        "openBatch": "Oscail an bhaisc {batch}"
+        "openBatch": "Oscail an bhaisc {batch}",
+        "allApproved": "Cheadaigh an cliant an fógra ({count}) ar {date} | Cheadaigh an cliant na fógraí go léir ({count}) ar {date}"
       },
       "progress": {
         "title": "Dul chun cinn",

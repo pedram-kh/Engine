@@ -797,7 +797,11 @@
           "removed": "Removed assignment",
           "daysLeft": "{n}d left",
           "dueToday": "Due today",
-          "overdue": "Overdue"
+          "overdue": "Overdue",
+          "brief": {
+            "sent": "Brīfs nosūtīts",
+            "acknowledged": "Brīfs apstiprināts"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Uzaicinājums pieņemts",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Klientiem lūdz kopīgot Figma failus uz šo adresi.",
         "invalidPartner": "Izmantojiet no 5 līdz 24 cipariem.",
         "invalidEmail": "Ievadiet derīgu e-pasta adresi."
+      },
+      "ai": {
+        "title": "MI",
+        "used": "Izmantots šomēnes: {used} no {limit}",
+        "usedNoLimit": "Šomēnes izlietots: {used}. Mēneša limits nav noteikts."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Scenāriji: {approved} no {count} apstiprināti",
           "none": "Scenāriji: vēl nav",
           "client": {
-            "approved": "Klients: apstiprināts",
-            "not_this_one": "Klients: ne šis",
-            "awaiting": "Klients: gaida"
+            "approved": "Veidotājs: klients apstiprināja",
+            "not_this_one": "Veidotājs: klients neizvēlējās",
+            "awaiting": "Veidotājs: gaida klientu"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Sūtīt brīfu veidotājam {name}",
           "who": "{name} saņem paziņojumu, un tālāk redzamie scenāriji aiziet tādi, kādus apstiprināja zīmols.",
-          "untold": "{name} pieteicās un vēl nav informēts(-a). Nosūtot briefu, viņš(-a) uzzinās, ka ir apstiprināts(-a).",
+          "untold": "{name} pieteicās un vēl nav informēts(-a). Nosūtot briefu, viņš(-a) uzzinās, ka ir apstiprināts(-a), un saņems tālāk redzamos scenārijus tādus, kādus apstiprināja zīmols.",
           "scripts": "Scenāriji, kas tiks nosūtīti",
           "scriptLine": "Scenārijs {number}, versija {version}",
           "notApproved": "Vēl nav apstiprināts.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Brīfs tika nosūtīts pirms brīža. Pirms sūtāt vēlreiz, uzgaidiet dažas minūtes.",
           "locked": "Bloķēts kopš brīfa nosūtīšanas."
         },
-        "otherWork": "Strādā pie citas kampaņas, {from} – {to}"
+        "otherWork": "Strādā pie citas kampaņas, {from} – {to}",
+        "script": {
+          "ready": "Gatavs sūtīšanai veidotājam",
+          "send": "Sūtīt brīfu: {name}"
+        },
+        "editing": {
+          "label": "Montāža",
+          "script": "Scenārijs {n}",
+          "pool": "Atvērtajā kopumā",
+          "withEditor": "Strādā: {name}",
+          "withEditorUnnamed": "Pie montāžista",
+          "inReview": "Montāžas pārskatīšanai",
+          "approved": "Montāžas apstiprinātas",
+          "onHold": "Gaida jaunu klipu",
+          "open": "Atvērt montāžu"
+        },
+        "detail": {
+          "adsEditor": "Reklāmas no montāžista",
+          "adsClient": "Reklāmas pie klienta",
+          "client": {
+            "with_client": "Gaida klientu: {count} | Gaida klientu: {count}",
+            "changes": "Lūgtas izmaiņas: {count} | Lūgtas izmaiņas: {count}",
+            "approved": "Klients apstiprināja: {count} | Klients apstiprināja: {count}"
+          }
+        }
       },
       "footage": {
         "title": "{name} · materiāls",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Balss"
         },
-        "approvedCount": "Apstiprināti {approved} no {total}"
+        "approvedCount": "Apstiprināti {approved} no {total}",
+        "refilmed": {
+          "tag": "Pārfilmēts",
+          "asked": "Jūs lūdzāt:",
+          "earlier": "Iepriekšējais klips",
+          "askedOn": "Atkārtota filmēšana lūgta {date}",
+          "play": "Atskaņot iepriekšējo klipu",
+          "cannotPlay": "Šī pārlūkprogramma nevar atskaņot iepriekšējo klipu."
+        }
       },
       "ai": {
         "button": "MI melnraksts",
@@ -3098,7 +3139,6 @@
           "upload": "Augšupielādēt PDF",
           "uploading": "Augšupielādē {percent}%",
           "replaces": "Melnrakstus, par kuriem neviens nav izlēmis, aizstāj jaunie.",
-          "used": "Izmantots šomēnes: {used} no {limit}",
           "nearlyUsed": "Lielākā daļa šī mēneša MI budžeta ir izmantota.",
           "submit": "Pieprasīt",
           "titleConcepts": "Pieprasīt MI koncepciju melnrakstus · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Atvērtais kopums",
         "pageSubtitle": "Paņemiet darbu, lai sāktu to montēt. Pēc tam tas pāriet uz Mani darbi.",
         "open": "Atvērti: {count}",
-        "claim": "Paņemt",
+        "claim": "Paņemt darbu",
         "due": "Termiņš {date}",
         "empty": "Kopums ir tukšs. Jauni darbi parādās šeit, kad materiāls ir apstiprināts.",
         "viewAll": "Skatīt visus atvērtos darbus"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Kur jūs atrodaties",
         "back": "Atpakaļ",
         "steps": "Šī darba posmi",
-        "start": "Sākt montāžu",
         "giveBack": "Atdot atpakaļ",
         "downloadAll": "Lejupielādēt visu · {size}",
         "download": "Lejupielādēt",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Scenārijs mainījās {date}. Šeit redzat jauno versiju.",
         "onHold": "Aizturēts: gaida, kamēr satura veidotāja materiāls tiks atkārtoti apstiprināts.",
         "scriptRemoved": "Šis scenārijs tika izņemts no satura veidotāja uzdevuma. Darbs ir aizturēts.",
-        "preview": "Jūs skatāt darbu no atvērtā kopuma. Sāciet montāžu, lai lejupielādētu tā failus.",
+        "preview": "Jūs skatāt darbu atvērtajā kopumā. Paņemiet darbu, lai lejupielādētu tā failus.",
         "clips": "Klipi: {count}",
         "adsToDeliver": "Piegādājamās reklāmas: {count}",
         "scriptTitle": "Scenārijs un apstiprinātais materiāls",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Šī darba faili",
-        "claimFirst": "Sāciet šī darba montāžu, lai lejupielādētu tā failus.",
+        "claimFirst": "Paņemiet darbu, lai lejupielādētu tā failus.",
         "extras": "Satura veidotāja papildu faili",
         "noExtras": "Nav papildu failu.",
         "kit": "Zīmola komplekts",
@@ -3601,7 +3640,8 @@
           "photo": "Foto",
           "audio": "Audio",
           "video": "Video"
-        }
+        },
+        "hidden": "Paņemiet darbu, lai redzētu klipus"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Noņemt",
         "label": "Jūsu jautājums",
         "send": "Sūtīt",
-        "claimFirst": "Sāciet šī darba montāžu, lai uzdotu jautājumu.",
+        "claimFirst": "Paņemiet darbu, lai uzdotu jautājumu.",
         "sharedWithEditor": "Kopīgots ar montētāju",
         "sharedWithAgency": "Kopīgots ar aģentūru"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Nododamie materiāli",
+        "partEditor": "1. No montāžista",
+        "partClient": "2. Klientam",
         "editorSub": "Jūsu pašu darbu reklāmas ar katra viļņa kopējiem skaitļiem. Tikai lasāms.",
         "agencySub": "Visas šī viļņa reklāmas, sagrupētas pēc veidotājiem.",
         "wave": "Vilnis",
@@ -3821,7 +3863,7 @@
         "creatorCount": "veidotāji: {count} | veidotāji: {count}"
       },
       "review": {
-        "title": "Pārskatīt reklāmas",
+        "title": "Montāžas pārskatīšana",
         "back": "Atpakaļ uz viļņa montāžu",
         "approvedOf": "Apstiprinātās reklāmas: {approved} no {total}",
         "allApproved": "Visas šī darba reklāmas ir apstiprinātas.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Reklāmas: pārskatā",
           "changes_requested": "Reklāmas: lūgtas izmaiņas",
-          "partly": "Reklāmas: apstiprinātas {approved} no {total}",
-          "approved": "Reklāmas: apstiprinātas"
+          "partly": "Reklāmas: aģentūra apstiprināja {approved} no {total}",
+          "approved": "Reklāmas: aģentūra apstiprināja"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Nav izlemts"
         },
         "batch": {
-          "title": "Klienta partija",
+          "title": "Klienta pārskatīšana",
+          "pageTitle": "Klienta pārskatīšana: {batch}",
           "sub": "Kas zīmolam ir un ko tas teica.",
           "back": "Atpakaļ uz rezultātiem",
           "sentLine": "Nosūtīts {when}, sūtītājs {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "To lasa tikai {name} (montāža) un jūsu komanda. Klients to nekad neredz.",
           "answerNoteNoName": "To lasa tikai montētājs un jūsu komanda. Klients to nekad neredz."
         },
-        "openBatch": "Atvērt partiju {batch}"
+        "openBatch": "Atvērt partiju {batch}",
+        "allApproved": "Klients apstiprināja reklāmu ({count}) {date} | Klients apstiprināja visas reklāmas ({count}) {date}"
       },
       "progress": {
         "title": "Gaita",

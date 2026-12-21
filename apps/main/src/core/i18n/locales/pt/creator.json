@@ -762,13 +762,26 @@
         "said": "Nota para a agência",
         "saidHint": "Por exemplo, se disseste a fala de forma diferente.",
         "submit": "Enviar material",
+        "submitAgain": "Enviar de novo",
+        "confirm": {
+          "title": "Enviar {count} clipe? | Enviar {count} clipes?",
+          "titleAgain": "Enviar {count} clipe novo? | Enviar {count} clipes novos?",
+          "body": "Depois já não os podes substituir.",
+          "bodyOne": "Depois já não o podes substituir."
+        },
+        "done": {
+          "title": "Material enviado",
+          "titleAgain": "Novos clipes enviados",
+          "count": "A agência tem {count} clipe. | A agência tem {count} clipes.",
+          "next": "Vão ver cada clipe. Se algum precisar de outra gravação, recebes um aviso e podes enviá-la aqui.",
+          "close": "Concluído"
+        },
         "need": "Adicione um vídeo ou um ficheiro de voz a cada gancho e linha antes de submeter ({count} ainda vazios).",
         "submittedNotice": "Material enviado. A agência vai vê-lo.",
         "approvedNotice": "O teu material foi aprovado. Obrigado.",
         "refilmNotice": "A agência pediu-te que voltes a gravar alguns clipes. Abre os clipes assinalados e envia uma nova gravação.",
         "loadFailed": "Não foi possível carregar o teu material.",
         "broll": {
-          "title": "Alguns planos de B-roll estão vazios",
           "body": "{count} planos de B-roll ainda não têm clipe. Podes enviar na mesma.",
           "back": "Voltar",
           "confirm": "Enviar na mesma"

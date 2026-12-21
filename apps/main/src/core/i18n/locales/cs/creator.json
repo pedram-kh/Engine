@@ -762,13 +762,26 @@
         "said": "Poznámka pro agenturu",
         "saidHint": "Například pokud jste větu řekli jinak.",
         "submit": "Odeslat záběry",
+        "submitAgain": "Odeslat znovu",
+        "confirm": {
+          "title": "Odeslat {count} klip? | Odeslat klipy ({count})?",
+          "titleAgain": "Odeslat {count} nový klip? | Odeslat nové klipy ({count})?",
+          "body": "Potom je už nebude možné vyměnit.",
+          "bodyOne": "Potom ho už nebude možné vyměnit."
+        },
+        "done": {
+          "title": "Záběry odeslány",
+          "titleAgain": "Nové klipy odeslány",
+          "count": "U agentury je {count} klip. | Klipy u agentury: {count}.",
+          "next": "Agentura projde každý klip. Pokud bude některý potřebovat nový záběr, dostanete upozornění a nahrajete ho tady.",
+          "close": "Hotovo"
+        },
         "need": "Před odesláním přidejte video nebo hlasový soubor ke každému háčku a řádku (stále prázdných: {count}).",
         "submittedNotice": "Záběry odeslány. Agentura se na ně podívá.",
         "approvedNotice": "Vaše záběry jsou schváleny. Děkujeme.",
         "refilmNotice": "Agentura vás žádá, abyste některé klipy natočili znovu. Otevřete označené klipy a nahrajte nový záběr.",
         "loadFailed": "Vaše záběry se nepodařilo načíst.",
         "broll": {
-          "title": "Některé B-roll záběry jsou prázdné",
           "body": "{count} B-roll záběrů zatím nemá klip. Odeslat můžete i bez nich.",
           "back": "Zpět",
           "confirm": "Přesto odeslat"

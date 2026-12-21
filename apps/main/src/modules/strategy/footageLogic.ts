@@ -4,8 +4,8 @@
  */
 import { ApiError } from '@catalyst/api-client'
 import type {
+  AgencyFootageFile,
   AgencyFootageSlot,
-  FootageFile,
   FootageLane,
   FootageSummary,
 } from '@catalyst/api-client'
@@ -45,8 +45,8 @@ export function canReviewFootage(f: FootageSummary | undefined): boolean {
 export type SlotFilter = 'all' | 'unreviewed' | 'refilm' | 'amended'
 
 /** A1: the files a block holds, video first, each with its lane. Only a file with a clip can be played or decided. */
-export function filesOf(slot: AgencyFootageSlot): { lane: FootageLane; file: FootageFile }[] {
-  const out: { lane: FootageLane; file: FootageFile }[] = []
+export function filesOf(slot: AgencyFootageSlot): { lane: FootageLane; file: AgencyFootageFile }[] {
+  const out: { lane: FootageLane; file: AgencyFootageFile }[] = []
   if (slot.video !== null && slot.video.clip !== null) out.push({ lane: 'video', file: slot.video })
   if (slot.voice !== null && slot.voice.clip !== null) out.push({ lane: 'voice', file: slot.voice })
   return out

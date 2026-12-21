@@ -585,10 +585,91 @@ describe('flag on', () => {
       q('creator-footage-submit')?.click()
       await flushPromises()
       expect(creatorFootageApi.submit).not.toHaveBeenCalled()
+      expect(q('creator-footage-confirm-title')?.textContent).toContain('Submit 2 clips?')
       expect(q('creator-footage-broll-warning')).not.toBeNull()
-      ;(q('creator-footage-broll-confirm') as HTMLElement).click()
+      expect(q('creator-footage-confirm-submit')?.textContent).toContain('Submit anyway')
+      ;(q('creator-footage-confirm-submit') as HTMLElement).click()
       await flushPromises()
       expect(creatorFootageApi.submit).toHaveBeenCalledWith(ULID, true)
+    })
+
+    describe('staging walk C7: Submit asks first, then says what was sent', () => {
+      const filled = (over = {}, slots?: ReturnType<typeof fslot>[]) =>
+        footage(
+          { state: 'in_progress', ...over },
+          slots ?? [
+            fslot('s1', { state: 'uploaded', clip }),
+            fslot('s2', { kind: 'line', code: '2', state: 'uploaded', clip }),
+          ],
+        )
+
+      it('nothing is missing: it still asks, with the count; Go back sends nothing', async () => {
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(filled())
+        vi.mocked(creatorFootageApi.submit).mockClear()
+        vi.mocked(creatorFootageApi.submit).mockResolvedValue()
+        await mountPage(true)
+        q('creator-footage-submit')?.click()
+        await flushPromises()
+        expect(creatorFootageApi.submit).not.toHaveBeenCalled()
+        expect(q('creator-footage-confirm-title')?.textContent).toContain('Submit 2 clips?')
+        expect(document.body.textContent).toContain('You cannot replace them afterwards.')
+        expect(q('creator-footage-broll-warning')).toBeNull()
+        q('creator-footage-confirm-back')?.click()
+        await flushPromises()
+        expect(creatorFootageApi.submit).not.toHaveBeenCalled()
+
+        q('creator-footage-submit')?.click()
+        await flushPromises()
+        q('creator-footage-confirm-submit')?.click()
+        await flushPromises()
+        expect(creatorFootageApi.submit).toHaveBeenCalledWith(ULID, false)
+        expect(q('creator-footage-done-title')?.textContent).toContain('Footage submitted')
+        expect(q('creator-footage-done-count')?.textContent).toContain(
+          '2 clips are with the agency.',
+        )
+      })
+
+      it('a refused submit shows its reason and no success screen', async () => {
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(filled())
+        vi.mocked(creatorFootageApi.submit).mockRejectedValue(new Error('down'))
+        await mountPage(true)
+        q('creator-footage-submit')?.click()
+        await flushPromises()
+        q('creator-footage-confirm-submit')?.click()
+        await flushPromises()
+        expect(q('creator-footage-submit-error')).not.toBeNull()
+        expect(q('creator-footage-done-title')).toBeNull()
+      })
+
+      it('after a re-film the words are "send again" and only the new take is counted', async () => {
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(
+          filled({ state: 'refilm_asked', submitted_at: '2026-12-10T10:00:00Z' }, [
+            fslot('s1', {
+              state: 'uploaded',
+              clip: { ...clip, completed_at: '2026-12-09T10:00:00Z' },
+            }),
+            fslot('s2', {
+              kind: 'line',
+              code: '2',
+              state: 'uploaded',
+              clip: { ...clip, completed_at: '2026-12-11T10:00:00Z' },
+            }),
+          ]),
+        )
+        vi.mocked(creatorFootageApi.submit).mockResolvedValue()
+        await mountPage(true)
+        expect(q('creator-footage-submit')?.textContent).toContain('Send again')
+        q('creator-footage-submit')?.click()
+        await flushPromises()
+        expect(q('creator-footage-confirm-title')?.textContent).toContain('Send 1 new clip?')
+        q('creator-footage-confirm-submit')?.click()
+        await flushPromises()
+        expect(q('creator-footage-done-title')?.textContent).toContain('New clips sent')
+        expect(q('creator-footage-done-count')?.textContent).toContain('1 clip is with the agency.')
+      })
     })
 
     it('Decline is not drawn once the footage is submitted, re-film asked or approved; it is while the footage is not', async () => {

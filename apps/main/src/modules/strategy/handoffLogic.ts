@@ -6,6 +6,7 @@
  */
 import type {
   HandoffDates,
+  HandoffEditingLine,
   HandoffOtherWork,
   HandoffPreview,
   HandoffReason,
@@ -16,8 +17,18 @@ import type {
   WaveCreatorSlot,
 } from '@catalyst/api-client'
 
+import type { CreatorLike } from '@/core/creators/creatorLabel'
 import { i18n } from '@/core/i18n'
 import type { StatusTone } from './creatorsLogic'
+
+/** What the send dialog needs to know about a creator: a slot of the Creators step, or a creator of the Scripts step's rail. */
+export interface HandoffTarget {
+  id: string
+  creator: CreatorLike | null
+  slot_code: string
+  handoff?: WaveCreatorHandoff
+  not_told_yet?: boolean
+}
 
 /** The word on the card: "Ready to send" or "Not ready" before the send, then where the brief stands. */
 export type HandoffChipKey =
@@ -61,6 +72,22 @@ export function chipTone(key: HandoffChipKey): StatusTone {
   }
 }
 
+/** Staging walk C10: the word (under `app.strategy.handoff.editing`) and the tone of one script's editing. */
+export function editingWord(l: HandoffEditingLine): { key: string; tone: StatusTone } {
+  switch (l.state) {
+    case 'pool':
+      return { key: 'pool', tone: 'neutral' }
+    case 'in_review':
+      return { key: 'inReview', tone: 'info' }
+    case 'approved':
+      return { key: 'approved', tone: 'success' }
+    case 'on_hold':
+      return { key: 'onHold', tone: 'neutral' }
+    default:
+      return { key: l.editor === null ? 'withEditorUnnamed' : 'withEditor', tone: 'info' }
+  }
+}
+
 /**
  * The card shows the hand-off block only with the flag on (the node exists), for a creator who has not been left out (a Declined
  * card has nothing to send, unless the creator declined the brief itself). An applicant who has not been told yet gets the block
@@ -70,6 +97,11 @@ export function showsHandoff(row: WaveCreatorSlot): boolean {
   const h = row.handoff
   if (h === undefined) return false
   return h.state !== 'not_sent' || row.status !== 'declined'
+}
+
+/** Above a script: the brief is ready to go, or it went. "Not ready" stays on the creator's card, where its reasons are. */
+export function showsOnScript(h: WaveCreatorHandoff | undefined): boolean {
+  return h !== undefined && (h.state !== 'not_sent' || h.ready)
 }
 
 export interface HandoffActions {

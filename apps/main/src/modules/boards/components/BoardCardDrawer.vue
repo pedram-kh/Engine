@@ -589,16 +589,21 @@ function onDraftReviewed(): void {
                 :key="n"
                 :wave-status="waveNode!.wave_status"
                 :handoff="waveNode!.handoff"
+                :place="waveNode!.review ?? null"
+                :ads-client="card?.attributes.ads?.client ?? null"
                 @review="reviewOpen = true"
-              />
-              <BoardReviewAdsLink
-                v-for="r in reviewAdsItems"
-                :key="`review-ads-${r.slot}`"
-                :agency-id="agencyId"
-                :brand-id="r.brand"
-                :wave-id="r.wave"
-                :creator-slot="r.slot"
-              />
+              >
+                <template #ads>
+                  <BoardReviewAdsLink
+                    v-for="r in reviewAdsItems"
+                    :key="`review-ads-${r.slot}`"
+                    :agency-id="agencyId"
+                    :brand-id="r.brand"
+                    :wave-id="r.wave"
+                    :creator-slot="r.slot"
+                  />
+                </template>
+              </WaveHandoffDetail>
               <FootageReviewDialog
                 v-for="n in reviewItems"
                 :key="`review-${n}`"

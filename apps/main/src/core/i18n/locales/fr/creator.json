@@ -762,13 +762,26 @@
         "said": "Note pour l'agence",
         "saidHint": "Par exemple, si vous avez dit la réplique autrement.",
         "submit": "Envoyer les rushs",
+        "submitAgain": "Envoyer à nouveau",
+        "confirm": {
+          "title": "Envoyer {count} clip ? | Envoyer {count} clips ?",
+          "titleAgain": "Envoyer {count} nouveau clip ? | Envoyer {count} nouveaux clips ?",
+          "body": "Vous ne pourrez plus les remplacer ensuite.",
+          "bodyOne": "Vous ne pourrez plus le remplacer ensuite."
+        },
+        "done": {
+          "title": "Rushs envoyés",
+          "titleAgain": "Nouveaux clips envoyés",
+          "count": "L'agence a {count} clip. | L'agence a {count} clips.",
+          "next": "Elle regarde chaque clip. Si l'un d'eux demande une nouvelle prise, vous recevrez un avis et pourrez la téléverser ici.",
+          "close": "Terminé"
+        },
         "need": "Ajoutez une vidéo ou un fichier voix pour chaque accroche et chaque ligne avant d’envoyer ({count} encore vides).",
         "submittedNotice": "Rushs envoyés. L'agence va les regarder.",
         "approvedNotice": "Vos rushs sont approuvés. Merci.",
         "refilmNotice": "L'agence vous demande de retourner certains clips. Ouvrez les clips signalés et téléversez une nouvelle prise.",
         "loadFailed": "Vos rushs n'ont pas pu être chargés.",
         "broll": {
-          "title": "Certains plans B-roll sont vides",
           "body": "{count} plans B-roll n'ont pas encore de clip. Vous pouvez quand même envoyer.",
           "back": "Retour",
           "confirm": "Envoyer quand même"

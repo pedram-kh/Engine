@@ -797,7 +797,11 @@
           "removed": "Borttaget uppdrag",
           "daysLeft": "{n}d kvar",
           "dueToday": "Förfaller idag",
-          "overdue": "Försenad"
+          "overdue": "Försenad",
+          "brief": {
+            "sent": "Brief skickad",
+            "acknowledged": "Brief bekräftad"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Inbjudan accepterad",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Kunder ombeds dela Figma-filer med den här adressen.",
         "invalidPartner": "Använd 5 till 24 siffror.",
         "invalidEmail": "Ange en giltig e-postadress."
+      },
+      "ai": {
+        "title": "Artificiell intelligens",
+        "used": "Använt den här månaden: {used} av {limit}",
+        "usedNoLimit": "Använt den här månaden: {used}. Ingen månadsgräns är satt."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Manus: {approved} av {count} godkända",
           "none": "Manus: inga ännu",
           "client": {
-            "approved": "Kund: godkänd",
-            "not_this_one": "Kund: inte denna",
-            "awaiting": "Kund: väntar"
+            "approved": "Creator: godkänd av kunden",
+            "not_this_one": "Creator: inte vald av kunden",
+            "awaiting": "Creator: väntar på kunden"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Skicka briefen till {name}",
           "who": "{name} får besked och manusen nedan skickas så som varumärket godkände dem.",
-          "untold": "{name} har ansökt och har inte fått besked än. När briefen skickas får hen veta att hen är bekräftad.",
+          "untold": "{name} har ansökt och har inte fått besked än. När briefen skickas får hen veta att hen är bekräftad och får manusen nedan så som varumärket godkände dem.",
           "scripts": "Manus som skickas",
           "scriptLine": "Manus {number}, version {version}",
           "notApproved": "Inte godkänt ännu.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Briefen skickades nyss. Vänta några minuter innan du skickar den igen.",
           "locked": "Låst sedan briefen skickades."
         },
-        "otherWork": "Arbetar med en annan kampanj, {from} – {to}"
+        "otherWork": "Arbetar med en annan kampanj, {from} – {to}",
+        "script": {
+          "ready": "Klar att skicka till creatorn",
+          "send": "Skicka briefen till {name}"
+        },
+        "editing": {
+          "label": "Redigering",
+          "script": "Manus {n}",
+          "pool": "I den öppna poolen",
+          "withEditor": "Hos {name}",
+          "withEditorUnnamed": "Hos en redigerare",
+          "inReview": "Redigeringar att granska",
+          "approved": "Redigeringarna är godkända",
+          "onHold": "Väntar på ett nytt klipp",
+          "open": "Öppna redigering"
+        },
+        "detail": {
+          "adsEditor": "Annonser från redigeraren",
+          "adsClient": "Annonser hos kunden",
+          "client": {
+            "with_client": "Väntar på kunden: {count} annons | Väntar på kunden: {count} annonser",
+            "changes": "Ändringar begärda på {count} annons | Ändringar begärda på {count} annonser",
+            "approved": "Godkänd av kunden: {count} annons | Godkända av kunden: {count} annonser"
+          }
+        }
       },
       "footage": {
         "title": "{name} · material",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Röst"
         },
-        "approvedCount": "{approved} av {total} godkända"
+        "approvedCount": "{approved} av {total} godkända",
+        "refilmed": {
+          "tag": "Omfilmat",
+          "asked": "Du bad om:",
+          "earlier": "Tidigare klipp",
+          "askedOn": "Ny inspelning begärd {date}",
+          "play": "Spela upp tidigare klipp",
+          "cannotPlay": "Webbläsaren kan inte spela upp det tidigare klippet."
+        }
       },
       "ai": {
         "button": "AI-utkast",
@@ -3098,7 +3139,6 @@
           "upload": "Ladda upp en PDF",
           "uploading": "Laddar upp {percent}%",
           "replaces": "De utkast som ingen har tagit ställning till ersätts av de nya.",
-          "used": "Använt den här månaden: {used} av {limit}",
           "nearlyUsed": "Det mesta av månadens AI-budget är använd.",
           "submit": "Begär",
           "titleConcepts": "Be AI om utkast till koncept · {market}",
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Var du är",
         "back": "Tillbaka",
         "steps": "Steg i det här jobbet",
-        "start": "Börja redigera",
         "giveBack": "Lämna tillbaka",
         "downloadAll": "Ladda ner allt · {size}",
         "download": "Ladda ner",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Manuset ändrades {date}. Det du ser här är den nya versionen.",
         "onHold": "Pausat: väntar på att kreatörens material godkänns igen.",
         "scriptRemoved": "Det här manuset togs bort från kreatörens brief. Jobbet är pausat.",
-        "preview": "Du tittar på ett jobb i den öppna poolen. Börja redigera för att ladda ner filerna.",
+        "preview": "Du tittar på ett jobb i den öppna poolen. Ta jobbet för att ladda ner filerna.",
         "clips": "Klipp: {count}",
         "adsToDeliver": "Annonser att leverera: {count}",
         "scriptTitle": "Manus och godkänt material",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Filer för det här jobbet",
-        "claimFirst": "Börja redigera jobbet för att ladda ner filerna.",
+        "claimFirst": "Ta jobbet för att ladda ner filerna.",
         "extras": "Kreatörens extrafiler",
         "noExtras": "Inga extrafiler.",
         "kit": "Varumärkeskit",
@@ -3601,7 +3640,8 @@
           "photo": "Foto",
           "audio": "Ljud",
           "video": "Video"
-        }
+        },
+        "hidden": "Ta jobbet för att se klippen"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Ta bort",
         "label": "Din fråga",
         "send": "Skicka",
-        "claimFirst": "Börja redigera jobbet för att ställa en fråga.",
+        "claimFirst": "Ta jobbet för att ställa en fråga.",
         "sharedWithEditor": "Delas med redigeraren",
         "sharedWithAgency": "Delas med byrån"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Leveranser",
+        "partEditor": "1. Från redigeraren",
+        "partClient": "2. Till kunden",
         "editorSub": "Annonserna i dina egna uppdrag, med varje vågs totalsiffror. Skrivskyddat.",
         "agencySub": "Alla annonser i den här vågen, grupperade efter creator.",
         "wave": "Våg",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} creator | {count} creators"
       },
       "review": {
-        "title": "Granska annonser",
+        "title": "Granskning av redigering",
         "back": "Tillbaka till vågens redigering",
         "approvedOf": "Godkända annonser: {approved} av {total}",
         "allApproved": "Alla annonser i det här jobbet är godkända.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Annonser: granskas",
           "changes_requested": "Annonser: ändringar begärda",
-          "partly": "Annonser: {approved} av {total} godkända",
-          "approved": "Annonser: godkända"
+          "partly": "Annonser: {approved} av {total} godkända av byrån",
+          "approved": "Annonser: godkända av byrån"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Inte beslutat"
         },
         "batch": {
-          "title": "Kundpaket",
+          "title": "Kundens granskning",
+          "pageTitle": "Kundens granskning: {batch}",
           "sub": "Vad varumärket har och vad de sa.",
           "back": "Tillbaka till leveranserna",
           "sentLine": "Skickad {when} av {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Bara {name}, klipparen, och ert team läser detta. Kunden ser det aldrig.",
           "answerNoteNoName": "Bara klipparen och ert team läser detta. Kunden ser det aldrig."
         },
-        "openBatch": "Öppna paketet {batch}"
+        "openBatch": "Öppna paketet {batch}",
+        "allApproved": "{count} annons godkänd av kunden {date} | Alla {count} annonser godkända av kunden {date}"
       },
       "progress": {
         "title": "Förlopp",

@@ -6,16 +6,20 @@
  * Non-admin users see read-only fields with an informational note.
  */
 
-import { euLanguageOptions } from '@catalyst/api-client'
+import { euLanguageOptions, type AiUsage } from '@catalyst/api-client'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
 import { useAgencyStore } from '@/core/stores/useAgencyStore'
 import AgencyPageHeader from '@/modules/agency/components/AgencyPageHeader.vue'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
+import { aiApi } from '@/modules/strategy/api/ai.api'
+import { dollars } from '@/modules/strategy/aiLogic'
 import { settingsApi } from '../api/settings.api'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const auth = useAuthStore()
 const agencyStore = useAgencyStore()
 const { isAdmin, currentAgencyId } = storeToRefs(agencyStore)
 
@@ -43,6 +47,17 @@ const designInvalid = computed(
     clientDetails.value.design.trim() !== '' &&
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientDetails.value.design.trim()),
 )
+// Staging walk C3: what the agency used of its AI month, here and nowhere else, for its admins and only with the AI flag on (else no request).
+const aiUsage = ref<AiUsage[]>([])
+async function loadAiUsage(): Promise<void> {
+  const agencyId = currentAgencyId.value
+  if (agencyId === null || !isAdmin.value || auth.user?.attributes.features?.ai !== true) return
+  try {
+    aiUsage.value = [(await aiApi.usage(agencyId)).data]
+  } catch {
+    aiUsage.value = []
+  }
+}
 const loading = ref(true)
 const saving = ref(false)
 const loadError = ref<string | null>(null)
@@ -135,7 +150,10 @@ async function onSave(): Promise<void> {
   }
 }
 
-onMounted(loadSettings)
+onMounted(() => {
+  void loadSettings()
+  void loadAiUsage()
+})
 </script>
 
 <template>
@@ -284,6 +302,25 @@ onMounted(loadSettings)
               data-test="settings-design-contact"
             />
           </div>
+        </section>
+
+        <section
+          v-for="u in aiUsage"
+          :key="String(u.used_cents)"
+          class="mb-4"
+          data-test="settings-ai"
+        >
+          <h3 class="text-subtitle-2 mb-1">{{ t('app.settings.ai.title') }}</h3>
+          <p class="agency-field__text mb-0" data-test="settings-ai-used">
+            {{
+              u.limit_cents === null
+                ? t('app.settings.ai.usedNoLimit', { used: dollars(u.used_cents, locale) })
+                : t('app.settings.ai.used', {
+                    used: dollars(u.used_cents, locale),
+                    limit: dollars(u.limit_cents, locale),
+                  })
+            }}
+          </p>
         </section>
 
         <div

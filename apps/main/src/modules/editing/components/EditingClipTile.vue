@@ -14,6 +14,8 @@ const props = defineProps<{
   file: EditingFootageFile
   label: string
   canDownload: boolean
+  /** Why nothing can be played here (a pool job): said on the tile itself. */
+  hiddenText?: string
   fetchLink: (fileId: string) => Promise<string>
 }>()
 const emit = defineEmits<{ download: [fileId: string] }>()
@@ -76,7 +78,13 @@ function failed(): void {
         </span>
       </button>
       <div v-else class="clip__locked">
-        <v-icon icon="mdi-movie-outline" size="28" />
+        <v-icon icon="mdi-movie-outline" size="28" aria-hidden="true" />
+        <span
+          v-if="hiddenText"
+          class="clip__hidden"
+          :data-test="`editing-clip-hidden-${file.id}`"
+          >{{ hiddenText }}</span
+        >
       </div>
     </div>
     <p class="clip__name">{{ label }}</p>
@@ -152,7 +160,19 @@ function failed(): void {
   cursor: pointer;
 }
 .clip__locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  text-align: center;
+}
+.clip__locked .v-icon {
   opacity: 0.5;
+}
+.clip__hidden {
+  font-size: 12px;
+  line-height: 16px;
 }
 .clip__name {
   margin: 6px 0 0;

@@ -797,7 +797,11 @@
           "removed": "Odstranicaěný úkol",
           "daysLeft": "{n}d zbývá",
           "dueToday": "Splatné dnes",
-          "overdue": "Po termínu"
+          "overdue": "Po termínu",
+          "brief": {
+            "sent": "Brief poslan",
+            "acknowledged": "Brief potvrđen"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Pozivnica prihvaćena",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Klijente se traži da datoteke Figma dijele na ovu adresu.",
         "invalidPartner": "Upotrijebite od 5 do 24 znamenke.",
         "invalidEmail": "Unesite ispravnu adresu e-pošte."
+      },
+      "ai": {
+        "title": "Umjetna inteligencija",
+        "used": "Iskorišteno ovaj mjesec: {used} od {limit}",
+        "usedNoLimit": "Iskorišteno ovaj mjesec: {used}. Mjesečno ograničenje nije postavljeno."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Scenariji: {approved} od {count} odobreno",
           "none": "Scenariji: još nijedan",
           "client": {
-            "approved": "Klijent: odobreno",
-            "not_this_one": "Klijent: ne ovaj",
-            "awaiting": "Klijent: čeka"
+            "approved": "Kreator: klijent odobrio",
+            "not_this_one": "Kreator: klijent ga nije odabrao",
+            "awaiting": "Kreator: čeka klijenta"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Pošalji brief kreatoru {name}",
           "who": "{name} dobiva obavijest, a skripte u nastavku odlaze onako kako ih je brend odobrio.",
-          "untold": "{name} se prijavio/la i još nije obaviješten/a. Slanjem briefa saznaje da je potvrđen/a.",
+          "untold": "{name} se prijavio/la i još nije obaviješten/a. Slanjem briefa saznaje da je potvrđen/a i dobiva skripte u nastavku onako kako ih je brend odobrio.",
           "scripts": "Skripte koje će biti poslane",
           "scriptLine": "Skripta {number}, verzija {version}",
           "notApproved": "Još nije odobrena.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Brief je poslan upravo sada. Pričekaj nekoliko minuta prije ponovnog slanja.",
           "locked": "Zaključano otkako je brief poslan."
         },
-        "otherWork": "Radi na drugoj kampanji, {from} – {to}"
+        "otherWork": "Radi na drugoj kampanji, {from} – {to}",
+        "script": {
+          "ready": "Spremno za slanje kreatoru",
+          "send": "Pošalji brief: {name}"
+        },
+        "editing": {
+          "label": "Montaža",
+          "script": "Skripta {n}",
+          "pool": "Među otvorenim poslovima",
+          "withEditor": "Kod: {name}",
+          "withEditorUnnamed": "Kod montažera",
+          "inReview": "Montaže za pregled",
+          "approved": "Montaže odobrene",
+          "onHold": "Čeka se novi isječak",
+          "open": "Otvori montažu"
+        },
+        "detail": {
+          "adsEditor": "Oglasi od montažera",
+          "adsClient": "Oglasi kod klijenta",
+          "client": {
+            "with_client": "Čeka klijenta: {count} | Čeka klijenta: {count}",
+            "changes": "Zatražene izmjene: {count} | Zatražene izmjene: {count}",
+            "approved": "Klijent odobrio: {count} | Klijent odobrio: {count}"
+          }
+        }
       },
       "footage": {
         "title": "{name} · materijal",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Glas"
         },
-        "approvedCount": "Odobreno {approved} od {total}"
+        "approvedCount": "Odobreno {approved} od {total}",
+        "refilmed": {
+          "tag": "Ponovno snimljeno",
+          "asked": "Tražili ste:",
+          "earlier": "Raniji isječak",
+          "askedOn": "Ponovno snimanje zatraženo {date}",
+          "play": "Pusti raniji isječak",
+          "cannotPlay": "Ovaj preglednik ne može reproducirati raniji isječak."
+        }
       },
       "ai": {
         "button": "AI skica",
@@ -3098,7 +3139,6 @@
           "upload": "Učitaj PDF",
           "uploading": "Učitavanje {percent}%",
           "replaces": "Skice o kojima nitko nije odlučio zamjenjuju se novima.",
-          "used": "Iskorišteno ovaj mjesec: {used} od {limit}",
           "nearlyUsed": "Većina AI proračuna za ovaj mjesec je iskorištena.",
           "submit": "Zatraži",
           "titleConcepts": "Zatražite od AI-ja skice koncepata · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Otvoreni poslovi",
         "pageSubtitle": "Preuzmi posao da ga počneš montirati. Tada prelazi u Moje poslove.",
         "open": "Otvoreno: {count}",
-        "claim": "Preuzmi",
+        "claim": "Preuzmi posao",
         "due": "Rok {date}",
         "empty": "Nema otvorenih poslova. Novi poslovi pojavljuju se ovdje kad se odobri materijal.",
         "viewAll": "Prikaži sve otvorene poslove"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Gdje se nalaziš",
         "back": "Natrag",
         "steps": "Koraci ovog posla",
-        "start": "Počni montažu",
         "giveBack": "Vrati",
         "downloadAll": "Preuzmi sve · {size}",
         "download": "Preuzmi",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Skripta je promijenjena {date}. Ovdje vidiš novu verziju.",
         "onHold": "Na čekanju: čeka se ponovno odobrenje materijala kreatora.",
         "scriptRemoved": "Ova skripta uklonjena je iz briefa kreatora. Posao je na čekanju.",
-        "preview": "Gledaš posao iz otvorenih poslova. Počni montažu da preuzmeš njegove datoteke.",
+        "preview": "Gledate otvoreni posao. Preuzmite posao da biste preuzeli njegove datoteke.",
         "clips": "Isječci: {count}",
         "adsToDeliver": "Oglasi za isporuku: {count}",
         "scriptTitle": "Skripta i odobreni materijal",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Datoteke za ovaj posao",
-        "claimFirst": "Počni montažu ovog posla da preuzmeš njegove datoteke.",
+        "claimFirst": "Preuzmite posao da biste preuzeli njegove datoteke.",
         "extras": "Dodatne datoteke kreatora",
         "noExtras": "Nema dodatnih datoteka.",
         "kit": "Paket brenda",
@@ -3601,7 +3640,8 @@
           "photo": "Fotografija",
           "audio": "Zvuk",
           "video": "Video"
-        }
+        },
+        "hidden": "Preuzmite posao da biste vidjeli isječke"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Ukloni",
         "label": "Tvoje pitanje",
         "send": "Pošalji",
-        "claimFirst": "Počni montažu ovog posla da postaviš pitanje.",
+        "claimFirst": "Preuzmite posao da biste postavili pitanje.",
         "sharedWithEditor": "Podijeljeno s montažerom",
         "sharedWithAgency": "Podijeljeno s agencijom"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Isporuke",
+        "partEditor": "1. Od montažera",
+        "partClient": "2. Klijentu",
         "editorSub": "Oglasi tvojih vlastitih poslova, s ukupnim brojevima svakog vala. Samo za čitanje.",
         "agencySub": "Svi oglasi ovog vala, grupirani po kreatorima.",
         "wave": "Val",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} kreator | kreatori: {count}"
       },
       "review": {
-        "title": "Pregledaj oglase",
+        "title": "Pregled montaže",
         "back": "Natrag na montažu vala",
         "approvedOf": "Odobreni oglasi: {approved} od {total}",
         "allApproved": "Svi oglasi ovog posla su odobreni.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Oglasi: na pregledu",
           "changes_requested": "Oglasi: zatražene izmjene",
-          "partly": "Oglasi: odobreno {approved} od {total}",
-          "approved": "Oglasi: odobreni"
+          "partly": "Oglasi: agencija odobrila {approved} od {total}",
+          "approved": "Oglasi: agencija odobrila"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Nije odlučeno"
         },
         "batch": {
-          "title": "Paket klijenta",
+          "title": "Pregled klijenta",
+          "pageTitle": "Pregled klijenta: {batch}",
           "sub": "Što brend ima i što je rekao.",
           "back": "Natrag na isporuke",
           "sentLine": "Poslano {when}, poslao/la {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Ovo čitaju samo {name} (montaža) i vaš tim. Klijent to nikad ne vidi.",
           "answerNoteNoName": "Ovo čitaju samo montažer i vaš tim. Klijent to nikad ne vidi."
         },
-        "openBatch": "Otvori paket {batch}"
+        "openBatch": "Otvori paket {batch}",
+        "allApproved": "Klijent je odobrio oglas ({count}) {date} | Klijent je odobrio sve oglase ({count}) {date}"
       },
       "progress": {
         "title": "Napredak",

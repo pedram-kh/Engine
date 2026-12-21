@@ -8,7 +8,7 @@
  * Left out of frame 05 (later sprints): the agent's line and flags (PL-9), "Send batch to client" and "Preview as client" (PL-8),
  * "Download all" and "Go to open items".
  */
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { RouteLocationRaw } from 'vue-router'
 import type {
@@ -19,7 +19,9 @@ import type {
 import { vSignedSrc } from '@catalyst/client-view/player'
 
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
+import AdsApprovedLine from '@/modules/editing/components/AdsApprovedLine.vue'
 import AdThumb from '@/modules/editing/components/AdThumb.vue'
+import DeliverablesCounts from '@/modules/editing/components/DeliverablesCounts.vue'
 import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
 import { editingApi } from '@/modules/editing/api/editing.api'
 import { editingErrorKey } from '@/modules/editing/editingErrors'
@@ -44,27 +46,11 @@ const props = defineProps<{
 
 const { t } = useI18n()
 
-const STATES = ['empty', 'uploaded', 'in_review', 'changes_requested', 'approved'] as const
-
-const tally = computed(() => uploadedOfTotal(props.data.counts))
-
 /** PL-7.3: the job's review line ("2 approved · 1 sent back · Round 2") as a zero-or-one list: nothing decided, no node. */
 function reviewLines(job: EditingDeliverableJob): string[] {
   const parts = reviewLineParts(job.counts, job.round)
   return parts.length === 0 ? [] : [parts.map((p) => t(p.key, p.values)).join(' · ')]
 }
-/** The wave's creators (the server's total: an editor's list holds only their own jobs, walk fix B3). */
-const creatorCount = computed(() => props.data.counts.creators)
-/**
- * One segment per ad, coloured by its state (frame 05's bar). The team: in creator order, from the list. An editor (walk fix B3):
- * the list holds only their own jobs, so the bar is drawn from the wave's totals, state by state.
- */
-const segments = computed(() =>
-  props.data.read_only
-    ? STATES.flatMap((s) => Array.from({ length: props.data.counts[s] }, () => s))
-    : props.data.creators.flatMap((g) => g.jobs.flatMap((j) => j.ads.map((a) => a.state))),
-)
-
 const playing = ref<{ url: string; label: string } | null>(null)
 const cannotPlay = ref(false)
 const busy = ref<string | null>(null)
@@ -131,8 +117,14 @@ function closePlayer(): void {
 
 <template>
   <div class="dlv" data-test="deliverables-view">
+    <AdsApprovedLine
+      v-for="a in data.client_approved ? [data.client_approved] : []"
+      :key="a.approved_at"
+      :approved="a"
+    />
+
     <div
-      v-if="!data.ready_for_client"
+      v-if="!data.ready_for_client && !clientReview"
       class="dlv__notice"
       role="status"
       data-test="deliverables-not-ready"
@@ -146,7 +138,7 @@ function closePlayer(): void {
               ? t('app.editing.deliverables.reasonNoAds')
               : t('app.editing.deliverables.reasonNotApproved', data.approved_of_total)
           }}
-          <template v-if="!clientReview">{{ t('app.editing.deliverables.reasonLater') }}</template>
+          {{ t('app.editing.deliverables.reasonLater') }}
         </p>
       </div>
     </div>
@@ -166,7 +158,13 @@ function closePlayer(): void {
     </p>
 
     <div class="dlv__body">
-      <div class="dlv__groups">
+      <div class="dlv__groups" :class="{ 'dlv__part dlv__part--editor': clientReview }">
+        <template v-if="clientReview">
+          <h2 class="dlv__parttitle" data-test="deliverables-part-editor">
+            {{ t('app.editing.deliverables.partEditor') }}
+          </h2>
+          <DeliverablesCounts :data="data" wide />
+        </template>
         <p
           v-if="data.creators.length === 0"
           class="pa-6 text-body-2 text-medium-emphasis editing-surface mb-0"
@@ -285,79 +283,29 @@ function closePlayer(): void {
         </section>
       </div>
 
-      <aside class="dlv__rail">
-        <div class="dlv__card editing-surface" data-test="deliverables-counts">
-          <h2 class="dlv__h2">{{ t('app.editing.deliverables.batch') }}</h2>
-          <p class="dlv__big">
-            <span class="dlv__bignum">{{ tally.uploaded }}</span>
-            <!-- C4: "1 creators" was one string with the count inside; the creators now take the language's plural form. -->
-            <span class="editing-text-secondary" data-test="deliverables-tally"
-              >{{ t('app.editing.deliverables.ofAds', { total: tally.total }) }} ·
+      <aside class="dlv__rail" :class="{ 'dlv__part dlv__part--client': clientReview }">
+        <h2 v-if="clientReview" class="dlv__parttitle" data-test="deliverables-part-client">
+          {{ t('app.editing.deliverables.partClient') }}
+        </h2>
+        <div
+          v-if="clientReview && !data.ready_for_client"
+          class="dlv__notice"
+          role="status"
+          data-test="deliverables-not-ready"
+        >
+          <v-icon icon="mdi-lock-outline" size="18" class="dlv__notice-icon" />
+          <div>
+            <p class="dlv__notice-title">{{ t('app.editing.deliverables.notReadyTitle') }}</p>
+            <p class="dlv__notice-body editing-text-secondary">
               {{
-                t('app.editing.deliverables.creatorCount', { count: creatorCount }, creatorCount)
-              }}</span
-            >
-          </p>
-          <div v-if="segments.length > 0" class="dlv__bar" aria-hidden="true">
-            <span
-              v-for="(s, i) in segments"
-              :key="i"
-              class="dlv__seg"
-              :class="`dlv__seg--${AD_STATE_TONES[s] ?? 'neutral'}`"
-            />
+                data.not_ready_reason === 'no_ads'
+                  ? t('app.editing.deliverables.reasonNoAds')
+                  : t('app.editing.deliverables.reasonNotApproved', data.approved_of_total)
+              }}
+            </p>
           </div>
-          <ul class="dlv__states">
-            <li v-for="s in STATES" :key="s" :data-test="`deliverables-count-${s}`">
-              <AgencyStatusPill
-                :tone="AD_STATE_TONES[s] ?? 'neutral'"
-                :label="t(`app.editing.ads.state.${s}`)"
-              />
-              <span>{{ data.counts[s] }}</span>
-            </li>
-            <li data-test="deliverables-count-jobs-in-review">
-              <span class="editing-text-secondary">{{
-                t('app.editing.deliverables.jobsInReview')
-              }}</span>
-              <span>{{ data.counts.jobs_in_review }} / {{ data.counts.jobs }}</span>
-            </li>
-            <li data-test="deliverables-count-jobs-changes">
-              <span class="editing-text-secondary">{{
-                t('app.editing.deliverables.jobsChanges')
-              }}</span>
-              <span>{{ data.counts.jobs_changes_requested ?? 0 }} / {{ data.counts.jobs }}</span>
-            </li>
-            <li data-test="deliverables-count-jobs-approved">
-              <span class="editing-text-secondary">{{
-                t('app.editing.deliverables.jobsApproved')
-              }}</span>
-              <span>{{ data.counts.jobs_approved ?? 0 }} / {{ data.counts.jobs }}</span>
-            </li>
-          </ul>
-          <v-divider class="my-2" />
-          <div
-            class="dlv__ready"
-            data-test="deliverables-ready"
-            :data-ready="data.ready_for_client ? 'yes' : 'no'"
-          >
-            <v-icon
-              :icon="data.ready_for_client ? 'mdi-check-circle-outline' : 'mdi-lock-outline'"
-              size="16"
-            />
-            <span>{{ t('app.editing.deliverables.readyLabel') }}</span>
-            <strong>{{
-              data.ready_for_client
-                ? t('app.editing.deliverables.readyYes')
-                : t('app.editing.deliverables.readyNo')
-            }}</strong>
-          </div>
-          <p
-            v-if="data.ready_for_client && !clientReview"
-            class="text-caption editing-text-secondary mt-2 mb-0"
-            data-test="deliverables-ready-later"
-          >
-            {{ t('app.editing.deliverables.readyLater') }}
-          </p>
         </div>
+        <DeliverablesCounts v-if="!clientReview" :data="data" />
         <slot name="rail" />
       </aside>
     </div>
@@ -447,6 +395,25 @@ function closePlayer(): void {
   flex-direction: column;
   gap: 16px;
 }
+/* Staging walk C13: the two parts of the page, each with its title and its own colour of the palette. */
+.dlv__part {
+  padding: 16px;
+  border-radius: 12px;
+  border-top: 3px solid var(--dlv-part);
+  background: color-mix(in srgb, var(--dlv-part) 6%, transparent);
+}
+.dlv__part--editor {
+  --dlv-part: rgb(var(--v-theme-info));
+}
+.dlv__part--client {
+  --dlv-part: rgb(var(--v-theme-primary));
+}
+.dlv__parttitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
 .dlv__groups {
   display: flex;
   flex-direction: column;
@@ -524,75 +491,6 @@ function closePlayer(): void {
 .dlv__actions {
   display: flex;
   gap: 2px;
-}
-.dlv__card {
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.dlv__h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 20px;
-}
-.dlv__big {
-  margin: 0;
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  font-size: 14px;
-}
-.dlv__bignum {
-  font-size: 36px;
-  font-weight: 500;
-  line-height: 40px;
-}
-.dlv__bar {
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-}
-.dlv__seg {
-  width: 12px;
-  height: 5px;
-  border-radius: 999px;
-  background: rgb(var(--v-theme-border-color));
-}
-.dlv__seg--success {
-  background: rgb(var(--v-theme-success));
-}
-.dlv__seg--info {
-  background: rgb(var(--v-theme-info));
-}
-.dlv__seg--danger {
-  background: rgb(var(--v-theme-error));
-}
-.dlv__seg--warning {
-  background: rgb(var(--v-theme-warning));
-}
-.dlv__states {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.dlv__states li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 0;
-  font-size: 13px;
-}
-.dlv__ready {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: rgb(var(--v-theme-text-tertiary));
-}
-.dlv__ready strong {
-  margin-left: auto;
 }
 .dlv__video {
   width: 100%;

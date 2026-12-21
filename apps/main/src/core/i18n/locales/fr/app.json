@@ -797,7 +797,11 @@
           "removed": "Mission supprimée",
           "daysLeft": "{n} j restants",
           "dueToday": "À rendre aujourd'hui",
-          "overdue": "En retard"
+          "overdue": "En retard",
+          "brief": {
+            "sent": "Brief envoyé",
+            "acknowledged": "Brief confirmé"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Invitation acceptée",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Les clients doivent partager leurs fichiers Figma avec cette adresse.",
         "invalidPartner": "Utilisez 5 à 24 chiffres.",
         "invalidEmail": "Saisissez une adresse e-mail valide."
+      },
+      "ai": {
+        "title": "IA",
+        "used": "Utilisé ce mois-ci : {used} sur {limit}",
+        "usedNoLimit": "Utilisé ce mois-ci : {used}. Aucune limite mensuelle n'est fixée."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Scripts : {approved} sur {count} approuvés",
           "none": "Scripts : aucun pour l’instant",
           "client": {
-            "approved": "Client : approuvé",
-            "not_this_one": "Client : pas celui-ci",
-            "awaiting": "Client : en attente"
+            "approved": "Créateur : approuvé par le client",
+            "not_this_one": "Créateur : non retenu par le client",
+            "awaiting": "Créateur : en attente du client"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Envoyer le brief à {name}",
           "who": "{name} est prévenu, et les scripts ci-dessous partent tels que la marque les a approuvés.",
-          "untold": "{name} a postulé et n'a pas encore été prévenu. L'envoi du brief lui indique qu'il est confirmé.",
+          "untold": "{name} a postulé et n'a pas encore été prévenu. L'envoi du brief lui indique qu'il est confirmé et lui transmet les scripts ci-dessous tels que la marque les a approuvés.",
           "scripts": "Scripts qui seront envoyés",
           "scriptLine": "Script {number}, version {version}",
           "notApproved": "Pas encore approuvé.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Le brief vient d’être envoyé. Attendez quelques minutes avant de le renvoyer.",
           "locked": "Verrouillé depuis l’envoi du brief."
         },
-        "otherWork": "Travaille sur une autre campagne, {from} – {to}"
+        "otherWork": "Travaille sur une autre campagne, {from} – {to}",
+        "script": {
+          "ready": "Prêt à envoyer au créateur",
+          "send": "Envoyer le brief à {name}"
+        },
+        "editing": {
+          "label": "Montage",
+          "script": "Script {n}",
+          "pool": "Dans les missions ouvertes",
+          "withEditor": "Chez {name}",
+          "withEditorUnnamed": "Chez un monteur",
+          "inReview": "Montages à relire",
+          "approved": "Montages approuvés",
+          "onHold": "En attente d'un nouveau clip",
+          "open": "Ouvrir le montage"
+        },
+        "detail": {
+          "adsEditor": "Publicités du monteur",
+          "adsClient": "Publicités chez le client",
+          "client": {
+            "with_client": "En attente du client : {count} publicité | En attente du client : {count} publicités",
+            "changes": "Modifications demandées sur {count} publicité | Modifications demandées sur {count} publicités",
+            "approved": "Approuvée par le client : {count} publicité | Approuvées par le client : {count} publicités"
+          }
+        }
       },
       "footage": {
         "title": "{name} · rushs",
@@ -3051,7 +3084,15 @@
           "video": "Vidéo",
           "voice": "Voix"
         },
-        "approvedCount": "{approved} sur {total} approuvés"
+        "approvedCount": "{approved} sur {total} approuvés",
+        "refilmed": {
+          "tag": "Retourné",
+          "asked": "Vous avez demandé :",
+          "earlier": "Clip précédent",
+          "askedOn": "Nouveau tournage demandé le {date}",
+          "play": "Lire le clip précédent",
+          "cannotPlay": "Ce navigateur ne peut pas lire le clip précédent."
+        }
       },
       "ai": {
         "button": "Brouillon IA",
@@ -3098,7 +3139,6 @@
           "upload": "Importer un PDF",
           "uploading": "Importation {percent} %",
           "replaces": "Les brouillons sur lesquels personne n'a statué sont remplacés par les nouveaux.",
-          "used": "Utilisé ce mois-ci : {used} sur {limit}",
           "nearlyUsed": "La plus grande partie du budget d'IA de ce mois est utilisée.",
           "submit": "Demander",
           "titleConcepts": "Demander à l'IA des brouillons de concepts · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Missions ouvertes",
         "pageSubtitle": "Prends une mission pour commencer son montage. Elle passe alors dans Mes missions.",
         "open": "Ouvertes : {count}",
-        "claim": "Prendre",
+        "claim": "Prendre la mission",
         "due": "Échéance {date}",
         "empty": "Aucune mission ouverte. Les nouvelles missions apparaissent ici quand des rushs sont validés.",
         "viewAll": "Voir toutes les missions ouvertes"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Où tu es",
         "back": "Retour",
         "steps": "Étapes de cette mission",
-        "start": "Commencer le montage",
         "giveBack": "Rendre",
         "downloadAll": "Tout télécharger · {size}",
         "download": "Télécharger",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Le script a changé le {date}. Tu vois ici la nouvelle version.",
         "onHold": "En pause : en attente d'une nouvelle validation des rushs du créateur.",
         "scriptRemoved": "Ce script a été retiré du brief du créateur. La mission est en pause.",
-        "preview": "Tu consultes une mission ouverte. Commence le montage pour télécharger ses fichiers.",
+        "preview": "Tu consultes une mission ouverte. Prends la mission pour télécharger ses fichiers.",
         "clips": "Clips : {count}",
         "adsToDeliver": "Publicités à livrer : {count}",
         "scriptTitle": "Script et rushs validés",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Fichiers de cette mission",
-        "claimFirst": "Commence le montage de cette mission pour télécharger ses fichiers.",
+        "claimFirst": "Prends la mission pour télécharger ses fichiers.",
         "extras": "Fichiers supplémentaires du créateur",
         "noExtras": "Aucun fichier supplémentaire.",
         "kit": "Kit de marque",
@@ -3601,7 +3640,8 @@
           "photo": "Photo",
           "audio": "Audio",
           "video": "Vidéo"
-        }
+        },
+        "hidden": "Prends la mission pour voir les clips"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Supprimer",
         "label": "Ta question",
         "send": "Envoyer",
-        "claimFirst": "Commence le montage de cette mission pour poser une question.",
+        "claimFirst": "Prends la mission pour poser une question.",
         "sharedWithEditor": "Partagé avec le monteur",
         "sharedWithAgency": "Partagé avec l'agence"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Livrables",
+        "partEditor": "1. Du monteur",
+        "partClient": "2. Au client",
         "editorSub": "Les publicités de vos propres missions, avec les totaux de chaque vague. Lecture seule.",
         "agencySub": "Toutes les pubs de cette vague, regroupées par créateur.",
         "wave": "Vague",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} créateur | {count} créateurs"
       },
       "review": {
-        "title": "Revoir les publicités",
+        "title": "Relecture du montage",
         "back": "Retour au montage de la vague",
         "approvedOf": "Pubs approuvées : {approved} sur {total}",
         "allApproved": "Toutes les publicités de cette mission sont approuvées.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Pubs : en revue",
           "changes_requested": "Pubs : modifications demandées",
-          "partly": "Pubs : {approved} sur {total} approuvées",
-          "approved": "Pubs : approuvées"
+          "partly": "Pubs : {approved} sur {total} approuvées par l'agence",
+          "approved": "Pubs : approuvées par l'agence"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Pas décidé"
         },
         "batch": {
-          "title": "Lot client",
+          "title": "Relecture du client",
+          "pageTitle": "Relecture du client: {batch}",
           "sub": "Ce que la marque a reçu, et ce qu’elle en a dit.",
           "back": "Retour aux livrables",
           "sentLine": "Envoyé {when} par {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Seuls {name} (montage) et votre équipe lisent ceci. Le client ne le voit jamais.",
           "answerNoteNoName": "Seuls le monteur et votre équipe lisent ceci. Le client ne le voit jamais."
         },
-        "openBatch": "Ouvrir le lot {batch}"
+        "openBatch": "Ouvrir le lot {batch}",
+        "allApproved": "{count} publicité approuvée par le client le {date} | Les {count} publicités approuvées par le client le {date}"
       },
       "progress": {
         "title": "Avancement",

@@ -80,6 +80,10 @@ const footageItems = computed<number[]>(() =>
 const footageView = computed(() => footageChip(props.card.attributes.footage))
 // PL-7.3 walk C5: the "Ads: …" chip, only when the server sent the `ads` line (wave board, editing flag on, a job in review). It sits
 // on its own line under the status row: that row does not wrap, and a fourth chip cut the texts (seen in the browser at 1600 px).
+// Staging walk C6: where the brief stands, on a line of its own for the same reason. Only with the hand-off on and a brief sent.
+const briefLines = computed(() =>
+  props.card.attributes.brief === undefined ? [] : [props.card.attributes.brief.state],
+)
 const adsLines = computed(() =>
   props.card.attributes.ads === undefined ? [] : [props.card.attributes.ads],
 )
@@ -277,6 +281,17 @@ const dueInfo = computed<DueInfo | null>(() => {
           </span>
         </div>
 
+        <div v-for="b in briefLines" :key="`brief-${b}`" class="mt-2">
+          <v-chip
+            size="x-small"
+            variant="tonal"
+            :color="b === 'acknowledged' ? 'success' : 'primary'"
+            :data-test="`board-card-brief-${card.id}`"
+            :data-brief="b"
+          >
+            {{ t(`app.campaigns.board.card.brief.${b}`) }}
+          </v-chip>
+        </div>
         <div v-for="a in adsLines" :key="`ads-${a.state}`" class="mt-2">
           <v-chip
             size="x-small"

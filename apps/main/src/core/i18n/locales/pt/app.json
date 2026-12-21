@@ -797,7 +797,11 @@
           "removed": "Atribuição removida",
           "daysLeft": "{n}d restantes",
           "dueToday": "Vence hoje",
-          "overdue": "Atrasado"
+          "overdue": "Atrasado",
+          "brief": {
+            "sent": "Briefing enviado",
+            "acknowledged": "Briefing confirmado"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Convite aceite",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Pede-se aos clientes que partilhem ficheiros Figma com este endereço.",
         "invalidPartner": "Use de 5 a 24 dígitos.",
         "invalidEmail": "Introduza um endereço de e-mail válido."
+      },
+      "ai": {
+        "title": "IA",
+        "used": "Usado este mês: {used} de {limit}",
+        "usedNoLimit": "Usado este mês: {used}. Não há limite mensal definido."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Guiões: {approved} de {count} aprovados",
           "none": "Guiões: ainda nenhum",
           "client": {
-            "approved": "Cliente: aprovado",
-            "not_this_one": "Cliente: este não",
-            "awaiting": "Cliente: em espera"
+            "approved": "Criador: aprovado pelo cliente",
+            "not_this_one": "Criador: não escolhido pelo cliente",
+            "awaiting": "Criador: à espera do cliente"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Enviar o briefing a {name}",
           "who": "{name} é avisado e os guiões abaixo seguem como a marca os aprovou.",
-          "untold": "{name} candidatou-se e ainda não foi avisado. Ao enviar o brief, fica a saber que está confirmado.",
+          "untold": "{name} candidatou-se e ainda não foi avisado. Ao enviar o brief, fica a saber que está confirmado e recebe os guiões abaixo como a marca os aprovou.",
           "scripts": "Guiões que vão ser enviados",
           "scriptLine": "Guião {number}, versão {version}",
           "notApproved": "Ainda não aprovado.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "O briefing foi enviado há instantes. Aguarde alguns minutos antes de o enviar novamente.",
           "locked": "Bloqueado desde que o briefing foi enviado."
         },
-        "otherWork": "A trabalhar noutra campanha, {from} – {to}"
+        "otherWork": "A trabalhar noutra campanha, {from} – {to}",
+        "script": {
+          "ready": "Pronto para enviar ao criador",
+          "send": "Enviar briefing a {name}"
+        },
+        "editing": {
+          "label": "Edição",
+          "script": "Guião {n}",
+          "pool": "Na bolsa aberta",
+          "withEditor": "Com {name}",
+          "withEditorUnnamed": "Com um editor",
+          "inReview": "Edições para rever",
+          "approved": "Edições aprovadas",
+          "onHold": "À espera de um novo clipe",
+          "open": "Abrir a edição"
+        },
+        "detail": {
+          "adsEditor": "Anúncios do editor",
+          "adsClient": "Anúncios com o cliente",
+          "client": {
+            "with_client": "À espera do cliente: {count} anúncio | À espera do cliente: {count} anúncios",
+            "changes": "Alterações pedidas em {count} anúncio | Alterações pedidas em {count} anúncios",
+            "approved": "Aprovado pelo cliente: {count} anúncio | Aprovados pelo cliente: {count} anúncios"
+          }
+        }
       },
       "footage": {
         "title": "{name} · material",
@@ -3051,7 +3084,15 @@
           "video": "Vídeo",
           "voice": "Voz"
         },
-        "approvedCount": "{approved} de {total} aprovados"
+        "approvedCount": "{approved} de {total} aprovados",
+        "refilmed": {
+          "tag": "Gravado de novo",
+          "asked": "Pediste:",
+          "earlier": "Clipe anterior",
+          "askedOn": "Nova gravação pedida em {date}",
+          "play": "Reproduzir o clipe anterior",
+          "cannotPlay": "Este navegador não consegue reproduzir o clipe anterior."
+        }
       },
       "ai": {
         "button": "Rascunho de IA",
@@ -3098,7 +3139,6 @@
           "upload": "Carregar um PDF",
           "uploading": "A carregar {percent}%",
           "replaces": "Os rascunhos sobre os quais ninguém decidiu são substituídos pelos novos.",
-          "used": "Usado este mês: {used} de {limit}",
           "nearlyUsed": "Quase todo o orçamento de IA deste mês foi usado.",
           "submit": "Pedir",
           "titleConcepts": "Pedir à IA rascunhos de conceitos · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Bolsa aberta",
         "pageSubtitle": "Assuma um trabalho para começar a editá-lo. Depois passa para Os meus trabalhos.",
         "open": "Abertos: {count}",
-        "claim": "Assumir",
+        "claim": "Assumir o trabalho",
         "due": "Prazo {date}",
         "empty": "A bolsa está vazia. Novos trabalhos aparecem aqui quando as filmagens são aprovadas.",
         "viewAll": "Ver todos os trabalhos abertos"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Onde está",
         "back": "Voltar",
         "steps": "Etapas deste trabalho",
-        "start": "Começar a editar",
         "giveBack": "Devolver",
         "downloadAll": "Descarregar tudo · {size}",
         "download": "Descarregar",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "O guião mudou em {date}. O que vê aqui é a nova versão.",
         "onHold": "Em pausa: a aguardar que as filmagens do criador sejam aprovadas de novo.",
         "scriptRemoved": "Este guião foi retirado do briefing do criador. O trabalho está em pausa.",
-        "preview": "Está a ver um trabalho da bolsa aberta. Comece a editar para descarregar os ficheiros.",
+        "preview": "Estás a ver um trabalho da bolsa aberta. Assume o trabalho para transferir os ficheiros.",
         "clips": "Clipes: {count}",
         "adsToDeliver": "Anúncios a entregar: {count}",
         "scriptTitle": "Guião e filmagens aprovadas",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Ficheiros deste trabalho",
-        "claimFirst": "Comece a editar este trabalho para descarregar os ficheiros.",
+        "claimFirst": "Assume o trabalho para transferir os ficheiros.",
         "extras": "Ficheiros extra do criador",
         "noExtras": "Sem ficheiros extra.",
         "kit": "Kit da marca",
@@ -3601,7 +3640,8 @@
           "photo": "Foto",
           "audio": "Áudio",
           "video": "Vídeo"
-        }
+        },
+        "hidden": "Assume o trabalho para ver os clipes"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Remover",
         "label": "A sua pergunta",
         "send": "Enviar",
-        "claimFirst": "Comece a editar este trabalho para fazer uma pergunta.",
+        "claimFirst": "Assume o trabalho para fazer uma pergunta.",
         "sharedWithEditor": "Partilhado com o editor",
         "sharedWithAgency": "Partilhado com a agência"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Entregáveis",
+        "partEditor": "1. Do editor",
+        "partClient": "2. Para o cliente",
         "editorSub": "Os anúncios dos seus próprios trabalhos, com os totais de cada vaga. Só de leitura.",
         "agencySub": "Todos os anúncios desta vaga, agrupados por criador.",
         "wave": "Vaga",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} criador | {count} criadores"
       },
       "review": {
-        "title": "Rever anúncios",
+        "title": "Revisão da edição",
         "back": "Voltar à edição da vaga",
         "approvedOf": "Anúncios aprovados: {approved} de {total}",
         "allApproved": "Todos os anúncios deste trabalho estão aprovados.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Anúncios: em revisão",
           "changes_requested": "Anúncios: alterações pedidas",
-          "partly": "Anúncios: {approved} de {total} aprovados",
-          "approved": "Anúncios: aprovados"
+          "partly": "Anúncios: {approved} de {total} aprovados pela agência",
+          "approved": "Anúncios: aprovados pela agência"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Por decidir"
         },
         "batch": {
-          "title": "Lote do cliente",
+          "title": "Revisão do cliente",
+          "pageTitle": "Revisão do cliente: {batch}",
           "sub": "O que a marca tem e o que disse.",
           "back": "Voltar aos entregáveis",
           "sentLine": "Enviado {when} por {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Só {name} (edição) e a vossa equipa leem isto. O cliente nunca o vê.",
           "answerNoteNoName": "Só o editor e a vossa equipa leem isto. O cliente nunca o vê."
         },
-        "openBatch": "Abrir o lote {batch}"
+        "openBatch": "Abrir o lote {batch}",
+        "allApproved": "{count} anúncio aprovado pelo cliente em {date} | Os {count} anúncios aprovados pelo cliente em {date}"
       },
       "progress": {
         "title": "Progresso",

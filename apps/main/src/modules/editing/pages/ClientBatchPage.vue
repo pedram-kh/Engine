@@ -231,7 +231,11 @@ onMounted(async () => {
 <template>
   <div v-if="on" class="agency-page agency-page--snug" data-test="client-batch-page">
     <AgencyPageHeader
-      :title="batch ? batch.name : t('app.editing.client.batch.title')"
+      :title="
+        batch
+          ? t('app.editing.client.batch.pageTitle', { batch: batch.name })
+          : t('app.editing.client.batch.title')
+      "
       :subtitle="t('app.editing.client.batch.sub')"
       title-test="client-batch-heading"
     >

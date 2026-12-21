@@ -762,13 +762,26 @@
         "said": "Opomba za agencijo",
         "saidHint": "Na primer, če ste repliko povedali drugače.",
         "submit": "Oddaj posnetke",
+        "submitAgain": "Pošlji znova",
+        "confirm": {
+          "title": "Oddati {count} posnetek? | Oddati posnetke ({count})?",
+          "titleAgain": "Poslati {count} nov posnetek? | Poslati nove posnetke ({count})?",
+          "body": "Potem jih ne morete več zamenjati.",
+          "bodyOne": "Potem ga ne morete več zamenjati."
+        },
+        "done": {
+          "title": "Posnetki oddani",
+          "titleAgain": "Novi posnetki poslani",
+          "count": "Posnetki pri agenciji: {count}. | Posnetki pri agenciji: {count}.",
+          "next": "Agencija si ogleda vsak posnetek. Če kateri potrebuje nov poskus, dobite obvestilo in ga lahko naložite tukaj.",
+          "close": "Končano"
+        },
         "need": "Pred oddajo dodajte video ali glasovno datoteko za vsak uvod in vrstico (še prazno: {count}).",
         "submittedNotice": "Posnetki so oddani. Agencija jih bo pogledala.",
         "approvedNotice": "Vaši posnetki so odobreni. Hvala.",
         "refilmNotice": "Agencija vas prosi, da nekaj posnetkov posnamete znova. Odprite označene posnetke in naložite nov posnetek.",
         "loadFailed": "Vaših posnetkov ni bilo mogoče naložiti.",
         "broll": {
-          "title": "Nekateri B-roll kadri so prazni",
           "body": "{count} B-roll kadrov še nima posnetka. Oddate lahko tudi brez njih.",
           "back": "Nazaj",
           "confirm": "Vseeno oddaj"

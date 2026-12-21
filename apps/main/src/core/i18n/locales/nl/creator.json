@@ -762,13 +762,26 @@
         "said": "Notitie voor het bureau",
         "saidHint": "Bijvoorbeeld als je de regel anders hebt gezegd.",
         "submit": "Beeldmateriaal indienen",
+        "submitAgain": "Opnieuw versturen",
+        "confirm": {
+          "title": "{count} clip indienen? | {count} clips indienen?",
+          "titleAgain": "{count} nieuwe clip versturen? | {count} nieuwe clips versturen?",
+          "body": "Daarna kun je ze niet meer vervangen.",
+          "bodyOne": "Daarna kun je hem niet meer vervangen."
+        },
+        "done": {
+          "title": "Beeldmateriaal ingediend",
+          "titleAgain": "Nieuwe clips verstuurd",
+          "count": "{count} clip is bij het bureau. | {count} clips zijn bij het bureau.",
+          "next": "Ze bekijken elke clip. Is er een nieuwe take nodig, dan krijg je bericht en kun je die hier uploaden.",
+          "close": "Klaar"
+        },
         "need": "Voeg voor elke hook en regel een video of een stembestand toe voordat je indient ({count} nog leeg).",
         "submittedNotice": "Beeldmateriaal ingediend. Het bureau kijkt ernaar.",
         "approvedNotice": "Je beeldmateriaal is goedgekeurd. Bedankt.",
         "refilmNotice": "Het bureau vraagt je enkele clips opnieuw te filmen. Open de gemarkeerde clips en upload een nieuwe take.",
         "loadFailed": "Je beeldmateriaal kon niet worden geladen.",
         "broll": {
-          "title": "Sommige B-roll-shots zijn leeg",
           "body": "{count} B-roll-shots hebben nog geen clip. Je kunt toch indienen.",
           "back": "Terug",
           "confirm": "Toch indienen"

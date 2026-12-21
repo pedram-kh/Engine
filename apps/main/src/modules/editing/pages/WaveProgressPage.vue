@@ -12,6 +12,7 @@ import { useAgencyStore } from '@/core/stores/useAgencyStore'
 import AgencyPageHeader from '@/modules/agency/components/AgencyPageHeader.vue'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { progressApi, type WaveProgressPicture } from '@/modules/editing/api/progress.api'
+import AdsApprovedLine from '@/modules/editing/components/AdsApprovedLine.vue'
 import ProgressNextBar from '@/modules/editing/progress/ProgressNextBar.vue'
 import ProgressRail from '@/modules/editing/progress/ProgressRail.vue'
 
@@ -86,6 +87,12 @@ onMounted(async () => {
         </v-btn>
       </div>
       <template v-else-if="data">
+        <AdsApprovedLine
+          v-for="a in data.client_approved ? [data.client_approved] : []"
+          :key="a.approved_at"
+          class="mb-4"
+          :approved="a"
+        />
         <ProgressNextBar :next="data.next" :brand-id="brandUlid" :wave-id="waveUlid" />
 
         <section class="agency-card mt-4" aria-labelledby="wave-progress-where">

@@ -24,7 +24,7 @@ import { useI18n } from 'vue-i18n'
 import { brandFilesApi } from '@/modules/brands/api/brandFiles.api'
 import { aiApi } from '../api/ai.api'
 import { strategyApi } from '../api/strategy.api'
-import { aiErrorMessage, blockedBy, closedReason, dollars, reasonText } from '../aiLogic'
+import { aiErrorMessage, blockedBy, closedReason, reasonText } from '../aiLogic'
 import type { AiDrafts } from '../composables/useAiDrafts'
 import { MENU_PROPS } from '../constants'
 import AiProductField from './AiProductField.vue'
@@ -183,15 +183,6 @@ function size(bytes: number): string {
 const blocked = computed(() => {
   const code = blockedBy(status.value, closedReason(ai))
   return code === null ? null : reasonText(code, t, locale.value, kind)
-})
-const used = computed(() => {
-  const b = status.value?.budget
-  return b === undefined || b.used_cents === null || b.limit_cents === null
-    ? null
-    : t('app.strategy.ai.ask.used', {
-        used: dollars(b.used_cents, locale.value),
-        limit: dollars(b.limit_cents, locale.value),
-      })
 })
 
 async function load(): Promise<void> {
@@ -508,7 +499,6 @@ defineExpose({ upload })
         <p v-if="ai.drafts.value.length > 0" class="ai-ask__p" data-test="ai-ask-replaces">
           {{ t('app.strategy.ai.ask.replaces') }}
         </p>
-        <p v-if="used" class="ai-ask__p ai-ask__p--small" data-test="ai-ask-used">{{ used }}</p>
       </v-card-text>
 
       <v-alert

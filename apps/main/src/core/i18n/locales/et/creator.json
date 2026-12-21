@@ -762,13 +762,26 @@
         "said": "Märkus agentuurile",
         "saidHint": "Näiteks kui ütlesid lause teisiti.",
         "submit": "Esita materjal",
+        "submitAgain": "Saada uuesti",
+        "confirm": {
+          "title": "Kas esitada {count} klipp? | Kas esitada {count} klippi?",
+          "titleAgain": "Kas saata {count} uus klipp? | Kas saata {count} uut klippi?",
+          "body": "Pärast ei saa te neid enam asendada.",
+          "bodyOne": "Pärast ei saa te seda enam asendada."
+        },
+        "done": {
+          "title": "Materjal esitatud",
+          "titleAgain": "Uued klipid saadetud",
+          "count": "Agentuuri käes on {count} klipp. | Agentuuri käes on {count} klippi.",
+          "next": "Nad vaatavad iga klipi üle. Kui mõni vajab uut võtet, saate teate ja saate selle siin üles laadida.",
+          "close": "Valmis"
+        },
         "need": "Lisa enne esitamist igale konksule ja reale video või häälefail (tühje on veel {count}).",
         "submittedNotice": "Materjal esitatud. Agentuur vaatab selle üle.",
         "approvedNotice": "Teie materjal on kinnitatud. Aitäh.",
         "refilmNotice": "Agentuur palub mõned klipid uuesti filmida. Avage märgitud klipid ja laadige üles uus võte.",
         "loadFailed": "Teie materjali ei õnnestunud laadida.",
         "broll": {
-          "title": "Mõned B-roll-kaadrid on tühjad",
           "body": "{count} B-roll-kaadril pole veel klippi. Võite esitada ka ilma nendeta.",
           "back": "Tagasi",
           "confirm": "Esita ikkagi"

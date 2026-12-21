@@ -762,13 +762,26 @@
         "said": "Anteckning till byrån",
         "saidHint": "Till exempel om du sade repliken annorlunda.",
         "submit": "Skicka in material",
+        "submitAgain": "Skicka igen",
+        "confirm": {
+          "title": "Skicka in {count} klipp? | Skicka in {count} klipp?",
+          "titleAgain": "Skicka {count} nytt klipp? | Skicka {count} nya klipp?",
+          "body": "Du kan inte byta ut dem efteråt.",
+          "bodyOne": "Du kan inte byta ut det efteråt."
+        },
+        "done": {
+          "title": "Materialet är inskickat",
+          "titleAgain": "De nya klippen är skickade",
+          "count": "{count} klipp är hos byrån. | {count} klipp är hos byrån.",
+          "next": "De tittar på varje klipp. Om något behöver filmas om får du ett meddelande och kan ladda upp det här.",
+          "close": "Klart"
+        },
         "need": "Lägg till en video eller en röstfil för varje hook och rad innan du skickar in ({count} är fortfarande tomma).",
         "submittedNotice": "Materialet är inskickat. Byrån tittar på det.",
         "approvedNotice": "Ditt material är godkänt. Tack.",
         "refilmNotice": "Byrån har bett dig filma om några klipp. Öppna de markerade klippen och ladda upp en ny tagning.",
         "loadFailed": "Ditt material kunde inte laddas.",
         "broll": {
-          "title": "Vissa B-roll-bilder är tomma",
           "body": "{count} B-roll-bilder saknar klipp. Du kan ändå skicka in.",
           "back": "Tillbaka",
           "confirm": "Skicka in ändå"

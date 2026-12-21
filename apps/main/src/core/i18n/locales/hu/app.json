@@ -797,7 +797,11 @@
           "removed": "Removed assignment",
           "daysLeft": "{n}d left",
           "dueToday": "Due today",
-          "overdue": "Overdue"
+          "overdue": "Overdue",
+          "brief": {
+            "sent": "Brief elküldve",
+            "acknowledged": "Brief visszaigazolva"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Meghívás elfogadva",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Az ügyfelektől azt kérjük, hogy erre a címre osszák meg a Figma-fájlokat.",
         "invalidPartner": "Használjon 5–24 számjegyet.",
         "invalidEmail": "Adjon meg érvényes e-mail-címet."
+      },
+      "ai": {
+        "title": "MI",
+        "used": "Felhasználva ebben a hónapban: {used} / {limit}",
+        "usedNoLimit": "Ebben a hónapban felhasználva: {used}. Nincs havi keret megadva."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Forgatókönyvek: {approved}/{count} jóváhagyva",
           "none": "Forgatókönyvek: még nincs",
           "client": {
-            "approved": "Ügyfél: jóváhagyta",
-            "not_this_one": "Ügyfél: nem ez",
-            "awaiting": "Ügyfél: vár"
+            "approved": "Alkotó: az ügyfél jóváhagyta",
+            "not_this_one": "Alkotó: az ügyfél nem választotta",
+            "awaiting": "Alkotó: az ügyfélre vár"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Brief küldése neki: {name}",
           "who": "{name} értesítést kap, az alábbi forgatókönyvek pedig úgy mennek ki, ahogy a márka jóváhagyta őket.",
-          "untold": "{name} jelentkezett, és még nem kapott értesítést. A brief elküldésével megtudja, hogy megerősítették.",
+          "untold": "{name} jelentkezett, és még nem kapott értesítést. A brief elküldésével megtudja, hogy megerősítették, és megkapja az alábbi forgatókönyveket úgy, ahogy a márka jóváhagyta őket.",
           "scripts": "Elküldendő forgatókönyvek",
           "scriptLine": "{number}. forgatókönyv, {version}. verzió",
           "notApproved": "Még nincs jóváhagyva.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "A briefet az imént küldték el. Várj néhány percet, mielőtt újra elküldöd.",
           "locked": "Zárolva a brief elküldése óta."
         },
-        "otherWork": "Másik kampányon dolgozik, {from} – {to}"
+        "otherWork": "Másik kampányon dolgozik, {from} – {to}",
+        "script": {
+          "ready": "Kész elküldeni az alkotónak",
+          "send": "Brief küldése: {name}"
+        },
+        "editing": {
+          "label": "Vágás",
+          "script": "{n}. forgatókönyv",
+          "pool": "A nyitott munkák között",
+          "withEditor": "Nála: {name}",
+          "withEditorUnnamed": "Egy vágónál",
+          "inReview": "Ellenőrzésre váró vágások",
+          "approved": "Vágások jóváhagyva",
+          "onHold": "Új klipre vár",
+          "open": "Vágás megnyitása"
+        },
+        "detail": {
+          "adsEditor": "Hirdetések a vágótól",
+          "adsClient": "Hirdetések az ügyfélnél",
+          "client": {
+            "with_client": "Az ügyfélre vár: {count} hirdetés | Az ügyfélre vár: {count} hirdetés",
+            "changes": "Módosítást kértek: {count} hirdetés | Módosítást kértek: {count} hirdetés",
+            "approved": "Az ügyfél jóváhagyta: {count} hirdetés | Az ügyfél jóváhagyta: {count} hirdetés"
+          }
+        }
       },
       "footage": {
         "title": "{name} · felvételek",
@@ -3051,7 +3084,15 @@
           "video": "Videó",
           "voice": "Hang"
         },
-        "approvedCount": "{approved} / {total} jóváhagyva"
+        "approvedCount": "{approved} / {total} jóváhagyva",
+        "refilmed": {
+          "tag": "Újraforgatva",
+          "asked": "Ezt kérted:",
+          "earlier": "Korábbi klip",
+          "askedOn": "Újraforgatás kérve: {date}",
+          "play": "Korábbi klip lejátszása",
+          "cannotPlay": "Ez a böngésző nem tudja lejátszani a korábbi klipet."
+        }
       },
       "ai": {
         "button": "MI-vázlat",
@@ -3098,7 +3139,6 @@
           "upload": "PDF feltöltése",
           "uploading": "Feltöltés {percent}%",
           "replaces": "Azokat a vázlatokat, amelyekről még nem döntött senki, az újak váltják fel.",
-          "used": "Felhasználva ebben a hónapban: {used} / {limit}",
           "nearlyUsed": "Az e havi MI-keret nagy része elfogyott.",
           "submit": "Kérés",
           "titleConcepts": "Koncepcióvázlatok kérése az MI-től · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Nyitott munkák",
         "pageSubtitle": "Vállalj el egy munkát, hogy elkezdd vágni. Ezután átkerül a Munkáim közé.",
         "open": "Nyitott: {count}",
-        "claim": "Elvállalom",
+        "claim": "Munka elvállalása",
         "due": "Határidő: {date}",
         "empty": "Nincs nyitott munka. Az új munkák itt jelennek meg, amikor felvételeket hagynak jóvá.",
         "viewAll": "Összes nyitott munka megtekintése"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Hol vagy",
         "back": "Vissza",
         "steps": "A munka lépései",
-        "start": "Vágás indítása",
         "giveBack": "Visszaadás",
         "downloadAll": "Minden letöltése · {size}",
         "download": "Letöltés",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "A forgatókönyv megváltozott: {date}. Itt az új verziót látod.",
         "onHold": "Felfüggesztve: az alkotó felvételeinek újbóli jóváhagyására vár.",
         "scriptRemoved": "Ezt a forgatókönyvet kivették az alkotó briefjéből. A munka fel van függesztve.",
-        "preview": "Egy nyitott munkát nézel. Kezdd el a vágást, hogy letölthesd a fájljait.",
+        "preview": "Egy nyitott munkát nézel. Vállald el a munkát a fájljai letöltéséhez.",
         "clips": "Klipek: {count}",
         "adsToDeliver": "Leszállítandó hirdetések: {count}",
         "scriptTitle": "Forgatókönyv és jóváhagyott felvételek",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "A munka fájljai",
-        "claimFirst": "Kezdd el a munka vágását, hogy letölthesd a fájljait.",
+        "claimFirst": "Vállald el a munkát a fájljai letöltéséhez.",
         "extras": "Az alkotó további fájljai",
         "noExtras": "Nincsenek további fájlok.",
         "kit": "Márkacsomag",
@@ -3601,7 +3640,8 @@
           "photo": "Fotó",
           "audio": "Hang",
           "video": "Videó"
-        }
+        },
+        "hidden": "Vállald el a munkát, hogy lásd a klipeket"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Eltávolítás",
         "label": "A kérdésed",
         "send": "Küldés",
-        "claimFirst": "Kezdd el a munka vágását, hogy kérdést tehess fel.",
+        "claimFirst": "Vállald el a munkát, hogy kérdezhess.",
         "sharedWithEditor": "Megosztva a vágóval",
         "sharedWithAgency": "Megosztva az ügynökséggel"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Leadandók",
+        "partEditor": "1. A vágótól",
+        "partClient": "2. Az ügyfélnek",
         "editorSub": "A saját munkáid hirdetései, minden hullám összesített számaival. Csak olvasható.",
         "agencySub": "A hullám összes hirdetése, alkotók szerint csoportosítva.",
         "wave": "Hullám",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} alkotó | {count} alkotó"
       },
       "review": {
-        "title": "Hirdetések ellenőrzése",
+        "title": "Vágás ellenőrzése",
         "back": "Vissza a hullám vágásához",
         "approvedOf": "Jóváhagyott hirdetések: {approved}/{total}",
         "allApproved": "A munka minden hirdetése jóvá van hagyva.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Hirdetések: ellenőrzés alatt",
           "changes_requested": "Hirdetések: módosítást kértek",
-          "partly": "Hirdetések: jóváhagyva {approved}/{total}",
-          "approved": "Hirdetések: jóváhagyva"
+          "partly": "Hirdetések: az ügynökség jóváhagyta {approved}/{total}",
+          "approved": "Hirdetések: az ügynökség jóváhagyta"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Nincs döntés"
         },
         "batch": {
-          "title": "Ügyfélcsomag",
+          "title": "Ügyfél ellenőrzése",
+          "pageTitle": "Ügyfél ellenőrzése: {batch}",
           "sub": "Mi van a márkánál, és mit mondott.",
           "back": "Vissza az anyagokhoz",
           "sentLine": "Elküldve: {when}, küldte: {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Ezt csak {name} (vágó) és az önök csapata olvassa. Az ügyfél soha nem látja.",
           "answerNoteNoName": "Ezt csak a vágó és az önök csapata olvassa. Az ügyfél soha nem látja."
         },
-        "openBatch": "Csomag megnyitása: {batch}"
+        "openBatch": "Csomag megnyitása: {batch}",
+        "allApproved": "Az ügyfél jóváhagyta a hirdetést ({count}): {date} | Az ügyfél mind a(z) {count} hirdetést jóváhagyta: {date}"
       },
       "progress": {
         "title": "Haladás",

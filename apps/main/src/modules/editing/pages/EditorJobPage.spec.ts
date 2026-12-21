@@ -108,6 +108,12 @@ describe('EditorJobPage', () => {
     expect(wrapper.find('[data-test="editor-block-line-2"]').text()).toContain('All ads')
   })
 
+  it('C11: my own job has no closed tile (control)', async () => {
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    expect(wrapper.find('[data-test="editing-clip-play-CLIP1"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test^="editing-clip-hidden-"]').exists()).toBe(false)
+  })
+
   it('puts each approved clip beside its block', async () => {
     const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
     expect(
@@ -250,7 +256,11 @@ describe('EditorJobPage', () => {
       }),
     )
     const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
-    expect(wrapper.find('[data-test="editor-job-start"]').exists()).toBe(true)
+    // Staging walk C11: one word for claiming, and the closed tiles say what opens them.
+    expect(wrapper.get('[data-test="editor-job-start"]').text()).toBe('Claim job')
+    expect(wrapper.get('[data-test="editing-clip-hidden-CLIP1"]').text()).toBe(
+      'Claim the job to see the clips',
+    )
     expect(wrapper.find('[data-test="editor-job-preview"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="editor-job-download-all"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="editing-clip-download-CLIP1"]').exists()).toBe(false)

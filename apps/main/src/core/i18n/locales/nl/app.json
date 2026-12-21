@@ -797,7 +797,11 @@
           "removed": "Verwijderde opdracht",
           "daysLeft": "{n}d over",
           "dueToday": "Vandaag deadline",
-          "overdue": "Verlopen"
+          "overdue": "Verlopen",
+          "brief": {
+            "sent": "Brief verstuurd",
+            "acknowledged": "Brief bevestigd"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Uitnodiging geaccepteerd",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Klanten wordt gevraagd Figma-bestanden met dit adres te delen.",
         "invalidPartner": "Gebruik 5 tot 24 cijfers.",
         "invalidEmail": "Voer een geldig e-mailadres in."
+      },
+      "ai": {
+        "title": "Kunstmatige intelligentie",
+        "used": "Gebruikt deze maand: {used} van {limit}",
+        "usedNoLimit": "Deze maand gebruikt: {used}. Er is geen maandlimiet ingesteld."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Scripts: {approved} van {count} goedgekeurd",
           "none": "Scripts: nog geen",
           "client": {
-            "approved": "Klant: goedgekeurd",
-            "not_this_one": "Klant: deze niet",
-            "awaiting": "Klant: wacht"
+            "approved": "Creator: goedgekeurd door de klant",
+            "not_this_one": "Creator: niet gekozen door de klant",
+            "awaiting": "Creator: wacht op de klant"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "De brief versturen naar {name}",
           "who": "{name} krijgt bericht en de scripts hieronder gaan zoals het merk ze heeft goedgekeurd.",
-          "untold": "{name} heeft zich aangemeld en weet het nog niet. Met de brief hoort deze persoon dat de deelname bevestigd is.",
+          "untold": "{name} heeft zich aangemeld en weet het nog niet. Met de brief hoort deze persoon dat de deelname bevestigd is en krijgt die de scripts hieronder zoals het merk ze heeft goedgekeurd.",
           "scripts": "Scripts die worden verstuurd",
           "scriptLine": "Script {number}, versie {version}",
           "notApproved": "Nog niet goedgekeurd.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "De brief is net verstuurd. Wacht een paar minuten voordat je hem opnieuw verstuurt.",
           "locked": "Vergrendeld sinds de brief is verstuurd."
         },
-        "otherWork": "Werkt aan een andere campagne, {from} – {to}"
+        "otherWork": "Werkt aan een andere campagne, {from} – {to}",
+        "script": {
+          "ready": "Klaar om naar de creator te sturen",
+          "send": "Brief versturen naar {name}"
+        },
+        "editing": {
+          "label": "Montage",
+          "script": "Script {n}",
+          "pool": "In de open pool",
+          "withEditor": "Bij {name}",
+          "withEditorUnnamed": "Bij een editor",
+          "inReview": "Montages te beoordelen",
+          "approved": "Montages goedgekeurd",
+          "onHold": "Wacht op een nieuwe clip",
+          "open": "Montage openen"
+        },
+        "detail": {
+          "adsEditor": "Ads van de editor",
+          "adsClient": "Ads bij de klant",
+          "client": {
+            "with_client": "Wacht op de klant: {count} ad | Wacht op de klant: {count} ads",
+            "changes": "Wijzigingen gevraagd bij {count} ad | Wijzigingen gevraagd bij {count} ads",
+            "approved": "Goedgekeurd door de klant: {count} ad | Goedgekeurd door de klant: {count} ads"
+          }
+        }
       },
       "footage": {
         "title": "{name} · beeldmateriaal",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Stem"
         },
-        "approvedCount": "{approved} van {total} goedgekeurd"
+        "approvedCount": "{approved} van {total} goedgekeurd",
+        "refilmed": {
+          "tag": "Opnieuw gefilmd",
+          "asked": "Je vroeg:",
+          "earlier": "Eerdere clip",
+          "askedOn": "Opnieuw filmen gevraagd op {date}",
+          "play": "Eerdere clip afspelen",
+          "cannotPlay": "Deze browser kan de eerdere clip niet afspelen."
+        }
       },
       "ai": {
         "button": "AI-concept",
@@ -3098,7 +3139,6 @@
           "upload": "Een pdf uploaden",
           "uploading": "Uploaden {percent}%",
           "replaces": "De concepten waarover niemand heeft beslist, worden vervangen door de nieuwe.",
-          "used": "Gebruikt deze maand: {used} van {limit}",
           "nearlyUsed": "Het grootste deel van het AI-budget van deze maand is gebruikt.",
           "submit": "Vragen",
           "titleConcepts": "Vraag de AI om voorstellen voor concepten · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Open pool",
         "pageSubtitle": "Claim een opdracht om ermee te beginnen. Daarna staat hij bij Mijn opdrachten.",
         "open": "Open: {count}",
-        "claim": "Claimen",
+        "claim": "Opdracht claimen",
         "due": "Deadline {date}",
         "empty": "De pool is leeg. Nieuwe opdrachten verschijnen hier zodra beeldmateriaal is goedgekeurd.",
         "viewAll": "Alle open opdrachten bekijken"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Waar je bent",
         "back": "Terug",
         "steps": "Stappen van deze opdracht",
-        "start": "Beginnen met bewerken",
         "giveBack": "Teruggeven",
         "downloadAll": "Alles downloaden · {size}",
         "download": "Downloaden",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Het script is gewijzigd op {date}. Wat je hier ziet is de nieuwe versie.",
         "onHold": "In de wacht: het beeldmateriaal van de creator moet opnieuw worden goedgekeurd.",
         "scriptRemoved": "Dit script is uit de briefing van de creator gehaald. De opdracht staat in de wacht.",
-        "preview": "Je bekijkt een opdracht in de open pool. Begin met bewerken om de bestanden te downloaden.",
+        "preview": "Je bekijkt een opdracht in de open pool. Claim de opdracht om de bestanden te downloaden.",
         "clips": "Clips: {count}",
         "adsToDeliver": "Te leveren advertenties: {count}",
         "scriptTitle": "Script en goedgekeurd beeldmateriaal",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Bestanden voor deze opdracht",
-        "claimFirst": "Begin met het bewerken van deze opdracht om de bestanden te downloaden.",
+        "claimFirst": "Claim de opdracht om de bestanden te downloaden.",
         "extras": "Extra bestanden van de creator",
         "noExtras": "Geen extra bestanden.",
         "kit": "Brandkit",
@@ -3601,7 +3640,8 @@
           "photo": "Foto",
           "audio": "Audio",
           "video": "Video"
-        }
+        },
+        "hidden": "Claim de opdracht om de clips te zien"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Verwijderen",
         "label": "Je vraag",
         "send": "Versturen",
-        "claimFirst": "Begin met het bewerken van deze opdracht om een vraag te stellen.",
+        "claimFirst": "Claim de opdracht om een vraag te stellen.",
         "sharedWithEditor": "Gedeeld met de editor",
         "sharedWithAgency": "Gedeeld met het bureau"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Oplevering",
+        "partEditor": "1. Van de editor",
+        "partClient": "2. Naar de klant",
         "editorSub": "De ads van je eigen jobs, met de totalen van elke wave. Alleen-lezen.",
         "agencySub": "Alle ads van deze golf, gegroepeerd per creator.",
         "wave": "Wave",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} creator | {count} creators"
       },
       "review": {
-        "title": "Ads beoordelen",
+        "title": "Beoordeling van de montage",
         "back": "Terug naar de bewerking van de wave",
         "approvedOf": "Goedgekeurde ads: {approved} van {total}",
         "allApproved": "Alle ads van deze opdracht zijn goedgekeurd.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Ads: in beoordeling",
           "changes_requested": "Ads: wijzigingen gevraagd",
-          "partly": "Ads: {approved} van {total} goedgekeurd",
-          "approved": "Ads: goedgekeurd"
+          "partly": "Ads: {approved} van {total} goedgekeurd door het bureau",
+          "approved": "Ads: goedgekeurd door het bureau"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Niet beslist"
         },
         "batch": {
-          "title": "Klantbatch",
+          "title": "Beoordeling door de klant",
+          "pageTitle": "Beoordeling door de klant: {batch}",
           "sub": "Wat het merk heeft, en wat het zei.",
           "back": "Terug naar de deliverables",
           "sentLine": "Verstuurd {when} door {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Alleen {name}, de editor, en jullie team lezen dit. De klant ziet het nooit.",
           "answerNoteNoName": "Alleen de editor en jullie team lezen dit. De klant ziet het nooit."
         },
-        "openBatch": "Batch {batch} openen"
+        "openBatch": "Batch {batch} openen",
+        "allApproved": "{count} ad goedgekeurd door de klant op {date} | Alle {count} ads goedgekeurd door de klant op {date}"
       },
       "progress": {
         "title": "Voortgang",

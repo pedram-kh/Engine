@@ -797,7 +797,11 @@
           "removed": "Usunięte zadanie",
           "daysLeft": "{n}d pozostało",
           "dueToday": "Termin dziś",
-          "overdue": "Zalegające"
+          "overdue": "Zalegające",
+          "brief": {
+            "sent": "Brief wysłany",
+            "acknowledged": "Brief potwierdzony"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Zaproszenie przyjęte",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Klienci są proszeni o udostępnianie plików Figma na ten adres.",
         "invalidPartner": "Użyj od 5 do 24 cyfr.",
         "invalidEmail": "Podaj prawidłowy adres e-mail."
+      },
+      "ai": {
+        "title": "Sztuczna inteligencja",
+        "used": "Wykorzystano w tym miesiącu: {used} z {limit}",
+        "usedNoLimit": "Wykorzystano w tym miesiącu: {used}. Nie ustawiono limitu miesięcznego."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Skrypty: {approved} z {count} zatwierdzonych",
           "none": "Skrypty: jeszcze brak",
           "client": {
-            "approved": "Klient: zatwierdzony",
-            "not_this_one": "Klient: nie ten",
-            "awaiting": "Klient: czeka"
+            "approved": "Twórca: zatwierdzony przez klienta",
+            "not_this_one": "Twórca: niewybrany przez klienta",
+            "awaiting": "Twórca: czeka na klienta"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Wyślij brief do {name}",
           "who": "{name} dostaje powiadomienie, a skrypty poniżej wychodzą tak, jak zatwierdziła je marka.",
-          "untold": "{name} zgłosił(a) się i jeszcze nie został(a) poinformowany(-a). Wysłanie briefu poinformuje, że udział jest potwierdzony.",
+          "untold": "{name} zgłosił(a) się i jeszcze nie został(a) poinformowany(-a). Wysłanie briefu poinformuje, że udział jest potwierdzony, i przekaże skrypty poniżej tak, jak zatwierdziła je marka.",
           "scripts": "Skrypty, które zostaną wysłane",
           "scriptLine": "Skrypt {number}, wersja {version}",
           "notApproved": "Jeszcze niezatwierdzony.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Brief został wysłany chwilę temu. Poczekaj kilka minut przed ponownym wysłaniem.",
           "locked": "Zablokowane od wysłania briefu."
         },
-        "otherWork": "Pracuje przy innej kampanii, {from} – {to}"
+        "otherWork": "Pracuje przy innej kampanii, {from} – {to}",
+        "script": {
+          "ready": "Gotowe do wysłania twórcy",
+          "send": "Wyślij brief: {name}"
+        },
+        "editing": {
+          "label": "Montaż",
+          "script": "Scenariusz {n}",
+          "pool": "W otwartej puli",
+          "withEditor": "U: {name}",
+          "withEditorUnnamed": "U montażysty",
+          "inReview": "Montaże do recenzji",
+          "approved": "Montaże zatwierdzone",
+          "onHold": "Czeka na nowy klip",
+          "open": "Otwórz montaż"
+        },
+        "detail": {
+          "adsEditor": "Reklamy od montażysty",
+          "adsClient": "Reklamy u klienta",
+          "client": {
+            "with_client": "Czeka na klienta: {count} | Czeka na klienta: {count}",
+            "changes": "Poproszono o zmiany: {count} | Poproszono o zmiany: {count}",
+            "approved": "Zatwierdzone przez klienta: {count} | Zatwierdzone przez klienta: {count}"
+          }
+        }
       },
       "footage": {
         "title": "{name} · materiał",
@@ -3051,7 +3084,15 @@
           "video": "Wideo",
           "voice": "Głos"
         },
-        "approvedCount": "Zatwierdzono {approved} z {total}"
+        "approvedCount": "Zatwierdzono {approved} z {total}",
+        "refilmed": {
+          "tag": "Nagrany ponownie",
+          "asked": "Twoja prośba:",
+          "earlier": "Wcześniejszy klip",
+          "askedOn": "Poproszono o ponowne nagranie {date}",
+          "play": "Odtwórz wcześniejszy klip",
+          "cannotPlay": "Ta przeglądarka nie odtworzy wcześniejszego klipu."
+        }
       },
       "ai": {
         "button": "Szkic AI",
@@ -3098,7 +3139,6 @@
           "upload": "Prześlij PDF",
           "uploading": "Przesyłanie {percent}%",
           "replaces": "Szkice, o których nikt nie zdecydował, zostają zastąpione nowymi.",
-          "used": "Wykorzystano w tym miesiącu: {used} z {limit}",
           "nearlyUsed": "Większość budżetu AI na ten miesiąc jest wykorzystana.",
           "submit": "Poproś",
           "titleConcepts": "Poproś AI o szkice konceptów · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Otwarta pula",
         "pageSubtitle": "Weź zlecenie, aby zacząć je montować. Potem przejdzie do Moich zleceń.",
         "open": "Otwarte: {count}",
-        "claim": "Weź",
+        "claim": "Weź zlecenie",
         "due": "Termin {date}",
         "empty": "Pula jest pusta. Nowe zlecenia pojawiają się tutaj, gdy materiał zostanie zatwierdzony.",
         "viewAll": "Zobacz wszystkie otwarte zlecenia"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Gdzie jesteś",
         "back": "Wstecz",
         "steps": "Etapy tego zlecenia",
-        "start": "Zacznij montaż",
         "giveBack": "Oddaj",
         "downloadAll": "Pobierz wszystko · {size}",
         "download": "Pobierz",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Scenariusz zmienił się {date}. Widzisz tutaj nową wersję.",
         "onHold": "Wstrzymane: czekamy na ponowne zatwierdzenie materiału twórcy.",
         "scriptRemoved": "Ten scenariusz został usunięty z briefu twórcy. Zlecenie jest wstrzymane.",
-        "preview": "Oglądasz zlecenie z otwartej puli. Zacznij montaż, aby pobrać jego pliki.",
+        "preview": "Oglądasz zlecenie z otwartej puli. Weź zlecenie, aby pobrać jego pliki.",
         "clips": "Klipy: {count}",
         "adsToDeliver": "Reklamy do dostarczenia: {count}",
         "scriptTitle": "Scenariusz i zatwierdzony materiał",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Pliki do tego zlecenia",
-        "claimFirst": "Zacznij montaż tego zlecenia, aby pobrać jego pliki.",
+        "claimFirst": "Weź zlecenie, aby pobrać jego pliki.",
         "extras": "Dodatkowe pliki twórcy",
         "noExtras": "Brak dodatkowych plików.",
         "kit": "Brand kit",
@@ -3601,7 +3640,8 @@
           "photo": "Zdjęcie",
           "audio": "Dźwięk",
           "video": "Wideo"
-        }
+        },
+        "hidden": "Weź zlecenie, aby zobaczyć klipy"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Usuń",
         "label": "Twoje pytanie",
         "send": "Wyślij",
-        "claimFirst": "Zacznij montaż tego zlecenia, aby zadać pytanie.",
+        "claimFirst": "Weź zlecenie, aby zadać pytanie.",
         "sharedWithEditor": "Udostępnione montażyście",
         "sharedWithAgency": "Udostępnione agencji"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Materiały do oddania",
+        "partEditor": "1. Od montażysty",
+        "partClient": "2. Do klienta",
         "editorSub": "Reklamy z twoich własnych zleceń, z łącznymi liczbami każdej fali. Tylko do odczytu.",
         "agencySub": "Wszystkie reklamy tej fali, pogrupowane według twórców.",
         "wave": "Fala",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} twórca | twórcy: {count}"
       },
       "review": {
-        "title": "Recenzuj reklamy",
+        "title": "Recenzja montażu",
         "back": "Wróć do montażu fali",
         "approvedOf": "Zatwierdzone reklamy: {approved} z {total}",
         "allApproved": "Wszystkie reklamy tego zlecenia są zatwierdzone.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Reklamy: w przeglądzie",
           "changes_requested": "Reklamy: poproszono o zmiany",
-          "partly": "Reklamy: zatwierdzone {approved} z {total}",
-          "approved": "Reklamy: zatwierdzone"
+          "partly": "Reklamy: agencja zatwierdziła {approved} z {total}",
+          "approved": "Reklamy: zatwierdzone przez agencję"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Bez decyzji"
         },
         "batch": {
-          "title": "Paczka klienta",
+          "title": "Recenzja klienta",
+          "pageTitle": "Recenzja klienta: {batch}",
           "sub": "Co ma marka i co powiedziała.",
           "back": "Wróć do materiałów",
           "sentLine": "Wysłano {when}, wysłał(a) {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Czytają to tylko {name} (montaż) i Wasz zespół. Klient nigdy tego nie widzi.",
           "answerNoteNoName": "Czytają to tylko montażysta i Wasz zespół. Klient nigdy tego nie widzi."
         },
-        "openBatch": "Otwórz paczkę {batch}"
+        "openBatch": "Otwórz paczkę {batch}",
+        "allApproved": "Klient zatwierdził reklamę ({count}) {date} | Klient zatwierdził wszystkie reklamy ({count}) {date}"
       },
       "progress": {
         "title": "Postęp",

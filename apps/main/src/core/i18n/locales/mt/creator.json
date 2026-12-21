@@ -762,13 +762,26 @@
         "said": "Nota għall-aġenzija",
         "saidHint": "Pereżempju, jekk għedt il-linja b'mod differenti.",
         "submit": "Ibgħat il-filmati",
+        "submitAgain": "Erġa' ibgħat",
+        "confirm": {
+          "title": "Tibgħat {count} klip? | Tibgħat {count} klipep?",
+          "titleAgain": "Tibgħat {count} klip ġdid? | Tibgħat {count} klipep ġodda?",
+          "body": "Wara ma tkunx tista' tibdilhom.",
+          "bodyOne": "Wara ma tkunx tista' tibdlu."
+        },
+        "done": {
+          "title": "Il-filmati ntbagħtu",
+          "titleAgain": "Il-klipep il-ġodda ntbagħtu",
+          "count": "Klipep għand l-aġenzija: {count}. | Klipep għand l-aġenzija: {count}.",
+          "next": "Jaraw kull klip. Jekk xi wieħed ikollu bżonn take ieħor, tirċievi avviż u tkun tista' ttellgħu hawn.",
+          "close": "Lest"
+        },
         "need": "Żid vidjo jew fajl tal-vuċi għal kull hook u linja qabel tibgħat ({count} għadhom vojta).",
         "submittedNotice": "Il-filmati intbagħtu. L-aġenzija se tarahom.",
         "approvedNotice": "Il-filmati tiegħek ġew approvati. Grazzi.",
         "refilmNotice": "L-aġenzija titolbok terġa' tiffilma xi klipep. Iftaħ il-klipep immarkati u tella' take ġdid.",
         "loadFailed": "Il-filmati tiegħek ma setgħux jitgħabbew.",
         "broll": {
-          "title": "Xi shots B-roll huma vojta",
           "body": "{count} shots B-roll għad m'għandhomx klip. Xorta tista' tibgħat.",
           "back": "Lura",
           "confirm": "Ibgħat xorta"

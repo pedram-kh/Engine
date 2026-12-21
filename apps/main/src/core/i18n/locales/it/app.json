@@ -797,7 +797,11 @@
           "removed": "Assegnazione rimossa",
           "daysLeft": "{n}g rimanenti",
           "dueToday": "Scade oggi",
-          "overdue": "In ritardo"
+          "overdue": "In ritardo",
+          "brief": {
+            "sent": "Brief inviato",
+            "acknowledged": "Brief confermato"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Invito accettato",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Ai clienti viene chiesto di condividere i file Figma con questo indirizzo.",
         "invalidPartner": "Usa da 5 a 24 cifre.",
         "invalidEmail": "Inserisci un indirizzo e-mail valido."
+      },
+      "ai": {
+        "title": "IA",
+        "used": "Usato questo mese: {used} di {limit}",
+        "usedNoLimit": "Usato questo mese: {used}. Nessun limite mensile impostato."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Script: {approved} su {count} approvati",
           "none": "Script: ancora nessuno",
           "client": {
-            "approved": "Cliente: approvato",
-            "not_this_one": "Cliente: non questo",
-            "awaiting": "Cliente: in attesa"
+            "approved": "Creator: approvato dal cliente",
+            "not_this_one": "Creator: non scelto dal cliente",
+            "awaiting": "Creator: in attesa del cliente"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Invia il brief a {name}",
           "who": "{name} viene avvisato e gli script qui sotto partono come li ha approvati il brand.",
-          "untold": "{name} si è candidato e non è ancora stato avvisato. Inviando il brief, saprà di essere confermato.",
+          "untold": "{name} si è candidato e non è ancora stato avvisato. Inviando il brief, saprà di essere confermato e riceverà gli script qui sotto come li ha approvati il brand.",
           "scripts": "Script che verranno inviati",
           "scriptLine": "Script {number}, versione {version}",
           "notApproved": "Non ancora approvato.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Il brief è stato inviato poco fa. Attendi qualche minuto prima di inviarlo di nuovo.",
           "locked": "Bloccato da quando il brief è stato inviato."
         },
-        "otherWork": "Lavora a un’altra campagna, {from} – {to}"
+        "otherWork": "Lavora a un’altra campagna, {from} – {to}",
+        "script": {
+          "ready": "Pronto da inviare al creator",
+          "send": "Invia il brief a {name}"
+        },
+        "editing": {
+          "label": "Montaggio",
+          "script": "Script {n}",
+          "pool": "Nel pool aperto",
+          "withEditor": "Con {name}",
+          "withEditorUnnamed": "Con un montatore",
+          "inReview": "Montaggi da rivedere",
+          "approved": "Montaggi approvati",
+          "onHold": "In attesa di una nuova clip",
+          "open": "Apri il montaggio"
+        },
+        "detail": {
+          "adsEditor": "Annunci dal montatore",
+          "adsClient": "Annunci dal cliente",
+          "client": {
+            "with_client": "In attesa del cliente: {count} annuncio | In attesa del cliente: {count} annunci",
+            "changes": "Modifiche richieste su {count} annuncio | Modifiche richieste su {count} annunci",
+            "approved": "Approvato dal cliente: {count} annuncio | Approvati dal cliente: {count} annunci"
+          }
+        }
       },
       "footage": {
         "title": "{name} · girato",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Voce"
         },
-        "approvedCount": "{approved} di {total} approvati"
+        "approvedCount": "{approved} di {total} approvati",
+        "refilmed": {
+          "tag": "Rigirata",
+          "asked": "Hai chiesto:",
+          "earlier": "Clip precedente",
+          "askedOn": "Nuova ripresa richiesta il {date}",
+          "play": "Riproduci la clip precedente",
+          "cannotPlay": "Questo browser non riesce a riprodurre la clip precedente."
+        }
       },
       "ai": {
         "button": "Bozza IA",
@@ -3098,7 +3139,6 @@
           "upload": "Carica un PDF",
           "uploading": "Caricamento {percent}%",
           "replaces": "Le bozze su cui nessuno ha deciso vengono sostituite da quelle nuove.",
-          "used": "Usato questo mese: {used} di {limit}",
           "nearlyUsed": "Il budget IA di questo mese è quasi tutto usato.",
           "submit": "Chiedi",
           "titleConcepts": "Chiedi all'IA bozze di concept · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Pool aperto",
         "pageSubtitle": "Prendi un lavoro per iniziare a montarlo. Poi passa in I miei lavori.",
         "open": "Aperti: {count}",
-        "claim": "Prendi",
+        "claim": "Prendi il lavoro",
         "due": "Scadenza {date}",
         "empty": "Il pool è vuoto. I nuovi lavori compaiono qui quando il girato viene approvato.",
         "viewAll": "Vedi tutti i lavori aperti"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Dove ti trovi",
         "back": "Indietro",
         "steps": "Fasi di questo lavoro",
-        "start": "Inizia il montaggio",
         "giveBack": "Restituisci",
         "downloadAll": "Scarica tutto · {size}",
         "download": "Scarica",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Lo script è cambiato il {date}. Quella che vedi qui è la nuova versione.",
         "onHold": "In attesa: si aspetta che il girato del creator venga approvato di nuovo.",
         "scriptRemoved": "Questo script è stato tolto dal brief del creator. Il lavoro è in attesa.",
-        "preview": "Stai guardando un lavoro del pool aperto. Inizia il montaggio per scaricarne i file.",
+        "preview": "Stai guardando un lavoro nel pool aperto. Prendilo per scaricare i suoi file.",
         "clips": "Clip: {count}",
         "adsToDeliver": "Annunci da consegnare: {count}",
         "scriptTitle": "Script e girato approvato",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "File di questo lavoro",
-        "claimFirst": "Inizia il montaggio di questo lavoro per scaricarne i file.",
+        "claimFirst": "Prendi il lavoro per scaricare i suoi file.",
         "extras": "File extra del creator",
         "noExtras": "Nessun file extra.",
         "kit": "Brand kit",
@@ -3601,7 +3640,8 @@
           "photo": "Foto",
           "audio": "Audio",
           "video": "Video"
-        }
+        },
+        "hidden": "Prendi il lavoro per vedere le clip"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Rimuovi",
         "label": "La tua domanda",
         "send": "Invia",
-        "claimFirst": "Inizia il montaggio di questo lavoro per fare una domanda.",
+        "claimFirst": "Prendi il lavoro per fare una domanda.",
         "sharedWithEditor": "Condiviso con l'editor",
         "sharedWithAgency": "Condiviso con l'agenzia"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Consegne",
+        "partEditor": "1. Dal montatore",
+        "partClient": "2. Al cliente",
         "editorSub": "Gli annunci dei tuoi lavori, con i totali di ogni wave. Sola lettura.",
         "agencySub": "Tutti gli annunci di questa ondata, raggruppati per creator.",
         "wave": "Wave",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} creator | {count} creator"
       },
       "review": {
-        "title": "Rivedi gli annunci",
+        "title": "Revisione del montaggio",
         "back": "Torna al montaggio dell'ondata",
         "approvedOf": "Annunci approvati: {approved} su {total}",
         "allApproved": "Tutti gli annunci di questo lavoro sono approvati.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Annunci: in revisione",
           "changes_requested": "Annunci: modifiche richieste",
-          "partly": "Annunci: {approved} su {total} approvati",
-          "approved": "Annunci: approvati"
+          "partly": "Annunci: {approved} su {total} approvati dall'agenzia",
+          "approved": "Annunci: approvati dall'agenzia"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Non deciso"
         },
         "batch": {
-          "title": "Lotto del cliente",
+          "title": "Revisione del cliente",
+          "pageTitle": "Revisione del cliente: {batch}",
           "sub": "Cosa ha il brand e cosa ha detto.",
           "back": "Torna ai deliverable",
           "sentLine": "Inviato {when} da {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Lo leggono solo {name} (montaggio) e il vostro team. Il cliente non lo vede mai.",
           "answerNoteNoName": "Lo leggono solo il montatore e il vostro team. Il cliente non lo vede mai."
         },
-        "openBatch": "Apri il lotto {batch}"
+        "openBatch": "Apri il lotto {batch}",
+        "allApproved": "{count} annuncio approvato dal cliente il {date} | Tutti i {count} annunci approvati dal cliente il {date}"
       },
       "progress": {
         "title": "Avanzamento",

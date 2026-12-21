@@ -762,13 +762,26 @@
         "said": "Note for the agency",
         "saidHint": "For example, if you said the line differently.",
         "submit": "Submit footage",
+        "submitAgain": "Send again",
+        "confirm": {
+          "title": "Submit {count} clip? | Submit {count} clips?",
+          "titleAgain": "Send {count} new clip? | Send {count} new clips?",
+          "body": "You cannot replace them afterwards.",
+          "bodyOne": "You cannot replace it afterwards."
+        },
+        "done": {
+          "title": "Footage submitted",
+          "titleAgain": "New clips sent",
+          "count": "{count} clip is with the agency. | {count} clips are with the agency.",
+          "next": "They look at each clip. If one needs another take, you get a notice and can upload it here.",
+          "close": "Done"
+        },
         "need": "Add a video or a voice file for every hook and line before you submit ({count} still empty).",
         "submittedNotice": "Footage submitted. The agency will look at it.",
         "approvedNotice": "Your footage is approved. Thank you.",
         "refilmNotice": "The agency asked you to film some clips again. Open the marked clips and upload a new take.",
         "loadFailed": "Your footage could not be loaded.",
         "broll": {
-          "title": "Some B-roll shots are empty",
           "body": "{count} B-roll shots have no clip yet. You can still submit without them.",
           "back": "Go back",
           "confirm": "Submit anyway"

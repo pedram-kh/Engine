@@ -11,12 +11,7 @@
  *
  * Every name, note and date is drawn as text (never as markup). The dates are the creator's own calendar days; the server decides.
  */
-import type {
-  HandoffPreview,
-  HandoffSendDates,
-  HandoffWarning,
-  WaveCreatorSlot,
-} from '@catalyst/api-client'
+import type { HandoffPreview, HandoffSendDates, HandoffWarning } from '@catalyst/api-client'
 import { ApiError } from '@catalyst/api-client'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -36,13 +31,14 @@ import {
   warningKey,
   warningsOf,
   type DateField,
+  type HandoffTarget,
 } from '../handoffLogic'
 import { strategyErrorMessage } from '../strategyErrors'
 
 const props = defineProps<{
   modelValue: boolean
   scope: WaveScope
-  row: WaveCreatorSlot | null
+  row: HandoffTarget | null
   mode: 'send' | 'dates'
 }>()
 const emit = defineEmits<{
@@ -243,16 +239,16 @@ async function submit(): Promise<void> {
         </v-alert>
         <template v-else>
           <template v-if="mode === 'send' && preview">
-            <p class="text-body-2 mb-3 text-break" data-test="handoff-who">
-              {{ t('app.strategy.handoff.dialog.who', { name }) }}
-            </p>
-            <!-- An applicant who has not been told yet: sending the brief is what tells them (fix of 2026-12-17). -->
+            <!-- An applicant who has not been told yet: sending the brief is what tells them. One text, never both (staging walk C5). -->
             <p
-              v-if="row?.not_told_yet === true"
-              class="text-body-2 text-medium-emphasis mb-3 text-break"
-              data-test="handoff-untold"
+              class="text-body-2 mb-3 text-break"
+              :data-test="row?.not_told_yet === true ? 'handoff-untold' : 'handoff-who'"
             >
-              {{ t('app.strategy.handoff.dialog.untold', { name }) }}
+              {{
+                t(`app.strategy.handoff.dialog.${row?.not_told_yet === true ? 'untold' : 'who'}`, {
+                  name,
+                })
+              }}
             </p>
 
             <h3 class="hd-h">{{ t('app.strategy.handoff.dialog.scripts') }}</h3>

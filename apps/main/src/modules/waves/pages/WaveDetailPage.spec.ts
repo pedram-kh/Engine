@@ -16,6 +16,9 @@ vi.mock('@/modules/agency-users/api/members.api', () => ({
   membersApi: { list: vi.fn(() => Promise.resolve({ data: [] })) },
 }))
 
+vi.mock('@/modules/editing/api/progress.api', () => ({ progressApi: { show: vi.fn() } }))
+
+import { progressApi } from '@/modules/editing/api/progress.api'
 import { wavesApi } from '../api/waves.api'
 import { AGENCY_ULID, BRAND_ULID, makeWave, mountWithApp, WAVE_ULID } from '../waveTestKit'
 import WaveDetailPage from './WaveDetailPage.vue'
@@ -126,6 +129,42 @@ describe('WaveDetailPage (PL-1.1 W6)', () => {
     await flushPromises()
     expect(open.find('[data-test="wave-link-locked"]').exists()).toBe(false)
     open.unmount()
+  })
+
+  it('staging walk C15: the green line once the client approved every ad; not before, and a failed read shows nothing', async () => {
+    vi.mocked(wavesApi.show).mockResolvedValue({ data: makeWave() })
+    const open = async () => {
+      const w = await mountWithApp(WaveDetailPage, {}, { editing: true, clientAdReview: true })
+      await flushPromises()
+      expect(w.find('[data-test="wave-detail-card"]').exists()).toBe(true)
+      const line = w.find('[data-test="ads-client-approved"]')
+      const text = line.exists() ? line.text() : null
+      w.unmount()
+      return text
+    }
+    vi.mocked(progressApi.show).mockResolvedValue({
+      client_approved: { count: 1, approved_at: '2026-12-21T10:00:00Z' },
+    } as never)
+    expect(await open()).toBe('1 ad approved by the client on Dec 21, 2026')
+    expect(progressApi.show).toHaveBeenCalledWith(AGENCY_ULID, BRAND_ULID, WAVE_ULID)
+    vi.mocked(progressApi.show).mockResolvedValue({ client_approved: null } as never)
+    expect(await open()).toBeNull()
+    vi.mocked(progressApi.show).mockRejectedValue(new Error('down'))
+    expect(await open()).toBeNull()
+  })
+
+  it.each([
+    [{ editing: true, clientAdReview: false }],
+    [{ editing: false, clientAdReview: true }],
+    [{ editing: true }],
+  ])('C15 with a flag off %j: no request and no line', async (flags) => {
+    vi.mocked(wavesApi.show).mockResolvedValue({ data: makeWave() })
+    const w = await mountWithApp(WaveDetailPage, {}, flags)
+    await flushPromises()
+    expect(w.find('[data-test="wave-detail-card"]').exists()).toBe(true)
+    expect(progressApi.show).not.toHaveBeenCalled()
+    expect(w.find('[data-test="ads-client-approved"]').exists()).toBe(false)
+    w.unmount()
   })
 
   it('Edit is for an admin or manager only', async () => {

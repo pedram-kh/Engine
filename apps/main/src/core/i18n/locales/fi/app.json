@@ -797,7 +797,11 @@
           "removed": "Removed assignment",
           "daysLeft": "{n}d left",
           "dueToday": "Due today",
-          "overdue": "Overdue"
+          "overdue": "Overdue",
+          "brief": {
+            "sent": "Briefi lähetetty",
+            "acknowledged": "Briefi vahvistettu"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Kutsu hyväksytty",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Asiakkaita pyydetään jakamaan Figma-tiedostot tähän osoitteeseen.",
         "invalidPartner": "Käytä 5–24 numeroa.",
         "invalidEmail": "Anna kelvollinen sähköpostiosoite."
+      },
+      "ai": {
+        "title": "Tekoäly",
+        "used": "Käytetty tässä kuussa: {used} / {limit}",
+        "usedNoLimit": "Käytetty tässä kuussa: {used}. Kuukausirajaa ei ole asetettu."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Käsikirjoitukset: {approved}/{count} hyväksytty",
           "none": "Käsikirjoitukset: ei vielä",
           "client": {
-            "approved": "Asiakas: hyväksytty",
-            "not_this_one": "Asiakas: ei tämä",
-            "awaiting": "Asiakas: odottaa"
+            "approved": "Sisällöntuottaja: asiakas hyväksyi",
+            "not_this_one": "Sisällöntuottaja: asiakas ei valinnut",
+            "awaiting": "Sisällöntuottaja: odottaa asiakasta"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Lähetä briefi tekijälle {name}",
           "who": "{name} saa ilmoituksen, ja alla olevat käsikirjoitukset lähtevät sellaisina kuin brändi ne hyväksyi.",
-          "untold": "{name} haki mukaan, eikä hänelle ole vielä kerrottu. Briefin lähettäminen kertoo hänelle, että hänet on vahvistettu.",
+          "untold": "{name} haki mukaan, eikä hänelle ole vielä kerrottu. Briefin lähettäminen kertoo hänelle, että hänet on vahvistettu, ja lähettää alla olevat käsikirjoitukset sellaisina kuin brändi ne hyväksyi.",
           "scripts": "Lähtevät käsikirjoitukset",
           "scriptLine": "Käsikirjoitus {number}, versio {version}",
           "notApproved": "Ei vielä hyväksytty.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Briefi lähetettiin juuri. Odota muutama minuutti ennen kuin lähetät sen uudelleen.",
           "locked": "Lukittu briefin lähettämisestä lähtien."
         },
-        "otherWork": "Työskentelee toisen kampanjan parissa, {from} – {to}"
+        "otherWork": "Työskentelee toisen kampanjan parissa, {from} – {to}",
+        "script": {
+          "ready": "Valmis lähetettäväksi sisällöntuottajalle",
+          "send": "Lähetä briefi: {name}"
+        },
+        "editing": {
+          "label": "Editointi",
+          "script": "Käsikirjoitus {n}",
+          "pool": "Avoimissa töissä",
+          "withEditor": "Tekijä: {name}",
+          "withEditorUnnamed": "Editoijalla",
+          "inReview": "Editoinnit tarkastettavana",
+          "approved": "Editoinnit hyväksytty",
+          "onHold": "Odottaa uutta klippiä",
+          "open": "Avaa editointi"
+        },
+        "detail": {
+          "adsEditor": "Mainokset editoijalta",
+          "adsClient": "Mainokset asiakkaalla",
+          "client": {
+            "with_client": "Odottaa asiakasta: {count} | Odottaa asiakasta: {count}",
+            "changes": "Muutoksia pyydetty: {count} | Muutoksia pyydetty: {count}",
+            "approved": "Asiakas hyväksynyt: {count} | Asiakas hyväksynyt: {count}"
+          }
+        }
       },
       "footage": {
         "title": "{name} · materiaali",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Ääni"
         },
-        "approvedCount": "{approved} / {total} hyväksytty"
+        "approvedCount": "{approved} / {total} hyväksytty",
+        "refilmed": {
+          "tag": "Kuvattu uudelleen",
+          "asked": "Pyysit:",
+          "earlier": "Aiempi klippi",
+          "askedOn": "Uudelleenkuvausta pyydetty {date}",
+          "play": "Toista aiempi klippi",
+          "cannotPlay": "Tämä selain ei voi toistaa aiempaa klippiä."
+        }
       },
       "ai": {
         "button": "Tekoälyluonnos",
@@ -3098,7 +3139,6 @@
           "upload": "Lataa PDF",
           "uploading": "Ladataan {percent}%",
           "replaces": "Luonnokset, joista kukaan ei ole päättänyt, korvataan uusilla.",
-          "used": "Käytetty tässä kuussa: {used} / {limit}",
           "nearlyUsed": "Suurin osa tämän kuun tekoälybudjetista on käytetty.",
           "submit": "Pyydä",
           "titleConcepts": "Pyydä tekoälyltä konseptiluonnoksia · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Avoimet työt",
         "pageSubtitle": "Ota työ aloittaaksesi sen editoinnin. Se siirtyy sitten omiin töihisi.",
         "open": "Avoinna: {count}",
-        "claim": "Ota",
+        "claim": "Ota työ",
         "due": "Määräaika {date}",
         "empty": "Avoimia töitä ei ole. Uudet työt näkyvät täällä, kun materiaali hyväksytään.",
         "viewAll": "Näytä kaikki avoimet työt"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Missä olet",
         "back": "Takaisin",
         "steps": "Tämän työn vaiheet",
-        "start": "Aloita editointi",
         "giveBack": "Palauta",
         "downloadAll": "Lataa kaikki · {size}",
         "download": "Lataa",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Käsikirjoitus muuttui {date}. Näet tässä uuden version.",
         "onHold": "Odottaa: sisällöntuottajan materiaali on hyväksyttävä uudelleen.",
         "scriptRemoved": "Tämä käsikirjoitus poistettiin sisällöntuottajan briefistä. Työ odottaa.",
-        "preview": "Katselet avoimissa töissä olevaa työtä. Aloita editointi ladataksesi sen tiedostot.",
+        "preview": "Katsot avointa työtä. Ota työ, niin voit ladata sen tiedostot.",
         "clips": "Klipit: {count}",
         "adsToDeliver": "Toimitettavat mainokset: {count}",
         "scriptTitle": "Käsikirjoitus ja hyväksytty materiaali",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Tämän työn tiedostot",
-        "claimFirst": "Aloita tämän työn editointi ladataksesi sen tiedostot.",
+        "claimFirst": "Ota työ, niin voit ladata sen tiedostot.",
         "extras": "Sisällöntuottajan lisätiedostot",
         "noExtras": "Ei lisätiedostoja.",
         "kit": "Brändipaketti",
@@ -3601,7 +3640,8 @@
           "photo": "Kuva",
           "audio": "Ääni",
           "video": "Video"
-        }
+        },
+        "hidden": "Ota työ, niin näet klipit"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Poista",
         "label": "Kysymyksesi",
         "send": "Lähetä",
-        "claimFirst": "Aloita tämän työn editointi esittääksesi kysymyksen.",
+        "claimFirst": "Ota työ, niin voit kysyä.",
         "sharedWithEditor": "Jaettu editoijan kanssa",
         "sharedWithAgency": "Jaettu toimiston kanssa"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Toimitukset",
+        "partEditor": "1. Editoijalta",
+        "partClient": "2. Asiakkaalle",
         "editorSub": "Omien töidesi mainokset ja kunkin aallon kokonaismäärät. Vain luku.",
         "agencySub": "Kaikki tämän aallon mainokset tekijöittäin ryhmiteltyinä.",
         "wave": "Aalto",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} tekijä | {count} tekijää"
       },
       "review": {
-        "title": "Tarkista mainokset",
+        "title": "Editoinnin tarkastus",
         "back": "Takaisin aallon editointiin",
         "approvedOf": "Hyväksytyt mainokset: {approved}/{total}",
         "allApproved": "Kaikki tämän työn mainokset on hyväksytty.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Mainokset: tarkistettavana",
           "changes_requested": "Mainokset: muutoksia pyydetty",
-          "partly": "Mainokset: hyväksytty {approved}/{total}",
-          "approved": "Mainokset: hyväksytty"
+          "partly": "Mainokset: toimisto hyväksynyt {approved}/{total}",
+          "approved": "Mainokset: toimisto hyväksynyt"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Ei päätetty"
         },
         "batch": {
-          "title": "Asiakaserä",
+          "title": "Asiakkaan tarkastus",
+          "pageTitle": "Asiakkaan tarkastus: {batch}",
           "sub": "Mitä brändillä on ja mitä se sanoi.",
           "back": "Takaisin toimituksiin",
           "sentLine": "Lähetetty {when}, lähettäjä {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Tämän lukevat vain {name} (editointi) ja tiiminne. Asiakas ei näe sitä koskaan.",
           "answerNoteNoName": "Tämän lukevat vain editoija ja tiiminne. Asiakas ei näe sitä koskaan."
         },
-        "openBatch": "Avaa erä {batch}"
+        "openBatch": "Avaa erä {batch}",
+        "allApproved": "Asiakas hyväksyi mainoksen ({count}) {date} | Asiakas hyväksyi kaikki mainokset ({count}) {date}"
       },
       "progress": {
         "title": "Edistyminen",

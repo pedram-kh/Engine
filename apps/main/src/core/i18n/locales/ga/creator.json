@@ -762,13 +762,26 @@
         "said": "Nóta don ghníomhaireacht",
         "saidHint": "Mar shampla, má dúirt tú an líne ar bhealach difriúil.",
         "submit": "Cuir scannáin isteach",
+        "submitAgain": "Seol arís",
+        "confirm": {
+          "title": "Cuir {count} chlip isteach? | Cuir {count} clip isteach?",
+          "titleAgain": "Seol {count} chlip nua? | Seol {count} clip nua?",
+          "body": "Ní féidir leat iad a athrú ina dhiaidh sin.",
+          "bodyOne": "Ní féidir leat í a athrú ina dhiaidh sin."
+        },
+        "done": {
+          "title": "Scannáin curtha isteach",
+          "titleAgain": "Clipeanna nua seolta",
+          "count": "Clipeanna ag an ngníomhaireacht: {count}. | Clipeanna ag an ngníomhaireacht: {count}.",
+          "next": "Féachfaidh siad ar gach clip. Má theastaíonn taifead eile ó cheann, gheobhaidh tú fógra agus is féidir é a uaslódáil anseo.",
+          "close": "Déanta"
+        },
         "need": "Cuir físeán nó comhad gutha le gach hook agus líne sula gcuirfidh tú isteach ({count} fós folamh).",
         "submittedNotice": "Cuireadh na scannáin isteach. Féachfaidh an ghníomhaireacht orthu.",
         "approvedNotice": "Tá do scannáin formheasta. Go raibh maith agat.",
         "refilmNotice": "Iarrann an ghníomhaireacht ort roinnt clipeanna a athscannánú. Oscail na clipeanna marcáilte agus uaslódáil taifead nua.",
         "loadFailed": "Níorbh fhéidir do scannáin a luchtú.",
         "broll": {
-          "title": "Tá roinnt seatanna B-roll folamh",
           "body": "Níl clip ag {count} seat B-roll fós. Is féidir leat iad a chur isteach gan iad.",
           "back": "Ar ais",
           "confirm": "Cuir isteach ar aon nós"

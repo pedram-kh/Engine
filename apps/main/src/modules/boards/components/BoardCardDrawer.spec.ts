@@ -297,6 +297,11 @@ async function mountDrawer(
       { path: '/campaigns/:ulid', name: 'campaigns.detail', component: { template: '<div />' } },
       { path: '/brands/:ulid', name: 'brands.detail', component: { template: '<div />' } },
       {
+        path: '/brands/:ulid/waves/:waveUlid/editing',
+        name: 'waves.editing',
+        component: { template: '<div />' },
+      },
+      {
         path: '/brands/:ulid/waves/:waveUlid/editing/jobs/:jobUlid/review',
         name: 'waves.editing.review',
         component: { template: '<div />' },
@@ -892,7 +897,16 @@ describe('BoardCardDrawer', () => {
   describe('PL-7.3: "Review ads" for the creator\'s editing jobs', () => {
     const WAVE = {
       wave_status: 'confirmed',
-      handoff: { ready: true, reasons: [], state: 'sent', dates: null },
+      handoff: {
+        ready: true,
+        reasons: [],
+        state: 'acknowledged',
+        dates: null,
+        // Present as soon as an editing job exists (staging walk C10); "Review ads" stands in the same part of the detail.
+        editing: [
+          { job: 'JOB1', script: 'S1', script_number: 1, state: 'in_review', editor: 'Mia' },
+        ],
+      },
       review: { wave: 'wave-ulid', brand: 'brand-ulid', slot: 'SLOT1' },
     }
     const row = (id: string, slot: string, state: string, n = 1) =>

@@ -797,7 +797,11 @@
           "removed": "Entfernter Auftrag",
           "daysLeft": "{n}T verbleibend",
           "dueToday": "Heute fällig",
-          "overdue": "Überfällig"
+          "overdue": "Überfällig",
+          "brief": {
+            "sent": "Briefing gesendet",
+            "acknowledged": "Briefing bestätigt"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Einladung angenommen",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Kunden sollen Figma-Dateien mit dieser Adresse teilen.",
         "invalidPartner": "Verwenden Sie 5 bis 24 Ziffern.",
         "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein."
+      },
+      "ai": {
+        "title": "KI",
+        "used": "Diesen Monat verbraucht: {used} von {limit}",
+        "usedNoLimit": "Diesen Monat verbraucht: {used}. Es ist kein Monatslimit festgelegt."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Skripte: {approved} von {count} freigegeben",
           "none": "Skripte: noch keine",
           "client": {
-            "approved": "Kunde: freigegeben",
-            "not_this_one": "Kunde: nicht dieser",
-            "awaiting": "Kunde: wartet"
+            "approved": "Creator: vom Kunden freigegeben",
+            "not_this_one": "Creator: vom Kunden nicht ausgewählt",
+            "awaiting": "Creator: wartet auf den Kunden"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Briefing an {name} senden",
           "who": "{name} wird benachrichtigt, und die Skripte unten gehen so hinaus, wie die Marke sie freigegeben hat.",
-          "untold": "{name} hat sich beworben und wurde noch nicht informiert. Mit dem Briefing erfährt die Person, dass die Teilnahme bestätigt ist.",
+          "untold": "{name} hat sich beworben und wurde noch nicht informiert. Mit dem Briefing erfährt die Person, dass die Teilnahme bestätigt ist, und erhält die Skripte unten so, wie die Marke sie freigegeben hat.",
           "scripts": "Skripte, die gesendet werden",
           "scriptLine": "Skript {number}, Version {version}",
           "notApproved": "Noch nicht freigegeben.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Das Briefing wurde gerade gesendet. Warte einige Minuten, bevor du es erneut sendest.",
           "locked": "Gesperrt, seit das Briefing gesendet wurde."
         },
-        "otherWork": "Arbeitet an einer anderen Kampagne, {from} – {to}"
+        "otherWork": "Arbeitet an einer anderen Kampagne, {from} – {to}",
+        "script": {
+          "ready": "Bereit zum Senden an den Creator",
+          "send": "Briefing an {name} senden"
+        },
+        "editing": {
+          "label": "Schnitt",
+          "script": "Skript {n}",
+          "pool": "Im offenen Pool",
+          "withEditor": "Bei {name}",
+          "withEditorUnnamed": "Bei einem Editor",
+          "inReview": "Schnitte zu prüfen",
+          "approved": "Schnitte freigegeben",
+          "onHold": "Wartet auf einen neuen Clip",
+          "open": "Schnitt öffnen"
+        },
+        "detail": {
+          "adsEditor": "Ads vom Editor",
+          "adsClient": "Ads beim Kunden",
+          "client": {
+            "with_client": "Wartet auf den Kunden: {count} Ad | Wartet auf den Kunden: {count} Ads",
+            "changes": "Änderungen angefragt bei {count} Ad | Änderungen angefragt bei {count} Ads",
+            "approved": "Vom Kunden freigegeben: {count} Ad | Vom Kunden freigegeben: {count} Ads"
+          }
+        }
       },
       "footage": {
         "title": "{name} · Footage",
@@ -3051,7 +3084,15 @@
           "video": "Video",
           "voice": "Stimme"
         },
-        "approvedCount": "{approved} von {total} freigegeben"
+        "approvedCount": "{approved} von {total} freigegeben",
+        "refilmed": {
+          "tag": "Neu gedreht",
+          "asked": "Du hast gebeten:",
+          "earlier": "Früherer Clip",
+          "askedOn": "Neudreh angefragt am {date}",
+          "play": "Früheren Clip abspielen",
+          "cannotPlay": "Dieser Browser kann den früheren Clip nicht abspielen."
+        }
       },
       "ai": {
         "button": "KI-Entwurf",
@@ -3098,7 +3139,6 @@
           "upload": "PDF hochladen",
           "uploading": "Hochladen {percent} %",
           "replaces": "Die Entwürfe, über die noch niemand entschieden hat, werden durch die neuen ersetzt.",
-          "used": "Diesen Monat verbraucht: {used} von {limit}",
           "nearlyUsed": "Der größte Teil des KI-Budgets dieses Monats ist verbraucht.",
           "submit": "Anfragen",
           "titleConcepts": "Die KI um Konzeptentwürfe bitten · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Offener Pool",
         "pageSubtitle": "Übernimm einen Auftrag, um mit der Bearbeitung zu beginnen. Er wandert dann zu Meine Aufträge.",
         "open": "Offen: {count}",
-        "claim": "Übernehmen",
+        "claim": "Auftrag übernehmen",
         "due": "Fällig am {date}",
         "empty": "Der Pool ist leer. Neue Aufträge erscheinen hier, sobald Material freigegeben ist.",
         "viewAll": "Alle offenen Aufträge ansehen"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Du bist hier",
         "back": "Zurück",
         "steps": "Schritte dieses Auftrags",
-        "start": "Bearbeitung starten",
         "giveBack": "Zurückgeben",
         "downloadAll": "Alles herunterladen · {size}",
         "download": "Herunterladen",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "Das Skript wurde am {date} geändert. Du siehst hier die neue Version.",
         "onHold": "Pausiert: Das Material des Creators muss erneut freigegeben werden.",
         "scriptRemoved": "Dieses Skript wurde aus dem Briefing des Creators entfernt. Der Auftrag ist pausiert.",
-        "preview": "Du siehst einen Auftrag aus dem offenen Pool. Starte die Bearbeitung, um seine Dateien herunterzuladen.",
+        "preview": "Du siehst einen Auftrag aus dem offenen Pool. Übernimm den Auftrag, um seine Dateien herunterzuladen.",
         "clips": "Clips: {count}",
         "adsToDeliver": "Zu liefernde Anzeigen: {count}",
         "scriptTitle": "Skript und freigegebenes Material",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Dateien für diesen Auftrag",
-        "claimFirst": "Starte die Bearbeitung dieses Auftrags, um seine Dateien herunterzuladen.",
+        "claimFirst": "Übernimm den Auftrag, um seine Dateien herunterzuladen.",
         "extras": "Zusätzliche Dateien des Creators",
         "noExtras": "Keine zusätzlichen Dateien.",
         "kit": "Brand Kit",
@@ -3601,7 +3640,8 @@
           "photo": "Foto",
           "audio": "Audio",
           "video": "Video"
-        }
+        },
+        "hidden": "Übernimm den Auftrag, um die Clips zu sehen"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Entfernen",
         "label": "Deine Frage",
         "send": "Senden",
-        "claimFirst": "Starte die Bearbeitung dieses Auftrags, um eine Frage zu stellen.",
+        "claimFirst": "Übernimm den Auftrag, um eine Frage zu stellen.",
         "sharedWithEditor": "Mit dem Editor geteilt",
         "sharedWithAgency": "Mit der Agentur geteilt"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Lieferungen",
+        "partEditor": "1. Vom Editor",
+        "partClient": "2. An den Kunden",
         "editorSub": "Die Anzeigen deiner eigenen Aufträge, mit den Gesamtzahlen jeder Welle. Nur Lesezugriff.",
         "agencySub": "Alle Ads dieser Welle, nach Creator gruppiert.",
         "wave": "Welle",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} Creator | {count} Creator"
       },
       "review": {
-        "title": "Ads prüfen",
+        "title": "Schnittprüfung",
         "back": "Zurück zum Schnitt der Welle",
         "approvedOf": "Freigegebene Ads: {approved} von {total}",
         "allApproved": "Alle Ads dieses Auftrags sind freigegeben.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Ads: in Prüfung",
           "changes_requested": "Ads: Änderungen angefordert",
-          "partly": "Ads: {approved} von {total} freigegeben",
-          "approved": "Ads: freigegeben"
+          "partly": "Ads: {approved} von {total} von der Agentur freigegeben",
+          "approved": "Ads: von der Agentur freigegeben"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Nicht entschieden"
         },
         "batch": {
-          "title": "Kundenpaket",
+          "title": "Kundenprüfung",
+          "pageTitle": "Kundenprüfung: {batch}",
           "sub": "Was die Marke hat und was sie gesagt hat.",
           "back": "Zurück zu den Deliverables",
           "sentLine": "Gesendet {when} von {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Das lesen nur {name} (Schnitt) und euer Team. Der Kunde sieht es nie.",
           "answerNoteNoName": "Das lesen nur der Cutter und euer Team. Der Kunde sieht es nie."
         },
-        "openBatch": "Paket {batch} öffnen"
+        "openBatch": "Paket {batch} öffnen",
+        "allApproved": "{count} Ad vom Kunden freigegeben am {date} | Alle {count} Ads vom Kunden freigegeben am {date}"
       },
       "progress": {
         "title": "Fortschritt",

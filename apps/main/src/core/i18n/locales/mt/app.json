@@ -797,7 +797,11 @@
           "removed": "Removed assignment",
           "daysLeft": "{n}d left",
           "dueToday": "Due today",
-          "overdue": "Overdue"
+          "overdue": "Overdue",
+          "brief": {
+            "sent": "Brief intbagħat",
+            "acknowledged": "Brief ikkonfermat"
+          }
         },
         "inviteLabel": {
           "acceptedInvite": "Stedina aċċettata",
@@ -1451,6 +1455,11 @@
         "designContactHint": "Il-klijenti jintalbu jaqsmu l-fajls ta' Figma ma' dan l-indirizz.",
         "invalidPartner": "Uża minn 5 sa 24 ċifra.",
         "invalidEmail": "Daħħal indirizz tal-email validu."
+      },
+      "ai": {
+        "title": "Intelliġenza artifiċjali",
+        "used": "Użat dan ix-xahar: {used} minn {limit}",
+        "usedNoLimit": "Użat dan ix-xahar: {used}. M'hemmx limitu ta' kull xahar."
       }
     },
     "files": {
@@ -2824,9 +2833,9 @@
           "approved": "Skripts: {approved} minn {count} approvati",
           "none": "Skripts: għad m’hemm xejn",
           "client": {
-            "approved": "Klijent: approvat",
-            "not_this_one": "Klijent: mhux dan",
-            "awaiting": "Klijent: qed jistenna"
+            "approved": "Kreatur: approvat mill-klijent",
+            "not_this_one": "Kreatur: mhux magħżul mill-klijent",
+            "awaiting": "Kreatur: qed jistenna lill-klijent"
           }
         }
       },
@@ -2918,7 +2927,7 @@
         "dialog": {
           "title": "Ibgħat il-brief lil {name}",
           "who": "{name} jiġi nnotifikat u l-iskripts hawn taħt jitilqu kif approvathom il-marka.",
-          "untold": "{name} applika u għadu ma ġiex infurmat. Meta jintbagħat il-brief, isir jaf li ġie kkonfermat.",
+          "untold": "{name} applika u għadu ma ġiex infurmat. Meta jintbagħat il-brief, isir jaf li ġie kkonfermat u jirċievi l-iskripts hawn taħt kif approvathom il-marka.",
           "scripts": "Skripts li se jintbagħtu",
           "scriptLine": "Skript {number}, verżjoni {version}",
           "notApproved": "Għadu mhux approvat.",
@@ -2960,7 +2969,31 @@
           "tooSoon": "Il-brief intbagħat ftit ilu. Stenna ftit minuti qabel terġa’ tibgħatu.",
           "locked": "Imsakkar minn meta ntbagħat il-brief."
         },
-        "otherWork": "Qed jaħdem fuq kampanja oħra, {from} – {to}"
+        "otherWork": "Qed jaħdem fuq kampanja oħra, {from} – {to}",
+        "script": {
+          "ready": "Lest biex jintbagħat lill-kreatur",
+          "send": "Ibgħat il-brief lil {name}"
+        },
+        "editing": {
+          "label": "Editjar",
+          "script": "Skript {n}",
+          "pool": "Fil-pool miftuħ",
+          "withEditor": "Għand {name}",
+          "withEditorUnnamed": "Għand editur",
+          "inReview": "Edits biex jiġu riveduti",
+          "approved": "Edits approvati",
+          "onHold": "Qed jistenna klip ġdid",
+          "open": "Iftaħ l-editjar"
+        },
+        "detail": {
+          "adsEditor": "Reklami mill-editur",
+          "adsClient": "Reklami għand il-klijent",
+          "client": {
+            "with_client": "Qed jistennew lill-klijent: {count} | Qed jistennew lill-klijent: {count}",
+            "changes": "Bidliet mitluba: {count} | Bidliet mitluba: {count}",
+            "approved": "Approvati mill-klijent: {count} | Approvati mill-klijent: {count}"
+          }
+        }
       },
       "footage": {
         "title": "{name} · filmati",
@@ -3051,7 +3084,15 @@
           "video": "Vidjo",
           "voice": "Vuċi"
         },
-        "approvedCount": "{approved} minn {total} approvati"
+        "approvedCount": "{approved} minn {total} approvati",
+        "refilmed": {
+          "tag": "Iffilmjat mill-ġdid",
+          "asked": "Int tlabt:",
+          "earlier": "Klip ta' qabel",
+          "askedOn": "Filmar mill-ġdid mitlub fi {date}",
+          "play": "Ħaddem il-klip ta' qabel",
+          "cannotPlay": "Dan il-browser ma jistax iħaddem il-klip ta' qabel."
+        }
       },
       "ai": {
         "button": "Abbozz AI",
@@ -3098,7 +3139,6 @@
           "upload": "Tgħabbi PDF",
           "uploading": "Qed jitgħabba {percent}%",
           "replaces": "L-abbozzi li ħadd ma ddeċieda dwarhom jiġu sostitwiti bil-ġodda.",
-          "used": "Użat dan ix-xahar: {used} minn {limit}",
           "nearlyUsed": "Il-biċċa l-kbira tal-baġit tal-AI ta' dan ix-xahar intużat.",
           "submit": "Itlob",
           "titleConcepts": "Itlob abbozzi ta' kunċetti mill-AI · {market}",
@@ -3517,7 +3557,7 @@
         "pageTitle": "Pool miftuħ",
         "pageSubtitle": "Ħu xogħol biex tibda teditjah. Imbagħad jgħaddi għal Ix-xogħlijiet tiegħi.",
         "open": "Miftuħa: {count}",
-        "claim": "Ħu",
+        "claim": "Ħu x-xogħol",
         "due": "Skadenza {date}",
         "empty": "Il-pool huwa vojt. Xogħlijiet ġodda jidhru hawn meta l-footage jiġi approvat.",
         "viewAll": "Ara x-xogħlijiet miftuħa kollha"
@@ -3533,7 +3573,6 @@
         "breadcrumb": "Fejn tinsab",
         "back": "Lura",
         "steps": "Il-passi ta' dan ix-xogħol",
-        "start": "Ibda editja",
         "giveBack": "Irritorna",
         "downloadAll": "Niżżel kollox · {size}",
         "download": "Niżżel",
@@ -3546,7 +3585,7 @@
         "scriptChanged": "L-iskript inbidel fil-{date}. Dak li qed tara hawn huwa l-verżjoni l-ġdida.",
         "onHold": "Sospiż: qed nistennew li l-footage tal-kreatur jerġa' jiġi approvat.",
         "scriptRemoved": "Dan l-iskript tneħħa mill-brief tal-kreatur. Ix-xogħol huwa sospiż.",
-        "preview": "Qed tħares lejn xogħol fil-pool miftuħ. Ibda editja biex tniżżel il-fajls tiegħu.",
+        "preview": "Qed tara xogħol fil-pool miftuħ. Ħu x-xogħol biex tniżżel il-fajls tiegħu.",
         "clips": "Clips: {count}",
         "adsToDeliver": "Reklami li għandhom jitwasslu: {count}",
         "scriptTitle": "Skript u footage approvat",
@@ -3592,7 +3631,7 @@
       },
       "files": {
         "title": "Fajls għal dan ix-xogħol",
-        "claimFirst": "Ibda editja dan ix-xogħol biex tniżżel il-fajls tiegħu.",
+        "claimFirst": "Ħu x-xogħol biex tniżżel il-fajls tiegħu.",
         "extras": "Fajls żejda tal-kreatur",
         "noExtras": "L-ebda fajl żejjed.",
         "kit": "Brand kit",
@@ -3601,7 +3640,8 @@
           "photo": "Ritratt",
           "audio": "Awdjo",
           "video": "Vidjo"
-        }
+        },
+        "hidden": "Ħu x-xogħol biex tara l-klipep"
       },
       "kit": {
         "kind": {
@@ -3635,7 +3675,7 @@
         "remove": "Neħħi",
         "label": "Il-mistoqsija tiegħek",
         "send": "Ibgħat",
-        "claimFirst": "Ibda editja dan ix-xogħol biex tagħmel mistoqsija.",
+        "claimFirst": "Ħu x-xogħol biex tistaqsi mistoqsija.",
         "sharedWithEditor": "Maqsum mal-editur",
         "sharedWithAgency": "Maqsum mal-aġenzija"
       },
@@ -3789,6 +3829,8 @@
       },
       "deliverables": {
         "title": "Konsenji",
+        "partEditor": "1. Mill-editur",
+        "partClient": "2. Lill-klijent",
         "editorSub": "Ir-reklami tax-xogħlijiet tiegħek stess, bit-totali ta’ kull mewġa. Għall-qari biss.",
         "agencySub": "Ir-reklami kollha ta’ din il-mewġa, miġbura skont il-kreatur.",
         "wave": "Mewġ",
@@ -3821,7 +3863,7 @@
         "creatorCount": "{count} kreatur | kreaturi: {count}"
       },
       "review": {
-        "title": "Irrevedi r-reklami",
+        "title": "Reviżjoni tal-editjar",
         "back": "Lura għall-editjar tal-mewġ",
         "approvedOf": "Reklami approvati: {approved} minn {total}",
         "allApproved": "Ir-reklami kollha ta' dan ix-xogħol huma approvati.",
@@ -3933,8 +3975,8 @@
         "chip": {
           "in_review": "Reklami: qed jiġu riveduti",
           "changes_requested": "Reklami: mitluba bidliet",
-          "partly": "Reklami: {approved} minn {total} approvati",
-          "approved": "Reklami: approvati"
+          "partly": "Reklami: {approved} minn {total} approvati mill-aġenzija",
+          "approved": "Reklami: approvati mill-aġenzija"
         }
       },
       "client": {
@@ -3984,7 +4026,8 @@
           "none": "Mhux deċiż"
         },
         "batch": {
-          "title": "Lott tal-klijent",
+          "title": "Reviżjoni tal-klijent",
+          "pageTitle": "Reviżjoni tal-klijent: {batch}",
           "sub": "X’għandha l-marka, u x’qalet.",
           "back": "Lura għall-konsenji",
           "sentLine": "Mibgħut {when} minn {who}",
@@ -4101,7 +4144,8 @@
           "answerNote": "Dan jaqrawh biss {name}, l-editur, u t-tim tagħkom. Il-klijent qatt ma jarah.",
           "answerNoteNoName": "Dan jaqrawh biss l-editur u t-tim tagħkom. Il-klijent qatt ma jarah."
         },
-        "openBatch": "Iftaħ il-lott {batch}"
+        "openBatch": "Iftaħ il-lott {batch}",
+        "allApproved": "Il-klijent approva r-reklam ({count}) fi {date} | Il-klijent approva r-reklami kollha ({count}) fi {date}"
       },
       "progress": {
         "title": "Progress",

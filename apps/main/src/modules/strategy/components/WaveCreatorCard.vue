@@ -52,6 +52,7 @@ import {
   showsHandoff,
 } from '../handoffLogic'
 import { canBeNotSelected, isNotSelected } from '../notSelectedLogic'
+import EditingStateLines from './EditingStateLines.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -185,6 +186,12 @@ const footageItems = computed<number[]>(() =>
 )
 const footageView = computed(() => footageChip(footage.value))
 const footageReviewable = computed(() => canReviewFootage(footage.value))
+// Staging walk C10: where the editing stands, once a job exists (the server sends the key only with the editing flag on).
+const editingItems = computed(() =>
+  footageItems.value.length === 0 || handoff.value?.editing === undefined || !props.scope
+    ? []
+    : [{ lines: handoff.value.editing, brand: props.scope.brandId, wave: props.scope.waveId }],
+)
 const handoffDates = computed(() => handoff.value?.dates ?? null)
 // F4 (ruling C): once the brief is sent (and not declined) the agency's chip reads "Confirmed", not "Accepted".
 const briefConfirmed = computed(
@@ -557,6 +564,15 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
               {{ t('app.strategy.footage.review') }}
             </button>
           </div>
+        </div>
+        <div
+          v-for="e in editingItems"
+          :key="`editing-${e.wave}`"
+          class="wcc__footage"
+          :data-test="`creator-editing-${row.id}`"
+        >
+          <div class="wcc__label">{{ t('app.strategy.handoff.editing.label') }}</div>
+          <EditingStateLines :lines="e.lines" :brand-id="e.brand" :wave-id="e.wave" />
         </div>
         <p v-if="handoffDates" class="wcc__hint" :data-test="`creator-handoff-dates-${row.id}`">
           {{

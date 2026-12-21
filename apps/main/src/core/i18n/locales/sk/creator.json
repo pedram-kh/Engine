@@ -762,13 +762,26 @@
         "said": "Poznámka pre agentúru",
         "saidHint": "Napríklad ak ste vetu povedali inak.",
         "submit": "Odoslať zábery",
+        "submitAgain": "Odoslať znova",
+        "confirm": {
+          "title": "Odoslať {count} klip? | Odoslať klipy ({count})?",
+          "titleAgain": "Odoslať {count} nový klip? | Odoslať nové klipy ({count})?",
+          "body": "Potom ich už nebudete môcť vymeniť.",
+          "bodyOne": "Potom ho už nebudete môcť vymeniť."
+        },
+        "done": {
+          "title": "Zábery odoslané",
+          "titleAgain": "Nové klipy odoslané",
+          "count": "Klipy v agentúre: {count}. | Klipy v agentúre: {count}.",
+          "next": "Agentúra si pozrie každý klip. Ak bude niektorý potrebovať nový záber, dostanete upozornenie a nahráte ho tu.",
+          "close": "Hotovo"
+        },
         "need": "Pred odoslaním pridajte video alebo hlasový súbor ku každému háčiku a riadku ({count} ešte prázdnych).",
         "submittedNotice": "Zábery odoslané. Agentúra sa na ne pozrie.",
         "approvedNotice": "Vaše zábery sú schválené. Ďakujeme.",
         "refilmNotice": "Agentúra vás žiada, aby ste niektoré klipy natočili znova. Otvorte označené klipy a nahrajte nový záber.",
         "loadFailed": "Vaše zábery sa nepodarilo načítať.",
         "broll": {
-          "title": "Niektoré B-roll zábery sú prázdne",
           "body": "{count} B-roll záberov zatiaľ nemá klip. Odoslať môžete aj bez nich.",
           "back": "Späť",
           "confirm": "Napriek tomu odoslať"

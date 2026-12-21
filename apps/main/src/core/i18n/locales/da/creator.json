@@ -762,13 +762,26 @@
         "said": "Note til bureauet",
         "saidHint": "For eksempel hvis du sagde replikken anderledes.",
         "submit": "Send materiale",
+        "submitAgain": "Send igen",
+        "confirm": {
+          "title": "Send {count} klip? | Send {count} klip?",
+          "titleAgain": "Send {count} nyt klip? | Send {count} nye klip?",
+          "body": "Du kan ikke udskifte dem bagefter.",
+          "bodyOne": "Du kan ikke udskifte det bagefter."
+        },
+        "done": {
+          "title": "Materialet er sendt",
+          "titleAgain": "De nye klip er sendt",
+          "count": "{count} klip er hos bureauet. | {count} klip er hos bureauet.",
+          "next": "De ser hvert klip igennem. Hvis et skal optages igen, får du besked og kan uploade det her.",
+          "close": "Færdig"
+        },
         "need": "Tilføj en video eller en stemmefil til hver hook og linje, før du indsender ({count} er stadig tomme).",
         "submittedNotice": "Materialet er sendt. Bureauet kigger på det.",
         "approvedNotice": "Dit materiale er godkendt. Tak.",
         "refilmNotice": "Bureauet har bedt dig optage nogle klip igen. Åbn de markerede klip og upload en ny optagelse.",
         "loadFailed": "Dit materiale kunne ikke indlæses.",
         "broll": {
-          "title": "Nogle B-roll-optagelser er tomme",
           "body": "{count} B-roll-optagelser har endnu intet klip. Du kan stadig sende.",
           "back": "Tilbage",
           "confirm": "Send alligevel"
