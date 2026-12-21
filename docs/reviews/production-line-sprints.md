@@ -2136,3 +2136,26 @@ Pedram walked the whole Production Line on staging on 20 and 21 December. The pa
 **Checked locally for Part 2:** the server folders that touch scripts, concepts, portal, editing, footage, AI, boards, waves, campaigns, agencies, creators and messaging on SQLite; Audit, Erasure and Tenancy, the lock proofs and the new tests on PostgreSQL 17; the unit tests of the changed folders and the language checks; every browser suite of the build, PL-4.2 to PL-9.2 and the walk's own (`sw1`, 21 checks). Two PostgreSQL files and one browser file went red only when two runs shared something, and are green alone. Not run: the full suites (CI does that), PostgreSQL 16 for the tests (the migration was rehearsed there), a real phone.
 
 **After the approval of Part 2 (2026-12-21):** row 233 (a concept keeps its pictures unless it is deleted) and row 234 (one "Concept" box in the Brief) are fixed. Checked by a test: an APPROVED script that gets its first concept keeps the client's approval, its approved version is the same row byte for byte, and the brief goes out as the client approved it, so without "The idea" until a newer version is approved.
+
+**Part 3, clearer screens (C1 to C15 and the due-days label): built 2026-12-21, not yet approved.** PROD-DATA RISK: ⚠️ one new table and two new empty columns; no existing row is changed by the deploy. From then on, a clip the agency asked to re-film is kept for a while instead of deleted at once (Q12). Rehearsal and lock times: `staging-walk-part-3-migrations.md`.
+
+- **C7, what existed:** Submit sent the footage at once; it asked only when B-roll was missing, and then a small line said it was sent. Now it always asks and ends on a screen of its own. After a re-film it says "Send N new clips?".
+- **C9, how a kept clip goes:** when the new clip is approved, when a newer clip of the same file is asked again, when its block leaves the brief, or when the creator's account is erased. Each marks the row; the sweep that runs every 15 minutes deletes the file. A creator cannot decline once footage is submitted, so a decline never meets a kept clip. The agency's note stays on the row, as the note on the file itself does.
+- **C9:** clips re-filmed before the deploy say nothing; their earlier files and notes are gone.
+- **C1, C14:** "read" is kept per client person, as ids and dates. **On the first day after the deploy every older agency reply counts as new,** because nobody has a mark yet; opening it clears it.
+- **C2** marks a field that was emptied as "Removed". Nothing is marked on a concept sent once.
+- **C3:** managers saw the amount before; now only agency admins do, in Settings.
+- **C10:** until Part 4 a job says "In the open pool"; "Waiting for release" comes with Part 4.
+- **C15:** the client's green line stands in the wave's own card on Home, or in a card of its own when the wave's strategy is not shared.
+- Two small older faults fixed on the way: an empty band around the script title on a phone-wide window, and the Play sign at the top of its box in the footage review.
+- No design frame exists for these screens.
+
+**Merge checklist, added by Part 3:**
+
+- Two migrations: `2026_12_21_101200_create_client_reply_reads_table` and `2026_12_21_101300_add_refilm_note_to_footage_clips_table`. Run them before the new code serves requests. No flag, setting, worker or scheduled job.
+- The API, the agency and creator app and the portal go together. The admin app needs nothing for it. The creator's screens (C7) reach the phone app only with the next phone build.
+- New texts in 24 languages, 23 of them machine-written and not read by a native speaker.
+- The browser story `apps/main/playwright/sw1/sw1-screens.spec.ts` runs locally only, like the rest of `sw1`.
+- No new tech-debt row; 235 stays open.
+
+**Checked locally for Part 3:** the changed server folders, Audit, Erasure and Tenancy on SQLite; Audit, Erasure, Tenancy and the new tests on PostgreSQL 17, by file; the unit tests of every changed folder and all language checks; every browser suite of the build, one at a time, and `sw1` (32 checks). One older check, "reorder" in `pl32b-scripts`, was red by chance once: it reloaded the page while the second move could still be on its way. It now waits for the save and passed 12 times in a row. `AiScripts.spec.ts` was red after the "Concept" box of row 234 and that was missed at the time, because only two test groups were run after that change; the pinned number was brought up to date with the reason.

@@ -109,3 +109,77 @@ Server tests on SQLite in memory; the same test files are green on PostgreSQL 17
 | D2  | The pictures wait for the commit                           | `Services/ConceptService.php` | Removed inside the transaction | 1   | `ScriptsPostgresTest`, PostgreSQL 17                  |
 
 The old order also shows that the fault was real: with it, the concept stayed and its pictures were gone.
+
+## Part 3: clearer screens (2026-12-21)
+
+Each was broken alone, its test file run, and the file restored; `git status` was clean after every one. Server tests ran on SQLite.
+
+| No. | Gate                                                          | File                        | Broken to            | Red | Test file                         |
+| --- | ------------------------------------------------------------- | --------------------------- | -------------------- | --- | --------------------------------- |
+| S1  | Only an agency admin reads the AI amount                      | `AiUsageController`         | Everybody            | 1   | `AiUsageTest`                     |
+| S2  | ... and only with the AI flag on                              | `AiUsageController`         | The flag is not read | 1   | `AiUsageTest`                     |
+| S3  | The ask box is given no amounts                               | `AiDraftController`         | The amounts are sent | 1   | `AiUsageTest`                     |
+| S4  | A reply that was read is not new                              | `QuestionnaireReplies`      | Always new           | 1   | `QuestionnaireRepliesTest`        |
+| S5  | Only a reply of that question can be marked                   | `QuestionnaireReplies`      | Any question's       | 1   | `QuestionnaireRepliesTest`        |
+| S6  | Only a reply to a comment of the client counts                | `QuestionnaireReplies`      | Any thread's         | 1   | `QuestionnaireRepliesTest`        |
+| S7  | A reply whose text was removed does not count                 | `QuestionnaireReplies`      | It counts            | 1   | `QuestionnaireRepliesTest`        |
+| S8  | A late mark never takes a newer one back                      | `ReplyReads`                | It overwrites        | 1   | `QuestionnaireRepliesTest`        |
+| S9  | Read is per person                                            | `ReplyReads`                | For the whole brand  | 1   | `QuestionnaireRepliesTest`        |
+| S10 | A reply on an ad that was read is not new                     | `ClientAdReplies`           | Always new           | 1   | `ClientAdRepliesTest`             |
+| S11 | A colleague's reply is not the agency's                       | `ClientAdReplies`           | Anybody's counts     | 1   | `ClientAdRepliesTest`             |
+| S12 | Only a reply on that ad can be marked                         | `ClientAdReplies`           | Any ad's             | 1   | `ClientAdRepliesTest`             |
+| S13 | A removed reply does not count                                | `ClientAdReplies`           | It counts            | 1   | `ClientAdRepliesTest`             |
+| S14 | The green line waits for every ad of the wave                 | `WaveAdsApproved`           | Always               | 1   | `ClientAdRepliesTest`             |
+| S15 | Downloads only from a batch that allows them                  | `ClientAdPortalReader`      | Always               | 1   | `ClientAdRepliesTest`             |
+| S16 | "Updated" goes when the client answers                        | `SharedWaveView`            | It stays             | 1   | `ConceptUpdatedForClientTest`     |
+| S17 | A first copy is not an update                                 | `SharedWaveView`            | It is                | 2   | `ConceptUpdatedForClientTest`     |
+| S18 | The format number of a copy is not a field                    | `ConceptVersions`           | It is                | 1   | `ConceptUpdatedForClientTest`     |
+| S19 | A clip asked to be re-filmed is kept                          | `FootageCompleter`          | Deleted at once      | 5   | `FootageKeptClipsTest`            |
+| S20 | A clip the creator replaced on their own is not               | `FootageCompleter`          | Kept too             | 2   | `FootageKeptClipsTest`            |
+| S21 | Approving the new clip lets the earlier one go                | `FootageReviewService`      | It stays             | 1   | `FootageKeptClipsTest`            |
+| S22 | Only the newest earlier clip is kept                          | `FootageKeptClips`          | All of them          | 1   | `FootageKeptClipsTest`            |
+| S23 | A block that leaves the brief takes its kept clip along       | `FootageSlots`              | It stays             | 1   | `FootageKeptClipsTest`            |
+| S25 | A clip that is gone is not offered                            | `FootagePresenter`          | It is                | 1   | `FootageKeptClipsTest`            |
+| S26 | The board card says acknowledged                              | `HandoffBriefMarker`        | Always "sent"        | 1   | `StagingWalkBriefStateTest`       |
+| S27 | "Not told yet" goes once they were told                       | `HandoffPresenter`          | It stays             | 1   | `StagingWalkBriefStateTest`       |
+| S28 | A job in the pool says so                                     | `EditingHandoffState`       | "With an editor"     | 1   | `StagingWalkBriefStateTest`       |
+| S29 | No editing state with the editing flag off                    | `EditingHandoffState`       | The flag is not read | 1   | `StagingWalkBriefStateTest`       |
+| S30 | Erasing a creator marks the kept clip for deletion            | `Erasure Selections`        | Not found            | 2   | `ErasureEngineTest`               |
+| U1  | A manager's Settings asks for no AI amount                    | `SettingsPage.vue`          | It asks              | 2   | `SettingsPage.ai.spec.ts`         |
+| U2  | ... nor an admin's with the flag off                          | `SettingsPage.vue`          | It asks              | 2   | `SettingsPage.ai.spec.ts`         |
+| U3  | No panel on the script before there is something to say       | `handoffLogic.ts`           | Always               | 1   | `ScriptHandoffPanel.spec.ts`      |
+| U4  | "Review footage" only once footage is submitted               | `ScriptHandoffPanel.vue`    | Always               | 1   | `ScriptHandoffPanel.spec.ts`      |
+| U5  | No editing line without a job for this script                 | `ScriptHandoffPanel.vue`    | Always               | 1   | `ScriptHandoffPanel.spec.ts`      |
+| U6  | ... and only this script's job                                | `ScriptHandoffPanel.vue`    | All jobs             | 6   | `ScriptHandoffPanel.spec.ts`      |
+| U7  | One sentence for an applicant who was not told                | `HandoffSendDialog.vue`     | The usual one        | 1   | `HandoffStep.spec.ts`             |
+| U8  | The brief's chip on the board card                            | `BoardCard.vue`             | No chip              | 1   | `BoardCard.spec.ts`               |
+| U9  | "Ads with the client" in the card's detail                    | `WaveHandoffDetail.vue`     | No part              | 3   | `WaveHandoffDetail.spec.ts`       |
+| U10 | ... fed from the card                                         | `BoardCardDrawer.vue`       | Nothing passed       | 1   | `BoardCardDrawer.spec.ts`         |
+| U11 | Submit footage asks first                                     | `CreatorFootageSection.vue` | Sends at once        | 3   | `CreatorBriefPage.spec.ts`        |
+| U12 | The success screen only after a success                       | `CreatorFootageSection.vue` | Always               | 1   | `CreatorBriefPage.spec.ts`        |
+| U13 | After a re-film only the new clips are counted                | `footageLogic.ts`           | All clips            | 1   | `CreatorBriefPage.spec.ts`        |
+| U14 | One clip: "replace it"                                        | `CreatorFootageSection.vue` | "replace them"       | 1   | `CreatorBriefPage.spec.ts`        |
+| U15 | The tag "Re-filmed"                                           | `FootageReviewDialog.vue`   | No tag               | 2   | `FootageReviewDialog.spec.ts`     |
+| U16 | The note and the earlier clip                                 | `FootageReviewDialog.vue`   | Not shown            | 2   | `FootageReviewDialog.spec.ts`     |
+| U17 | The wave page asks for the green line only with both flags on | `WaveDetailPage.vue`        | Always asks          | 3   | `WaveDetailPage.spec.ts`          |
+| U18 | The green line on Deliverables                                | `DeliverablesView.vue`      | No line              | 1   | `clientReview.spec.ts`            |
+| U19 | ... and on Progress                                           | `WaveProgressPage.vue`      | No line              | 1   | `WaveProgressPage.spec.ts`        |
+| U20 | Client Home: the card for a questionnaire reply               | `HomePage.vue`              | No card              | 1   | `stagingWalk.part3.spec.ts`       |
+| U21 | ... opens that question                                       | `HomePage.vue`              | The section only     | 1   | `stagingWalk.part3.spec.ts`       |
+| U22 | The mark on the questionnaire card                            | `HomePage.vue`              | No mark              | 1   | `stagingWalk.part3.spec.ts`       |
+| U23 | Client Home: the card for a reply on an ad                    | `HomePage.vue`              | No card              | 1   | `stagingWalk.part3.spec.ts`       |
+| U24 | Marked read: a reply to the client's own comment              | `comments.ts`               | Any reply            | 1   | `stagingWalk.part3.spec.ts`       |
+| U25 | ... that is still shown                                       | `comments.ts`               | A deleted one too    | 1   | `stagingWalk.part3.spec.ts`       |
+| U26 | The dot only while the reply is unread                        | `AdFolderPage.vue`          | Always               | 1   | `stagingWalk.part3.spec.ts`       |
+| U27 | Opening the ad marks the reply read                           | `AdItemPage.vue`            | Never                | 1   | `stagingWalk.part3.spec.ts`       |
+| U28 | The asked question opens with its comments                    | `QuestionBlock.vue`         | Closed               | 1   | `stagingWalk.part3.spec.ts`       |
+| U29 | A mark on each changed field of a concept                     | `ConceptCard.vue`           | No marks             | 2   | `client-view stagingWalk.spec.ts` |
+| U30 | The green line sits in the wave's own card                    | `HomePage.vue`              | No line there        | 1   | `stagingWalk.part3.spec.ts`       |
+
+**What the breaks found.** In the first round 13 of 60 stayed green.
+
+- Twelve were real gaps in the tests, not in the product: S6, S7, S8, S11, S13, S18, S23, S27, U10, U14, U19 and U28 (S11 in a second form, below). Each has a test now and is red above.
+- S11 was first a second check that the client reads client comments only. The client's view already holds nothing else, so the check could never matter and was removed. Breaking the check beside it (only the agency's replies) then showed that no test covered a colleague's reply; it does now.
+- S24 (a decline lets a kept clip go) could never happen: a creator cannot decline once footage is submitted, and a clip is kept only after that. The line was removed, a test pins the refusal, and no record says any more that a decline removes a kept clip.
+
+The new test for S27 was red on PostgreSQL at first: it set the date an applicant was told without its reason, which the database refuses. The test was wrong, not the product.
