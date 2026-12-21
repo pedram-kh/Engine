@@ -47,6 +47,10 @@ const CODE_KEYS: Record<string, string> = {
   'script.version_changed': 'app.strategy.scripts.review.errors.versionChanged',
   'script.status_move_refused': 'app.strategy.scripts.review.errors.moveRefused',
   'script.images_pending': 'app.strategy.scripts.review.errors.imagesPending',
+  'wave_script.concept_required': 'app.strategy.scripts.concept.sendBlocked',
+  'wave_script.concept_invalid': 'app.strategy.scripts.concept.errors.invalid',
+  'wave_script.concept_locked': 'app.strategy.scripts.concept.errors.locked',
+  'wave_script.conflict': 'app.strategy.errors.conflict',
   'wave_script.limit_reached': 'app.strategy.scripts.errors.limitReached',
   'wave_script.hooks_limit': 'app.strategy.scripts.errors.hooksLimit',
   'wave_script.restore_limit_reached': 'app.strategy.scripts.errors.restoreLimit',
@@ -137,6 +141,13 @@ export function strategyErrorMessage(err: unknown, t: Translate): string {
     if (err.code === 'persona.in_use_by_concepts') {
       return t(
         'app.strategy.errors.personaInUseByConcepts',
+        { count: num('count') ?? 0 },
+        num('count') ?? 0,
+      )
+    }
+    if (err.code === 'concept.in_use_by_scripts') {
+      return t(
+        'app.strategy.scripts.concept.errors.inUse',
         { count: num('count') ?? 0 },
         num('count') ?? 0,
       )

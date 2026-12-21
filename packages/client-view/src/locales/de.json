@@ -95,6 +95,7 @@
     "lead": "Schwerpunkt: {usps}",
     "duration": "Etwa {seconds} s",
     "angle": "Blickwinkel",
+    "concept": "Konzept: {title}",
     "setting": "Das allgemeine Setting des Videos",
     "hook": "Hook {letter}",
     "line": "Zeile {number}",

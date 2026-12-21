@@ -671,6 +671,11 @@
         "script": "Skrypt {number}",
         "updatedMark": "Zaktualizowano",
         "theBrief": "Brief",
+        "idea": {
+          "title": "Pomysł",
+          "angle": "Kąt",
+          "format": "Jak to wygląda"
+        },
         "whoYouAre": "Kim jesteś w tym filmie",
         "story": "Historia",
         "setting": "Miejsce akcji filmu",

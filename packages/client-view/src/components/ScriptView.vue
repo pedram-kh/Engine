@@ -25,6 +25,8 @@ const emit = defineEmits<{
   unauthorized: []
   loaded: [languages: string[]]
   changed: []
+  /** "Concept: …" was pressed: open that concept. */
+  concept: [id: string]
 }>()
 const { t, te, locale } = useI18n()
 
@@ -204,6 +206,17 @@ function hasText(m: Record<string, string>): boolean {
       <p v-if="hasPictures" class="cv-faint" data-test="cv-images-hint">
         {{ t('cv.images.hint') }}
       </p>
+      <!-- Only when the client has this concept: the server leaves it out otherwise. -->
+      <button
+        v-if="data.concept"
+        type="button"
+        class="cv-script-concept"
+        data-test="cv-script-concept"
+        @click="emit('concept', data.concept.id)"
+      >
+        <span class="mdi mdi-lightbulb-outline" aria-hidden="true"></span
+        >{{ t('cv.script.concept', { title: data.concept.title }) }}
+      </button>
       <section v-if="data.brief.angle" class="cv-block" data-test="cv-script-angle">
         <span class="cv-label">{{ t('cv.script.angle') }}</span>
         <p class="cv-setting">{{ data.brief.angle }}</p>

@@ -95,6 +95,7 @@
     "lead": "Έμφαση σε {usps}",
     "duration": "Περίπου {seconds} δ",
     "angle": "Οπτική γωνία",
+    "concept": "Concept: {title}",
     "setting": "Το γενικό σκηνικό του βίντεο",
     "hook": "Hook {letter}",
     "line": "Γραμμή {number}",

@@ -10,6 +10,7 @@ import {
   briefValue,
   archivedReturn,
   classifyFailure,
+  conceptGroups,
   hookHasContent,
   hookPayload,
   hookValue,
@@ -22,6 +23,7 @@ import {
 } from './scriptsLogic'
 import { isGone, strategyErrorMessage } from './strategyErrors'
 import { conflict, makeHook, makeLine, makeScript, PERSONA_REF } from './scriptsTestKit'
+import { makeConcept, makePersona } from './strategyTestKit'
 
 describe('scriptsLogic (PL-3.2a)', () => {
   it('an untouched angle is never sent, so a live angle never turns into the script text', () => {
@@ -97,6 +99,35 @@ describe('scriptsLogic (PL-3.2a)', () => {
   it('the persona colour key is null with no persona', () => {
     expect(personaColorKey(null)).toBeNull()
     expect(personaColorKey(PERSONA_REF)).toBe('blue')
+  })
+})
+
+describe('the concepts of the picker (staging walk, part 2)', () => {
+  const one = makePersona(1, 'SK')
+  const list = [makeConcept(1, makePersona(2, 'SK')), makeConcept(2, one), makeConcept(3, one)]
+
+  it('the creator’s persona first, the order of the market kept inside a group, an empty group left out', () => {
+    const shape = (persona: string | null) =>
+      conceptGroups(list, persona).map((g) => [g.key, g.concepts.map((c) => c.attributes.number)])
+    expect(shape(one.id)).toEqual([
+      ['own', [2, 3]],
+      ['others', [1]],
+    ])
+    expect(shape(null)).toEqual([['others', [1, 2, 3]]])
+    expect(conceptGroups([], one.id)).toEqual([])
+  })
+
+  it('the refusals have their own words, the count included', () => {
+    const say = (status: number, code: string, meta: Record<string, unknown> = {}) =>
+      strategyErrorMessage(
+        ApiError.fromEnvelope(status, { errors: [{ code, title: 'x', meta }] }),
+        ((key: string, args?: Record<string, unknown>) =>
+          `${key} ${JSON.stringify(args ?? {})}`) as never,
+      )
+    expect(say(422, 'wave_script.concept_required')).toContain('sendBlocked')
+    expect(say(422, 'wave_script.concept_invalid')).toContain('errors.invalid')
+    expect(say(409, 'wave_script.concept_locked')).toContain('errors.locked')
+    expect(say(422, 'concept.in_use_by_scripts', { count: 3 })).toMatch(/errors\.inUse.*3/)
   })
 })
 

@@ -95,6 +95,7 @@
     "lead": "Akcent na {usps}",
     "duration": "Około {seconds} s",
     "angle": "Kąt",
+    "concept": "Koncept: {title}",
     "setting": "Ogólne otoczenie wideo",
     "hook": "Hook {letter}",
     "line": "Wiersz {number}",

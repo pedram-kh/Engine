@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Sa bhaile sa chistin, solas an lae, éadaí ócáideacha, fón agus mála seachadta ar an gcuntar",
           "estimateOver": "Fad measta: thart ar {n} soic · níos faide ná na {d} soicind roghnaithe"
         },
+        "concept": {
+          "pick": {
+            "title": "Roghnaigh coincheap",
+            "newTitle": "Cuir script leis do {name}",
+            "body": "Déantar script as coincheap amháin. Is féidir ceann eile a roghnú fad is dréacht é an script.",
+            "own": "Pearsa an chruthaitheora seo",
+            "others": "Pearsana eile",
+            "add": "Cuir script leis",
+            "use": "Úsáid an coincheap seo"
+          },
+          "none": {
+            "title": "Cuir coincheap leis ar dtús",
+            "body": "Déantar script as coincheap amháin, agus níl aon cheann ag {market} fós.",
+            "action": "Oscail céim 4"
+          },
+          "change": "Athraigh",
+          "missing": "Níl coincheap ag an script seo fós. Roghnaigh ceann sula seolann tú chuig an gcliant é.",
+          "sendBlocked": "Roghnaigh coincheap sula seolann tú an script seo.",
+          "notWithClient": "Níl an coincheap seo feicthe ag an gcliant fós.",
+          "errors": {
+            "invalid": "Níl an coincheap seo ann a thuilleadh. Roghnaigh ceann eile.",
+            "locked": "Ní féidir an coincheap a athrú ach fad is dréacht é an script.",
+            "inUse": "Úsáideann scripteanna an coincheap seo ({count}, cinn chartlannaithe san áireamh). Tabhair coincheap eile dóibh ar dtús nó scrios iad."
+          }
+        },
         "hooks": {
           "title": "Amhráin ghreamaitheacha",
           "hook": "Amhrán greamaitheach {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Níl aon rud folamh sa teanga seo, agus ní féidir aon téacs IS a aistriú arís.",
           "scriptNotDraft": "Ní dréacht í an script seo a thuilleadh, mar sin ní féidir aon rud a chur léi. Cuir ar ais go Dréacht í ar dtús.",
           "scriptGone": "Níl an script seo ann a thuilleadh.",
+          "conceptGone": "Scriosadh coincheap an dréachta seo. Iarr dréacht nua.",
           "productNeeded": "Abair cén táirge atá i gceist. Níl aon ainm le líonadh isteach anseo.",
           "languageNotOffered": "Ní thairgtear aistriúchán IS don teanga seo.",
           "draftEmpty": "Níl aon téacs fágtha sa dréacht seo le glacadh leis. Scríobh rud éigin ann nó caith amach é.",

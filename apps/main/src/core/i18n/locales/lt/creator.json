@@ -671,6 +671,11 @@
         "script": "Scenarijus {number}",
         "updatedMark": "Atnaujinta",
         "theBrief": "Brifas",
+        "idea": {
+          "title": "Idėja",
+          "angle": "Kampas",
+          "format": "Kaip tai atrodo"
+        },
         "whoYouAre": "Kas esate šiame vaizdo įraše",
         "story": "Istorija",
         "setting": "Vaizdo įrašo aplinka",

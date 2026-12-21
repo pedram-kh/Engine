@@ -89,8 +89,15 @@ const sectionKey = computed(
 )
 const onCreatorsPage = computed(() => section.value === 'creators' || section.value === 'scripts')
 
+/** The concept a script's "Concept: …" asked for: the Concepts section brings its card into view once, then forgets it. */
+const wantedConcept = ref<string | null>(null)
+function openConcept(id: string): void {
+  go({ section: 'concepts' })
+  wantedConcept.value = id
+}
 function go(patch: Partial<WaveSelection>): void {
   wentAway.value = null
+  wantedConcept.value = null
   emit('update:modelValue', {
     section: section.value,
     market: marketId.value,
@@ -310,6 +317,9 @@ function setLanguages(id: number, list: string[]): void {
             :api="api"
             :market="slot.market"
             :market-name="markets.find((m) => m.id === slot.market)?.name ?? ''"
+            :open="wantedConcept"
+            :active="modeOf(slot) === 'shown'"
+            @opened="wantedConcept = null"
             @answered="loadHeader"
             @gone="onGone"
             @unauthorized="emit('unauthorized')"
@@ -325,6 +335,7 @@ function setLanguages(id: number, list: string[]): void {
             :script="modelValue.script"
             @select="(s) => go({ creator: s.creator, script: s.script })"
             @languages="(l) => setLanguages(slot.id, l)"
+            @concept="openConcept"
             @answered="loadHeader"
             @gone="onGone"
             @unauthorized="emit('unauthorized')"

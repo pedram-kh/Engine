@@ -32,6 +32,7 @@ import { strategyApi } from '../api/strategy.api'
 import { BRAND_ULID, makeSummary, mkt, mountStrategy, WAVE_ULID } from '../strategyTestKit'
 import {
   afterHookSave,
+  CONCEPT_REF,
   HOOK_ID,
   makeHook,
   makeOverview,
@@ -86,7 +87,7 @@ const review = (over: Partial<Review> = {}): Review => ({
 
 async function mountStep(
   script: ReturnType<typeof makeScript>,
-  opts: { role?: Role; rail?: ReturnType<typeof makeRailCreator>[] } = {},
+  opts: { role?: Role; rail?: ReturnType<typeof makeRailCreator>[]; portal?: boolean } = {},
 ) {
   const rail = opts.rail ?? [makeRailCreator(1, [1])]
   vi.mocked(strategyApi.scripts).mockResolvedValue({ data: makeOverview(SK.market, rail) })
@@ -98,7 +99,13 @@ async function mountStep(
   const w = await mountStrategy(
     Host,
     { summary: makeSummary({ markets: [SK, mkt('RO', 0)] }) },
-    { role: opts.role ?? 'agency_admin', route: ROUTE },
+    {
+      role: opts.role ?? 'agency_admin',
+      route: ROUTE,
+      ...(opts.portal === undefined
+        ? {}
+        : { portal: opts.portal, strategy: true, creatorsScripts: true }),
+    },
   )
   await flushPromises()
   current = w
@@ -282,6 +289,48 @@ describe('send', () => {
     expect(strategyApi.sendScript).toHaveBeenCalledTimes(1)
     expect(q('[data-test="script-status-pill"]')?.getAttribute('data-status')).toBe('client_review')
     expect(text('[data-test="script-version"]')).toBe('v1')
+  })
+
+  it('no concept: Send is off and the bar says why; with one it is on (control)', async () => {
+    const old = makeScript(1)
+    old.brief = { ...old.brief, concept: null }
+    const w = await mountStep(old)
+    expect((q('[data-test="script-send"]') as HTMLButtonElement).disabled).toBe(true)
+    expect(text('[data-test="script-editor"]')).toContain(
+      'Choose a concept before you send this script.',
+    )
+    w.unmount()
+    await mountStep(makeScript(1))
+    expect((q('[data-test="script-send"]') as HTMLButtonElement).disabled).toBe(false)
+    expect(text('[data-test="script-editor"]')).not.toContain('Choose a concept before you send')
+  })
+
+  it('the send step warns about a concept the client has not seen, and still sends', async () => {
+    const unseen = makeScript(1)
+    unseen.brief = { ...unseen.brief, concept: { ...CONCEPT_REF, with_client: false } }
+    vi.mocked(strategyApi.sendScript).mockResolvedValue({
+      data: makeVersion(unseen, 1),
+      meta: { script: unseen },
+    })
+    await mountStep(unseen, { portal: true })
+    await click('[data-test="script-send"]')
+    expect(text('[data-test="script-send-concept-unseen"]')).toBe(
+      'The client has not seen this concept yet.',
+    )
+    await click('[data-test="script-send-dialog"] .v-btn--variant-flat')
+    expect(strategyApi.sendScript).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([
+    ['the client has it', true, true],
+    ['no client portal', false, false],
+  ])('no such warning: %s', async (_n, portal, withClient) => {
+    const s = makeScript(1)
+    s.brief = { ...s.brief, concept: { ...CONCEPT_REF, with_client: withClient } }
+    await mountStep(s, { portal })
+    await click('[data-test="script-send"]')
+    expect(q('[data-test="script-send-dialog"]')).not.toBeNull()
+    expect(q('[data-test="script-send-concept-unseen"]')).toBeNull()
   })
 
   it('after a version exists the action reads "Send new version" and the dialog names version 3', async () => {
@@ -568,6 +617,8 @@ describe('versions', () => {
     expect(q(`[data-test="version-changed-${HOOK_ID(1)}"]`)).not.toBeNull()
     expect(q(`[data-test="version-changed-${HOOK_ID(2)}"]`)).toBeNull()
     expect(text('[data-test="version-since"]')).toContain('1')
+    // The concept it was sent with, by its name then.
+    expect(text('[data-test="version-concept"]')).toBe(CONCEPT_REF.title)
     // Opening it changed nothing in the live script.
     expect(strategyApi.moveScriptStatus).not.toHaveBeenCalled()
     expect(q('[data-test="script-status-pill"]')?.getAttribute('data-status')).toBe('approved')

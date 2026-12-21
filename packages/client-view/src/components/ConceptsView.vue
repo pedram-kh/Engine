@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi } from '../api'
@@ -9,8 +9,19 @@ import ConceptCard from './ConceptCard.vue'
 import SectionFrame from './SectionFrame.vue'
 import StatePanel from './StatePanel.vue'
 
-const props = defineProps<{ api: ClientViewApi; market: string; marketName: string }>()
-const emit = defineEmits<{ gone: []; unauthorized: []; answered: [] }>()
+const props = withDefaults(
+  defineProps<{
+    api: ClientViewApi
+    market: string
+    marketName: string
+    /** The concept to bring into view (a script's "Concept: …"); null for none. */
+    open?: string | null
+    /** False while the section loads out of sight: nothing is scrolled to until it is on screen. */
+    active?: boolean
+  }>(),
+  { open: null, active: true },
+)
+const emit = defineEmits<{ gone: []; unauthorized: []; answered: []; opened: [] }>()
 const { t } = useI18n()
 
 const { state, data, load } = useSectionData<CvConcepts>(() => props.api.concepts(props.market), {
@@ -49,9 +60,20 @@ const columns = computed(() => {
 function jump(id: string): void {
   const card = document.querySelector<HTMLElement>(`[data-concept="${CSS.escape(id)}"]`)
   if (card === null) return
-  card.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  card.scrollIntoView?.({ block: 'start', behavior: 'smooth' })
   card.focus({ preventScroll: true })
 }
+
+watch(
+  [state, () => props.open, () => props.active],
+  async ([s, id, on]) => {
+    if (s !== 'ready' || id === null || !on) return
+    await nextTick()
+    jump(id)
+    emit('opened')
+  },
+  { immediate: true },
+)
 
 /** An answer (or its Undo) changes this section and the step bar above it: read both again (staging walk B4). */
 function onAnswered(): void {

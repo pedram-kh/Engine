@@ -93,6 +93,19 @@ describe('changed since a version', () => {
     expect(d.total).toBe(4)
   })
 
+  it('another concept is a change of the brief; the same concept reworded since is not', () => {
+    const frozen = makeVersion(live, 1).snapshot
+    const concept = live.brief.concept!
+    const other = makeScript(1, { brief: { ...live.brief, concept: { ...concept, id: 'OTHER' } } })
+    expect(diffSinceVersion(frozen, other).brief).toBe(true)
+    const reworded = makeScript(1, {
+      brief: { ...live.brief, concept: { ...concept, title: 'Another title' } },
+    })
+    expect(diffSinceVersion(frozen, reworded).brief).toBe(false)
+    // A version from before concepts has none: the first concept is a change.
+    expect(diffSinceVersion({ ...frozen, concept: null }, live).brief).toBe(true)
+  })
+
   it('sees a text in another language and a reference file as a change', () => {
     const frozen = makeVersion(live, 1).snapshot
     const now = makeScript(1, {

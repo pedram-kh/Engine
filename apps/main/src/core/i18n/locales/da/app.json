@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Hjemme i køkkenet, dagslys, afslappet tøj, telefon og leveringstaske på bordet",
           "estimateOver": "Anslået længde: ca. {n} s · længere end de valgte {d} sekunder"
         },
+        "concept": {
+          "pick": {
+            "title": "Vælg et koncept",
+            "newTitle": "Tilføj et script til {name}",
+            "body": "Et script laves ud fra ét koncept. Du kan vælge et andet, så længe scriptet er en kladde.",
+            "own": "Denne creators persona",
+            "others": "Andre personaer",
+            "add": "Tilføj script",
+            "use": "Brug dette koncept"
+          },
+          "none": {
+            "title": "Tilføj først et koncept",
+            "body": "Et script laves ud fra ét koncept, og {market} har ingen endnu.",
+            "action": "Åbn trin 4"
+          },
+          "change": "Skift",
+          "missing": "Dette script har intet koncept endnu. Vælg et, før du sender det til kunden.",
+          "sendBlocked": "Vælg et koncept, før du sender dette script.",
+          "notWithClient": "Kunden har ikke set dette koncept endnu.",
+          "errors": {
+            "invalid": "Dette koncept findes ikke længere. Vælg et andet.",
+            "locked": "Konceptet kan kun skiftes, mens scriptet er en kladde.",
+            "inUse": "Scripts bruger dette koncept ({count}, også arkiverede). Giv dem et andet koncept, eller slet dem først."
+          }
+        },
         "hooks": {
           "title": "Hooks",
           "hook": "Hook {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Intet er tomt på dette sprog, og ingen AI-tekst kan oversættes igen.",
           "scriptNotDraft": "Dette script er ikke længere en kladde, så der kan ikke tilføjes noget. Sæt det først tilbage til Kladde.",
           "scriptGone": "Dette script findes ikke længere.",
+          "conceptGone": "Konceptet bag dette udkast er slettet. Bed om et nyt udkast.",
           "productNeeded": "Angiv, hvilket produkt det drejer sig om. Der er intet navn at udfylde her.",
           "languageNotOffered": "AI-oversættelse tilbydes ikke for dette sprog.",
           "draftEmpty": "Dette udkast har ingen tekst tilbage at acceptere. Skriv noget i det, eller kassér det.",

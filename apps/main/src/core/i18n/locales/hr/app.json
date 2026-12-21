@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Kod kuće u kuhinji, dnevno svjetlo, opuštena odjeća, mobitel i torba za dostavu na pultu",
           "estimateOver": "Procijenjena duljina: oko {n} s · dulje od odabranih {d} sekundi"
         },
+        "concept": {
+          "pick": {
+            "title": "Odaberite koncept",
+            "newTitle": "Dodaj skriptu za: {name}",
+            "body": "Skripta nastaje iz jednog koncepta. Drugi možete odabrati dok je skripta skica.",
+            "own": "Persona ovog kreatora",
+            "others": "Ostale persone",
+            "add": "Dodaj skriptu",
+            "use": "Koristi ovaj koncept"
+          },
+          "none": {
+            "title": "Prvo dodajte koncept",
+            "body": "Skripta nastaje iz jednog koncepta, a {market} ga još nema.",
+            "action": "Otvori korak 4"
+          },
+          "change": "Promijeni",
+          "missing": "Ova skripta još nema koncept. Odaberite ga prije nego što je pošaljete klijentu.",
+          "sendBlocked": "Odaberite koncept prije slanja ove skripte.",
+          "notWithClient": "Klijent još nije vidio ovaj koncept.",
+          "errors": {
+            "invalid": "Ovog koncepta više nema. Odaberite drugi.",
+            "locked": "Koncept se može promijeniti samo dok je skripta skica.",
+            "inUse": "Skripte koriste ovaj koncept ({count}, i arhivirane). Prvo im dajte drugi koncept ili ih izbrišite."
+          }
+        },
         "hooks": {
           "title": "Hookovi",
           "hook": "Hook {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Na ovom jeziku ništa nije prazno i nijedan se AI tekst ne može ponovno prevesti.",
           "scriptNotDraft": "Ova skripta više nije skica pa joj se ništa ne može dodati. Najprije je vratite u status Skica.",
           "scriptGone": "Ove skripte više nema.",
+          "conceptGone": "Koncept ove skice je izbrisan. Zatražite novu skicu.",
           "productNeeded": "Navedite o kojem je proizvodu riječ. Ovdje nema naziva koji bi se upisao.",
           "languageNotOffered": "AI prijevod nije dostupan za ovaj jezik.",
           "draftEmpty": "U ovoj skici nema više teksta za prihvaćanje. Napišite nešto u nju ili je odbacite.",

@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Kotona keittiössä, päivänvalo, rennot vaatteet, puhelin ja kuljetuslaukku tasolla",
           "estimateOver": "Arvioitu pituus: noin {n} s · pidempi kuin valitut {d} sekuntia"
         },
+        "concept": {
+          "pick": {
+            "title": "Valitse konsepti",
+            "newTitle": "Lisää käsikirjoitus: {name}",
+            "body": "Käsikirjoitus tehdään yhdestä konseptista. Voit valita toisen, kun käsikirjoitus on luonnos.",
+            "own": "Tämän tekijän persoona",
+            "others": "Muut persoonat",
+            "add": "Lisää käsikirjoitus",
+            "use": "Käytä tätä konseptia"
+          },
+          "none": {
+            "title": "Lisää ensin konsepti",
+            "body": "Käsikirjoitus tehdään yhdestä konseptista, eikä markkinalla {market} ole vielä yhtään.",
+            "action": "Avaa vaihe 4"
+          },
+          "change": "Vaihda",
+          "missing": "Tällä käsikirjoituksella ei ole vielä konseptia. Valitse se ennen kuin lähetät käsikirjoituksen asiakkaalle.",
+          "sendBlocked": "Valitse konsepti ennen kuin lähetät tämän käsikirjoituksen.",
+          "notWithClient": "Asiakas ei ole vielä nähnyt tätä konseptia.",
+          "errors": {
+            "invalid": "Tätä konseptia ei enää ole. Valitse toinen.",
+            "locked": "Konseptin voi vaihtaa vain, kun käsikirjoitus on luonnos.",
+            "inUse": "Käsikirjoitukset käyttävät tätä konseptia ({count}, myös arkistoidut). Anna niille ensin toinen konsepti tai poista ne."
+          }
+        },
         "hooks": {
           "title": "Koukut",
           "hook": "Koukku {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Tällä kielellä ei ole mitään tyhjää, eikä mitään tekoälytekstiä voi kääntää uudelleen.",
           "scriptNotDraft": "Tämä käsikirjoitus ei ole enää luonnos, joten siihen ei voi lisätä mitään. Palauta se ensin Luonnos-tilaan.",
           "scriptGone": "Tätä käsikirjoitusta ei enää ole.",
+          "conceptGone": "Tämän luonnoksen konsepti on poistettu. Pyydä uusi luonnos.",
           "productNeeded": "Kerro, mistä tuotteesta on kyse. Tässä ei ole valmista nimeä.",
           "languageNotOffered": "Tekoälykäännöstä ei tarjota tälle kielelle.",
           "draftEmpty": "Tässä luonnoksessa ei ole enää hyväksyttävää tekstiä. Kirjoita siihen jotain tai hylkää se.",

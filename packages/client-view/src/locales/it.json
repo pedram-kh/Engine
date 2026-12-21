@@ -95,6 +95,7 @@
     "lead": "Puntare su {usps}",
     "duration": "Circa {seconds} s",
     "angle": "Angolo",
+    "concept": "Concept: {title}",
     "setting": "L’ambientazione generale del video",
     "hook": "Hook {letter}",
     "line": "Riga {number}",

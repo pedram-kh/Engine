@@ -7,6 +7,7 @@ namespace App\Modules\Strategy\Http\Resources;
 use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Strategy\Enums\ScriptTextOrigin;
+use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WavePersona;
 use App\Modules\Strategy\Models\WaveScript;
@@ -132,6 +133,8 @@ final class ScriptPresenter
             'state' => (WaveScriptStepState::readMarkets($wave)[$market->id] ?? ['state' => StrategyStepState::NOT_STARTED])['state'],
             'creators' => $out,
             'notes' => $notes,
+            // No concept, no script (staging walk, part 2): at 0 the step says "Add a concept first". Nothing is locked by it.
+            'concepts' => WaveConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->count(),
         ];
     }
 

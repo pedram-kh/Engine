@@ -95,6 +95,7 @@
     "lead": "Accent pe {usps}",
     "duration": "Aproximativ {seconds} s",
     "angle": "Unghi",
+    "concept": "Concept: {title}",
     "setting": "Decorul general al videoclipului",
     "hook": "Hook {letter}",
     "line": "Linia {number}",

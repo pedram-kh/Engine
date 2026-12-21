@@ -151,7 +151,7 @@ final class ScriptVersionPresenter
             'languages' => $c['languages'] ?? ['en'],
             'brief' => $c['brief'] ?? null,
             // The concept as it was when this version was sent; null on a version from before concepts.
-            'concept' => ScriptConcept::forCreator($c),
+            'concept' => $c[ScriptConcept::KEY] ?? null,
             'hooks' => $hooks,
             'lines' => $lines,
         ];

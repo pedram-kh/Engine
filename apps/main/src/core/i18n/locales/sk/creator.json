@@ -671,6 +671,11 @@
         "script": "Skript {number}",
         "updatedMark": "Aktualizované",
         "theBrief": "Brief",
+        "idea": {
+          "title": "Nápad",
+          "angle": "Uhol",
+          "format": "Ako to vyzerá"
+        },
         "whoYouAre": "Kto ste v tomto videu",
         "story": "Príbeh",
         "setting": "Prostredie videa",

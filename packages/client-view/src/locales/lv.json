@@ -95,6 +95,7 @@
     "lead": "Akcents: {usps}",
     "duration": "Apmēram {seconds} s",
     "angle": "Leņķis",
+    "concept": "Koncepts: {title}",
     "setting": "Video vispārējā vide",
     "hook": "Āķis {letter}",
     "line": "Rinda {number}",

@@ -95,6 +95,7 @@
     "lead": "Immira fuq {usps}",
     "duration": "Madwar {seconds} s",
     "angle": "Angolu",
+    "concept": "Kunċett: {title}",
     "setting": "L-ambjent ġenerali tal-video",
     "hook": "Hook {letter}",
     "line": "Linja {number}",

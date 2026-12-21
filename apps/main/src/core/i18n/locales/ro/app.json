@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Acasă, în bucătărie, lumină naturală, haine casual, telefon și geantă de livrare pe blat",
           "estimateOver": "Durată estimată: aproximativ {n} s · mai lungă decât cele {d} secunde alese"
         },
+        "concept": {
+          "pick": {
+            "title": "Alege un concept",
+            "newTitle": "Adaugă un script pentru {name}",
+            "body": "Un script pornește de la un singur concept. Poți alege altul cât timp scriptul este ciornă.",
+            "own": "Persona acestui creator",
+            "others": "Alte persona",
+            "add": "Adaugă script",
+            "use": "Folosește acest concept"
+          },
+          "none": {
+            "title": "Adaugă mai întâi un concept",
+            "body": "Un script pornește de la un concept, iar {market} nu are încă niciunul.",
+            "action": "Deschide pasul 4"
+          },
+          "change": "Schimbă",
+          "missing": "Acest script nu are încă un concept. Alege unul înainte să îl trimiți clientului.",
+          "sendBlocked": "Alege un concept înainte să trimiți acest script.",
+          "notWithClient": "Clientul nu a văzut încă acest concept.",
+          "errors": {
+            "invalid": "Acest concept nu mai există. Alege altul.",
+            "locked": "Conceptul poate fi schimbat doar cât timp scriptul este ciornă.",
+            "inUse": "Unele scripturi folosesc acest concept ({count}, inclusiv arhivate). Dă-le mai întâi alt concept sau șterge-le."
+          }
+        },
         "hooks": {
           "title": "Hook-uri",
           "hook": "Hook {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Nimic nu este gol în această limbă și niciun text AI nu poate fi tradus din nou.",
           "scriptNotDraft": "Acest script nu mai este ciornă, așa că nu i se poate adăuga nimic. Readu-l mai întâi la Ciornă.",
           "scriptGone": "Acest script nu mai există.",
+          "conceptGone": "Conceptul acestei ciorne a fost șters. Cere o ciornă nouă.",
           "productNeeded": "Spune despre ce produs este vorba. Aici nu există un nume de completat.",
           "languageNotOffered": "Traducerea cu AI nu este oferită pentru această limbă.",
           "draftEmpty": "Această propunere nu mai are text de acceptat. Scrie ceva în ea sau arunc-o.",

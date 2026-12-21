@@ -176,7 +176,9 @@ export interface CreatorBriefScript {
   version: number
   languages: string[]
   /** The brief as it stood at the send (persona, USPs, angle, duration, the setting of the video). */
-  brief: Omit<ScriptBrief, 'revision'> | null
+  brief: Omit<ScriptBrief, 'revision' | 'concept'> | null
+  /** "The idea": three fields of the concept as it was sent; null on a script sent before concepts. */
+  idea: { title: string; angle: string | null; format_visual: string | null } | null
   hooks: CreatorBriefHook[]
   lines: CreatorBriefLine[]
 }

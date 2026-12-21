@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Namuose virtuvėje, dienos šviesa, kasdienė apranga, telefonas ir pristatymo krepšys ant stalviršio",
           "estimateOver": "Numatoma trukmė: apie {n} s · ilgesnė nei pasirinktos {d} sek."
         },
+        "concept": {
+          "pick": {
+            "title": "Pasirinkite konceptą",
+            "newTitle": "Pridėti scenarijų: {name}",
+            "body": "Scenarijus kuriamas iš vieno koncepto. Kitą galite pasirinkti, kol scenarijus yra juodraštis.",
+            "own": "Šio kūrėjo persona",
+            "others": "Kitos personos",
+            "add": "Pridėti scenarijų",
+            "use": "Naudoti šį konceptą"
+          },
+          "none": {
+            "title": "Pirmiausia pridėkite konceptą",
+            "body": "Scenarijus kuriamas iš vieno koncepto, o rinka „{market}“ dar neturi nė vieno.",
+            "action": "Atidaryti 4 žingsnį"
+          },
+          "change": "Keisti",
+          "missing": "Šis scenarijus dar neturi koncepto. Pasirinkite jį prieš siųsdami scenarijų klientui.",
+          "sendBlocked": "Prieš siųsdami šį scenarijų pasirinkite konceptą.",
+          "notWithClient": "Klientas šio koncepto dar nematė.",
+          "errors": {
+            "invalid": "Šio koncepto nebėra. Pasirinkite kitą.",
+            "locked": "Konceptą galima keisti tik tol, kol scenarijus yra juodraštis.",
+            "inUse": "Šį konceptą naudoja scenarijai ({count}, ir suarchyvuoti). Pirmiausia priskirkite jiems kitą konceptą arba ištrinkite juos."
+          }
+        },
         "hooks": {
           "title": "Kabliukai",
           "hook": "Kabliukas {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Šia kalba nieko tuščio nėra ir nė vieno DI teksto negalima versti iš naujo.",
           "scriptNotDraft": "Šis scenarijus nebėra juodraštis, todėl jo papildyti negalima. Pirmiausia grąžinkite jį į būseną „Juodraštis“.",
           "scriptGone": "Šio scenarijaus nebėra.",
+          "conceptGone": "Šio juodraščio konceptas ištrintas. Paprašykite naujo juodraščio.",
           "productNeeded": "Nurodykite, kuriam produktui tai skirta. Čia nėra pavadinimo, kurį būtų galima įrašyti.",
           "languageNotOffered": "Šiai kalbai DI vertimas nesiūlomas.",
           "draftEmpty": "Šiame juodraštyje nebeliko teksto, kurį būtų galima priimti. Ką nors jame parašykite arba jį išmeskite.",

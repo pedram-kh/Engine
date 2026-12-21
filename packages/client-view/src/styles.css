@@ -587,6 +587,26 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+/* "Concept: <title>" on a script: a link in the row of its facts. */
+.cv-script-concept {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--cv-text);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
 .cv-pick {
   display: flex;
   align-items: center;

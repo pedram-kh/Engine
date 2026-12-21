@@ -3,7 +3,7 @@
  * (`MOD/Strategy`). Ulids only. The hook letter is derived from `position` and never stored.
  */
 
-import type { ClientAnswerWho } from './strategy'
+import type { ClientAnswerWho, ConceptStatus } from './strategy'
 
 /** The ten shot types, in the order the editor lists them. `ShotType.php` is the source; `scripts.spec.ts` keeps both equal. */
 export const SHOT_TYPES = [
@@ -115,6 +115,8 @@ export interface ScriptRail {
   creators: ScriptRailCreator[]
   /** Internal notes of the `scripts` step in this market. */
   notes: number
+  /** How many concepts the market has: with none, no script can be added. */
+  concepts: number
 }
 
 export interface ScriptsOverview {
@@ -177,6 +179,26 @@ export interface ScriptBriefUsp {
   level: 'priority' | 'support'
 }
 
+/** The one concept a script is made from, as the Brief shows it. `with_client` false: the client does not have this concept (yet). */
+export interface ScriptConceptRef {
+  id: string
+  number: number
+  title: string
+  status: ConceptStatus
+  angle: string | null
+  hook: string | null
+  primary_message: string | null
+  with_client: boolean
+}
+
+/** What a sent version keeps of its concept, as it was when it was sent. */
+export interface ScriptFrozenConcept {
+  id: string
+  title: string
+  angle: string | null
+  format_visual: string | null
+}
+
 export type ScriptAngleSource = 'script' | 'persona' | 'none'
 
 export interface ScriptBrief {
@@ -186,6 +208,8 @@ export interface ScriptBrief {
   duration_seconds: number
   /** "The overall setting of the video": optional English free text, at most `SCRIPT_TEXT_LIMITS.setting`. */
   setting: string | null
+  /** Null on a script from before concepts: it can be read and edited, and is not sent until one is chosen. */
+  concept: ScriptConceptRef | null
   /** The brief block's own revision: send it back with the save. */
   revision: number
 }
@@ -278,6 +302,8 @@ export interface ScriptBriefPayload {
   duration_seconds?: ScriptDuration
   /** A text, or null to clear it. */
   setting?: string | null
+  /** The concept's id: the first one in any status, another one only while the script is Draft. */
+  concept?: string
   revision: number
 }
 
@@ -363,7 +389,9 @@ export interface ScriptRecordedDecision extends ClientAnswerWho {
 export interface ScriptVersionSnapshot {
   number: number
   languages: string[]
-  brief: Omit<ScriptBrief, 'revision'>
+  brief: Omit<ScriptBrief, 'revision' | 'concept'>
+  /** Null on a version from before concepts. */
+  concept: ScriptFrozenConcept | null
   /** `id` is the live hook's id at the time it was sent: a frozen hook can be matched to the live one. */
   hooks: Omit<ScriptHook, 'revision'>[]
   lines: (Omit<ScriptLine, 'revision' | 'broll'> & { broll: Omit<ScriptBroll, 'id'>[] })[]

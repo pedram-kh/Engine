@@ -2,14 +2,24 @@
  * PL-3.2a — the brief block: persona and USPs read live, the angle source line and "Use the persona's angle", the over-limit
  * counter, the duration menu (opened, closed, reopened) and what each save sends (only what changed).
  */
+import { ApiError } from '@catalyst/api-client'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('../api/strategy.api', () => ({ strategyApi: { saveBrief: vi.fn() } }))
+vi.mock('../api/strategy.api', () => ({
+  strategyApi: { saveBrief: vi.fn(), listConcepts: vi.fn() },
+}))
 
 import { strategyApi } from '../api/strategy.api'
-import { makeScript } from '../scriptsTestKit'
-import { BRAND_ULID, mountStrategy, WAVE_ULID } from '../strategyTestKit'
+import { CONCEPT_REF, makeScript, PERSONA_REF } from '../scriptsTestKit'
+import {
+  BRAND_ULID,
+  makeConcept,
+  makePersona,
+  mountStrategy,
+  overlay,
+  WAVE_ULID,
+} from '../strategyTestKit'
 import ScriptBrief from './ScriptBrief.vue'
 
 const route = (name: string) => ({
@@ -25,6 +35,8 @@ async function mountBrief(script = makeScript(1)) {
     scope: SCOPE,
     matrixTo: route('strategy.matrix'),
     creatorsTo: route('strategy.creators'),
+    conceptsTo: route('strategy.concepts'),
+    marketName: 'Slovakia',
     angleMax: 300,
   })
 }
@@ -190,5 +202,125 @@ describe('ScriptBrief (PL-3.2a)', () => {
     over.brief.setting = 'x'.repeat(501)
     await w.setProps({ script: over })
     expect(w.get('[data-test="script-setting-count"]').classes()).toContain('sbrief__count--over')
+  })
+
+  describe('the concept a script names (staging walk, part 2)', () => {
+    const own = makeConcept(1, { ...makePersona(1, 'SK'), id: PERSONA_REF.id })
+    const other = makeConcept(2, makePersona(2, 'SK'), { status: 'changes_requested' })
+    beforeEach(() => {
+      vi.mocked(strategyApi.listConcepts).mockResolvedValue({ data: [other, own] } as never)
+    })
+    const without = (status: 'draft' | 'client_review' = 'draft') => {
+      const s = makeScript(1, { status })
+      s.brief = { ...s.brief, concept: null }
+      return s
+    }
+    async function press(selector: string) {
+      const el = overlay(selector)
+      if (el === null) throw new Error(`no ${selector}`)
+      el.click()
+      await flushPromises()
+    }
+    async function choose(id: string) {
+      const input = overlay(`[data-test="script-concept-option-${id}"] input`) as HTMLInputElement
+      input.click()
+      await flushPromises()
+    }
+
+    it('shows title, status, angle, hook and primary message, and links to that very concept', async () => {
+      const w = await mountBrief()
+      expect(w.get('[data-test="script-concept-link"]').text()).toBe(`1. ${CONCEPT_REF.title}`)
+      expect(w.get('[data-test="script-concept-link"]').attributes('href')).toContain(
+        `concept=${CONCEPT_REF.id}`,
+      )
+      expect(w.get('[data-test="script-concept-link"]').attributes('href')).toContain('market=SK')
+      expect(w.get('[data-test="script-concept-status"]').text()).toBe('Approved')
+      expect(w.get('[data-test="script-concept-angle"]').text()).toContain(CONCEPT_REF.angle!)
+      expect(w.get('[data-test="script-concept-hook"]').text()).toContain(CONCEPT_REF.hook!)
+      expect(w.get('[data-test="script-concept-primary_message"]').text()).toContain(
+        CONCEPT_REF.primary_message!,
+      )
+      expect(w.find('[data-test="script-concept-missing"]').exists()).toBe(false)
+    })
+
+    it('Change is there in Draft and gone after it; without a concept Choose stays in any status', async () => {
+      const draft = await mountBrief()
+      expect(draft.find('[data-test="script-concept-change"]').exists()).toBe(true)
+      draft.unmount()
+      const sent = await mountBrief(makeScript(1, { status: 'client_review' }))
+      expect(sent.find('[data-test="script-concept-link"]').exists()).toBe(true)
+      expect(sent.find('[data-test="script-concept-change"]').exists()).toBe(false)
+      sent.unmount()
+      const old = await mountBrief(without('client_review'))
+      expect(old.get('[data-test="script-concept-missing"]').text()).toContain('no concept yet')
+      expect(old.find('[data-test="script-concept-choose"]').exists()).toBe(true)
+    })
+
+    it('picking saves only the concept with the revision, at once, and closes', async () => {
+      const w = await mountBrief(without())
+      const saved = makeScript(1)
+      saved.brief.revision = 2
+      vi.mocked(strategyApi.saveBrief).mockResolvedValue({ data: saved })
+      await w.get('[data-test="script-concept-choose"]').trigger('click')
+      await flushPromises()
+      expect((overlay('[data-test="script-concept-confirm"]') as HTMLButtonElement).disabled).toBe(
+        true,
+      )
+      await choose(own.id)
+      await press('[data-test="script-concept-confirm"]')
+      expect(strategyApi.saveBrief).toHaveBeenCalledTimes(1)
+      expect(vi.mocked(strategyApi.saveBrief).mock.calls[0]?.[2]).toEqual({
+        concept: own.id,
+        revision: 1,
+      })
+      expect(w.emitted('saved')).toHaveLength(1)
+    })
+
+    it('a text still waiting in its debounce is saved first, and the pick carries the revision after it', async () => {
+      const w = await mountBrief()
+      await typeAngle(w, 'typed a second ago')
+      const first = makeScript(1)
+      first.brief = {
+        ...first.brief,
+        revision: 2,
+        angle: { value: 'typed a second ago', source: 'script', custom: true },
+      }
+      vi.mocked(strategyApi.saveBrief).mockImplementation(async (_s, _id, payload) => {
+        if ('angle' in payload) {
+          void w.setProps({ script: first })
+          return { data: first }
+        }
+        return { data: { ...first, brief: { ...first.brief, revision: 3 } } }
+      })
+      await w.get('[data-test="script-concept-change"]').trigger('click')
+      await flushPromises()
+      await choose(other.id)
+      await press('[data-test="script-concept-confirm"]')
+      const sent = vi.mocked(strategyApi.saveBrief).mock.calls.map((c) => c[2])
+      expect(sent).toEqual([
+        { angle: 'typed a second ago', revision: 1 },
+        { concept: other.id, revision: 2 },
+      ])
+    })
+
+    it('a concept deleted meanwhile: the message, the list read again, nothing saved', async () => {
+      const w = await mountBrief(without())
+      vi.mocked(strategyApi.saveBrief).mockRejectedValue(
+        ApiError.fromEnvelope(422, {
+          errors: [{ code: 'wave_script.concept_invalid', title: 'x' }],
+        }),
+      )
+      await w.get('[data-test="script-concept-choose"]').trigger('click')
+      await flushPromises()
+      await choose(own.id)
+      vi.mocked(strategyApi.listConcepts).mockResolvedValue({ data: [other] } as never)
+      await press('[data-test="script-concept-confirm"]')
+      expect(overlay('[data-test="script-concept-error"]')?.textContent).toContain(
+        'no longer there',
+      )
+      expect(overlay(`[data-test="script-concept-option-${own.id}"]`)).toBeNull()
+      expect(overlay(`[data-test="script-concept-option-${other.id}"]`)).not.toBeNull()
+      expect(w.emitted('saved')).toBeUndefined()
+    })
   })
 })

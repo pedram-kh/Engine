@@ -671,6 +671,11 @@
         "script": "Käsikirjoitus {number}",
         "updatedMark": "Päivitetty",
         "theBrief": "Briefi",
+        "idea": {
+          "title": "Idea",
+          "angle": "Näkökulma",
+          "format": "Miltä se näyttää"
+        },
         "whoYouAre": "Kuka olet tässä videossa",
         "story": "Tarina",
         "setting": "Videon miljöö",

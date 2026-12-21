@@ -53,6 +53,8 @@ const props = defineProps<{
   hooksMax: number
   matrixTo: Route
   creatorsTo: Route
+  conceptsTo: Route
+  marketName: string
   debounceMs?: number
 }>()
 const emit = defineEmits<{
@@ -400,6 +402,10 @@ async function doSend(): Promise<void> {
     reviewBusy.value = false
   }
 }
+/** A warning in the send step, never a stop. Only where the client has a screen to see the concept on. */
+const conceptUnseen = computed(
+  () => clientOn.value && script.value?.brief.concept?.with_client === false,
+)
 const versionBadge = computed(() => script.value?.review.latest_version ?? null)
 const approvedNote = computed(() =>
   script.value !== null && approvedEdited(script.value.status, script.value.review)
@@ -555,6 +561,7 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
         :review="script.review"
         :can-decide="canDecide"
         :busy="reviewBusy"
+        :no-concept="script.brief.concept === null"
         @move="move"
         @send="askSend"
         @decide="decideOpen = true"
@@ -591,9 +598,12 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
         :scope="scope"
         :matrix-to="matrixTo"
         :creators-to="creatorsTo"
+        :concepts-to="conceptsTo"
+        :market-name="marketName"
         :angle-max="SCRIPT_TEXT_LIMITS.angle"
         :debounce-ms="debounceMs"
         @saved="onBriefSaved"
+        @stale="refresh"
       />
       <AiScriptSection
         v-for="n in aiItems"
@@ -697,7 +707,16 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
         confirm-color="primary"
         test-id="script-send-dialog"
         @confirm="doSend"
-      />
+      >
+        <v-alert
+          v-if="conceptUnseen"
+          type="warning"
+          variant="tonal"
+          density="compact"
+          data-test="script-send-concept-unseen"
+          >{{ t('app.strategy.scripts.concept.notWithClient') }}</v-alert
+        >
+      </StrategyConfirmDialog>
       <ScriptDecisionDialog
         v-if="script.review.latest_version !== null"
         v-model="decideOpen"

@@ -95,6 +95,7 @@
     "lead": "Dôraz na {usps}",
     "duration": "Asi {seconds} s",
     "angle": "Uhol",
+    "concept": "Koncept: {title}",
     "setting": "Celkové prostredie videa",
     "hook": "Hook {letter}",
     "line": "Riadok {number}",

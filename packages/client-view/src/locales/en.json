@@ -95,6 +95,7 @@
     "lead": "Lead with {usps}",
     "duration": "About {seconds} s",
     "angle": "Angle",
+    "concept": "Concept: {title}",
     "setting": "The overall setting of the video",
     "hook": "Hook {letter}",
     "line": "Line {number}",

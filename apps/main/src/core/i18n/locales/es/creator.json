@@ -671,6 +671,11 @@
         "script": "Guion {number}",
         "updatedMark": "Actualizado",
         "theBrief": "El briefing",
+        "idea": {
+          "title": "La idea",
+          "angle": "Enfoque",
+          "format": "Cómo se ve"
+        },
         "whoYouAre": "Quién eres en este vídeo",
         "story": "La historia",
         "setting": "El escenario del vídeo",

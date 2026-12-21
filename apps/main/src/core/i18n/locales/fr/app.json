@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "À la maison, dans la cuisine, lumière du jour, tenue décontractée, téléphone et sac de livraison sur le plan de travail",
           "estimateOver": "Durée estimée : environ {n} s · plus long que les {d} secondes choisies"
         },
+        "concept": {
+          "pick": {
+            "title": "Choisissez un concept",
+            "newTitle": "Ajouter un script pour {name}",
+            "body": "Un script part d'un seul concept. Vous pouvez en choisir un autre tant que le script est un brouillon.",
+            "own": "La persona de ce créateur",
+            "others": "Autres personas",
+            "add": "Ajouter un script",
+            "use": "Utiliser ce concept"
+          },
+          "none": {
+            "title": "Ajoutez d'abord un concept",
+            "body": "Un script part d'un concept, et {market} n'en a pas encore.",
+            "action": "Ouvrir l'étape 4"
+          },
+          "change": "Changer",
+          "missing": "Ce script n'a pas encore de concept. Choisissez-en un avant de l'envoyer au client.",
+          "sendBlocked": "Choisissez un concept avant d'envoyer ce script.",
+          "notWithClient": "Le client n'a pas encore vu ce concept.",
+          "errors": {
+            "invalid": "Ce concept n'est plus là. Choisissez-en un autre.",
+            "locked": "Le concept ne peut être changé que tant que le script est un brouillon.",
+            "inUse": "Des scripts utilisent ce concept ({count}, archivés compris). Donnez-leur un autre concept ou supprimez-les d'abord."
+          }
+        },
         "hooks": {
           "title": "Accroches",
           "hook": "Accroche {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Rien n'est vide dans cette langue et aucun texte de l'IA ne peut être retraduit.",
           "scriptNotDraft": "Ce script n'est plus un brouillon, rien ne peut y être ajouté. Remettez-le d'abord au statut Brouillon.",
           "scriptGone": "Ce script n'est plus là.",
+          "conceptGone": "Le concept de ce brouillon a été supprimé. Demandez un nouveau brouillon.",
           "productNeeded": "Indiquez de quel produit il s'agit. Il n'y a pas de nom à remplir ici.",
           "languageNotOffered": "La traduction par IA n'est pas proposée pour cette langue.",
           "draftEmpty": "Ce brouillon n'a plus de texte à accepter. Écrivez-y quelque chose ou jetez-le.",

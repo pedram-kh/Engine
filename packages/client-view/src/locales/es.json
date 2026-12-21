@@ -95,6 +95,7 @@
     "lead": "Destacar {usps}",
     "duration": "Unos {seconds} s",
     "angle": "Ángulo",
+    "concept": "Concepto: {title}",
     "setting": "El escenario general del vídeo",
     "hook": "Gancho {letter}",
     "line": "Línea {number}",

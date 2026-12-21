@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Mājās virtuvē, dienasgaisma, ikdienas apģērbs, telefons un piegādes soma uz virsmas",
           "estimateOver": "Paredzamais garums: apmēram {n} s · garāks par izvēlētajām {d} sekundēm"
         },
+        "concept": {
+          "pick": {
+            "title": "Izvēlieties konceptu",
+            "newTitle": "Pievienot scenāriju: {name}",
+            "body": "Scenārijs top no viena koncepta. Citu varat izvēlēties, kamēr scenārijs ir melnraksts.",
+            "own": "Šī veidotāja persona",
+            "others": "Citas personas",
+            "add": "Pievienot scenāriju",
+            "use": "Izmantot šo konceptu"
+          },
+          "none": {
+            "title": "Vispirms pievienojiet konceptu",
+            "body": "Scenārijs top no viena koncepta, un tirgum {market} vēl nav neviena.",
+            "action": "Atvērt 4. soli"
+          },
+          "change": "Mainīt",
+          "missing": "Šim scenārijam vēl nav koncepta. Izvēlieties to, pirms sūtāt scenāriju klientam.",
+          "sendBlocked": "Izvēlieties konceptu, pirms sūtāt šo scenāriju.",
+          "notWithClient": "Klients šo konceptu vēl nav redzējis.",
+          "errors": {
+            "invalid": "Šī koncepta vairs nav. Izvēlieties citu.",
+            "locked": "Konceptu var mainīt tikai tad, kad scenārijs ir melnraksts.",
+            "inUse": "Šo konceptu izmanto scenāriji ({count}, arī arhivētie). Vispirms piešķiriet tiem citu konceptu vai dzēsiet tos."
+          }
+        },
         "hooks": {
           "title": "Āķi",
           "hook": "Āķis {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Šajā valodā nekas nav tukšs, un nevienu MI tekstu nevar tulkot vēlreiz.",
           "scriptNotDraft": "Šis scenārijs vairs nav melnraksts, tāpēc tam neko nevar pievienot. Vispirms atgrieziet to statusā “Melnraksts”.",
           "scriptGone": "Šī scenārija vairs nav.",
+          "conceptGone": "Šī melnraksta koncepts ir dzēsts. Palūdziet jaunu melnrakstu.",
           "productNeeded": "Norādiet, par kuru produktu ir runa. Šeit nav nosaukuma, ko ierakstīt.",
           "languageNotOffered": "Šai valodai MI tulkojums netiek piedāvāts.",
           "draftEmpty": "Šajā melnrakstā vairs nav teksta, ko pieņemt. Ierakstiet tajā kaut ko vai izmetiet to.",

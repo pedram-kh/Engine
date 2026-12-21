@@ -33,6 +33,7 @@ const emit = defineEmits<{
   unauthorized: []
   answered: []
   languages: [languages: string[]]
+  concept: [id: string]
 }>()
 const { t } = useI18n()
 
@@ -121,6 +122,7 @@ function onAnswered(): void {
             :script="currentScript.id"
             @gone="load"
             @changed="onAnswered"
+            @concept="(id) => emit('concept', id)"
             @loaded="(l) => emit('languages', l)"
             @unauthorized="emit('unauthorized')"
           />

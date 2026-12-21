@@ -205,7 +205,12 @@ function askTexts(): void {
       </template>
     </AiDraftBox>
 
-    <AiAskDialog v-model="partsAsk" :ai="parts" :market-id="script.market" />
+    <AiAskDialog
+      v-model="partsAsk"
+      :ai="parts"
+      :market-id="script.market"
+      :own-concept="script.brief.concept"
+    />
     <AiAskDialog
       v-model="textsAsk"
       :ai="texts"

@@ -319,6 +319,49 @@ describe('flag on', () => {
     expect(document.body.querySelector('[data-test="brief-script-setting"]')).toBeNull()
   })
 
+  it('staging walk, part 2: "The idea" stands at the top of the script with title, angle and look; no idea, no block', async () => {
+    const script = (idea: unknown) =>
+      ({
+        number: 1,
+        version: 1,
+        languages: ['en'],
+        changed: false,
+        brief: null,
+        idea,
+        hooks: [],
+        lines: [],
+      }) as never
+    const show = async (idea: unknown) => {
+      wrapper?.unmount()
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({
+        data: brief({ scripts: [script(idea)] }),
+      })
+      await mountPage(true)
+      return document.body.querySelector('[data-test="brief-script-idea"]')
+    }
+    const full = await show({
+      title: '<b>Dinner</b> in ten minutes',
+      angle: 'The evening that is saved',
+      format_visual: 'Handheld, one kitchen',
+    })
+    expect(full?.querySelector('h3')?.textContent).toBe('The idea')
+    // Drawn as text, never as HTML.
+    expect(full?.querySelector('.cbs__idea')?.textContent).toBe('<b>Dinner</b> in ten minutes')
+    expect(full?.querySelector('b')).toBeNull()
+    expect([...full!.querySelectorAll('dt')].map((e) => e.textContent)).toEqual([
+      'Angle',
+      'How it looks',
+    ])
+    expect(full?.textContent).toContain('The evening that is saved')
+    expect(full?.textContent).toContain('Handheld, one kitchen')
+    // Only a title: no empty rows.
+    const bare = await show({ title: 'Dinner', angle: null, format_visual: null })
+    expect(bare?.querySelector('.cbs__idea')?.textContent).toBe('Dinner')
+    expect(bare?.querySelector('dt')).toBeNull()
+    // A script from before concepts.
+    expect(await show(null)).toBeNull()
+  })
+
   it('marks an updated brief', async () => {
     vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ updated: true }) })
     await mountPage(true)
@@ -651,6 +694,7 @@ describe('flag on', () => {
         version: 1,
         languages: ['en'],
         brief: null,
+        idea: null,
         hooks: [
           {
             id: `h${n}a`,
@@ -923,6 +967,7 @@ describe('PL-6X.1 audio on a slot and extra files', () => {
     version: 1,
     languages: ['en'],
     brief: null,
+    idea: null,
     hooks: [
       {
         id: 'h1a',

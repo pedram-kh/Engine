@@ -112,6 +112,21 @@ function texts(by: Record<string, string> | undefined): [string, string][] {
       class="cbs__body"
       :data-test="`brief-script-body-${script.number}`"
     >
+      <section v-if="script.idea" class="cbs__card" data-test="brief-script-idea">
+        <h3 class="cbs__h">{{ t('creator.ui.brief.idea.title') }}</h3>
+        <p class="cbs__idea">{{ script.idea.title }}</p>
+        <dl v-if="script.idea.angle || script.idea.format_visual" class="cbs__facts">
+          <div v-if="script.idea.angle" class="cbs__fact">
+            <dt>{{ t('creator.ui.brief.idea.angle') }}</dt>
+            <dd>{{ script.idea.angle }}</dd>
+          </div>
+          <div v-if="script.idea.format_visual" class="cbs__fact">
+            <dt>{{ t('creator.ui.brief.idea.format') }}</dt>
+            <dd>{{ script.idea.format_visual }}</dd>
+          </div>
+        </dl>
+      </section>
+
       <section v-if="hasBrief && brief" class="cbs__card" data-test="brief-script-brief">
         <h3 class="cbs__h">{{ t('creator.ui.brief.theBrief') }}</h3>
         <dl class="cbs__facts">
@@ -337,6 +352,12 @@ function texts(by: Record<string, string> | undefined): [string, string][] {
   margin: 0;
   font-size: 15px;
   font-weight: 700;
+}
+.cbs__idea {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 .cbs__sub {
   margin: -6px 0 0;

@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Thuis in de keuken, daglicht, casual kleding, telefoon en bezorgtas op het aanrecht",
           "estimateOver": "Geschatte lengte: ongeveer {n} s · langer dan de gekozen {d} seconden"
         },
+        "concept": {
+          "pick": {
+            "title": "Kies een concept",
+            "newTitle": "Script toevoegen voor {name}",
+            "body": "Een script wordt gemaakt van één concept. Je kunt een ander kiezen zolang het script nog niet ter controle is.",
+            "own": "De persona van deze creator",
+            "others": "Andere persona's",
+            "add": "Script toevoegen",
+            "use": "Dit concept gebruiken"
+          },
+          "none": {
+            "title": "Voeg eerst een concept toe",
+            "body": "Een script wordt gemaakt van één concept, en {market} heeft er nog geen.",
+            "action": "Stap 4 openen"
+          },
+          "change": "Wijzigen",
+          "missing": "Dit script heeft nog geen concept. Kies er een voordat je het naar de klant stuurt.",
+          "sendBlocked": "Kies een concept voordat je dit script stuurt.",
+          "notWithClient": "De klant heeft dit concept nog niet gezien.",
+          "errors": {
+            "invalid": "Dit concept is er niet meer. Kies een ander.",
+            "locked": "Het concept kan alleen worden gewijzigd zolang het script nog niet ter controle is. Zet het script terug naar de eerste status.",
+            "inUse": "Scripts gebruiken dit concept ({count}, ook gearchiveerde). Geef ze eerst een ander concept of verwijder ze."
+          }
+        },
         "hooks": {
           "title": "Hooks",
           "hook": "Hook {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Er is niets leeg in deze taal en er is geen AI-tekst die opnieuw vertaald kan worden.",
           "scriptNotDraft": "Dit script heeft niet meer de status Concept, dus er kan niets aan worden toegevoegd. Zet het eerst terug op Concept.",
           "scriptGone": "Dit script is er niet meer.",
+          "conceptGone": "Het concept van dit voorstel is verwijderd. Vraag een nieuw voorstel.",
           "productNeeded": "Geef aan om welk product het gaat. Er is hier geen naam om in te vullen.",
           "languageNotOffered": "Voor deze taal wordt geen AI-vertaling aangeboden.",
           "draftEmpty": "Dit voorstel heeft geen tekst meer om te accepteren. Schrijf er iets in of gooi het weg.",

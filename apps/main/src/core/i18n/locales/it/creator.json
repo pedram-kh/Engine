@@ -671,6 +671,11 @@
         "script": "Script {number}",
         "updatedMark": "Aggiornato",
         "theBrief": "Il brief",
+        "idea": {
+          "title": "L’idea",
+          "angle": "Angolo",
+          "format": "Come appare"
+        },
         "whoYouAre": "Chi sei in questo video",
         "story": "La storia",
         "setting": "L’ambientazione del video",

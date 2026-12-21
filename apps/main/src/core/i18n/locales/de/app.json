@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Zu Hause in der Küche, Tageslicht, lockere Kleidung, Handy und Liefertasche auf der Arbeitsplatte",
           "estimateOver": "Geschätzte Länge: etwa {n} s · länger als die gewählten {d} Sekunden"
         },
+        "concept": {
+          "pick": {
+            "title": "Konzept auswählen",
+            "newTitle": "Skript für {name} hinzufügen",
+            "body": "Ein Skript entsteht aus einem Konzept. Du kannst ein anderes wählen, solange das Skript ein Entwurf ist.",
+            "own": "Persona dieses Creators",
+            "others": "Andere Personas",
+            "add": "Skript hinzufügen",
+            "use": "Dieses Konzept verwenden"
+          },
+          "none": {
+            "title": "Füge zuerst ein Konzept hinzu",
+            "body": "Ein Skript entsteht aus einem Konzept, und {market} hat noch keines.",
+            "action": "Schritt 4 öffnen"
+          },
+          "change": "Ändern",
+          "missing": "Dieses Skript hat noch kein Konzept. Wähle eines, bevor du es an den Kunden sendest.",
+          "sendBlocked": "Wähle ein Konzept, bevor du dieses Skript sendest.",
+          "notWithClient": "Der Kunde hat dieses Konzept noch nicht gesehen.",
+          "errors": {
+            "invalid": "Dieses Konzept ist nicht mehr da. Wähle ein anderes.",
+            "locked": "Das Konzept lässt sich nur ändern, solange das Skript ein Entwurf ist.",
+            "inUse": "Skripte nutzen dieses Konzept ({count}, auch archivierte). Gib ihnen zuerst ein anderes Konzept oder lösche sie."
+          }
+        },
         "hooks": {
           "title": "Hooks",
           "hook": "Hook {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "In dieser Sprache ist nichts leer, und kein KI-Text kann neu übersetzt werden.",
           "scriptNotDraft": "Dieses Skript ist kein Entwurf mehr, daher kann nichts hinzugefügt werden. Setze es zuerst zurück auf „Entwurf“.",
           "scriptGone": "Dieses Skript ist nicht mehr da.",
+          "conceptGone": "Das Konzept dieses Entwurfs wurde gelöscht. Fordere einen neuen Entwurf an.",
           "productNeeded": "Sag, um welches Produkt es geht. Hier gibt es keinen Namen, der eingesetzt werden kann.",
           "languageNotOffered": "Für diese Sprache wird keine KI-Übersetzung angeboten.",
           "draftEmpty": "Dieser Entwurf hat keinen Text mehr zum Annehmen. Schreibe etwas hinein oder verwirf ihn.",

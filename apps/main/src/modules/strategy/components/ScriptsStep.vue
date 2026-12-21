@@ -8,6 +8,7 @@
  */
 import type {
   ScriptLanguagesResource,
+  ScriptRailCreator,
   ScriptsOverview,
   StrategySummaryResource,
 } from '@catalyst/api-client'
@@ -16,6 +17,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
+import { creatorLabel } from '@/core/creators/creatorLabel'
 import { strategyApi } from '../api/strategy.api'
 import { useAiScriptsOn } from '../composables/useAiDrafts'
 import { useStrategyContext } from '../composables/useStrategyContext'
@@ -28,6 +30,7 @@ import ArchivedScriptsDialog from './ArchivedScriptsDialog.vue'
 import MarketTabs from './MarketTabs.vue'
 import NotesPanel from './NotesPanel.vue'
 import NotesSheet from './NotesSheet.vue'
+import ScriptConceptDialog from './ScriptConceptDialog.vue'
 import ScriptEditor from './ScriptEditor.vue'
 import ScriptLanguagesDialog from './ScriptLanguagesDialog.vue'
 import ScriptsLeaveDialog from './ScriptsLeaveDialog.vue'
@@ -166,6 +169,7 @@ function link(name: string): {
 }
 const matrixTo = computed(() => link('strategy.matrix'))
 const creatorsTo = computed(() => link('strategy.creators'))
+const conceptsTo = computed(() => link('strategy.concepts'))
 
 function selectMarket(code: string): void {
   if (code === market.value) return
@@ -190,17 +194,36 @@ async function onDraftAccepted(script: string | null): Promise<void> {
   })
 }
 
-async function addScript(slot: string): Promise<void> {
-  const s = scope.value
-  if (s === null || busySlot.value !== null) return
-  busySlot.value = slot
+// "Add script" asks for the concept first (staging walk, part 2: no concept, no script), also when the market has only one.
+const addFor = ref<ScriptRailCreator | null>(null)
+const addOpen = ref(false)
+const addError = ref<string | null>(null)
+const addName = computed(() =>
+  addFor.value === null
+    ? ''
+    : creatorLabel(addFor.value.creator, t, t('app.strategy.creators.card.unnamed')),
+)
+function askConcept(slot: string): void {
+  const c = rail.value?.creators.find((x) => x.id === slot)
+  if (c === undefined || busySlot.value !== null) return
+  addFor.value = c
+  addError.value = null
   pageError.value = null
+  addOpen.value = true
+}
+async function addScript(concept: string): Promise<void> {
+  const s = scope.value
+  const slot = addFor.value?.id
+  if (s === null || slot === undefined || busySlot.value !== null) return
+  busySlot.value = slot
+  addError.value = null
   try {
-    const created = (await strategyApi.createScript(s, slot)).data
+    const created = (await strategyApi.createScript(s, slot, concept)).data
+    addOpen.value = false
     await reload()
     await router.replace({ query: { market: market.value, script: created.id } })
   } catch (err) {
-    pageError.value = strategyErrorMessage(err, t)
+    addError.value = strategyErrorMessage(err, t)
     await reload()
   } finally {
     busySlot.value = null
@@ -370,6 +393,23 @@ watch(notesSheet, async (open, was) => {
         >{{ pageError }}</v-alert
       >
 
+      <!-- No gate (the ruling of 21 November stands): the step is open, and says what a script needs. -->
+      <v-alert
+        v-if="rail.concepts === 0"
+        type="info"
+        variant="tonal"
+        density="compact"
+        data-test="scripts-no-concepts"
+      >
+        <strong>{{ t('app.strategy.scripts.concept.none.title') }}</strong>
+        {{ t('app.strategy.scripts.concept.none.body', { market: marketName }) }}
+        <template #append>
+          <v-btn size="small" variant="outlined" :to="conceptsTo" data-test="scripts-to-concepts">{{
+            t('app.strategy.scripts.concept.none.action')
+          }}</v-btn>
+        </template>
+      </v-alert>
+
       <CEmptyState
         v-if="rail.creators.length === 0"
         class="agency-card"
@@ -400,7 +440,7 @@ watch(notesSheet, async (open, was) => {
           :draft-slot="draftSlots[0]?.id ?? null"
           @select="selectScript"
           @draft="openDraft"
-          @add="addScript"
+          @add="askConcept"
           @archived="archivedOpen = true"
         />
 
@@ -444,6 +484,8 @@ watch(notesSheet, async (open, was) => {
             :hooks-max="hooksMax"
             :matrix-to="matrixTo"
             :creators-to="creatorsTo"
+            :concepts-to="conceptsTo"
+            :market-name="marketName"
             @archived="afterRemoved"
             @gone="afterRemoved"
             @reviewed="reload"
@@ -524,6 +566,21 @@ watch(notesSheet, async (open, was) => {
       @changed="reload"
     />
 
+    <ScriptConceptDialog
+      v-if="scope !== null && addFor !== null"
+      v-model="addOpen"
+      :scope="scope"
+      :market="market"
+      :market-name="marketName"
+      :persona="addFor.persona?.id ?? null"
+      :current="null"
+      :title="t('app.strategy.scripts.concept.pick.newTitle', { name: addName })"
+      :confirm-label="t('app.strategy.scripts.concept.pick.add')"
+      :busy="busySlot !== null"
+      :error="addError"
+      :concepts-to="conceptsTo"
+      @pick="addScript"
+    />
     <ArchivedScriptsDialog
       v-if="scope !== null && market !== ''"
       v-model="archivedOpen"

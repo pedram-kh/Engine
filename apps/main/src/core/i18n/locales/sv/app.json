@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Hemma i köket, dagsljus, vardagskläder, mobil och leveransväska på bänken",
           "estimateOver": "Beräknad längd: cirka {n} s · längre än de valda {d} sekunderna"
         },
+        "concept": {
+          "pick": {
+            "title": "Välj ett koncept",
+            "newTitle": "Lägg till ett manus för {name}",
+            "body": "Ett manus görs utifrån ett koncept. Du kan välja ett annat så länge manuset är ett utkast.",
+            "own": "Den här creatorns persona",
+            "others": "Andra personas",
+            "add": "Lägg till manus",
+            "use": "Använd det här konceptet"
+          },
+          "none": {
+            "title": "Lägg till ett koncept först",
+            "body": "Ett manus görs utifrån ett koncept, och {market} har inget än.",
+            "action": "Öppna steg 4"
+          },
+          "change": "Ändra",
+          "missing": "Det här manuset har inget koncept än. Välj ett innan du skickar det till kunden.",
+          "sendBlocked": "Välj ett koncept innan du skickar det här manuset.",
+          "notWithClient": "Kunden har inte sett det här konceptet än.",
+          "errors": {
+            "invalid": "Det här konceptet finns inte längre. Välj ett annat.",
+            "locked": "Konceptet kan bara ändras medan manuset är ett utkast.",
+            "inUse": "Manus använder det här konceptet ({count}, även arkiverade). Ge dem ett annat koncept eller ta bort dem först."
+          }
+        },
         "hooks": {
           "title": "Hooks",
           "hook": "Hook {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Inget är tomt på det här språket, och ingen AI-text kan översättas på nytt.",
           "scriptNotDraft": "Det här manuset är inte längre ett utkast, så inget kan läggas till. Ställ först tillbaka det till Utkast.",
           "scriptGone": "Det här manuset finns inte längre.",
+          "conceptGone": "Konceptet för det här utkastet har tagits bort. Be om ett nytt utkast.",
           "productNeeded": "Ange vilken produkt det gäller. Det finns inget namn att fylla i här.",
           "languageNotOffered": "AI-översättning erbjuds inte för det här språket.",
           "draftEmpty": "Det här utkastet har ingen text kvar att godkänna. Skriv något i det eller släng det.",

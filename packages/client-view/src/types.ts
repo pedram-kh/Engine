@@ -190,6 +190,8 @@ export interface CvScript extends CvFacts {
   sent_at: string
   creator_name: string
   languages: string[]
+  /** The concept this script is made from, by the title of the copy the client has; null when the client does not have it. */
+  concept?: { id: string; title: string } | null
   brief: {
     persona: { code: string; title: string; color_key: ColorKey } | null
     usps: Array<{ title: string; color_key: ColorKey; level: string }>

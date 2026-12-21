@@ -95,6 +95,7 @@
     "lead": "Акцент върху {usps}",
     "duration": "Около {seconds} сек.",
     "angle": "Ъгъл",
+    "concept": "Концепция: {title}",
     "setting": "Общата обстановка на видеото",
     "hook": "Кука {letter}",
     "line": "Ред {number}",

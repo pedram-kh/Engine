@@ -671,6 +671,11 @@
         "script": "Skript {number}",
         "updatedMark": "Aktualisiert",
         "theBrief": "Das Briefing",
+        "idea": {
+          "title": "Die Idee",
+          "angle": "Winkel",
+          "format": "So sieht es aus"
+        },
         "whoYouAre": "Wer du in diesem Video bist",
         "story": "Die Geschichte",
         "setting": "Das Setting des Videos",

@@ -95,6 +95,7 @@
     "lead": "Akcentas: {usps}",
     "duration": "Apie {seconds} s",
     "angle": "Kampas",
+    "concept": "Konceptas: {title}",
     "setting": "Bendra vaizdo įrašo aplinka",
     "hook": "Kabliukas {letter}",
     "line": "Eilutė {number}",

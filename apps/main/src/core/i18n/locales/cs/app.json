@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Doma v kuchyni, denní světlo, běžné oblečení, telefon a taška na rozvoz na lince",
           "estimateOver": "Odhadovaná délka: asi {n} s · delší než zvolených {d} sekund"
         },
+        "concept": {
+          "pick": {
+            "title": "Vyberte koncept",
+            "newTitle": "Přidat skript pro {name}",
+            "body": "Skript vychází z jednoho konceptu. Jiný můžete vybrat, dokud je skript rozpracovaný a neposlaný ke kontrole.",
+            "own": "Persona tohoto tvůrce",
+            "others": "Ostatní persony",
+            "add": "Přidat skript",
+            "use": "Použít tento koncept"
+          },
+          "none": {
+            "title": "Nejdřív přidejte koncept",
+            "body": "Skript vychází z jednoho konceptu a {market} zatím žádný nemá.",
+            "action": "Otevřít krok 4"
+          },
+          "change": "Změnit",
+          "missing": "Tento skript zatím nemá koncept. Vyberte ho, než skript pošlete klientovi.",
+          "sendBlocked": "Než skript pošlete, vyberte koncept.",
+          "notWithClient": "Klient tento koncept ještě neviděl.",
+          "errors": {
+            "invalid": "Tento koncept už neexistuje. Vyberte jiný.",
+            "locked": "Koncept lze změnit jen u rozpracovaného skriptu. Vraťte skript do prvního stavu.",
+            "inUse": "Tento koncept používají skripty ({count}, i archivované). Nejdřív jim dejte jiný koncept, nebo je smažte."
+          }
+        },
         "hooks": {
           "title": "Hooky",
           "hook": "Hook {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "V tomto jazyce nic není prázdné a žádný text od AI nelze přeložit znovu.",
           "scriptNotDraft": "Tento skript už není ve stavu Koncept, takže do něj nelze nic přidat. Nejdřív ho vraťte do stavu Koncept.",
           "scriptGone": "Tento skript už neexistuje.",
+          "conceptGone": "Koncept tohoto návrhu byl smazán. Požádejte o nový návrh.",
           "productNeeded": "Uveďte, o jaký produkt jde. Není tu název, který by se dal doplnit.",
           "languageNotOffered": "Překlad pomocí AI se pro tento jazyk nenabízí.",
           "draftEmpty": "V tomto návrhu nezbyl text k přijetí. Něco do něj napište, nebo ho zahoďte.",

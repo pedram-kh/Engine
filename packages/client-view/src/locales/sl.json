@@ -95,6 +95,7 @@
     "lead": "Poudarek na {usps}",
     "duration": "Približno {seconds} s",
     "angle": "Zorni kot",
+    "concept": "Koncept: {title}",
     "setting": "Splošno okolje videa",
     "hook": "Kavelj {letter}",
     "line": "Vrstica {number}",

@@ -7,7 +7,7 @@
  */
 import type { ScriptDuration, WaveScript } from '@catalyst/api-client'
 import { SCRIPT_DURATIONS, SCRIPT_TEXT_LIMITS } from '@catalyst/api-client'
-import { computed, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { brandColorVar } from '@/modules/agency/composables/brandColor'
@@ -24,19 +24,28 @@ import {
   sameBrief,
   type BriefValue,
 } from '../scriptsLogic'
+import { strategyErrorMessage } from '../strategyErrors'
 import AutoGrowTextarea from './AutoGrowTextarea.vue'
 import BlockConflict from './BlockConflict.vue'
 import BlockStatusLine from './BlockStatusLine.vue'
+import ConceptStatusPill from './ConceptStatusPill.vue'
+import ScriptConceptDialog from './ScriptConceptDialog.vue'
 
 const props = defineProps<{
   script: WaveScript
   scope: WaveScope
   matrixTo: { name: string; params: Record<string, string>; query: Record<string, string> }
   creatorsTo: { name: string; params: Record<string, string>; query: Record<string, string> }
+  conceptsTo: { name: string; params: Record<string, string>; query: Record<string, string> }
+  marketName: string
   angleMax: number
   debounceMs?: number
 }>()
-const emit = defineEmits<{ saved: [script: WaveScript] }>()
+const emit = defineEmits<{
+  saved: [script: WaveScript]
+  /** Somebody else changed the brief: the editor reads the script again. */
+  stale: []
+}>()
 const { t, locale } = useI18n()
 
 const block = useBlockAutosave<BriefValue>({
@@ -94,6 +103,53 @@ function useLive(): void {
   })
   // The server answers with the live line; the block shows it as soon as the save returns.
   void block.flush()
+}
+
+// The concept (staging walk, part 2): chosen in its own dialog and saved at once, not with the texts that autosave.
+const concept = computed(() => brief.value.concept)
+const conceptLink = computed(() => ({
+  ...props.conceptsTo,
+  query: { ...props.conceptsTo.query, concept: concept.value?.id ?? '' },
+}))
+/** The first concept can be chosen in any status, another one only while the script is Draft. */
+const mayPick = computed(() => concept.value === null || props.script.status === 'draft')
+const conceptRows = computed(() =>
+  (['angle', 'hook', 'primary_message'] as const)
+    .map((key) => ({ key, text: concept.value?.[key] ?? null }))
+    .filter((r) => r.text !== null && r.text !== ''),
+)
+const pickOpen = ref(false)
+const picking = ref(false)
+const pickError = ref<string | null>(null)
+function askConcept(): void {
+  pickError.value = null
+  pickOpen.value = true
+}
+async function pickConcept(id: string): Promise<void> {
+  if (picking.value) return
+  picking.value = true
+  pickError.value = null
+  try {
+    // What is being typed in this block is saved first: both go against the same revision.
+    if (!(await block.flush())) {
+      pickError.value = t('app.strategy.scripts.review.errors.unsaved')
+      return
+    }
+    await nextTick()
+    const res = (
+      await strategyApi.saveBrief(props.scope, props.script.id, {
+        concept: id,
+        revision: props.script.brief.revision,
+      })
+    ).data
+    emit('saved', res)
+    pickOpen.value = false
+  } catch (err) {
+    pickError.value = strategyErrorMessage(err, t)
+    emit('stale')
+  } finally {
+    picking.value = false
+  }
 }
 
 const estimate = computed(() => props.script.estimate)
@@ -182,6 +238,51 @@ const theirsLines = computed(() => {
       <router-link :to="creatorsTo" class="sbrief__link" data-test="script-brief-step5">{{
         t('app.strategy.scripts.brief.openStep5')
       }}</router-link>
+    </div>
+
+    <div class="sbrief__row sbrief__row--top" data-test="script-brief-concept">
+      <span class="sbrief__label">{{ t('app.strategy.concepts.decision.concept') }}</span>
+      <div v-if="concept" class="sbrief__concept">
+        <div class="sbrief__concept-head">
+          <router-link
+            :to="conceptLink"
+            class="sbrief__concept-title"
+            data-test="script-concept-link"
+            >{{ concept.number }}. {{ concept.title }}</router-link
+          >
+          <ConceptStatusPill :status="concept.status" data-test="script-concept-status" />
+          <button
+            v-if="mayPick"
+            type="button"
+            class="sbrief__reset"
+            data-test="script-concept-change"
+            @click="askConcept"
+          >
+            {{ t('app.strategy.scripts.concept.change') }}
+          </button>
+        </div>
+        <p
+          v-for="r in conceptRows"
+          :key="r.key"
+          class="sbrief__concept-row"
+          :data-test="`script-concept-${r.key}`"
+        >
+          <span class="sbrief__concept-label">{{ t(`app.strategy.concepts.field.${r.key}`) }}</span>
+          {{ r.text }}
+        </p>
+      </div>
+      <div v-else class="sbrief__prompt" data-test="script-concept-missing">
+        <v-icon icon="mdi-lightbulb-outline" size="16" aria-hidden="true" />
+        <span>{{ t('app.strategy.scripts.concept.missing') }}</span>
+        <button
+          type="button"
+          class="sbrief__reset"
+          data-test="script-concept-choose"
+          @click="askConcept"
+        >
+          {{ t('app.strategy.scripts.concept.pick.title') }}
+        </button>
+      </div>
     </div>
 
     <div class="sbrief__row sbrief__row--top">
@@ -308,6 +409,20 @@ const theirsLines = computed(() => {
       </div>
     </div>
 
+    <ScriptConceptDialog
+      v-model="pickOpen"
+      :scope="scope"
+      :market="script.market"
+      :market-name="marketName"
+      :persona="persona?.id ?? null"
+      :current="concept?.id ?? null"
+      :title="t('app.strategy.scripts.concept.pick.title')"
+      :confirm-label="t('app.strategy.scripts.concept.pick.use')"
+      :busy="picking"
+      :error="pickError"
+      :concepts-to="conceptsTo"
+      @pick="pickConcept"
+    />
     <BlockConflict
       v-if="block.status.value === 'conflict'"
       :theirs="theirsLines"
@@ -454,6 +569,39 @@ const theirsLines = computed(() => {
   font-size: 13px;
   line-height: 19px;
   color: rgb(var(--v-theme-on-surface-variant));
+}
+.sbrief__concept {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.sbrief__concept-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 12px;
+}
+.sbrief__concept-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: normal;
+  color: rgb(var(--v-theme-on-surface));
+  overflow-wrap: anywhere;
+}
+.sbrief__concept-row {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: rgb(var(--v-theme-on-surface));
+  overflow-wrap: anywhere;
+}
+.sbrief__concept-label {
+  margin-inline-end: 6px;
+  font-size: 12px;
+  color: rgb(var(--v-theme-text-tertiary, var(--v-theme-on-surface-variant)));
 }
 .sbrief__angle {
   flex: 1 1 0;

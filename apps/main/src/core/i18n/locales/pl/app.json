@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "W domu w kuchni, światło dzienne, luźne ubranie, telefon i torba dostawcy na blacie",
           "estimateOver": "Szacowana długość: około {n} s · dłuższa niż wybrane {d} sekund"
         },
+        "concept": {
+          "pick": {
+            "title": "Wybierz koncept",
+            "newTitle": "Dodaj skrypt: {name}",
+            "body": "Skrypt powstaje z jednego konceptu. Możesz wybrać inny, dopóki skrypt jest wersją roboczą.",
+            "own": "Persona tego twórcy",
+            "others": "Inne persony",
+            "add": "Dodaj skrypt",
+            "use": "Użyj tego konceptu"
+          },
+          "none": {
+            "title": "Najpierw dodaj koncept",
+            "body": "Skrypt powstaje z jednego konceptu, a {market} nie ma jeszcze żadnego.",
+            "action": "Otwórz krok 4"
+          },
+          "change": "Zmień",
+          "missing": "Ten skrypt nie ma jeszcze konceptu. Wybierz go, zanim wyślesz skrypt do klienta.",
+          "sendBlocked": "Wybierz koncept, zanim wyślesz ten skrypt.",
+          "notWithClient": "Klient nie widział jeszcze tego konceptu.",
+          "errors": {
+            "invalid": "Tego konceptu już nie ma. Wybierz inny.",
+            "locked": "Koncept można zmienić tylko wtedy, gdy skrypt jest wersją roboczą.",
+            "inUse": "Z tego konceptu korzystają skrypty ({count}, także zarchiwizowane). Najpierw przypisz im inny koncept lub je usuń."
+          }
+        },
         "hooks": {
           "title": "Hooki",
           "hook": "Hook {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "W tym języku nic nie jest puste i żadnego tekstu AI nie można przetłumaczyć ponownie.",
           "scriptNotDraft": "Ten skrypt nie jest już wersją roboczą, więc nic nie można do niego dodać. Najpierw przywróć status Wersja robocza.",
           "scriptGone": "Tego skryptu już nie ma.",
+          "conceptGone": "Koncept tej wersji roboczej został usunięty. Poproś o nową wersję.",
           "productNeeded": "Podaj, o jaki produkt chodzi. Nie ma tu nazwy do wpisania.",
           "languageNotOffered": "Tłumaczenie przez AI nie jest dostępne dla tego języka.",
           "draftEmpty": "W tym szkicu nie ma już tekstu do zaakceptowania. Napisz coś w nim albo go odrzuć.",

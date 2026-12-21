@@ -671,6 +671,11 @@
         "script": "Skripta {number}",
         "updatedMark": "Ažurirano",
         "theBrief": "Brief",
+        "idea": {
+          "title": "Ideja",
+          "angle": "Kut",
+          "format": "Kako izgleda"
+        },
         "whoYouAre": "Tko si ti u ovom videu",
         "story": "Priča",
         "setting": "Okruženje videa",

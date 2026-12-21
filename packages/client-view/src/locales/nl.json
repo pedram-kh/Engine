@@ -95,6 +95,7 @@
     "lead": "Nadruk op {usps}",
     "duration": "Ongeveer {seconds} s",
     "angle": "Invalshoek",
+    "concept": "Concept: {title}",
     "setting": "De algemene setting van de video",
     "hook": "Hook {letter}",
     "line": "Regel {number}",

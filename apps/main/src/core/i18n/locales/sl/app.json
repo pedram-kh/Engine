@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Doma v kuhinji, dnevna svetloba, sproščena oblačila, telefon in dostavna torba na pultu",
           "estimateOver": "Ocenjena dolžina: približno {n} s · daljše od izbranih {d} sekund"
         },
+        "concept": {
+          "pick": {
+            "title": "Izberite koncept",
+            "newTitle": "Dodaj scenarij: {name}",
+            "body": "Scenarij nastane iz enega koncepta. Drugega lahko izberete, dokler je scenarij osnutek.",
+            "own": "Persona tega ustvarjalca",
+            "others": "Druge persone",
+            "add": "Dodaj scenarij",
+            "use": "Uporabi ta koncept"
+          },
+          "none": {
+            "title": "Najprej dodajte koncept",
+            "body": "Scenarij nastane iz enega koncepta, {market} pa ga še nima.",
+            "action": "Odpri 4. korak"
+          },
+          "change": "Spremeni",
+          "missing": "Ta scenarij še nima koncepta. Izberite ga, preden scenarij pošljete stranki.",
+          "sendBlocked": "Preden pošljete ta scenarij, izberite koncept.",
+          "notWithClient": "Stranka tega koncepta še ni videla.",
+          "errors": {
+            "invalid": "Tega koncepta ni več. Izberite drugega.",
+            "locked": "Koncept je mogoče spremeniti le, dokler je scenarij osnutek.",
+            "inUse": "Ta koncept uporabljajo scenariji ({count}, tudi arhivirani). Najprej jim dodelite drug koncept ali jih izbrišite."
+          }
+        },
         "hooks": {
           "title": "Kavlji",
           "hook": "Kavelj {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "V tem jeziku ni nič prazno in nobenega besedila UI ni mogoče znova prevesti.",
           "scriptNotDraft": "Ta scenarij ni več osnutek, zato mu ni mogoče ničesar dodati. Najprej ga vrnite v stanje Osnutek.",
           "scriptGone": "Tega scenarija ni več.",
+          "conceptGone": "Koncept tega osnutka je bil izbrisan. Zahtevajte nov osnutek.",
           "productNeeded": "Navedite, za kateri izdelek gre. Tu ni imena za vnos.",
           "languageNotOffered": "Prevod z UI za ta jezik ni na voljo.",
           "draftEmpty": "V tem osnutku ni več besedila za sprejetje. Napišite kaj vanj ali ga zavrzite.",

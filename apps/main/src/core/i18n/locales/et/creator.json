@@ -671,6 +671,11 @@
         "script": "Stsenaarium {number}",
         "updatedMark": "Värskendatud",
         "theBrief": "Brief",
+        "idea": {
+          "title": "Idee",
+          "angle": "Nurk",
+          "format": "Kuidas see välja näeb"
+        },
         "whoYouAre": "Kes sa selles videos oled",
         "story": "Lugu",
         "setting": "Video keskkond",

@@ -671,6 +671,11 @@
         "script": "Manuskript {number}",
         "updatedMark": "Opdateret",
         "theBrief": "Briefen",
+        "idea": {
+          "title": "Idéen",
+          "angle": "Vinkel",
+          "format": "Sådan ser det ud"
+        },
         "whoYouAre": "Hvem du er i videoen",
         "story": "Historien",
         "setting": "Videoens setting",

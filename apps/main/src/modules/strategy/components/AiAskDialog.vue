@@ -38,6 +38,8 @@ const props = defineProps<{
   marketId?: string
   /** A NEW script: the creator's name. Without it the empty parts of the script that is open are asked for. */
   creator?: string | null
+  /** The concept the script that is open names: it is used, and not asked for. Null on a script from before concepts. */
+  ownConcept?: { id: string; title: string } | null
   /** A translation: the language, by name; whether AI text nobody touched is translated again (ruling D2). */
   language?: string
   again?: boolean
@@ -221,6 +223,7 @@ async function load(): Promise<void> {
       concepts.value = list
       // The concept of the last question stays picked; with one concept there is nothing to pick.
       const last = ai.run.value?.concept ?? null
+      if (props.ownConcept) return
       concept.value =
         list.find((c) => c.id === last)?.id ?? (list.length === 1 ? (list[0]?.id ?? null) : null)
     } catch {
@@ -244,7 +247,7 @@ watch(
     uploading.value = null
     asking.value = false
     concepts.value = null
-    concept.value = null
+    concept.value = props.ownConcept?.id ?? null
     seconds.value = 30
     typed.value = null
     who.value = props.speaker ?? null
@@ -308,7 +311,7 @@ function body(): AiAskBody {
   const out: AiAskBody = {}
   if (kind === 'usps' && picked.value !== null) out.file = picked.value
   if (kind === 'scripts') {
-    if (concept.value !== null) out.concept = concept.value
+    if (concept.value !== null && !props.ownConcept) out.concept = concept.value
     if (isNew.value) out.duration_seconds = seconds.value
   }
   if (kind === 'translation') {
@@ -374,8 +377,12 @@ defineExpose({ upload })
         </p>
 
         <div v-if="kind === 'scripts'" class="ai-ask__fields" data-test="ai-ask-script">
+          <p v-if="ownConcept" class="ai-ask__p" data-test="ai-ask-own-concept">
+            {{ t('app.strategy.concepts.decision.concept') }}:
+            <strong>{{ ownConcept.title }}</strong>
+          </p>
           <p
-            v-if="concepts !== null && concepts.length === 0"
+            v-else-if="concepts !== null && concepts.length === 0"
             class="ai-ask__p"
             data-test="ai-ask-no-concepts"
           >

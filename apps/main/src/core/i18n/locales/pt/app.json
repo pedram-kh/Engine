@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Em casa, na cozinha, luz do dia, roupa casual, telemóvel e mala de entregas na bancada",
           "estimateOver": "Duração estimada: cerca de {n} s · mais longa do que os {d} segundos escolhidos"
         },
+        "concept": {
+          "pick": {
+            "title": "Escolha um conceito",
+            "newTitle": "Adicionar um guião para {name}",
+            "body": "Um guião parte de um só conceito. Pode escolher outro enquanto o guião for um rascunho.",
+            "own": "A persona deste criador",
+            "others": "Outras personas",
+            "add": "Adicionar guião",
+            "use": "Usar este conceito"
+          },
+          "none": {
+            "title": "Adicione primeiro um conceito",
+            "body": "Um guião parte de um conceito e {market} ainda não tem nenhum.",
+            "action": "Abrir o passo 4"
+          },
+          "change": "Alterar",
+          "missing": "Este guião ainda não tem conceito. Escolha um antes de o enviar ao cliente.",
+          "sendBlocked": "Escolha um conceito antes de enviar este guião.",
+          "notWithClient": "O cliente ainda não viu este conceito.",
+          "errors": {
+            "invalid": "Este conceito já não existe. Escolha outro.",
+            "locked": "O conceito só pode ser alterado enquanto o guião for um rascunho.",
+            "inUse": "Há guiões que usam este conceito ({count}, também arquivados). Dê-lhes outro conceito ou elimine-os primeiro."
+          }
+        },
         "hooks": {
           "title": "Ganchos",
           "hook": "Gancho {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Não há nada vazio nesta língua e nenhum texto de IA pode ser traduzido de novo.",
           "scriptNotDraft": "Este guião já não é um rascunho, por isso nada lhe pode ser adicionado. Volte a pô-lo primeiro em Rascunho.",
           "scriptGone": "Este guião já não existe.",
+          "conceptGone": "O conceito deste rascunho foi eliminado. Peça um novo rascunho.",
           "productNeeded": "Indique de que produto se trata. Não há aqui nenhum nome para preencher.",
           "languageNotOffered": "A tradução por IA não é oferecida para esta língua.",
           "draftEmpty": "Este rascunho já não tem texto para aceitar. Escreva algo nele ou deite-o fora.",

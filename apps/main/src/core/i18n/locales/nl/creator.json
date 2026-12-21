@@ -671,6 +671,11 @@
         "script": "Script {number}",
         "updatedMark": "Bijgewerkt",
         "theBrief": "De brief",
+        "idea": {
+          "title": "Het idee",
+          "angle": "Invalshoek",
+          "format": "Hoe het eruitziet"
+        },
         "whoYouAre": "Wie je bent in deze video",
         "story": "Het verhaal",
         "setting": "De setting van de video",

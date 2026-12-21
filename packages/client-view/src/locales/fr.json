@@ -95,6 +95,7 @@
     "lead": "Mettre en avant {usps}",
     "duration": "Environ {seconds} s",
     "angle": "Angle",
+    "concept": "Concept : {title}",
     "setting": "Le cadre général de la vidéo",
     "hook": "Accroche {letter}",
     "line": "Ligne {number}",

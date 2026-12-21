@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "At home in the kitchen, daylight, casual clothes, phone and delivery bag on the counter",
           "estimateOver": "Estimated length: about {n} s · longer than the {d} seconds chosen"
         },
+        "concept": {
+          "pick": {
+            "title": "Choose a concept",
+            "newTitle": "Add a script for {name}",
+            "body": "A script is made from one concept. You can choose another one while the script is a draft.",
+            "own": "This creator's persona",
+            "others": "Other personas",
+            "add": "Add script",
+            "use": "Use this concept"
+          },
+          "none": {
+            "title": "Add a concept first",
+            "body": "A script is made from one concept, and {market} has none yet.",
+            "action": "Open step 4"
+          },
+          "change": "Change",
+          "missing": "This script has no concept yet. Choose one before you send it to the client.",
+          "sendBlocked": "Choose a concept before you send this script.",
+          "notWithClient": "The client has not seen this concept yet.",
+          "errors": {
+            "invalid": "This concept is no longer there. Choose another one.",
+            "locked": "The concept can only be changed while the script is a draft.",
+            "inUse": "Scripts use this concept ({count}, archived ones too). Give them another concept or delete them first."
+          }
+        },
         "hooks": {
           "title": "Hooks",
           "hook": "Hook {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Nothing is empty in this language, and no AI text can be translated again.",
           "scriptNotDraft": "This script is no longer a draft, so nothing can be added to it. Move it back to Draft first.",
           "scriptGone": "This script is no longer there.",
+          "conceptGone": "The concept of this draft was deleted. Ask for a new draft.",
           "productNeeded": "Say which product this is for. There is no name to fill in here.",
           "languageNotOffered": "AI translation is not offered for this language.",
           "draftEmpty": "This draft has no text left to accept. Write something in it or throw it away.",

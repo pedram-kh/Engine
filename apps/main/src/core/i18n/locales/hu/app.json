@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Otthon a konyhában, nappali fény, hétköznapi ruha, telefon és kiszállítótáska a pulton",
           "estimateOver": "Becsült hossz: kb. {n} mp · hosszabb a választott {d} másodpercnél"
         },
+        "concept": {
+          "pick": {
+            "title": "Válassz koncepciót",
+            "newTitle": "Forgatókönyv hozzáadása: {name}",
+            "body": "Egy forgatókönyv egy koncepcióból készül. Másikat választhatsz, amíg a forgatókönyv vázlat.",
+            "own": "Az alkotó perszónája",
+            "others": "Más perszónák",
+            "add": "Forgatókönyv hozzáadása",
+            "use": "Ezt a koncepciót használom"
+          },
+          "none": {
+            "title": "Előbb adj hozzá egy koncepciót",
+            "body": "Egy forgatókönyv egy koncepcióból készül, és itt még nincs egy sem: {market}.",
+            "action": "4. lépés megnyitása"
+          },
+          "change": "Módosítás",
+          "missing": "Ennek a forgatókönyvnek még nincs koncepciója. Válassz egyet, mielőtt elküldöd az ügyfélnek.",
+          "sendBlocked": "Válassz koncepciót, mielőtt elküldöd ezt a forgatókönyvet.",
+          "notWithClient": "Az ügyfél még nem látta ezt a koncepciót.",
+          "errors": {
+            "invalid": "Ez a koncepció már nincs meg. Válassz másikat.",
+            "locked": "A koncepció csak addig módosítható, amíg a forgatókönyv vázlat.",
+            "inUse": "Forgatókönyvek használják ezt a koncepciót ({count}, az archiváltak is). Előbb adj nekik másik koncepciót, vagy töröld őket."
+          }
+        },
         "hooks": {
           "title": "Hookok",
           "hook": "{letter} hook",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Ezen a nyelven semmi sem üres, és egyetlen MI-szöveg sem fordítható újra.",
           "scriptNotDraft": "Ez a forgatókönyv már nem vázlat, ezért nem lehet hozzáadni semmit. Előbb állítsd vissza Vázlat állapotba.",
           "scriptGone": "Ez a forgatókönyv már nincs meg.",
+          "conceptGone": "Ennek a vázlatnak a koncepcióját törölték. Kérj új vázlatot.",
           "productNeeded": "Add meg, melyik termékről van szó. Itt nincs beírható név.",
           "languageNotOffered": "Ehhez a nyelvhez nem kínálunk MI-fordítást.",
           "draftEmpty": "Ebben a vázlatban nem maradt elfogadható szöveg. Írj bele valamit, vagy dobd el.",

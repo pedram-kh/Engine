@@ -95,6 +95,7 @@
     "lead": "Painopiste: {usps}",
     "duration": "Noin {seconds} s",
     "angle": "Näkökulma",
+    "concept": "Konsepti: {title}",
     "setting": "Videon yleinen ympäristö",
     "hook": "Koukku {letter}",
     "line": "Rivi {number}",

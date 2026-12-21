@@ -671,6 +671,11 @@
         "script": "{number}. forgatókönyv",
         "updatedMark": "Frissítve",
         "theBrief": "A brief",
+        "idea": {
+          "title": "Az ötlet",
+          "angle": "Szög",
+          "format": "Hogyan néz ki"
+        },
         "whoYouAre": "Ki vagy ebben a videóban",
         "story": "A történet",
         "setting": "A videó helyszíne",

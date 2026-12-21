@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "A casa, in cucina, luce naturale, abiti casual, telefono e borsa delle consegne sul piano",
           "estimateOver": "Durata stimata: circa {n} s · più lunga dei {d} secondi scelti"
         },
+        "concept": {
+          "pick": {
+            "title": "Scegli un concept",
+            "newTitle": "Aggiungi uno script per {name}",
+            "body": "Uno script nasce da un solo concept. Puoi sceglierne un altro finché lo script è una bozza.",
+            "own": "La persona di questo creator",
+            "others": "Altre personas",
+            "add": "Aggiungi script",
+            "use": "Usa questo concept"
+          },
+          "none": {
+            "title": "Aggiungi prima un concept",
+            "body": "Uno script nasce da un concept e {market} non ne ha ancora.",
+            "action": "Apri il passaggio 4"
+          },
+          "change": "Cambia",
+          "missing": "Questo script non ha ancora un concept. Scegline uno prima di inviarlo al cliente.",
+          "sendBlocked": "Scegli un concept prima di inviare questo script.",
+          "notWithClient": "Il cliente non ha ancora visto questo concept.",
+          "errors": {
+            "invalid": "Questo concept non c'è più. Scegline un altro.",
+            "locked": "Il concept si può cambiare solo finché lo script è una bozza.",
+            "inUse": "Alcuni script usano questo concept ({count}, anche archiviati). Assegna loro un altro concept o eliminali prima."
+          }
+        },
         "hooks": {
           "title": "Hook",
           "hook": "Hook {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "In questa lingua non c'è nulla di vuoto e nessun testo dell'IA può essere tradotto di nuovo.",
           "scriptNotDraft": "Questo script non è più una bozza, quindi non si può aggiungere nulla. Riportalo prima a Bozza.",
           "scriptGone": "Questo script non c'è più.",
+          "conceptGone": "Il concept di questa bozza è stato eliminato. Chiedi una nuova bozza.",
           "productNeeded": "Indica di quale prodotto si tratta. Qui non c'è un nome da inserire.",
           "languageNotOffered": "La traduzione con l'IA non è offerta per questa lingua.",
           "draftEmpty": "In questa bozza non è rimasto testo da accettare. Scrivi qualcosa o scartala.",

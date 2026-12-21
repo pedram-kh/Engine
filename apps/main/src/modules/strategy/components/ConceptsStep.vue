@@ -167,8 +167,21 @@ async function loadConcepts(first = false): Promise<void> {
   }
 }
 
+const grid = ref<HTMLElement | null>(null)
+/** `?concept=<id>` (from the Brief of a script): that card is brought into view and takes the focus. An id that is not here is ignored. */
+async function showLinked(): Promise<void> {
+  const q = route.query.concept
+  if (typeof q !== 'string' || !concepts.value.some((c) => c.id === q)) return
+  await nextTick()
+  const card = grid.value?.querySelector<HTMLElement>(`[data-test="concept-card-${q}"]`)
+  if (!card) return
+  card.tabIndex = -1
+  card.scrollIntoView?.({ block: 'center' })
+  card.focus({ preventScroll: true })
+}
 onMounted(async () => {
   await Promise.all([loadWaveData(), loadConcepts(true)])
+  await showLinked()
 })
 
 watch(market, () => {
@@ -531,7 +544,7 @@ const deleteBody = computed(() => {
           {{ t('app.strategy.concepts.showAll') }}
         </v-btn>
       </p>
-      <div v-if="total > 0" class="concepts-grid" data-test="concepts-grid">
+      <div v-if="total > 0" ref="grid" class="concepts-grid" data-test="concepts-grid">
         <ConceptCard
           v-for="c in visibleConcepts"
           :key="c.id"

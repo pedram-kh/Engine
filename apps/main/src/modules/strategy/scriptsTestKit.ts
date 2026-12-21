@@ -4,6 +4,7 @@
 import type {
   ArchivedScript,
   ScriptBroll,
+  ScriptConceptRef,
   ScriptHook,
   ScriptImage,
   ScriptLine,
@@ -26,6 +27,18 @@ export const PERSONA_REF: ScriptPersonaRef = {
   title: 'The Office Lunch Organiser',
   slot: 1,
   color_key: 'blue',
+}
+
+/** The concept a script names, as the Brief shows it. */
+export const CONCEPT_REF: ScriptConceptRef = {
+  id: '01CON000000000000000000001',
+  number: 1,
+  title: 'Dinner in ten minutes',
+  status: 'approved',
+  angle: 'The evening that is saved',
+  hook: 'It is six and the fridge is empty',
+  primary_message: 'A warm dinner without the shopping',
+  with_client: true,
 }
 
 export const LIMITS = {
@@ -90,6 +103,7 @@ export function makeScript(n = 1, over: Partial<WaveScript> = {}): WaveScript {
       angle: { value: 'The persona angle', source: 'persona', custom: false },
       duration_seconds: 30,
       setting: null,
+      concept: CONCEPT_REF,
       revision: 1,
     },
     languages: ['en'],
@@ -139,7 +153,7 @@ export function makeRailCreator(
 export function makeOverview(
   market: string,
   creators: ScriptRailCreator[],
-  over: { archived?: number } = {},
+  over: { archived?: number; concepts?: number } = {},
 ): ScriptsOverview {
   const scripts = creators.reduce((n, c) => n + c.scripts.length, 0)
   const approved = creators.reduce(
@@ -175,6 +189,7 @@ export function makeOverview(
       state: scripts > 0 ? 'in_progress' : 'not_started',
       creators,
       notes: 0,
+      concepts: over.concepts ?? 1,
     },
     limits: LIMITS,
   }
@@ -301,6 +316,15 @@ export function makeVersion(
       number: script.number,
       languages: script.languages,
       brief: script.brief,
+      concept:
+        script.brief.concept === null
+          ? null
+          : {
+              id: script.brief.concept.id,
+              title: script.brief.concept.title,
+              angle: script.brief.concept.angle,
+              format_visual: 'Handheld, one kitchen, daylight',
+            },
       hooks: script.hooks,
       lines: script.lines,
     }) as ScriptVersionSnapshot,

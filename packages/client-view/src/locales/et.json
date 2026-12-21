@@ -95,6 +95,7 @@
     "lead": "Rõhk: {usps}",
     "duration": "Umbes {seconds} s",
     "angle": "Vaatenurk",
+    "concept": "Kontseptsioon: {title}",
     "setting": "Video üldine keskkond",
     "hook": "Konks {letter}",
     "line": "Rida {number}",

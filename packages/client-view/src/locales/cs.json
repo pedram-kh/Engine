@@ -95,6 +95,7 @@
     "lead": "Důraz na {usps}",
     "duration": "Asi {seconds} s",
     "angle": "Úhel",
+    "concept": "Koncept: {title}",
     "setting": "Celkové prostředí videa",
     "hook": "Hook {letter}",
     "line": "Řádek {number}",

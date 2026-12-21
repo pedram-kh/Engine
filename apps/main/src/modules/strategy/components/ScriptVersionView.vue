@@ -75,6 +75,10 @@ const hasText = (texts: Record<string, string>): boolean => Object.keys(texts).l
             >
           </dd>
         </template>
+        <dt>{{ t('app.strategy.concepts.decision.concept') }}</dt>
+        <dd class="vview__text" data-test="version-concept">
+          {{ snapshot.concept?.title ?? '—' }}
+        </dd>
         <dt>{{ t('app.strategy.scripts.brief.angle') }}</dt>
         <dd class="vview__text">{{ brief.angle.value ?? '—' }}</dd>
         <dt>{{ t('app.strategy.scripts.brief.duration') }}</dt>

@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "En casa, en la cocina, luz natural, ropa informal, móvil y bolsa de reparto sobre la encimera",
           "estimateOver": "Duración estimada: unos {n} s · más larga que los {d} segundos elegidos"
         },
+        "concept": {
+          "pick": {
+            "title": "Elige un concepto",
+            "newTitle": "Añadir un guion para {name}",
+            "body": "Un guion parte de un concepto. Puedes elegir otro mientras el guion sea un borrador.",
+            "own": "La persona de este creador",
+            "others": "Otras personas",
+            "add": "Añadir guion",
+            "use": "Usar este concepto"
+          },
+          "none": {
+            "title": "Añade primero un concepto",
+            "body": "Un guion parte de un concepto y {market} todavía no tiene ninguno.",
+            "action": "Abrir el paso 4"
+          },
+          "change": "Cambiar",
+          "missing": "Este guion todavía no tiene concepto. Elige uno antes de enviarlo al cliente.",
+          "sendBlocked": "Elige un concepto antes de enviar este guion.",
+          "notWithClient": "El cliente todavía no ha visto este concepto.",
+          "errors": {
+            "invalid": "Este concepto ya no está. Elige otro.",
+            "locked": "El concepto solo se puede cambiar mientras el guion sea un borrador.",
+            "inUse": "Hay guiones que usan este concepto ({count}, también archivados). Dales otro concepto o elimínalos primero."
+          }
+        },
         "hooks": {
           "title": "Ganchos",
           "hook": "Gancho {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "No hay nada vacío en este idioma y ningún texto de IA se puede traducir de nuevo.",
           "scriptNotDraft": "Este guion ya no es un borrador, así que no se le puede añadir nada. Devuélvelo primero a Borrador.",
           "scriptGone": "Este guion ya no está.",
+          "conceptGone": "Se eliminó el concepto de este borrador. Pide un borrador nuevo.",
           "productNeeded": "Indica de qué producto se trata. Aquí no hay ningún nombre que rellenar.",
           "languageNotOffered": "No se ofrece traducción con IA para este idioma.",
           "draftEmpty": "A este borrador no le queda texto que aceptar. Escribe algo en él o deséchalo.",

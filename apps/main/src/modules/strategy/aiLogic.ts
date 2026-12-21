@@ -50,6 +50,7 @@ const REASONS: Record<string, string> = {
   // Scripts and translations (PL-9.2).
   script_not_draft: `${P}.scriptNotDraft`,
   script_gone: `${P}.scriptGone`,
+  concept_gone: `${P}.conceptGone`,
   product_needed: `${P}.productNeeded`,
   language_not_offered: `${P}.languageNotOffered`,
   language_not_in_market: 'app.strategy.scripts.errors.languageNotInMarket',

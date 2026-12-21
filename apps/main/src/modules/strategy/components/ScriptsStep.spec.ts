@@ -25,12 +25,15 @@ vi.mock('../api/strategy.api', () => ({
     archivedScripts: vi.fn(),
     deleteArchivedScript: vi.fn(),
     listNotes: vi.fn(),
+    listConcepts: vi.fn(),
   },
 }))
 
 import { strategyApi } from '../api/strategy.api'
 import {
   BRAND_ULID,
+  makeConcept,
+  makePersona,
   makeSummary,
   mkt,
   mountStrategy,
@@ -46,6 +49,7 @@ import {
   makeOverview,
   makeRailCreator,
   makeScript,
+  PERSONA_REF,
   RAIL_SLOT,
   SCRIPT_ID,
 } from '../scriptsTestKit'
@@ -69,10 +73,18 @@ const Host = defineComponent({
 
 async function mountStep(
   creators = [makeRailCreator(1, [1, 2]), makeRailCreator(2, [3]), makeRailCreator(3, [])],
-  opts: { role?: Role; archived?: number; script?: ReturnType<typeof makeScript> } = {},
+  opts: {
+    role?: Role
+    archived?: number
+    concepts?: number
+    script?: ReturnType<typeof makeScript>
+  } = {},
 ) {
   vi.mocked(strategyApi.scripts).mockResolvedValue({
-    data: makeOverview(SK.market, creators, { archived: opts.archived ?? 0 }),
+    data: makeOverview(SK.market, creators, {
+      archived: opts.archived ?? 0,
+      concepts: opts.concepts ?? 2,
+    }),
   })
   vi.mocked(strategyApi.script).mockResolvedValue({ data: opts.script ?? makeScript(1) })
   vi.mocked(strategyApi.listNotes).mockResolvedValue({ data: [] } as never)
@@ -117,12 +129,20 @@ async function settle(): Promise<void> {
   else await new Promise((r) => setTimeout(r, 30))
   await flushPromises()
 }
+// The concept of the creator's own persona (PERSONA_REF is persona 1) and one of another persona.
+const OWN = makeConcept(1, { ...makePersona(1, 'SK'), id: PERSONA_REF.id })
+const OTHER = makeConcept(2, makePersona(2, 'SK'))
+async function pickConcept(id = OWN.id): Promise<void> {
+  await click(`[data-test="script-concept-option-${id}"] input`)
+  await click('[data-test="script-concept-confirm"]')
+}
 const HOOK1 = `script-hook-audio-${HOOK_ID(1)}`
 
 describe('ScriptsStep (PL-3.2a)', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(strategyApi.archivedScripts).mockResolvedValue({ data: [] })
+    vi.mocked(strategyApi.listConcepts).mockResolvedValue({ data: [OTHER, OWN] } as never)
   })
   afterEach(() => {
     vi.useRealTimers()
@@ -175,7 +195,12 @@ describe('ScriptsStep (PL-3.2a)', () => {
       vi.mocked(strategyApi.createScript).mockResolvedValue({ data: makeScript(5) })
       await w.get(`[data-test="rail-add-${RAIL_SLOT(3)}"]`).trigger('click')
       await flushPromises()
-      expect(strategyApi.createScript).toHaveBeenCalledWith(expect.anything(), RAIL_SLOT(3))
+      // Nothing is made before a concept is picked (staging walk, part 2).
+      expect(q('[data-test="script-concept-title"]')?.textContent).toContain('Creator 3')
+      expect((q('[data-test="script-concept-confirm"]') as HTMLButtonElement).disabled).toBe(true)
+      expect(strategyApi.createScript).not.toHaveBeenCalled()
+      await pickConcept()
+      expect(strategyApi.createScript).toHaveBeenCalledWith(expect.anything(), RAIL_SLOT(3), OWN.id)
       expect(vi.mocked(strategyApi.scripts).mock.calls.length).toBeGreaterThanOrEqual(2)
     })
 
@@ -186,8 +211,45 @@ describe('ScriptsStep (PL-3.2a)', () => {
       )
       await w.get(`[data-test="rail-add-${RAIL_SLOT(1)}"]`).trigger('click')
       await flushPromises()
-      expect(w.get('[data-test="scripts-error"]').text()).not.toBe('')
+      await pickConcept()
+      expect(q('[data-test="script-concept-error"]')?.textContent).toContain('at most 3 scripts')
       expect(w.find('[data-test="script-editor"]').exists()).toBe(true)
+    })
+
+    it('the picker lists the concepts of the creator’s persona first, each with its status, and starts empty', async () => {
+      await mountStep()
+      await click(`[data-test="rail-add-${RAIL_SLOT(1)}"]`)
+      const text = q('[data-test="script-concept-list"]')?.textContent ?? ''
+      expect(text.indexOf(OWN.attributes.title)).toBeLessThan(text.indexOf(OTHER.attributes.title))
+      expect(q('[data-test="script-concept-own"]')).not.toBeNull()
+      expect(q('[data-test="script-concept-others"]')).not.toBeNull()
+      expect(
+        document.body.querySelectorAll('[data-test="script-concept-list"] .cpill'),
+      ).toHaveLength(2)
+      expect(document.body.querySelectorAll('input[type="radio"]:checked')).toHaveLength(0)
+    })
+
+    it('a market with no concept: the step opens, says so, and leads to step 4; Add is not locked', async () => {
+      const w = await mountStep(undefined, { concepts: 0 })
+      vi.mocked(strategyApi.listConcepts).mockResolvedValue({ data: [] } as never)
+      expect(w.get('[data-test="scripts-no-concepts"]').text()).toContain('Add a concept first')
+      expect(w.get('[data-test="scripts-to-concepts"]').attributes('href')).toContain(
+        '/strategy/concepts',
+      )
+      // The scripts that are there stay readable.
+      expect(w.find('[data-test="script-editor"]').exists()).toBe(true)
+      await click(`[data-test="rail-add-${RAIL_SLOT(3)}"]`)
+      expect(q('[data-test="script-concept-none"]')?.textContent).toContain('Add a concept first')
+      expect(q('[data-test="script-concept-confirm"]')).toBeNull()
+      expect(q('[data-test="script-concept-to-step4"]')?.getAttribute('href')).toContain(
+        '/strategy/concepts',
+      )
+      expect(strategyApi.createScript).not.toHaveBeenCalled()
+    })
+
+    it('a market with concepts shows no such notice (control)', async () => {
+      const w = await mountStep()
+      expect(w.find('[data-test="scripts-no-concepts"]').exists()).toBe(false)
     })
 
     it('a creator named with markup is drawn as text', async () => {

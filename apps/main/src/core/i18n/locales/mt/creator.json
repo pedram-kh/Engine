@@ -671,6 +671,11 @@
         "script": "Skript {number}",
         "updatedMark": "Aġġornat",
         "theBrief": "Il-brief",
+        "idea": {
+          "title": "L-idea",
+          "angle": "Angolu",
+          "format": "Kif jidher"
+        },
         "whoYouAre": "Min int f’dan il-vidjo",
         "story": "L-istorja",
         "setting": "Is-settings tal-vidjo",

@@ -651,8 +651,9 @@ export const strategyApi = {
     return http.post<unknown>(`${base(s)}/scripts/${scriptId}/versions/${number}/decision`, payload)
   },
 
-  createScript(s: WaveScope, slot: string): Promise<{ data: WaveScript }> {
-    return http.post<{ data: WaveScript }>(`${base(s)}/scripts`, { slot })
+  /** A script is made from one concept of its market (422 `wave_script.concept_required`, `wave_script.concept_invalid`). */
+  createScript(s: WaveScope, slot: string, concept: string): Promise<{ data: WaveScript }> {
+    return http.post<{ data: WaveScript }>(`${base(s)}/scripts`, { slot, concept })
   },
 
   saveBrief(

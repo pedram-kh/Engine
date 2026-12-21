@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Id-dar fil-kċina, dawl tal-jum, ħwejjeġ informali, telefon u borża tal-kunsinna fuq il-bank",
           "estimateOver": "Tul stmat: madwar {n} s · itwal mid-{d} sekondi magħżula"
         },
+        "concept": {
+          "pick": {
+            "title": "Agħżel kunċett",
+            "newTitle": "Żid skript għal {name}",
+            "body": "Skript isir minn kunċett wieħed. Tista' tagħżel ieħor sakemm l-iskript ikun abbozz.",
+            "own": "Il-persuna ta' dan il-kreatur",
+            "others": "Persuni oħra",
+            "add": "Żid skript",
+            "use": "Uża dan il-kunċett"
+          },
+          "none": {
+            "title": "L-ewwel żid kunċett",
+            "body": "Skript isir minn kunċett wieħed, u {market} għad m'għandu l-ebda wieħed.",
+            "action": "Iftaħ il-pass 4"
+          },
+          "change": "Ibdel",
+          "missing": "Dan l-iskript għad m'għandux kunċett. Agħżel wieħed qabel tibagħtu lill-klijent.",
+          "sendBlocked": "Agħżel kunċett qabel tibgħat dan l-iskript.",
+          "notWithClient": "Il-klijent għadu ma rax dan il-kunċett.",
+          "errors": {
+            "invalid": "Dan il-kunċett m'għadux hemm. Agħżel ieħor.",
+            "locked": "Il-kunċett jista' jinbidel biss sakemm l-iskript ikun abbozz.",
+            "inUse": "Skripts qed jużaw dan il-kunċett ({count}, anke dawk arkivjati). L-ewwel agħtihom kunċett ieħor jew ħassarhom."
+          }
+        },
         "hooks": {
           "title": "Hooks",
           "hook": "Hook {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "M'hemm xejn vojt f'din il-lingwa, u l-ebda test tal-AI ma jista' jerġa' jiġi tradott.",
           "scriptNotDraft": "Dan l-iskript m'għadux abbozz, allura ma jista' jiżdied xejn miegħu. L-ewwel reġġgħu għal Abbozz.",
           "scriptGone": "Dan l-iskript m'għadux hemm.",
+          "conceptGone": "Il-kunċett ta' dan l-abbozz tħassar. Itlob abbozz ġdid.",
           "productNeeded": "Għid liema prodott hu. M'hemmx isem x'jimtela hawn.",
           "languageNotOffered": "It-traduzzjoni bl-AI mhix offruta għal din il-lingwa.",
           "draftEmpty": "Dan l-abbozz m'għadx fadallu test x'taċċetta. Ikteb xi ħaġa fih jew armih.",

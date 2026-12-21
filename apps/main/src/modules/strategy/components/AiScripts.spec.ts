@@ -37,6 +37,7 @@ import { aiDraft, aiPage, aiRun, aiStatus, nodesOf, press, refusal } from '../ai
 import { aiApi } from '../api/ai.api'
 import { strategyApi } from '../api/strategy.api'
 import {
+  CONCEPT_REF,
   HOOK_ID,
   makeHook,
   makeLine,
@@ -148,8 +149,9 @@ describe('with a flag off the scripts page is what it was', () => {
     const off = await open({ ...flags, script: plain, query: `?draft=${RAIL_SLOT(1)}` })
     for (const call of Object.values(aiApi)) expect(call).not.toHaveBeenCalled()
     expect(nodesOf(off.element)).toEqual(before)
-    // The comments a `v-if` leaves, counted on this page as it was before PL-9.2 (`0b5ababc`): not one more.
-    expect(before.filter((n) => n.startsWith('#'))).toHaveLength(129)
+    // The comments a `v-if` leaves: 129 on this page before PL-9.2 (`0b5ababc`), and five from the concept a script names (staging walk,
+    // part 2: the dialogs of the rail and the Brief, the notice and its parts). None of them is from the AI part.
+    expect(before.filter((n) => n.startsWith('#'))).toHaveLength(134)
     expect(off.html()).not.toContain('data-test="rail-ai-')
     expect(off.html()).not.toContain('data-test="ai-')
     expect(off.find('[data-test="script-editor"]').exists()).toBe(true)
@@ -284,14 +286,34 @@ describe('the empty parts of a Draft script', () => {
       'What is already written in this script',
     )
     expect(overlay('[data-test="ai-ask-seconds"]')).toBeNull()
+    // The script names its concept (staging walk, part 2): it is said and not asked for; the server uses the script's own.
+    expect(overlay('[data-test="ai-ask-own-concept"]')?.textContent).toContain(CONCEPT_REF.title)
+    expect(overlay('[data-test="ai-ask-concept"]')).toBeNull()
     vi.mocked(aiApi.ask).mockResolvedValue({
       data: { run: aiRun({ kind: 'scripts', state: 'asked', finished_at: null }), started: true },
     })
     await press('[data-test="ai-ask-submit"]')
     expect(aiApi.ask).toHaveBeenCalledWith(expect.anything(), 'scripts', GAPS_PLACE, {
-      concept: concepts[0]!.id,
       product: 'Oatvane bar',
     })
+    w.unmount()
+  })
+
+  it('a script from before concepts still picks one for the draft, and it is sent', async () => {
+    vi.mocked(strategyApi.listConcepts).mockResolvedValue({ data: [concepts[0]] } as never)
+    pages[GAPS_PLACE] = { open: { hooks: [2, 3], lines: false, gaps: [] } }
+    const old = makeScript(1)
+    old.brief = { ...old.brief, concept: null }
+    const w = await open({ ai: true, script: old })
+    await w.get('[data-test="ai-parts-ask"]').trigger('click')
+    await flushPromises()
+    expect(overlay('[data-test="ai-ask-own-concept"]')).toBeNull()
+    expect(overlay('[data-test="ai-ask-concept"]')).not.toBeNull()
+    vi.mocked(aiApi.ask).mockResolvedValue({
+      data: { run: aiRun({ kind: 'scripts', state: 'asked', finished_at: null }), started: true },
+    })
+    await press('[data-test="ai-ask-submit"]')
+    expect(vi.mocked(aiApi.ask).mock.calls[0]?.[3]).toMatchObject({ concept: concepts[0]!.id })
     w.unmount()
   })
 

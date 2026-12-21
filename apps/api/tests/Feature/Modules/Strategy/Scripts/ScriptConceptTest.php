@@ -154,7 +154,7 @@ it('a sent version keeps the concept as it was: later edits, and another concept
     [$v1, $v2] = WaveScriptVersion::query()->orderBy('number')->get()->all();
     expect($v1->content['concept'])->toEqual($was)->and($v2->content['concept']['id'])->toBe($w['two']->ulid)
         ->and($v1->content['brief'])->not->toHaveKey('concept')->and($v1->content['brief'])->toHaveKey('persona')
-        ->and(S::call($w['staff'], 'GET', "{$url}/1")->assertOk()->json('data.snapshot.concept'))->toBe(['title' => $was['title'], 'angle' => $was['angle'], 'format_visual' => $was['format_visual']]);
+        ->and(S::call($w['staff'], 'GET', "{$url}/1")->assertOk()->json('data.snapshot.concept'))->toEqual($was);
 });
 
 it('a concept that scripts name is not deleted, by anyone; archived scripts count; its pictures stay; with no script left it goes', function (): void {
@@ -184,7 +184,11 @@ it('no gate: with no concept in the market the Scripts step opens, and no step i
     $w = SF::world();
     SF::slot($w);
     expect(WaveConcept::query()->count())->toBe(0);
-    S::call($w['staff'], 'GET', SF::url($w).'?market='.$w['mk']['SK'])->assertOk()->assertJsonCount(1, 'data.rail.creators');
+    S::call($w['staff'], 'GET', SF::url($w).'?market='.$w['mk']['SK'])->assertOk()->assertJsonCount(1, 'data.rail.creators')->assertJsonPath('data.rail.concepts', 0);
+    WaveConcept::factory()->create();   // another agency's
+    SF::concept(SF::slot($w, 'RO')[0]);   // another market's
+    S::call($w['staff'], 'GET', SF::url($w).'?market='.$w['mk']['SK'])->assertOk()->assertJsonPath('data.rail.concepts', 0);
+    S::call($w['staff'], 'GET', SF::url($w).'?market='.$w['mk']['RO'])->assertOk()->assertJsonPath('data.rail.concepts', 1);
     S::call($w['staff'], 'GET', S::u($w, 'concepts').'?market='.$w['mk']['SK'])->assertOk();
 });
 

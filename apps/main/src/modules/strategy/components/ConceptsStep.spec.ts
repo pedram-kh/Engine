@@ -82,6 +82,7 @@ function counts(list: WaveConceptResource[]): ConceptMarketCounts {
 async function mountStep(
   list: WaveConceptResource[],
   role: 'agency_admin' | 'agency_manager' | 'agency_staff' = 'agency_admin',
+  route = ROUTE,
 ) {
   vi.mocked(strategyApi.listPersonas).mockResolvedValue({ data: [persona, personaB] })
   vi.mocked(strategyApi.listUsps).mockResolvedValue({ data: makeUsps(3) })
@@ -98,7 +99,7 @@ async function mountStep(
       }),
       brandName: 'Acme Corp',
     },
-    { role, route: ROUTE },
+    { role, route },
   )
   await flushPromises()
   return w
@@ -512,6 +513,22 @@ describe('ConceptsStep (PL-2.3)', () => {
       reason: HOSTILE,
     })
     w.unmount()
+  })
+
+  it('?concept=<id> (from a script’s Brief) brings that card into view and focuses it; an unknown id is ignored', async () => {
+    const list = [makeConcept(1, persona), makeConcept(2, persona)]
+    const w = await mountStep(list, 'agency_admin', `${ROUTE}?concept=${list[1]!.id}`)
+    expect(w.get(`[data-test="concept-card-${list[1]!.id}"]`).attributes('tabindex')).toBe('-1')
+    expect(
+      w.get(`[data-test="concept-card-${list[0]!.id}"]`).attributes('tabindex'),
+    ).toBeUndefined()
+    w.unmount()
+    const other = await mountStep(
+      list,
+      'agency_admin',
+      `${ROUTE}?concept=01CON0000000000000000000099`,
+    )
+    expect(other.findAll('[data-test^="concept-card-"][tabindex="-1"]')).toHaveLength(0)
   })
 
   it('tabs: the market is in the address; a market switch loads that market', async () => {

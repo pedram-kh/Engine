@@ -16,6 +16,8 @@ const props = defineProps<{
   review: ScriptReview
   canDecide: boolean
   busy: boolean
+  /** No concept chosen (a script from before concepts): it cannot be sent, and the bar says why. */
+  noConcept?: boolean
 }>()
 const emit = defineEmits<{ move: [to: ScriptStatus]; send: []; decide: []; versions: [] }>()
 const { t } = useI18n()
@@ -27,6 +29,7 @@ const kind = computed(() => sendKind(props.review))
 // The decision is asked for the newest version, and only while a version is out with the client.
 const canRecord = computed(() => props.canDecide && props.review.latest_version !== null)
 const hint = computed(() => {
+  if (props.noConcept === true) return t('app.strategy.scripts.concept.sendBlocked')
   if (props.status === 'client_review') return t('app.strategy.scripts.review.hint.waiting')
   if (props.status === 'changes_requested') return t('app.strategy.scripts.review.hint.changes')
   return ''
@@ -87,7 +90,7 @@ const hint = computed(() => {
         color="primary"
         variant="flat"
         size="small"
-        :disabled="busy"
+        :disabled="busy || noConcept"
         :loading="busy"
         data-test="script-send"
         @click="emit('send')"

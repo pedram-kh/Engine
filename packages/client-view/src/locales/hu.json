@@ -95,6 +95,7 @@
     "lead": "Hangsúly: {usps}",
     "duration": "Kb. {seconds} mp",
     "angle": "Szög",
+    "concept": "Koncepció: {title}",
     "setting": "A videó általános helyszíne",
     "hook": "{letter} hook",
     "line": "{number}. sor",

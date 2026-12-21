@@ -671,6 +671,11 @@
         "script": "Scenariul {number}",
         "updatedMark": "Actualizat",
         "theBrief": "Brieful",
+        "idea": {
+          "title": "Ideea",
+          "angle": "Unghi",
+          "format": "Cum arată"
+        },
         "whoYouAre": "Cine ești în acest videoclip",
         "story": "Povestea",
         "setting": "Decorul videoclipului",

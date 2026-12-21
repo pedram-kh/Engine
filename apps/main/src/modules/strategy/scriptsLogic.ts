@@ -13,6 +13,7 @@ import type {
   ScriptLine,
   ScriptLinePayload,
   ShotType,
+  WaveConceptResource,
   WaveScript,
 } from '@catalyst/api-client'
 import { SCRIPT_IMAGE_MIME_TYPES } from '@catalyst/api-client'
@@ -558,4 +559,17 @@ export function archivedReturn(
 ): { back: number; stay: number } {
   const back = Math.max(0, Math.min(archived, max - carried))
   return { back, stay: Math.max(0, archived - back) }
+}
+
+/** The concepts a script can be made from, those of the creator's persona first (staging walk, part 2). An empty group is left out. */
+export function conceptGroups(
+  concepts: readonly WaveConceptResource[],
+  persona: string | null,
+): { key: 'own' | 'others'; concepts: WaveConceptResource[] }[] {
+  const own = concepts.filter((c) => c.attributes.persona.id === persona)
+  const others = concepts.filter((c) => c.attributes.persona.id !== persona)
+  return [
+    { key: 'own' as const, concepts: own },
+    { key: 'others' as const, concepts: others },
+  ].filter((g) => g.concepts.length > 0)
 }

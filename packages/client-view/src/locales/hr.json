@@ -95,6 +95,7 @@
     "lead": "Naglasak na {usps}",
     "duration": "Oko {seconds} s",
     "angle": "Kut",
+    "concept": "Koncept: {title}",
     "setting": "Opći ambijent videa",
     "hook": "Hook {letter}",
     "line": "Redak {number}",

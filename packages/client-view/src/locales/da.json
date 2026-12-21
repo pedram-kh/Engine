@@ -95,6 +95,7 @@
     "lead": "Led med {usps}",
     "duration": "Cirka {seconds} s",
     "angle": "Vinkel",
+    "concept": "Koncept: {title}",
     "setting": "Videoens overordnede setting",
     "hook": "Hook {letter}",
     "line": "Linje {number}",

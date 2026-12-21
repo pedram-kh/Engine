@@ -671,6 +671,11 @@
         "script": "Scenārijs {number}",
         "updatedMark": "Atjaunināts",
         "theBrief": "Brīfs",
+        "idea": {
+          "title": "Ideja",
+          "angle": "Leņķis",
+          "format": "Kā tas izskatās"
+        },
         "whoYouAre": "Kas jūs esat šajā video",
         "story": "Stāsts",
         "setting": "Video vide",

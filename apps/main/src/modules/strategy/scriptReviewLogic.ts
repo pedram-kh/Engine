@@ -172,7 +172,10 @@ export function diffSinceVersion(snapshot: Snap, live: WaveScript): VersionDiff 
   const thenLines = new Set(snapshot.lines.map((l) => l.id))
   const addedHooks = live.hooks.filter((h) => !thenHooks.has(h.id)).length
   const addedLines = live.lines.filter((l) => !thenLines.has(l.id)).length
-  const brief = briefKey(snapshot.brief) !== briefKey(live.brief)
+  // Another concept is a change of the brief; the same concept reworded since is not (the script itself did not move).
+  const brief =
+    briefKey(snapshot.brief) !== briefKey(live.brief) ||
+    (snapshot.concept?.id ?? null) !== (live.brief.concept?.id ?? null)
   return {
     brief,
     hooks,

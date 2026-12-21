@@ -671,6 +671,11 @@
         "script": "Scenarij {number}",
         "updatedMark": "Posodobljeno",
         "theBrief": "Brief",
+        "idea": {
+          "title": "Ideja",
+          "angle": "Kot",
+          "format": "Kako je videti"
+        },
         "whoYouAre": "Kdo si v tem videu",
         "story": "Zgodba",
         "setting": "Okolje videa",

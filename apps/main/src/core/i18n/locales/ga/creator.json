@@ -671,6 +671,11 @@
         "script": "Script {number}",
         "updatedMark": "Nuashonraithe",
         "theBrief": "An giorrúchán",
+        "idea": {
+          "title": "An smaoineamh",
+          "angle": "Dearcadh",
+          "format": "An chuma atá air"
+        },
         "whoYouAre": "Cé thú sa físeán seo",
         "story": "An scéal",
         "setting": "Suíomh an fhíseáin",

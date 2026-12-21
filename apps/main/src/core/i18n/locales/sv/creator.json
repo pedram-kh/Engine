@@ -671,6 +671,11 @@
         "script": "Manus {number}",
         "updatedMark": "Uppdaterad",
         "theBrief": "Briefen",
+        "idea": {
+          "title": "Idén",
+          "angle": "Vinkel",
+          "format": "Så här ser det ut"
+        },
         "whoYouAre": "Vem du är i den här videon",
         "story": "Berättelsen",
         "setting": "Videons miljö",

@@ -2517,6 +2517,31 @@
           "settingPlaceholder": "Kodus köögis, päevavalgus, vabalt riietatud, telefon ja kulleri kott tööpinnal",
           "estimateOver": "Hinnanguline pikkus: umbes {n} s · pikem kui valitud {d} sekundit"
         },
+        "concept": {
+          "pick": {
+            "title": "Vali kontseptsioon",
+            "newTitle": "Lisa skript: {name}",
+            "body": "Skript põhineb ühel kontseptsioonil. Saad valida teise, kuni skript on mustand.",
+            "own": "Selle looja persona",
+            "others": "Teised personad",
+            "add": "Lisa skript",
+            "use": "Kasuta seda kontseptsiooni"
+          },
+          "none": {
+            "title": "Lisa kõigepealt kontseptsioon",
+            "body": "Skript põhineb ühel kontseptsioonil ja turul {market} pole veel ühtegi.",
+            "action": "Ava 4. samm"
+          },
+          "change": "Muuda",
+          "missing": "Sellel skriptil pole veel kontseptsiooni. Vali see enne, kui saadad skripti kliendile.",
+          "sendBlocked": "Vali enne selle skripti saatmist kontseptsioon.",
+          "notWithClient": "Klient pole seda kontseptsiooni veel näinud.",
+          "errors": {
+            "invalid": "Seda kontseptsiooni enam ei ole. Vali teine.",
+            "locked": "Kontseptsiooni saab muuta ainult siis, kui skript on mustand.",
+            "inUse": "Skriptid kasutavad seda kontseptsiooni ({count}, ka arhiveeritud). Anna neile kõigepealt teine kontseptsioon või kustuta need."
+          }
+        },
         "hooks": {
           "title": "Konksud",
           "hook": "Konks {letter}",
@@ -3176,6 +3201,7 @@
           "translationNothingToDraft": "Selles keeles pole midagi tühja ja ühtegi TI teksti ei saa uuesti tõlkida.",
           "scriptNotDraft": "See skript ei ole enam mustand, seega ei saa sinna midagi lisada. Vii see esmalt tagasi olekusse Mustand.",
           "scriptGone": "Seda skripti enam ei ole.",
+          "conceptGone": "Selle mustandi kontseptsioon kustutati. Küsi uus mustand.",
           "productNeeded": "Ütle, millise toote kohta see käib. Siin pole nime, mida täita.",
           "languageNotOffered": "Selle keele jaoks TI tõlget ei pakuta.",
           "draftEmpty": "Selles mustandis pole enam teksti, mida vastu võtta. Kirjuta sinna midagi või viska see ära.",
