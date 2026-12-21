@@ -282,6 +282,7 @@ function setLanguages(id: number, list: string[]): void {
           <UspsView
             v-if="slot.section === 'usps'"
             :api="api"
+            @answered="loadHeader"
             @gone="onGone"
             @unauthorized="emit('unauthorized')"
           />
@@ -292,6 +293,7 @@ function setLanguages(id: number, list: string[]): void {
             v-else-if="slot.section === 'personas'"
             :api="api"
             :market="slot.market"
+            @answered="loadHeader"
             @gone="onGone"
             @unauthorized="emit('unauthorized')"
           />
@@ -299,6 +301,7 @@ function setLanguages(id: number, list: string[]): void {
             v-else-if="slot.section === 'matrix'"
             :api="api"
             :market="slot.market"
+            @answered="loadHeader"
             @gone="onGone"
             @unauthorized="emit('unauthorized')"
           />
@@ -307,6 +310,7 @@ function setLanguages(id: number, list: string[]): void {
             :api="api"
             :market="slot.market"
             :market-name="markets.find((m) => m.id === slot.market)?.name ?? ''"
+            @answered="loadHeader"
             @gone="onGone"
             @unauthorized="emit('unauthorized')"
           />
@@ -321,6 +325,7 @@ function setLanguages(id: number, list: string[]): void {
             :script="modelValue.script"
             @select="(s) => go({ creator: s.creator, script: s.script })"
             @languages="(l) => setLanguages(slot.id, l)"
+            @answered="loadHeader"
             @gone="onGone"
             @unauthorized="emit('unauthorized')"
           />

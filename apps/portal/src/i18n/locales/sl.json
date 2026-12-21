@@ -133,6 +133,7 @@
         "type": "Ta vrsta datoteke ni sprejeta.",
         "limit": "Tu lahko dodate do {max} datotek.",
         "storage": "Datoteke ni bilo mogoče poslati. Preverite povezavo in poskusite znova.",
+        "blocked": "Datoteke ni bilo mogoče poslati v našo shrambo. Težava ni v vaši povezavi. Obvestite svojo agencijo.",
         "failed": "Nekaj je šlo narobe. Poskusite znova."
       }
     },

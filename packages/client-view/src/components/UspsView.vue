@@ -12,7 +12,7 @@ import SectionFrame from './SectionFrame.vue'
 import StatePanel from './StatePanel.vue'
 
 const props = defineProps<{ api: ClientViewApi }>()
-const emit = defineEmits<{ gone: []; unauthorized: [] }>()
+const emit = defineEmits<{ gone: []; unauthorized: []; answered: [] }>()
 const { t } = useI18n()
 const {
   state,
@@ -24,6 +24,12 @@ const {
 })
 const data = computed(() => sec.value?.data ?? null)
 onMounted(load)
+
+/** An answer (or its Undo) changes this section and the step bar above it: read both again (staging walk B4). */
+function onAnswered(): void {
+  void load(true)
+  emit('answered')
+}
 </script>
 
 <template>
@@ -56,7 +62,7 @@ onMounted(load)
         section="usps"
         :market="null"
         :facts="sec.meta"
-        @changed="load(true)"
+        @changed="onAnswered"
         @gone="emit('gone')"
         @unauthorized="emit('unauthorized')"
       />

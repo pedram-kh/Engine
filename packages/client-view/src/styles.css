@@ -977,16 +977,22 @@
 .cv-viewer__main--panel {
   grid-template-columns: minmax(0, 1fr) 380px;
 }
+/* Staging walk B7: the stage names its one row and column. With the row left to itself it took the picture's own height, so a portrait
+   picture ran out of the window. */
 .cv-viewer__stage {
   min-width: 0;
   min-height: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
 }
 /* The picture fills the stage: scaled up when the file is small, down when it is large, never cropped (contain). */
 .cv-viewer__img {
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
   object-fit: contain;
   border-radius: 8px;
 }
@@ -1383,21 +1389,13 @@
   border-radius: 12px;
 }
 @media (max-width: 900px) {
-  /* Narrow: the picture on top, the comments under it, never over it. */
+  /* Narrow: the whole picture on top, the comments under it, never over it; only the comments scroll (staging walk B7). */
   .cv-viewer {
     padding: 60px 12px 12px;
-    justify-content: flex-start;
-    overflow-y: auto;
-  }
-  .cv-viewer__main {
-    flex: 0 0 auto;
   }
   .cv-viewer__main--panel {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 42vh auto;
-  }
-  .cv-viewer__comments {
-    overflow: visible;
+    grid-template-rows: minmax(0, 45fr) minmax(0, 55fr);
   }
 }
 /* PL-5.1 (13:4096): the creator's answer sits in the card's right column, the script's beside its title. */
@@ -1663,10 +1661,12 @@ button.cv-cgroup__title:hover {
  * The agency's own comments (the blue "Visible to the client" frame and the badges on its cards) are drawn on the agency app's theme, not
  * the portal's dark surface: every colour the shared markup reads is taken from the host's theme variables here, so the field, the
  * placeholder, the counter and the Send button read on a light and on a dark theme alike. The shared markup is not inside `.cv-root`
- * there, so the few resets it needs are repeated.
+ * there, so the few resets it needs are repeated. The questionnaire's thread (`.cv-qt`) is outside `.cv-root` in BOTH apps, so it takes
+ * the host's theme on both sides (staging walk B6: its Send button had no colours of its own).
  */
 .cv-comments--agency,
-.cv-cbadge--agency {
+.cv-cbadge--agency,
+.cv-qt {
   --cv-bg: rgb(var(--v-theme-surface));
   --cv-surface: rgb(var(--v-theme-surface));
   --cv-raised: rgb(var(--v-theme-surface));
@@ -1686,12 +1686,17 @@ button.cv-cgroup__title:hover {
 }
 .cv-comments--agency *,
 .cv-comments--agency *::before,
-.cv-comments--agency *::after {
+.cv-comments--agency *::after,
+.cv-qt *,
+.cv-qt *::before,
+.cv-qt *::after {
   box-sizing: border-box;
 }
 .cv-comments--agency ul,
 .cv-comments--agency p,
-.cv-comments--agency h4 {
+.cv-comments--agency h4,
+.cv-qt ul,
+.cv-qt p {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1706,24 +1711,24 @@ button.cv-cgroup__title:hover {
  * answer bar took that bar's colour (orange text on the green button). Every button here states its own colours, with the same weight as
  * the reset, in every state of the bar.
  */
-:is(.cv-root, .cv-comments--agency) .cv-answer__btn {
+:is(.cv-root, .cv-comments--agency, .cv-qt) .cv-answer__btn {
   border: 1px solid transparent;
 }
-:is(.cv-root, .cv-comments--agency) .cv-answer__btn--approve {
+:is(.cv-root, .cv-comments--agency, .cv-qt) .cv-answer__btn--approve {
   background: var(--cv-accent);
   color: var(--cv-on-accent, #0b0b0c);
   border-color: var(--cv-accent);
 }
-:is(.cv-root, .cv-comments--agency) .cv-answer__btn--approve:hover:not(:disabled) {
+:is(.cv-root, .cv-comments--agency, .cv-qt) .cv-answer__btn--approve:hover:not(:disabled) {
   filter: brightness(1.08);
 }
-:is(.cv-root, .cv-comments--agency) .cv-answer__btn--negative {
+:is(.cv-root, .cv-comments--agency, .cv-qt) .cv-answer__btn--negative {
   background: none;
   color: var(--cv-amber);
   border-color: color-mix(in srgb, var(--cv-amber) 60%, transparent);
 }
 /* Undo and Cancel: the secondary button, the same in every bar (concept, creator, script, section). */
-:is(.cv-root, .cv-comments--agency) .cv-answer__undo {
+:is(.cv-root, .cv-comments--agency, .cv-qt) .cv-answer__undo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1736,19 +1741,19 @@ button.cv-cgroup__title:hover {
   color: var(--cv-text);
   font-weight: 600;
 }
-:is(.cv-root, .cv-comments--agency) .cv-answer__undo:hover:not(:disabled) {
+:is(.cv-root, .cv-comments--agency, .cv-qt) .cv-answer__undo:hover:not(:disabled) {
   border-color: var(--cv-text-2);
 }
-:is(.cv-root, .cv-comments--agency) .cv-link-btn {
+:is(.cv-root, .cv-comments--agency, .cv-qt) .cv-link-btn {
   color: var(--cv-accent);
 }
-:is(.cv-root, .cv-comments--agency) .cv-link-btn--danger {
+:is(.cv-root, .cv-comments--agency, .cv-qt) .cv-link-btn--danger {
   color: var(--cv-red);
 }
-:is(.cv-root, .cv-comments--agency) .cv-comments__toggle {
+:is(.cv-root, .cv-comments--agency, .cv-qt) .cv-comments__toggle {
   color: var(--cv-text);
 }
-:is(.cv-root, .cv-comments--agency) .cv-pill--new {
+:is(.cv-root, .cv-comments--agency, .cv-qt) .cv-pill--new {
   color: var(--cv-on-accent, #0b0b0c);
 }
 .cv-comments--agency .cv-cgroup__title {

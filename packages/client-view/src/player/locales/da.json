@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Denne browser kan ikke afspille dette klip. Download det for at se det.",
+    "cannotLoad": "Klippet kunne ikke indlæses. Prøv igen.",
+    "cannotLoadClient": "Klippet kunne ikke indlæses. Prøv igen. Hvis det bliver ved, så sig det til dit bureau.",
+    "tryAgain": "Prøv igen",
     "back": "Lidt tilbage",
     "download": "Download",
     "forward": "Lidt frem",

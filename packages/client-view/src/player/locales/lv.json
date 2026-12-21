@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Šis pārlūks nevar atskaņot šo klipu. Lejupielādējiet to, lai noskatītos.",
+    "cannotLoad": "Klipu neizdevās ielādēt. Mēģiniet vēlreiz.",
+    "cannotLoadClient": "Klipu neizdevās ielādēt. Mēģiniet vēlreiz. Ja tas atkārtojas, pasakiet savai aģentūrai.",
+    "tryAgain": "Mēģināt vēlreiz",
     "back": "Nedaudz atpakaļ",
     "download": "Lejupielādēt",
     "forward": "Nedaudz uz priekšu",

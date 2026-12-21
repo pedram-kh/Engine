@@ -133,6 +133,7 @@
         "type": "Acest tip de fișier nu este acceptat.",
         "limit": "Puteți adăuga aici până la {max} fișiere.",
         "storage": "Fișierul nu a putut fi trimis. Verificați conexiunea și încercați din nou.",
+        "blocked": "Fișierul nu a putut fi trimis în spațiul nostru de stocare. Nu este de la conexiunea dumneavoastră. Anunțați agenția.",
         "failed": "Ceva nu a mers bine. Încercați din nou."
       }
     },

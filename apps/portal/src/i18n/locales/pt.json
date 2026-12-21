@@ -133,6 +133,7 @@
         "type": "Esse tipo de ficheiro não é aceite.",
         "limit": "Pode adicionar até {max} ficheiros aqui.",
         "storage": "Não foi possível enviar o ficheiro. Verifique a ligação e tente novamente.",
+        "blocked": "Não foi possível enviar o ficheiro para o nosso armazenamento. Não é a sua ligação. Avise a sua agência.",
         "failed": "Algo correu mal. Tente novamente."
       }
     },

@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Tento prohlížeč neumí klip přehrát. Stáhněte si ho a podívejte se.",
+    "cannotLoad": "Klip se nepodařilo načíst. Zkuste to znovu.",
+    "cannotLoadClient": "Klip se nepodařilo načíst. Zkuste to znovu. Pokud se to opakuje, dejte vědět své agentuře.",
+    "tryAgain": "Zkusit znovu",
     "back": "Kousek zpět",
     "download": "Stáhnout",
     "forward": "Kousek vpřed",

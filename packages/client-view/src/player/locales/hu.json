@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Ez a böngésző nem tudja lejátszani ezt a klipet. Töltsd le, hogy megnézd.",
+    "cannotLoad": "A klip nem tölthető be. Próbáld újra.",
+    "cannotLoadClient": "A klip nem tölthető be. Próbáld újra. Ha továbbra is előfordul, szólj az ügynökségednek.",
+    "tryAgain": "Újra",
     "back": "Kicsit vissza",
     "download": "Letöltés",
     "forward": "Kicsit előre",

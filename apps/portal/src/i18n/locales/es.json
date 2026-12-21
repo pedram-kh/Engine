@@ -133,6 +133,7 @@
         "type": "Ese tipo de archivo no se acepta.",
         "limit": "Aquí puedes añadir hasta {max} archivos.",
         "storage": "No se pudo enviar el archivo. Comprueba tu conexión e inténtalo de nuevo.",
+        "blocked": "No se pudo enviar el archivo a nuestro almacenamiento. No es tu conexión. Avisa a tu agencia.",
         "failed": "Algo salió mal. Inténtalo de nuevo."
       }
     },

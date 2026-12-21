@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Este navegador não consegue reproduzir este clipe. Descarregue-o para o ver.",
+    "cannotLoad": "Não foi possível carregar o clipe. Tente novamente.",
+    "cannotLoadClient": "Não foi possível carregar o clipe. Tente novamente. Se continuar a acontecer, avise a sua agência.",
+    "tryAgain": "Tentar novamente",
     "back": "Um pouco atrás",
     "download": "Transferir",
     "forward": "Um pouco à frente",

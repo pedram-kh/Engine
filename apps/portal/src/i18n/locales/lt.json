@@ -133,6 +133,7 @@
         "type": "Šio tipo failas nepriimamas.",
         "limit": "Čia galite pridėti iki {max} failų.",
         "storage": "Failo nepavyko išsiųsti. Patikrinkite ryšį ir bandykite dar kartą.",
+        "blocked": "Failo nepavyko išsiųsti į mūsų saugyklą. Tai ne dėl jūsų ryšio. Praneškite savo agentūrai.",
         "failed": "Kažkas nepavyko. Bandykite dar kartą."
       }
     },

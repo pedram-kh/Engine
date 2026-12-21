@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Acest browser nu poate reda clipul. Descarcă-l ca să-l vezi.",
+    "cannotLoad": "Clipul nu a putut fi încărcat. Încearcă din nou.",
+    "cannotLoadClient": "Clipul nu a putut fi încărcat. Încearcă din nou. Dacă se repetă, anunță agenția ta.",
+    "tryAgain": "Încearcă din nou",
     "back": "Puțin înapoi",
     "download": "Descarcă",
     "forward": "Puțin înainte",

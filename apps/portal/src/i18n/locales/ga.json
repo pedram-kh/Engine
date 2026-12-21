@@ -133,6 +133,7 @@
         "type": "Ní ghlactar leis an gcineál comhaid sin.",
         "limit": "Is féidir leat suas le {max} comhad a chur leis anseo.",
         "storage": "Níorbh fhéidir an comhad a sheoladh. Seiceáil do cheangal agus bain triail eile as.",
+        "blocked": "Níorbh fhéidir an comhad a sheoladh chuig ár stóras. Ní hé do cheangal is cúis leis. Abair le do ghníomhaireacht é.",
         "failed": "Chuaigh rud éigin mícheart. Bain triail eile as."
       }
     },

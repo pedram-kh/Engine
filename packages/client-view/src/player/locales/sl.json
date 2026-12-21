@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Ta brskalnik ne more predvajati tega posnetka. Prenesite ga za ogled.",
+    "cannotLoad": "Posnetka ni bilo mogoče naložiti. Poskusite znova.",
+    "cannotLoadClient": "Posnetka ni bilo mogoče naložiti. Poskusite znova. Če se ponavlja, obvestite svojo agencijo.",
+    "tryAgain": "Poskusi znova",
     "back": "Malo nazaj",
     "download": "Prenesi",
     "forward": "Malo naprej",

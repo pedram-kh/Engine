@@ -9,6 +9,7 @@
  * Walk ruling R.6.11: the creator's ads across the top, each with its decision (the folder's own read); picking one changes the address
  * and this page reads the new ad.
  */
+import { quoted } from '@catalyst/api-client'
 import type {
   EditingComment,
   EditingDrawingColor,
@@ -266,6 +267,7 @@ onBeforeUnmount(() => media?.removeEventListener('change', onMedia))
             :color="color"
             :width="width"
             :can-download="item.downloadable"
+            for-client
             @time="(ms: number) => (nowMs = ms)"
             @paused="(p: boolean) => (paused = p)"
             @add-shape="addShape"
@@ -395,7 +397,7 @@ onBeforeUnmount(() => media?.removeEventListener('change', onMedia))
               <dt>{{ t('ads.details.hook') }}</dt>
               <dd data-test="ads-item-detail-hook">
                 {{ t('ads.item.hook', { letter: item.script.hook.letter ?? '' })
-                }}<template v-if="hookText"> — “{{ hookText }}”</template>
+                }}<template v-if="hookText"> — {{ quoted(hookText) }}</template>
               </dd>
             </template>
             <dt>{{ t('ads.details.version') }}</dt>

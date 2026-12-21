@@ -108,8 +108,11 @@ export interface HandoffDatesPayload {
 /** The wave's own dates and notes for creators (`GET` and `PATCH .../strategy/handoff`). */
 export interface HandoffSettings {
   ack_by_on: string | null
-  film_by_on: string
-  upload_by_on: string
+  /** Null when nobody chose a date and the agency's usual one is already past for this go-live (staging walk B3). */
+  film_by_on: string | null
+  upload_by_on: string | null
+  /** True when a usual date was left out because it is past: the person has to choose. */
+  usual_dates_passed: boolean
   creator_notes: string | null
   stored: boolean
 }

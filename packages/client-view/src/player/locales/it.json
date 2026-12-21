@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Questo browser non può riprodurre questa clip. Scaricala per guardarla.",
+    "cannotLoad": "Impossibile caricare la clip. Riprova.",
+    "cannotLoadClient": "Impossibile caricare la clip. Riprova. Se continua a succedere, avvisa la tua agenzia.",
+    "tryAgain": "Riprova",
     "back": "Un po' indietro",
     "download": "Scarica",
     "forward": "Un po' avanti",

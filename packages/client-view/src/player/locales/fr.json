@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Ce navigateur ne peut pas lire ce clip. Télécharge-le pour le regarder.",
+    "cannotLoad": "Le clip n'a pas pu être chargé. Réessaie.",
+    "cannotLoadClient": "Le clip n'a pas pu être chargé. Réessayez. Si cela continue, prévenez votre agence.",
+    "tryAgain": "Réessayer",
     "back": "Un peu en arrière",
     "download": "Télécharger",
     "forward": "Un peu en avant",

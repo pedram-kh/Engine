@@ -10,7 +10,7 @@ import SectionFrame from './SectionFrame.vue'
 import StatePanel from './StatePanel.vue'
 
 const props = defineProps<{ api: ClientViewApi; market: string; marketName: string }>()
-const emit = defineEmits<{ gone: []; unauthorized: [] }>()
+const emit = defineEmits<{ gone: []; unauthorized: []; answered: [] }>()
 const { t } = useI18n()
 
 const { state, data, load } = useSectionData<CvConcepts>(() => props.api.concepts(props.market), {
@@ -52,6 +52,12 @@ function jump(id: string): void {
   card.scrollIntoView({ block: 'start', behavior: 'smooth' })
   card.focus({ preventScroll: true })
 }
+
+/** An answer (or its Undo) changes this section and the step bar above it: read both again (staging walk B4). */
+function onAnswered(): void {
+  void load(true)
+  emit('answered')
+}
 </script>
 
 <template>
@@ -77,7 +83,7 @@ function jump(id: string): void {
               :concept="c"
               @unauthorized="emit('unauthorized')"
               @gone="emit('gone')"
-              @changed="load(true)"
+              @changed="onAnswered"
             />
           </div>
         </div>

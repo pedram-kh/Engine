@@ -133,6 +133,7 @@
         "type": "Ez a fájltípus nem fogadható el.",
         "limit": "Itt legfeljebb {max} fájlt adhat hozzá.",
         "storage": "A fájlt nem sikerült elküldeni. Ellenőrizze a kapcsolatot, és próbálja újra.",
+        "blocked": "A fájlt nem sikerült elküldeni a tárhelyünkre. Nem a kapcsolatával van baj. Szóljon az ügynökségének.",
         "failed": "Hiba történt. Próbálja újra."
       }
     },

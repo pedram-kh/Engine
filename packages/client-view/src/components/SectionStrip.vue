@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * The six-section strip of the frames (13:5083): done (green check), in progress (amber number), plain (grey number), locked
- * (lock, "Not shared yet") and the active one. A locked tab is a real button that opens an explanation, not a dead one.
+ * (lock, "Not shared yet") and the active one. Done is every item approved, or (USPs, Personas, Messaging matrix: answered as a whole) the
+ * client's current decision on the section being "approved" (staging walk B4). A locked tab is a real button that opens an explanation, not a dead one.
  */
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -39,7 +40,7 @@ const tabs = computed(() =>
       text = t('cv.strip.notShared')
     } else if ((s.count ?? 0) === 0) {
       text = t('cv.strip.nothing')
-    } else if (s.approved !== null && s.approved >= (s.count ?? 0)) {
+    } else if (s.decision === 'approved' || (s.approved !== null && s.approved >= (s.count ?? 0))) {
       kind = 'done'
       text = t('cv.strip.approved')
     } else if (s.approved !== null && s.approved > 0) {

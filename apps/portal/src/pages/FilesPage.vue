@@ -106,6 +106,8 @@ function refusalWords(e: unknown): string {
         return t('q.files.refusal.empty')
       case 'type':
         return t('q.files.refusal.type')
+      case 'blocked':
+        return t('q.files.refusal.blocked')
       case 'storage':
         return t('q.files.refusal.storage')
       case 'limit':
@@ -156,7 +158,8 @@ async function run(row: UploadRow): Promise<void> {
     row.status = 'failed'
     row.refusal = refusalWords(e)
     row.retryable =
-      !(e instanceof UploadRefused) || ['storage', 'failed', 'tooMany'].includes(e.reason)
+      !(e instanceof UploadRefused) ||
+      ['storage', 'blocked', 'failed', 'tooMany'].includes(e.reason)
   } finally {
     row.controller = null
   }

@@ -133,6 +133,7 @@
         "type": "Diese Dateiart wird nicht akzeptiert.",
         "limit": "Sie können hier bis zu {max} Dateien hinzufügen.",
         "storage": "Die Datei konnte nicht gesendet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+        "blocked": "Die Datei konnte nicht an unseren Speicher gesendet werden. Das liegt nicht an Ihrer Verbindung. Sagen Sie Ihrer Agentur Bescheid.",
         "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
       }
     },

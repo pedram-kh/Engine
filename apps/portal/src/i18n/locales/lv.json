@@ -133,6 +133,7 @@
         "type": "Šāda veida fails netiek pieņemts.",
         "limit": "Šeit varat pievienot līdz {max} failiem.",
         "storage": "Failu neizdevās nosūtīt. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+        "blocked": "Failu neizdevās nosūtīt uz mūsu krātuvi. Tas nav jūsu savienojuma dēļ. Pasakiet savai aģentūrai.",
         "failed": "Kaut kas nogāja greizi. Mēģiniet vēlreiz."
       }
     },

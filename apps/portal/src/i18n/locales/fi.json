@@ -133,6 +133,7 @@
         "type": "Tämän tyyppistä tiedostoa ei hyväksytä.",
         "limit": "Voit lisätä tähän enintään {max} tiedostoa.",
         "storage": "Tiedostoa ei voitu lähettää. Tarkista yhteys ja yritä uudelleen.",
+        "blocked": "Tiedostoa ei voitu lähettää tallennustilaamme. Vika ei ole yhteydessäsi. Kerro toimistollesi.",
         "failed": "Jokin meni pieleen. Yritä uudelleen."
       }
     },

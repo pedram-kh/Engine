@@ -1,3 +1,5 @@
+import { settle, watchBlocked } from '@catalyst/client-view'
+
 import {
   questionnaireApi,
   QuestionnaireError,
@@ -12,8 +14,9 @@ import { FILE_EXTENSIONS, MAX_FILE_BYTES } from '@/questionnaire/definition'
  * end). Up to 300 MB. A page reload can continue: the open upload of a question is remembered on this device (an id, the file's name and size:
  * never the file), the person picks the same file again, and only the parts the store does not hold are sent.
  *
- * A refusal is a CODE, never a sentence from the server: `tooLarge`, `empty`, `type`, `limit`, `storage` (the store was not reachable or
- * said no), `failed`.
+ * A refusal is a CODE, never a sentence from the server: `tooLarge`, `empty`, `type`, `limit`, `storage` (the store was not reachable),
+ * `blocked` (staging walk B5: the page's security header stopped the send, or the store answered and said no: not the person's connection),
+ * `failed`.
  */
 export type UploadRefusal =
   | 'tooLarge'
@@ -21,6 +24,7 @@ export type UploadRefusal =
   | 'type'
   | 'limit'
   | 'storage'
+  | 'blocked'
   | 'failed'
   | 'tooMany'
   | 'closed'
@@ -111,6 +115,13 @@ function mapError(e: unknown): UploadRefused {
   return new UploadRefused('failed')
 }
 
+/** The store answered a part and refused it. Carries no address and no body (the address is signed). */
+export class PartRefused extends Error {
+  constructor() {
+    super('part refused')
+  }
+}
+
 /** One part to the store, with progress by bytes. Resolves on 2xx; rejects otherwise (a blocked or refused request has no body to read). */
 export function putPart(
   url: string,
@@ -123,7 +134,7 @@ export function putPart(
     xhr.open('PUT', url)
     xhr.upload.onprogress = (e) => onBytes(e.loaded)
     xhr.onload = () =>
-      xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error('part'))
+      xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new PartRefused())
     xhr.onerror = () => reject(new Error('part'))
     xhr.onabort = () => reject(new DOMException('aborted', 'AbortError'))
     signal.addEventListener('abort', () => xhr.abort(), { once: true })
@@ -249,39 +260,50 @@ async function sendParts(
   const todo: number[] = []
   for (let n = 1; n <= partCount; n++) if (!have.has(n)) todo.push(n)
 
-  for (let i = 0; i < todo.length; i += SIGN_BATCH) {
-    const batch = todo.slice(i, i + SIGN_BATCH)
-    const signed = await sign(upload, batch)
-    let next = 0
-    const worker = async (): Promise<void> => {
-      for (;;) {
-        const part = signed.parts[next++]
-        if (part === undefined) return
-        const start = (part.number - 1) * partBytes
-        const blob = file.slice(start, start + part.bytes)
-        let tries = 0
+  const connect = watchBlocked('connect-src')
+  try {
+    for (let i = 0; i < todo.length; i += SIGN_BATCH) {
+      const batch = todo.slice(i, i + SIGN_BATCH)
+      const signed = await sign(upload, batch)
+      let next = 0
+      const worker = async (): Promise<void> => {
         for (;;) {
-          try {
-            await put(
-              part.url,
-              blob,
-              (b) => {
-                sent.set(part.number, b)
-                report()
-              },
-              signal,
-            )
-            sent.set(part.number, part.bytes)
-            report()
-            break
-          } catch (e) {
-            if (e instanceof DOMException && e.name === 'AbortError') throw e
-            if (++tries >= PART_TRIES) throw new UploadRefused('storage')
-            sent.set(part.number, 0)
+          const part = signed.parts[next++]
+          if (part === undefined) return
+          const start = (part.number - 1) * partBytes
+          const blob = file.slice(start, start + part.bytes)
+          let tries = 0
+          for (;;) {
+            try {
+              await put(
+                part.url,
+                blob,
+                (b) => {
+                  sent.set(part.number, b)
+                  report()
+                },
+                signal,
+              )
+              sent.set(part.number, part.bytes)
+              report()
+              break
+            } catch (e) {
+              if (e instanceof DOMException && e.name === 'AbortError') throw e
+              if (connect.seen()) throw new UploadRefused('blocked')
+              if (++tries >= PART_TRIES) {
+                if (!(e instanceof PartRefused)) await settle()
+                throw new UploadRefused(
+                  e instanceof PartRefused || connect.seen() ? 'blocked' : 'storage',
+                )
+              }
+              sent.set(part.number, 0)
+            }
           }
         }
       }
+      await Promise.all(Array.from({ length: Math.min(PARALLEL, signed.parts.length) }, worker))
     }
-    await Promise.all(Array.from({ length: Math.min(PARALLEL, signed.parts.length) }, worker))
+  } finally {
+    connect.stop()
   }
 }

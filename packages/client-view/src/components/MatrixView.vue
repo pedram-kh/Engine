@@ -12,7 +12,7 @@ import SectionFrame from './SectionFrame.vue'
 import StatePanel from './StatePanel.vue'
 
 const props = defineProps<{ api: ClientViewApi; market: string }>()
-const emit = defineEmits<{ gone: []; unauthorized: [] }>()
+const emit = defineEmits<{ gone: []; unauthorized: []; answered: [] }>()
 const { t } = useI18n()
 const {
   state,
@@ -35,6 +35,12 @@ const cells = computed(() => {
 
 function cellOf(persona: string, usp: string) {
   return cells.value.get(`${persona}|${usp}`)
+}
+
+/** An answer (or its Undo) changes this section and the step bar above it: read both again (staging walk B4). */
+function onAnswered(): void {
+  void load(true)
+  emit('answered')
 }
 </script>
 
@@ -86,7 +92,7 @@ function cellOf(persona: string, usp: string) {
         section="matrix"
         :market="market"
         :facts="sec.meta"
-        @changed="load(true)"
+        @changed="onAnswered"
         @gone="emit('gone')"
         @unauthorized="emit('unauthorized')"
       />

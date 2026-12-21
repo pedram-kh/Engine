@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Tento prehliadač nevie prehrať tento klip. Stiahnite si ho a pozrite.",
+    "cannotLoad": "Klip sa nepodarilo načítať. Skúste to znova.",
+    "cannotLoadClient": "Klip sa nepodarilo načítať. Skúste to znova. Ak sa to opakuje, dajte vedieť svojej agentúre.",
+    "tryAgain": "Skúsiť znova",
     "back": "Kúsok späť",
     "download": "Stiahnuť",
     "forward": "Kúsok dopredu",

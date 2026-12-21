@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Deze browser kan deze clip niet afspelen. Download hem om te bekijken.",
+    "cannotLoad": "De clip kon niet worden geladen. Probeer het opnieuw.",
+    "cannotLoadClient": "De clip kon niet worden geladen. Probeer het opnieuw. Blijft het gebeuren, laat het je bureau weten.",
+    "tryAgain": "Opnieuw proberen",
     "back": "Een stukje terug",
     "download": "Downloaden",
     "forward": "Een stukje vooruit",

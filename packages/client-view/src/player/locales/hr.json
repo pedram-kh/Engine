@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Ovaj preglednik ne može reproducirati ovaj isječak. Preuzmi ga da ga pogledaš.",
+    "cannotLoad": "Isječak nije bilo moguće učitati. Pokušaj ponovno.",
+    "cannotLoadClient": "Isječak nije bilo moguće učitati. Pokušajte ponovno. Ako se ponavlja, javite svojoj agenciji.",
+    "tryAgain": "Pokušaj ponovno",
     "back": "Malo natrag",
     "download": "Preuzmi",
     "forward": "Malo naprijed",

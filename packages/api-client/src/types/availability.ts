@@ -69,6 +69,12 @@ export interface AvailabilityOccurrenceAttributes {
    * assignment whose brief it opens. Never on any other kind, and never in the agency view.
    */
   campaign?: AvailabilityCampaignRef
+  /**
+   * Staging walk B8: on a `campaign_work` entry only, in both views: the first and last calendar day it covers in the creator's own zone
+   * (`YYYY-MM-DD`). Draw these days and do not work them out from the instants, which cannot say which zone the day was meant in.
+   */
+  first_day?: string
+  last_day?: string
 }
 
 export interface AvailabilityCampaignRef {

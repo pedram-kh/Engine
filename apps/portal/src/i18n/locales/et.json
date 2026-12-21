@@ -133,6 +133,7 @@
         "type": "Seda tüüpi faili ei võeta vastu.",
         "limit": "Siia saab lisada kuni {max} faili.",
         "storage": "Faili ei õnnestunud saata. Kontrollige ühendust ja proovige uuesti.",
+        "blocked": "Faili ei õnnestunud meie salvestusruumi saata. Viga ei ole teie ühenduses. Andke oma agentuurile teada.",
         "failed": "Midagi läks valesti. Proovige uuesti."
       }
     },

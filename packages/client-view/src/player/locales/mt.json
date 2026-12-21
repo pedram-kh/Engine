@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Dan il-browser ma jistax iħaddem din il-clip. Niżżilha biex tarha.",
+    "cannotLoad": "Il-klip ma setgħetx titgħabba. Erġa’ pprova.",
+    "cannotLoadClient": "Il-klip ma setgħetx titgħabba. Erġa’ pprova. Jekk tibqa’ sseħħ, għid lill-aġenzija tiegħek.",
+    "tryAgain": "Erġa’ pprova",
     "back": "Ftit lura",
     "download": "Niżżel",
     "forward": "Ftit 'il quddiem",

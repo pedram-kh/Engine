@@ -29,6 +29,8 @@ const index = ref(Math.min(Math.max(props.start, 0), Math.max(props.items.length
 const dialog = ref<HTMLElement | null>(null)
 const store = useCommentStore()
 let opener: HTMLElement | null = null
+/** The page behind does not scroll while the viewer is open (staging walk B7: its scrollbar moved nothing the person could see). */
+let pageOverflow = ''
 
 function current(): ViewerItem | undefined {
   return props.items[index.value]
@@ -72,6 +74,8 @@ function onDocumentKey(e: KeyboardEvent): void {
 }
 
 onMounted(async () => {
+  pageOverflow = document.documentElement.style.overflow
+  document.documentElement.style.overflow = 'hidden'
   document.addEventListener('keydown', onDocumentKey)
   opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
   await nextTick()
@@ -79,6 +83,7 @@ onMounted(async () => {
 })
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', onDocumentKey)
+  document.documentElement.style.overflow = pageOverflow
   if (opener !== null && opener.isConnected) opener.focus()
 })
 </script>

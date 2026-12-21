@@ -4,6 +4,7 @@
  * references (pictures that enlarge, links that open in a new tab) and a plain status footer. The footer keeps its room for PL-5.
  * Everything the agency wrote is text; no HTML is ever rendered.
  */
+import { quoted } from '@catalyst/api-client'
 import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -110,7 +111,7 @@ function specOf(image: CvImageRef, thumbnail: boolean): CvImageSpec {
         <span v-if="funnel" data-test="cv-concept-funnel">{{ funnel }}</span>
         <CommentBadge part="whole" :label="t('cv.comments.part.concept')" />
       </div>
-      <h3 class="cv-concept__title" data-test="cv-concept-title">“{{ concept.title }}”</h3>
+      <h3 class="cv-concept__title" data-test="cv-concept-title">{{ quoted(concept.title) }}</h3>
       <div class="cv-chips">
         <span class="cv-pill" data-test="cv-concept-persona">{{
           t('cv.concepts.forPersona', { persona: concept.persona.title })

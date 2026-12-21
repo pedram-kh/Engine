@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Tämä selain ei voi toistaa tätä klippiä. Lataa se katsoaksesi.",
+    "cannotLoad": "Leikettä ei voitu ladata. Yritä uudelleen.",
+    "cannotLoadClient": "Leikettä ei voitu ladata. Yritä uudelleen. Jos tämä toistuu, kerro toimistollesi.",
+    "tryAgain": "Yritä uudelleen",
     "back": "Vähän taaksepäin",
     "download": "Lataa",
     "forward": "Vähän eteenpäin",

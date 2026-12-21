@@ -133,6 +133,7 @@
         "type": "Denne filtype accepteres ikke.",
         "limit": "Du kan tilføje op til {max} filer her.",
         "storage": "Filen kunne ikke sendes. Tjek din forbindelse, og prøv igen.",
+        "blocked": "Filen kunne ikke sendes til vores lager. Det skyldes ikke din forbindelse. Sig det til dit bureau.",
         "failed": "Noget gik galt. Prøv igen."
       }
     },

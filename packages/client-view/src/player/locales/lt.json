@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Ši naršyklė negali paleisti šio klipo. Atsisiųskite jį, kad peržiūrėtumėte.",
+    "cannotLoad": "Klipo nepavyko įkelti. Bandykite dar kartą.",
+    "cannotLoadClient": "Klipo nepavyko įkelti. Bandykite dar kartą. Jei tai kartojasi, praneškite savo agentūrai.",
+    "tryAgain": "Bandyti dar kartą",
     "back": "Šiek tiek atgal",
     "download": "Atsisiųsti",
     "forward": "Šiek tiek pirmyn",

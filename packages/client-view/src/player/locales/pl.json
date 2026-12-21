@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Ta przeglądarka nie może odtworzyć tego klipu. Pobierz go, aby obejrzeć.",
+    "cannotLoad": "Nie udało się wczytać klipu. Spróbuj ponownie.",
+    "cannotLoadClient": "Nie udało się wczytać klipu. Spróbuj ponownie. Jeśli to się powtarza, powiadom swoją agencję.",
+    "tryAgain": "Spróbuj ponownie",
     "back": "Trochę wstecz",
     "download": "Pobierz",
     "forward": "Trochę do przodu",

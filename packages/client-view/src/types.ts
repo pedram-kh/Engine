@@ -49,12 +49,24 @@ export interface CvHeaderSection {
   shared: boolean
   count: number | null
   approved: number | null
+  /**
+   * Staging walk B4: the client's current decision on the WHOLE section (USPs, Personas, Messaging matrix); null when there is none or it was
+   * undone, and always null for a section answered item by item. Absent from an API that is older than this page.
+   */
+  decision?: CvSectionDecision | null
 }
+
+export type CvSectionDecision = 'approved' | 'changes_requested'
 
 export interface CvHeader {
   id: string
   name: string
-  usps: { shared: boolean; count: number | null; approved: number | null }
+  usps: {
+    shared: boolean
+    count: number | null
+    approved: number | null
+    decision?: CvSectionDecision | null
+  }
   markets: Array<CvMarket & { sections: CvHeaderSection[] }>
 }
 

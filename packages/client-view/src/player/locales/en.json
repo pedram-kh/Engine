@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "This browser can't play this clip. Download it to watch.",
+    "cannotLoad": "The clip could not be loaded. Try again.",
+    "cannotLoadClient": "The clip could not be loaded. Try again. If it keeps happening, tell your agency.",
+    "tryAgain": "Try again",
     "back": "Back a little",
     "download": "Download",
     "forward": "Forward a little",

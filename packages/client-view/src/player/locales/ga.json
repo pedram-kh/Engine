@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "Ní féidir leis an mbrabhsálaí seo an ghearrthóg seo a sheinm. Íoslódáil í chun féachaint uirthi.",
+    "cannotLoad": "Níorbh fhéidir an ghearrthóg a lódáil. Bain triail eile as.",
+    "cannotLoadClient": "Níorbh fhéidir an ghearrthóg a lódáil. Bain triail eile as. Má leanann sé ar aghaidh, abair le do ghníomhaireacht é.",
+    "tryAgain": "Bain triail eile as",
     "back": "Beagán siar",
     "download": "Íoslódáil",
     "forward": "Beagán ar aghaidh",

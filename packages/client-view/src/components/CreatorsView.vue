@@ -31,6 +31,7 @@ const emit = defineEmits<{
   select: [selection: { creator: string; script: string | null }]
   gone: []
   unauthorized: []
+  answered: []
   languages: [languages: string[]]
 }>()
 const { t } = useI18n()
@@ -67,6 +68,12 @@ watch(current, () => emit('languages', []))
 function isOpen(c: CvCreator, scriptId: string): boolean {
   return c.id === current.value?.id && currentScript.value?.id === scriptId
 }
+
+/** An answer (or its Undo) changes this section and the step bar above it: read both again (staging walk B4). */
+function onAnswered(): void {
+  void load(true)
+  emit('answered')
+}
 </script>
 
 <template>
@@ -88,7 +95,7 @@ function isOpen(c: CvCreator, scriptId: string): boolean {
               :creator="c"
               @unauthorized="emit('unauthorized')"
               @gone="emit('gone')"
-              @changed="load(true)"
+              @changed="onAnswered"
             />
           </li>
         </ul>
@@ -113,7 +120,7 @@ function isOpen(c: CvCreator, scriptId: string): boolean {
             :creator="current.id"
             :script="currentScript.id"
             @gone="load"
-            @changed="load(true)"
+            @changed="onAnswered"
             @loaded="(l) => emit('languages', l)"
             @unauthorized="emit('unauthorized')"
           />

@@ -133,6 +133,7 @@
         "type": "Tento typ súboru sa neprijíma.",
         "limit": "Tu môžete pridať až {max} súborov.",
         "storage": "Súbor sa nepodarilo odoslať. Skontrolujte pripojenie a skúste to znova.",
+        "blocked": "Súbor sa nepodarilo odoslať do nášho úložiska. Nie je to vaším pripojením. Dajte vedieť svojej agentúre.",
         "failed": "Niečo sa nepodarilo. Skúste to znova."
       }
     },

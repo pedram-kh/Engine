@@ -133,6 +133,7 @@
         "type": "That kind of file is not accepted.",
         "limit": "You can add up to {max} files here.",
         "storage": "The file could not be sent. Check your connection and try again.",
+        "blocked": "The file could not be sent to our storage. This is not your connection. Tell your agency.",
         "failed": "Something went wrong. Try again."
       }
     },

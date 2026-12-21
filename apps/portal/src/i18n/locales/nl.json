@@ -133,6 +133,7 @@
         "type": "Dit soort bestand wordt niet geaccepteerd.",
         "limit": "U kunt hier maximaal {max} bestanden toevoegen.",
         "storage": "Het bestand kon niet worden verzonden. Controleer uw verbinding en probeer het opnieuw.",
+        "blocked": "Het bestand kon niet naar onze opslag worden verzonden. Het ligt niet aan uw verbinding. Laat het uw bureau weten.",
         "failed": "Er ging iets mis. Probeer het opnieuw."
       }
     },

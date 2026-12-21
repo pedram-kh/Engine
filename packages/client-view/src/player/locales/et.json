@@ -1,6 +1,9 @@
 {
   "player": {
     "cannotPlay": "See brauser ei saa seda klippi esitada. Laadi see vaatamiseks alla.",
+    "cannotLoad": "Klippi ei õnnestunud laadida. Proovi uuesti.",
+    "cannotLoadClient": "Klippi ei õnnestunud laadida. Proovi uuesti. Kui see kordub, anna oma agentuurile teada.",
+    "tryAgain": "Proovi uuesti",
     "back": "Natuke tagasi",
     "download": "Laadi alla",
     "forward": "Natuke edasi",

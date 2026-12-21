@@ -3,6 +3,7 @@
  * PL-8 walk ruling R.6.14 (F14) — who set the shared draft decision, when, and their note, so a colleague sees it before changing it.
  * Colleagues of one brand only: the draft never leaves the portal (the agency is not told of it before a Submit).
  */
+import { quoted } from '@catalyst/api-client'
 import { useI18n } from 'vue-i18n'
 
 import type { AdDraft } from '@/api/adsApi'
@@ -23,7 +24,7 @@ const { t, locale } = useI18n()
       }}
     </p>
     <p v-if="props.draft.note" class="draft-by__note" data-test="ads-draft-note">
-      “{{ props.draft.note }}”
+      {{ quoted(props.draft.note) }}
     </p>
   </div>
 </template>

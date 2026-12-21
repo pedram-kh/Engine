@@ -362,6 +362,10 @@ describe('PL-6X.2 Files page', () => {
     ['tooMany', 'Finish or cancel an upload before you start another.'],
     ['closed', 'That request is no longer open.'],
     ['storage', 'The file could not be sent. Check your connection and try again.'],
+    [
+      'blocked',
+      'The file could not be sent to our storage. This is not your connection. Tell your agency.',
+    ],
   ] as const)('a refusal "%s" is said in plain words', async (reason, words) => {
     vi.mocked(filesApi.load).mockResolvedValue(data())
     vi.mocked(uploadWith).mockRejectedValue(new UploadRefused(reason))
@@ -532,5 +536,91 @@ describe('PL-6X.2 the shared upload code (no third uploader)', () => {
     expect(await refuse('too_many_open_uploads')).toBe('tooMany')
     expect(await refuse('request_closed')).toBe('closed')
     expect(await refuse('file_limit_reached')).toBe('limit')
+  })
+
+  describe('staging walk B5: a blocked upload is not a bad connection', () => {
+    const SIGNED = 'https://store.example.test/k?partNumber=1&X-Amz-Signature=abc123'
+    async function send(put: (url: string) => Promise<void>) {
+      const real =
+        await vi.importActual<typeof import('@/questionnaire/upload')>('@/questionnaire/upload')
+      forgetUpload('files.blocked')
+      const backend = {
+        start: vi.fn(async () => ({ upload: 'u9', part_bytes: 9, part_count: 1, max_bytes: 9 })),
+        resume: vi.fn(),
+        signParts: vi.fn(async () => ({ parts: [{ number: 1, url: SIGNED, bytes: 4 }] })),
+        complete: vi.fn(async () => 'done'),
+      }
+      const tries = vi.fn(put)
+      const error = await real
+        .uploadWith(
+          'files.blocked',
+          backend,
+          new File(['abcd'], 'a.pdf'),
+          () => undefined,
+          new AbortController().signal,
+          tries,
+        )
+        .then(
+          () => null,
+          (e: UploadRefused) => e,
+        )
+      return { error, tries, PartRefused: real.PartRefused }
+    }
+    const violation = (rule: string) => {
+      const e = new Event('securitypolicyviolation')
+      Object.assign(e, { effectiveDirective: rule, blockedURI: SIGNED })
+      document.dispatchEvent(e)
+    }
+
+    it('the security header stopped it: "blocked", told at the first try', async () => {
+      const { error, tries } = await send(async () => {
+        violation('connect-src')
+        throw new Error('part')
+      })
+      expect(error?.reason).toBe('blocked')
+      expect(tries).toHaveBeenCalledTimes(1)
+    })
+
+    it('the browser tells of the block only after the last try: still "blocked"', async () => {
+      const { error } = await send(async () => {
+        setTimeout(() => violation('connect-src'), 10)
+        throw new Error('part')
+      })
+      expect(error?.reason).toBe('blocked')
+    })
+
+    it('the store answered and said no: "blocked", after its three tries', async () => {
+      const real =
+        await vi.importActual<typeof import('@/questionnaire/upload')>('@/questionnaire/upload')
+      const { error, tries } = await send(async () => {
+        throw new real.PartRefused()
+      })
+      expect(error?.reason).toBe('blocked')
+      expect(tries).toHaveBeenCalledTimes(3)
+    })
+
+    it('no answer and no block, or a block of something else: the connection sentence stays', async () => {
+      const { error } = await send(async () => {
+        violation('img-src')
+        throw new Error('part')
+      })
+      expect(error?.reason).toBe('storage')
+    })
+
+    it('the signed address is in no error and no log', async () => {
+      const said: unknown[] = []
+      const spies = (['log', 'info', 'warn', 'error', 'debug'] as const).map((k) =>
+        vi.spyOn(console, k).mockImplementation((...a) => void said.push(...a)),
+      )
+      const { error } = await send(async () => {
+        violation('connect-src')
+        throw new Error(`could not reach ${SIGNED}`)
+      })
+      spies.forEach((x) => x.mockRestore())
+      const cause = (error as { cause?: unknown } | null)?.cause
+      const everything = [error?.message, error?.stack, String(cause), ...said.map(String)]
+      expect(error?.message).toBe('upload refused: blocked')
+      expect(everything.join(' ')).not.toMatch(/Signature|store\.example/)
+    })
   })
 })

@@ -8,7 +8,8 @@
  * The link to play is asked for when a version is shown (`versions/{v}/play`, 15 minutes), never stored, and set on the video by
  * script so it is never in the page's markup (`media.ts`; every app since PL-8X, tech-debt 189). Where this browser cannot
  * play the file (an error, or sound without a picture: the footage rule, plan §5) the player says so and offers Download; the
- * comments beside it stay readable.
+ * comments beside it stay readable. A file that did not arrive (blocked, a dead link, no network) is worded apart from one this browser
+ * cannot play, and can be tried again with a new link (staging walk B5, `loadFailure.ts`).
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -32,6 +33,8 @@ import {
   pictureBox,
 } from './reviewMath'
 import { vSignedSrc } from './media'
+import { whyNotPlayed } from './loadFailure'
+import { watchBlocked, type BlockWatch } from '../blocked'
 import { followLink } from './util'
 
 const props = withDefaults(
@@ -57,6 +60,8 @@ const props = withDefaults(
      * pages): the markers of a comment whose `author_kind` is `client` get their own colour. Unset (the portal), no marker changes.
      */
     markClient?: boolean
+    /** Staging walk B5: true for the client's own page: a clip that keeps failing to load is something to tell the agency. */
+    forClient?: boolean
   }>(),
   // An absent boolean prop is `false` in Vue: say "true" here so the agency app (which never passes it) keeps its Download.
   { canDownload: true, ghost: null },
@@ -69,6 +74,9 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const loadLine = computed(() =>
+  props.forClient ? t('cv.player.player.cannotLoadClient') : t('cv.player.player.cannotLoad'),
+)
 /** Plan §8: where this reader may not download, the cannot-play line names other browsers and the agency instead of Download. */
 const cannotLine = computed(() =>
   props.canDownload === false
@@ -81,7 +89,7 @@ const frame = ref<HTMLElement | null>(null)
 const video = ref<HTMLVideoElement | null>(null)
 
 const url = ref<string | null>(null)
-const loadState = ref<'idle' | 'loading' | 'ready' | 'cannot' | 'error'>('idle')
+const loadState = ref<'idle' | 'loading' | 'ready' | 'cannot' | 'failed' | 'error'>('idle')
 const loadError = ref<string | null>(null)
 const nowMs = ref(0)
 const paused = ref(true)
@@ -128,7 +136,14 @@ const ghostShown = computed(
     drawingShown(props.ghost.atMs, nowMs.value, paused.value),
 )
 
+let mediaWatch: BlockWatch | null = null
+/** Counts the loads, so a slow answer about an earlier one says nothing about the video shown now. */
+let loadSeq = 0
+
 async function load(): Promise<void> {
+  loadSeq++
+  mediaWatch?.stop()
+  mediaWatch = null
   url.value = null
   intrinsic.value = { w: 0, h: 0 }
   durationFromFile.value = null
@@ -146,7 +161,11 @@ async function load(): Promise<void> {
   loadState.value = 'loading'
   loadError.value = null
   try {
-    url.value = (await props.api.play(v.id)).url
+    const mine = loadSeq
+    const link = (await props.api.play(v.id)).url
+    if (mine !== loadSeq) return
+    mediaWatch = watchBlocked('media-src')
+    url.value = link
     loadState.value = 'ready'
   } catch (e) {
     loadState.value = 'error'
@@ -182,6 +201,20 @@ function onLoadedData(): void {
 function cannotPlay(): void {
   loadState.value = 'cannot'
   url.value = null
+}
+
+/** The video could not use its link: a file that never arrived is not a file this browser cannot play (staging walk B5). */
+async function onVideoError(): Promise<void> {
+  const link = url.value
+  const watcher = mediaWatch
+  if (link === null || watcher === null) return
+  const mine = loadSeq
+  const code = video.value?.error?.code ?? null
+  url.value = null
+  loadState.value = 'loading'
+  const why = await whyNotPlayed(link, code, watcher)
+  if (mine !== loadSeq) return
+  loadState.value = why === 'format' ? 'cannot' : 'failed'
 }
 
 function onTime(): void {
@@ -282,6 +315,8 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   observer?.disconnect()
+  loadSeq++
+  mediaWatch?.stop()
   document.removeEventListener('fullscreenchange', onFullscreen)
 })
 
@@ -318,7 +353,7 @@ defineExpose({ seek, pause, play, nowMs, paused })
         data-test="review-video"
         @loadedmetadata="onMeta"
         @loadeddata="onLoadedData"
-        @error="cannotPlay"
+        @error="onVideoError"
         @timeupdate="onTime"
         @seeked="onTime"
         @play="onPlayState"
@@ -333,13 +368,24 @@ defineExpose({ seek, pause, play, nowMs, paused })
         <v-progress-circular indeterminate size="28" />
       </div>
       <div
-        v-else-if="loadState === 'cannot' || loadState === 'error'"
+        v-else-if="loadState === 'cannot' || loadState === 'failed' || loadState === 'error'"
         class="review-player__notice"
         role="status"
         data-test="review-player-cannot"
+        :data-why="loadState"
       >
         <v-icon icon="mdi-movie-open-off-outline" size="32" class="mb-2" />
-        <p class="mb-3">{{ loadError ?? cannotLine }}</p>
+        <p class="mb-3">{{ loadError ?? (loadState === 'failed' ? loadLine : cannotLine) }}</p>
+        <v-btn
+          v-if="loadState === 'failed'"
+          variant="outlined"
+          class="text-none ma-1"
+          prepend-icon="mdi-refresh"
+          data-test="review-player-retry"
+          @click="load"
+        >
+          {{ t('cv.player.player.tryAgain') }}
+        </v-btn>
         <v-btn
           v-if="canDownload !== false"
           variant="outlined"

@@ -133,6 +133,7 @@
         "type": "Dak it-tip ta' fajl mhuwiex aċċettat.",
         "limit": "Tista' żżid sa {max} fajls hawn.",
         "storage": "Il-fajl ma setax jintbagħat. Iċċekkja l-konnessjoni u erġa' pprova.",
+        "blocked": "Il-fajl ma setax jintbagħat fil-ħażna tagħna. Mhijiex il-konnessjoni tiegħek. Għid lill-aġenzija tiegħek.",
         "failed": "Xi ħaġa marret ħażin. Erġa' pprova."
       }
     },
