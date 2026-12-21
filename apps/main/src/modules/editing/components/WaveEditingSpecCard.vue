@@ -16,6 +16,8 @@ import { editingApi } from '@/modules/editing/api/editing.api'
 import { editingErrorKey } from '@/modules/editing/editingErrors'
 
 const props = defineProps<{ agencyId: string; waveId: string; canManage: boolean }>()
+/** The settings as the server has them, on load and after a save: the page warns before a release while they are empty. */
+const emit = defineEmits<{ loaded: [spec: EditingSpec] }>()
 
 const { t } = useI18n()
 
@@ -47,6 +49,7 @@ const ratios = computed(() => spec.value?.choices?.aspect_ratios ?? EDITING_ASPE
 
 function fill(s: EditingSpec): void {
   spec.value = s
+  emit('loaded', s)
   form.value = {
     aspect_ratios: [...s.aspect_ratios],
     min_seconds: s.min_seconds === null ? '' : String(s.min_seconds),

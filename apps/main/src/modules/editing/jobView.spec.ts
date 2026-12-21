@@ -9,8 +9,10 @@ import {
   formatDay,
   jobStateKey,
   matchesSearch,
+  releasable,
   scriptBlocks,
   scriptLanguages,
+  specIsEmpty,
 } from './jobView'
 
 const content: EditingScriptContent = {
@@ -208,5 +210,41 @@ describe('downloadOneByOne (ruling Q9)', () => {
     expect(result).toEqual({ done: 1, failed: true })
     expect(follow).toHaveBeenCalledTimes(1)
     expect(fetchLink).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('staging walk part 4: what may be released, and what counts as empty settings', () => {
+  const held = { held: true, state: 'ready' as const, script_removed: false }
+  it.each([
+    [held, true],
+    [{ ...held, held: false }, false],
+    [{ ...held, state: 'on_hold' as const }, false],
+    [{ ...held, script_removed: true }, false],
+  ])('%j → %s', (job, may) => {
+    expect(releasable(job)).toBe(may)
+  })
+
+  const empty = {
+    aspect_ratios: ['9:16' as const],
+    min_seconds: null,
+    max_seconds: null,
+    subtitles: null,
+    placement: '  ',
+    end_card: null,
+    edits_due_days_before_go_live: 5,
+    revision: 1,
+  }
+  it('a due-days number alone is still empty', () => {
+    expect(specIsEmpty(empty)).toBe(true)
+  })
+  it.each([
+    { min_seconds: 10 },
+    { max_seconds: 30 },
+    { subtitles: 'Burned-in' },
+    { placement: 'Reels' },
+    { end_card: 'Logo' },
+    { aspect_ratios: ['9:16' as const, '1:1' as const] },
+  ])('%j fills them in', (one) => {
+    expect(specIsEmpty({ ...empty, ...one })).toBe(false)
   })
 })

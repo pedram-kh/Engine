@@ -8,6 +8,7 @@ import { ApiError } from '@catalyst/api-client'
 export const EDITING_ERROR_KEYS: Readonly<Record<string, string>> = {
   'editing.already_taken': 'app.editing.errors.alreadyTaken',
   'editing.on_hold': 'app.editing.errors.onHold',
+  'editing.not_held': 'app.editing.errors.notHeld',
   'editing.not_an_editor': 'app.editing.errors.notAnEditor',
   'editing.stale': 'app.editing.errors.stale',
   'editing.not_your_job': 'app.editing.errors.notYourJob',

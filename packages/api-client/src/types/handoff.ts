@@ -50,8 +50,14 @@ export interface WaveCreatorHandoff {
   editing?: HandoffEditingLine[]
 }
 
-/** `pool` (any editor may claim it), `with_editor`, the agency's review, or `on_hold` (it waits for a re-filmed clip). */
-export type HandoffEditingState = 'pool' | 'with_editor' | 'in_review' | 'approved' | 'on_hold'
+/** `held` (no editor sees it until the agency releases it), `pool` (any editor may claim it), `with_editor`, the agency's review, or `on_hold` (it waits for a re-filmed clip). */
+export type HandoffEditingState =
+  | 'held'
+  | 'pool'
+  | 'with_editor'
+  | 'in_review'
+  | 'approved'
+  | 'on_hold'
 
 export interface HandoffEditingLine {
   job: string

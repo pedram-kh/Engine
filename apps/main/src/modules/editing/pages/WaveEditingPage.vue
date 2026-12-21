@@ -7,13 +7,16 @@
  * PL-7.2: each job's ads (its first thumbnail and "n of m ads uploaded"; the stage pill reads "In review" after submit) and a link
  * to the wave's deliverables.
  *
+ * Staging walk part 4: the jobs that wait for the agency stand first, in their own section (`HeldJobs`), and leave it for the table
+ * when they are released or assigned.
+ *
  * Admin and manager change things; staff write notes and answer questions (each job's `can` says what the viewer may do). With `features.editing` off the page
  * leaves for the wave before any `editing/*` request.
  */
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import type { EditingJobRow } from '@catalyst/api-client'
+import type { EditingJobRow, EditingSpec } from '@catalyst/api-client'
 
 import { useAgencyStore } from '@/core/stores/useAgencyStore'
 import AgencyPageHeader from '@/modules/agency/components/AgencyPageHeader.vue'
@@ -23,6 +26,7 @@ import { wavesApi } from '@/modules/waves/api/waves.api'
 import { editingApi } from '@/modules/editing/api/editing.api'
 import { formatDay, reviewable } from '@/modules/editing/jobView'
 import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
+import HeldJobs from '@/modules/editing/components/HeldJobs.vue'
 import EditingJobPanel from '@/modules/editing/components/EditingJobPanel.vue'
 import WaveEditingSpecCard from '@/modules/editing/components/WaveEditingSpecCard.vue'
 import AdThumb from '@/modules/editing/components/AdThumb.vue'
@@ -47,6 +51,13 @@ const jobs = ref<EditingJobRow[]>([])
 const state = ref<'loading' | 'ready' | 'error'>('loading')
 const editors = ref<Array<{ id: string; name: string }>>([])
 const openJob = ref<string | null>(null)
+const spec = ref<EditingSpec | null>(null)
+const specCard = ref<InstanceType<typeof WaveEditingSpecCard> | null>(null)
+/** What the last release did, in words: said above the lists, because the section it came from may be gone. */
+const notice = ref<{ text: string; ok: boolean } | null>(null)
+
+const held = computed(() => jobs.value.filter((j) => j.held))
+const given = computed(() => jobs.value.filter((j) => !j.held))
 
 async function load(): Promise<void> {
   const agencyId = agencyStore.currentAgencyId
@@ -58,6 +69,23 @@ async function load(): Promise<void> {
   } catch {
     state.value = 'error'
   }
+}
+
+/** After a release: the list is read again under the words, without the page falling back to its loading state. */
+async function released(text: string, ok: boolean): Promise<void> {
+  notice.value = { text, ok }
+  const agencyId = agencyStore.currentAgencyId
+  if (agencyId === null) return
+  try {
+    jobs.value = await editingApi.jobs(agencyId, 'all', waveUlid)
+  } catch {
+    state.value = 'error'
+  }
+}
+
+function toSettings(): void {
+  const card = specCard.value?.$el as HTMLElement | undefined
+  card?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 async function loadEditors(): Promise<void> {
@@ -147,7 +175,37 @@ function reviewLines(j: EditingJobRow): string[] {
       </template>
     </AgencyPageHeader>
 
-    <section class="agency-card mt-6" data-test="wave-editing-jobs">
+    <v-alert
+      v-if="notice"
+      :type="notice.ok ? 'success' : 'error'"
+      variant="tonal"
+      density="compact"
+      class="mt-6"
+      data-test="wave-editing-notice"
+    >
+      {{ notice.text }}
+    </v-alert>
+
+    <HeldJobs
+      v-if="state === 'ready' && held.length > 0 && agencyStore.currentAgencyId"
+      class="mt-6"
+      :agency-id="agencyStore.currentAgencyId"
+      :wave-id="waveUlid"
+      :jobs="held"
+      :can-manage="canManage"
+      :spec="spec"
+      :job-name="jobName"
+      @done="(text: string) => released(text, true)"
+      @failed="(text: string) => released(text, false)"
+      @open="(id: string) => (openJob = id)"
+      @settings="toSettings"
+    />
+
+    <section
+      v-if="state !== 'ready' || given.length > 0 || held.length === 0"
+      class="agency-card mt-6"
+      data-test="wave-editing-jobs"
+    >
       <div class="agency-panel__head">
         <div>
           <h2 class="agency-card__title">{{ t('app.editing.agency.jobsTitle') }}</h2>
@@ -187,7 +245,7 @@ function reviewLines(j: EditingJobRow): string[] {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="j in jobs" :key="j.id" :data-test="`wave-editing-job-${j.id}`">
+            <tr v-for="j in given" :key="j.id" :data-test="`wave-editing-job-${j.id}`">
               <td>
                 <div class="font-weight-medium">{{ jobName(j) }}</div>
                 <div class="text-caption text-medium-emphasis">
@@ -255,10 +313,12 @@ function reviewLines(j: EditingJobRow): string[] {
 
     <WaveEditingSpecCard
       v-if="agencyStore.currentAgencyId"
+      ref="specCard"
       class="mt-6"
       :agency-id="agencyStore.currentAgencyId"
       :wave-id="waveUlid"
       :can-manage="canManage"
+      @loaded="(s: EditingSpec) => (spec = s)"
     />
 
     <v-dialog

@@ -146,6 +146,9 @@ onMounted(load)
         </p>
 
         <h3 class="text-subtitle-2 mb-2">{{ t('app.editing.agency.editor') }}</h3>
+        <p v-if="job.held" class="text-body-2 mb-3" data-test="editing-job-panel-held">
+          {{ t('app.editing.agency.held.panelNote') }}
+        </p>
         <div v-if="job.can.assign" class="panel__row" data-test="editing-job-panel-assign">
           <v-select
             v-model="editorChoice"

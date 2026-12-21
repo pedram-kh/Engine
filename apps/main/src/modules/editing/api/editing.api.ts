@@ -73,6 +73,27 @@ export const editingApi = {
     )
   },
 
+  /** Staging walk part 4: one held job goes to the pool. */
+  release(agencyId: string, jobId: string, revision: number): Promise<EditingJob> {
+    return data(
+      http.post<Data<EditingJob>>(`${base(agencyId)}/jobs/${jobId}/release`, { revision }),
+    )
+  },
+
+  /** The held jobs the person saw, by id: a job that was held later is not given out unseen. */
+  releaseMany(
+    agencyId: string,
+    waveId: string,
+    jobIds: string[],
+  ): Promise<{ released: number; passed_over: number }> {
+    return data(
+      http.post<Data<{ released: number; passed_over: number }>>(
+        `${base(agencyId)}/waves/${waveId}/release`,
+        { jobs: jobIds },
+      ),
+    )
+  },
+
   unassign(agencyId: string, jobId: string, revision: number): Promise<EditingJob> {
     return data(
       http.post<Data<EditingJob>>(`${base(agencyId)}/jobs/${jobId}/unassign`, { revision }),

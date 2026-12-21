@@ -10,6 +10,7 @@ import type {
   EditingJobRow,
   EditingJobState,
   EditingScriptContent,
+  EditingSpec,
 } from '@catalyst/api-client'
 
 export type JobTone = 'success' | 'info' | 'warning' | 'danger' | 'neutral' | 'ai'
@@ -36,6 +37,25 @@ export const JOB_STATES: readonly EditingJobState[] = [
 /** PL-7.3: a job the agency can open in the review player (it was sent for review at least once). */
 export function reviewable(state: EditingJobState): boolean {
   return state === 'in_review' || state === 'changes_requested' || state === 'approved'
+}
+
+/** Staging walk part 4: the agency may let this job go. A held job that waits for a new clip, or whose script left, stays. */
+export function releasable(job: Pick<EditingJobRow, 'held' | 'state' | 'script_removed'>): boolean {
+  return job.held && job.state !== 'on_hold' && !job.script_removed
+}
+
+/**
+ * Nothing filled in for the editors: no length, no texts, and the format every wave starts with. The due days have a default too, so
+ * a number there says nothing.
+ */
+export function specIsEmpty(s: EditingSpec): boolean {
+  const texts = [s.subtitles, s.placement, s.end_card]
+  return (
+    s.min_seconds === null &&
+    s.max_seconds === null &&
+    texts.every((x) => (x ?? '').trim() === '') &&
+    s.aspect_ratios.every((r) => r === '9:16')
+  )
 }
 
 /** The state word's key. A job whose script left the brief reads "Script removed" whatever its state. */

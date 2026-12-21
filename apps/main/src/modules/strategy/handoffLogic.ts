@@ -75,6 +75,8 @@ export function chipTone(key: HandoffChipKey): StatusTone {
 /** Staging walk C10: the word (under `app.strategy.handoff.editing`) and the tone of one script's editing. */
 export function editingWord(l: HandoffEditingLine): { key: string; tone: StatusTone } {
   switch (l.state) {
+    case 'held':
+      return { key: 'held', tone: 'info' }
     case 'pool':
       return { key: 'pool', tone: 'neutral' }
     case 'in_review':

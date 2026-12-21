@@ -134,6 +134,7 @@ describe('after the send', () => {
   })
 
   it.each([
+    [line({ state: 'held' }), 'Waiting for release'],
     [line({ state: 'pool' }), 'In the open pool'],
     [line({ state: 'with_editor', editor: 'Mia' }), 'With Mia'],
     [line({ state: 'with_editor', editor: null }), 'With an editor'],

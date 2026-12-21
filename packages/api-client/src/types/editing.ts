@@ -21,6 +21,8 @@ export interface EditingJobRow {
   id: string
   state: EditingJobState
   in_pool: boolean
+  /** Staging walk part 4: no editor sees it until the agency releases it to the pool or assigns an editor. */
+  held: boolean
   script_removed: boolean
   script_changed_at: string | null
   script_number: number
@@ -157,6 +159,8 @@ export interface EditingJob extends EditingJobRow {
     download: boolean
     claim: boolean
     release: boolean
+    /** Staging walk part 4: admin and manager, while the job waits for its release. */
+    release_to_pool: boolean
     assign: boolean
     edit_notes: boolean
     edit_due: boolean

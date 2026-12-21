@@ -11,6 +11,8 @@ vi.mock('@/modules/editing/api/editing.api', () => ({
     jobs: vi.fn(),
     job: vi.fn(),
     assign: vi.fn(),
+    release: vi.fn(),
+    releaseMany: vi.fn(),
     saveDue: vi.fn(),
     saveNotes: vi.fn(),
     spec: vi.fn(),
@@ -43,6 +45,7 @@ const MANAGE = {
   download: true,
   claim: false,
   release: false,
+  release_to_pool: false,
   assign: true,
   edit_notes: true,
   edit_due: true,
@@ -53,6 +56,7 @@ const STAFF = {
   download: true,
   claim: false,
   release: false,
+  release_to_pool: false,
   assign: false,
   edit_notes: true,
   edit_due: false,
@@ -63,6 +67,7 @@ const READ = {
   download: true,
   claim: false,
   release: false,
+  release_to_pool: false,
   assign: false,
   edit_notes: false,
   edit_due: false,
@@ -279,6 +284,204 @@ describe('WaveEditingPage', () => {
     expect(wrapper.find('[data-test="wave-editing-spec-error"]').text()).toBe(
       'This job changed since you opened it. Reload and try again.',
     )
+  })
+})
+
+describe('jobs that wait for the agency (staging walk part 4)', () => {
+  const HELD = { editor: null, held: true, state: 'ready' as const, in_pool: false }
+  const EMPTY = { ...SPEC, min_seconds: null, max_seconds: null }
+  const a = jobRow({ ...HELD, id: 'HELD1', revision: 4 })
+  const b = jobRow({ ...HELD, id: 'HELD2', script_number: 2 })
+  const pooled = jobRow({ id: 'POOLJOB', editor: null, in_pool: true, state: 'ready' })
+
+  beforeEach(() => {
+    document.body.innerHTML = ''
+    vi.clearAllMocks()
+    vi.mocked(editingApi.jobs).mockResolvedValue([a, b, pooled])
+    vi.mocked(editingApi.spec).mockResolvedValue(SPEC)
+    vi.mocked(editingApi.release).mockResolvedValue(jobPage({ held: false }))
+    vi.mocked(editingApi.messages).mockResolvedValue([])
+    vi.mocked(wavesApi.show).mockResolvedValue({
+      data: { attributes: { name: 'Wave 7' } },
+    } as never)
+    vi.mocked(membersApi.list).mockResolvedValue({ data: [] } as never)
+  })
+
+  const q = (s: string): HTMLElement | null => document.querySelector(s)
+  const click = async (s: string): Promise<void> => {
+    q(s)?.click()
+    await flushPromises()
+  }
+  const open = (role: 'agency_admin' | 'agency_manager' | 'agency_staff' = 'agency_manager') =>
+    mountEditing(WaveEditingPage, { role, path: PATH })
+
+  it('stand in their own section above the table, and are not in the table', async () => {
+    const { wrapper } = await open()
+    const section = wrapper.get('[data-test="held-jobs"]')
+    expect(section.text()).toContain('Waiting for release')
+    expect(section.findAll('li').map((r) => r.attributes('data-test'))).toEqual([
+      'held-job-HELD1',
+      'held-job-HELD2',
+    ])
+    const rows = wrapper.findAll('[data-test="wave-editing-jobs-table"] tbody tr')
+    expect(rows.map((r) => r.attributes('data-test'))).toEqual(['wave-editing-job-POOLJOB'])
+    const tests = wrapper.html()
+    expect(tests.indexOf('data-test="held-jobs"')).toBeLessThan(
+      tests.indexOf('data-test="wave-editing-jobs"'),
+    )
+  })
+
+  it('without a held job there is no such section (the control)', async () => {
+    vi.mocked(editingApi.jobs).mockResolvedValue([pooled])
+    const { wrapper } = await open()
+    expect(wrapper.find('[data-test="held-jobs"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="wave-editing-job-POOLJOB"]').exists()).toBe(true)
+  })
+
+  it('when every job waits, no empty table says that there are no jobs', async () => {
+    vi.mocked(editingApi.jobs).mockResolvedValue([a])
+    const { wrapper } = await open()
+    expect(wrapper.find('[data-test="held-job-HELD1"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="wave-editing-jobs-empty"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="held-jobs-release-all"]').exists()).toBe(false)
+  })
+
+  it('with the settings filled in, Release goes at once with the revision it read; the list is read again', async () => {
+    const { wrapper } = await open()
+    vi.mocked(editingApi.jobs).mockResolvedValue([b, { ...a, held: false, in_pool: true }, pooled])
+    await wrapper.get('[data-test="held-job-release-HELD1"]').trigger('click')
+    await flushPromises()
+    expect(q('[data-test="confirm-ok"]')).toBeNull()
+    expect(editingApi.release).toHaveBeenCalledTimes(1)
+    expect(editingApi.release).toHaveBeenCalledWith('AGENCY', 'HELD1', 4)
+    expect(wrapper.get('[data-test="wave-editing-notice"]').text()).toBe(
+      '1 job is now in the pool.',
+    )
+    expect(wrapper.find('[data-test="held-job-HELD1"]').exists()).toBe(false)
+    expect(wrapper.get('[data-test="wave-editing-job-editor-HELD1"]').text()).toBe(
+      'In the open pool',
+    )
+  })
+
+  it('with empty settings it warns first; "Release anyway" goes on, so it is no block', async () => {
+    vi.mocked(editingApi.spec).mockResolvedValue(EMPTY)
+    const { wrapper } = await open()
+    await wrapper.get('[data-test="held-job-release-HELD1"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.release).not.toHaveBeenCalled()
+    expect(q('[data-test="held-jobs-empty-settings"]')?.textContent).toContain(
+      'The editing settings of this wave are empty.',
+    )
+    expect(q('[data-test="confirm-ok"]')?.textContent?.trim()).toBe('Release anyway')
+    await click('[data-test="confirm-ok"]')
+    expect(editingApi.release).toHaveBeenCalledTimes(1)
+    expect(editingApi.release).toHaveBeenCalledWith('AGENCY', 'HELD1', 4)
+  })
+
+  it('"Fill in the settings" closes the window and releases nothing', async () => {
+    vi.mocked(editingApi.spec).mockResolvedValue(EMPTY)
+    const { wrapper } = await open()
+    const scroll = vi.fn()
+    ;(wrapper.get('[data-test="wave-editing-spec"]').element as HTMLElement).scrollIntoView = scroll
+    await wrapper.get('[data-test="held-job-release-HELD1"]').trigger('click')
+    await flushPromises()
+    await click('[data-test="held-jobs-open-settings"]')
+    expect(scroll).toHaveBeenCalledOnce()
+    expect(editingApi.release).not.toHaveBeenCalled()
+    expect(wrapper.find('[data-test="held-job-HELD1"]').exists()).toBe(true)
+  })
+
+  it('settings saved on this page end the warning', async () => {
+    vi.mocked(editingApi.spec).mockResolvedValue(EMPTY)
+    vi.mocked(editingApi.saveSpec).mockResolvedValue({ ...EMPTY, subtitles: 'Burned-in' })
+    const { wrapper } = await open()
+    await wrapper.find('form.spec').trigger('submit')
+    await flushPromises()
+    await wrapper.get('[data-test="held-job-release-HELD1"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.release).toHaveBeenCalledOnce()
+  })
+
+  it('"Release all" asks once and sends the jobs on the screen that can go, by id', async () => {
+    const waits = jobRow({ ...HELD, id: 'REFILM', state: 'on_hold' })
+    vi.mocked(editingApi.jobs).mockResolvedValue([a, b, waits, pooled])
+    vi.mocked(editingApi.releaseMany).mockResolvedValue({ released: 1, passed_over: 1 })
+    const { wrapper } = await open()
+    await wrapper.get('[data-test="held-jobs-release-all"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.releaseMany).not.toHaveBeenCalled()
+    expect(q('.v-card-title')?.textContent).toBe('Release 2 jobs to the pool?')
+    expect(q('[data-test="held-jobs-empty-settings"]')).toBeNull()
+    await click('[data-test="confirm-ok"]')
+    expect(editingApi.releaseMany).toHaveBeenCalledTimes(1)
+    expect(editingApi.releaseMany).toHaveBeenCalledWith('AGENCY', '01WAVE0000000000000000000A', [
+      'HELD1',
+      'HELD2',
+    ])
+    expect(wrapper.get('[data-test="wave-editing-notice"]').text()).toBe(
+      '1 job is now in the pool. Already given out by somebody else: 1.',
+    )
+  })
+
+  it('a job that waits for a new clip, or whose script left, cannot be released; the ready one can (control)', async () => {
+    vi.mocked(editingApi.jobs).mockResolvedValue([
+      a,
+      jobRow({ ...HELD, id: 'REFILM', state: 'on_hold' }),
+      jobRow({ ...HELD, id: 'GONE', script_removed: true }),
+    ])
+    const { wrapper } = await open()
+    const off = (id: string) =>
+      wrapper.get(`[data-test="held-job-release-${id}"]`).attributes('disabled') !== undefined
+    expect(off('REFILM')).toBe(true)
+    expect(off('GONE')).toBe(true)
+    expect(off('HELD1')).toBe(false)
+  })
+
+  it('staff see both releases disabled, with who does it, and open the job to read', async () => {
+    const { wrapper } = await open('agency_staff')
+    for (const id of ['held-job-release-HELD1', 'held-jobs-release-all'])
+      expect(wrapper.get(`[data-test="${id}"]`).attributes('disabled')).toBeDefined()
+    expect(wrapper.get('[data-test="held-jobs-staff"]').text()).toBe(
+      'An admin or a manager does this.',
+    )
+    expect(wrapper.get('[data-test="held-job-open-HELD1"]').text()).toBe('View')
+  })
+
+  it('an admin may release, and is not told that somebody else does it (control for staff)', async () => {
+    const { wrapper } = await open('agency_admin')
+    expect(
+      wrapper.get('[data-test="held-job-release-HELD1"]').attributes('disabled'),
+    ).toBeUndefined()
+    expect(wrapper.find('[data-test="held-jobs-staff"]').exists()).toBe(false)
+    expect(wrapper.get('[data-test="held-job-open-HELD1"]').text()).toBe('Assign')
+  })
+
+  it('somebody else was faster: plain words, and the list as it is now', async () => {
+    vi.mocked(editingApi.release).mockRejectedValue(apiError('editing.not_held'))
+    const { wrapper } = await open()
+    vi.mocked(editingApi.jobs).mockResolvedValue([b])
+    await wrapper.get('[data-test="held-job-release-HELD1"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.get('[data-test="wave-editing-notice"]').text()).toBe(
+      'This job was already given out. The page now shows where it stands.',
+    )
+    expect(wrapper.find('[data-test="held-job-HELD1"]').exists()).toBe(false)
+  })
+
+  it('its panel says that no editor sees it; a job in the pool says no such thing', async () => {
+    vi.mocked(editingApi.job).mockResolvedValue(jobPage({ ...HELD, id: 'HELD1', can: MANAGE }))
+    const { wrapper } = await open()
+    await wrapper.get('[data-test="held-job-open-HELD1"]').trigger('click')
+    await flushPromises()
+    expect(q('[data-test="editing-job-panel-held"]')?.textContent).toContain(
+      'No editor sees this job yet.',
+    )
+    vi.mocked(editingApi.job).mockResolvedValue(jobPage({ id: 'POOLJOB', can: MANAGE }))
+    await click('[data-test="editing-job-panel-close"]')
+    await wrapper.get('[data-test="wave-editing-open-POOLJOB"]').trigger('click')
+    await flushPromises()
+    expect(q('[data-test="editing-job-panel-assign"]')).not.toBeNull()
+    expect(q('[data-test="editing-job-panel-held"]')).toBeNull()
   })
 })
 
