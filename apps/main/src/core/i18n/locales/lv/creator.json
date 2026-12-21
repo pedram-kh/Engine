@@ -648,6 +648,7 @@
         "back": "Atpakaļ",
         "notFound": "Šeit nav brīfa.",
         "loadFailed": "Brīfu neizdevās ielādēt.",
+        "refreshing": "Atsvaidzina…",
         "retry": "Mēģināt vēlreiz",
         "title": "Jūsu brīfs kampaņai {campaign}",
         "sentOn": "Nosūtīts {when}",

@@ -2911,6 +2911,7 @@
           "film": "Iffilmja sa",
           "upload": "Tella’ sa",
           "past": "Din id-data hija fl-imgħoddi.",
+          "usualPassed": "Id-dati tas-soltu tiegħek għaddew għal din it-tnedija. Agħżel oħrajn ġodda.",
           "order": "Id-dati jridu jkunu f’dan l-ordni: konferma, filmjar, tlugħ.",
           "required": "Agħżel data."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Jidher fuq nett tal-lott fil-portal. Qatt ma jintbagħat bl-email.",
           "summary": "Se jintbagħat {count} reklam | Reklami li se jintbagħtu: {count}",
           "send": "Ibgħat",
-          "allHeld": "Kull xogħol approvat diġà jinsab f'lott"
+          "allHeld": "Kull xogħol approvat diġà jinsab f'lott",
+          "noneReady": "L-ebda skript għad m’għandu r-reklami kollha tiegħu approvati."
         },
         "rail": {
           "title": "Lottijiet tal-klijent",

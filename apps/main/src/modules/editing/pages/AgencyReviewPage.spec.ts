@@ -591,7 +591,11 @@ describe('AgencyReviewPage', () => {
 
   it('this browser cannot play the file: the notice and Download; the comments stay readable', async () => {
     const { wrapper } = await open()
-    await wrapper.find('[data-test="review-video"]').trigger('error')
+    const video = wrapper.find('[data-test="review-video"]')
+    // 3 = the browser got the file and could not decode it (MediaError).
+    Object.defineProperty(video.element, 'error', { value: { code: 3 } })
+    await video.trigger('error')
+    await flushPromises()
     expect(wrapper.find('[data-test="review-player-cannot"]').text()).toContain(
       "This browser can't play this clip.",
     )

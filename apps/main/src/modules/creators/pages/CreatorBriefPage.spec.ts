@@ -1235,3 +1235,130 @@ describe('PL-6X.1 audio on a slot and extra files', () => {
     expect(start).not.toHaveBeenCalled()
   })
 })
+
+describe('the page follows the agency while it is open (staging walk B10)', () => {
+  const ready = brief({ acknowledged_at: ACK })
+  const wait = () => new Promise((r) => setTimeout(r, 1_100))
+  const notice = async () => {
+    document.dispatchEvent(new Event('catalyst:notifications-arrived'))
+    await wait()
+    await flushPromises()
+  }
+  const refilm = () =>
+    footage({ state: 'refilm_asked' }, [
+      fslot('s1', { state: 'refilm_asked', refilm_note: 'Closer please', clip }),
+    ])
+  const submitted = () =>
+    footage({ state: 'submitted' }, [fslot('s1', { state: 'uploaded', clip, editable: false })])
+
+  function touch(type: string, y: number): void {
+    const e = new Event(type, { bubbles: true, cancelable: true })
+    Object.assign(e, { touches: type === 'touchend' ? [] : [{ clientX: 10, clientY: y }] })
+    q('creator-brief-title')!.dispatchEvent(e)
+  }
+  async function pull(to = 200): Promise<void> {
+    touch('touchstart', 10)
+    touch('touchmove', 60)
+    touch('touchmove', to)
+    touch('touchend', to)
+    await flushPromises()
+  }
+
+  it('a re-film asked by the agency shows when the notice arrives, with no reload', async () => {
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: ready })
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(submitted())
+    await mountPage(true)
+    expect(q('creator-footage-submitted')).not.toBeNull()
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(refilm())
+    await notice()
+    expect(q('creator-footage-refilm')).not.toBeNull()
+    expect(q('creator-footage-submitted')).toBeNull()
+  })
+
+  it('and on a pull down; a short pull does nothing', async () => {
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: ready })
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(submitted())
+    await mountPage(true)
+    const before = vi.mocked(creatorFootageApi.show).mock.calls.length
+    await pull(50)
+    expect(vi.mocked(creatorFootageApi.show).mock.calls.length).toBe(before)
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(
+      footage({ state: 'approved' }, [fslot('s1', { state: 'approved', clip, editable: false })]),
+    )
+    await pull()
+    expect(q('creator-footage-approved')).not.toBeNull()
+  })
+
+  it('reading the same version again keeps the "updated" mark; a newer version replaces it', async () => {
+    vi.mocked(creatorBriefApi.show).mockResolvedValueOnce({ data: brief({ updated: true }) })
+    await mountPage(true)
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({
+      data: brief({ updated: false, dates_changed: true }),
+    })
+    await pull()
+    expect(q('creator-brief-updated')).not.toBeNull()
+    expect(q('creator-brief-dates-changed')).not.toBeNull()
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({
+      data: brief({ version: 2, updated: false, notes: 'Now indoors.' }),
+    })
+    await pull()
+    expect(q('creator-brief-updated')).toBeNull()
+    expect(q('creator-brief-notes')?.textContent).toContain('Now indoors.')
+  })
+
+  it('a refresh that fails changes nothing on the page', async () => {
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: ready })
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(submitted())
+    await mountPage(true)
+    vi.mocked(creatorBriefApi.show).mockRejectedValue(new Error('offline'))
+    vi.mocked(creatorFootageApi.show).mockRejectedValue(new Error('offline'))
+    await pull()
+    expect(q('creator-brief-title')).not.toBeNull()
+    expect(q('creator-brief-error')).toBeNull()
+    expect(q('creator-footage-error')).toBeNull()
+    expect(q('creator-footage-submitted')).not.toBeNull()
+  })
+
+  it('words typed and not saved yet stay when the page reads again', async () => {
+    const row = (said: string | null) =>
+      footage({ state: 'in_progress' }, [fslot('s1', { state: 'uploaded', clip, said_text: said })])
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: ready })
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(row('Old words'))
+    await mountPage(true)
+    const box = () =>
+      document.body.querySelector<HTMLTextAreaElement>(
+        '[data-testid="footage-slot-said"] textarea',
+      )!
+    box().value = 'Old words and new ones'
+    box().dispatchEvent(new Event('input', { bubbles: true }))
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(row('From another phone'))
+    await pull()
+    expect(box().value).toBe('Old words and new ones')
+  })
+
+  it('while a clip is going up nothing is read again and the pull is off', async () => {
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: ready })
+    await mountPage(true)
+    const stuck = new Promise<never>(() => undefined)
+    vi.mocked(creatorFootageApi.uploadApi).mockReturnValue({
+      init: () => stuck,
+      start: () => stuck,
+    } as never)
+    vi.mocked(pickFootage).mockResolvedValue({
+      name: 'a.mp4',
+      size: 10,
+      type: 'video/mp4',
+      slice: async () => new Blob(['x']),
+    } as never)
+    const choose = document.body.querySelector<HTMLElement>(
+      '[data-testid="footage-slot-s1"] [data-testid^="footage-slot-choose"], [data-testid="footage-slot-s1"] button',
+    )
+    choose!.click()
+    await flushPromises()
+    const before = vi.mocked(creatorFootageApi.show).mock.calls.length
+    expect(q('footage-slot-s1')?.getAttribute('data-state')).toBe('uploading')
+    await pull()
+    await notice()
+    expect(vi.mocked(creatorFootageApi.show).mock.calls.length).toBe(before)
+  })
+})

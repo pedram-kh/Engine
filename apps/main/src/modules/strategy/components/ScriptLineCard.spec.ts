@@ -174,4 +174,14 @@ describe('ScriptLineCard (PL-3.2b)', () => {
     const w2 = await mountCard(none, { initiallyOpen: false })
     expect(w2.find(`[data-test="script-line-visual-summary-${none.id}"]`).exists()).toBe(false)
   })
+
+  it('staging walk B13: a closed line adds quote marks only when the writer typed none', async () => {
+    const summary = async (text: string) => {
+      const line = makeLine(1, { texts: { en: text } })
+      const w = await mountCard(line, { initiallyOpen: false })
+      return w.get(`[data-test="script-line-summary-${line.id}"]`).text()
+    }
+    expect(await summary('Lunch is here')).toBe('“Lunch is here”')
+    expect(await summary('"Lunch is here"')).toBe('"Lunch is here"')
+  })
 })

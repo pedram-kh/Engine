@@ -12,3 +12,9 @@ export const NOTIFICATIONS_REFRESH_EVENT = 'catalyst:notifications-refresh'
 export function requestNotificationsRefresh(target: EventTarget = document): void {
   target.dispatchEvent(new Event(NOTIFICATIONS_REFRESH_EVENT))
 }
+
+/**
+ * Staging walk B10 — "the unread count went up". The bell's poll tells it, so a page that shows the thing a notice is about can read again
+ * without polling by itself. Like the event above: no data, no state.
+ */
+export const NOTIFICATIONS_ARRIVED_EVENT = 'catalyst:notifications-arrived'

@@ -2911,6 +2911,7 @@
           "film": "Forgatás eddig",
           "upload": "Feltöltés eddig",
           "past": "Ez a dátum a múltban van.",
+          "usualPassed": "A szokásos dátumaid ennél az indulásnál már elmúltak. Válassz újakat.",
           "order": "A dátumoknak ebben a sorrendben kell lenniük: visszaigazolás, forgatás, feltöltés.",
           "required": "Válassz dátumot."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "A portálon a csomag tetején jelenik meg. Soha nem megy e-mailben.",
           "summary": "{count} hirdetés lesz elküldve | {count} hirdetés lesz elküldve",
           "send": "Küldés",
-          "allHeld": "Minden jóváhagyott munka már csomagban van"
+          "allHeld": "Minden jóváhagyott munka már csomagban van",
+          "noneReady": "Még egyik forgatókönyvnek sincs minden hirdetése jóváhagyva."
         },
         "rail": {
           "title": "Ügyfélcsomagok",

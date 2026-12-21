@@ -648,6 +648,7 @@
         "back": "Takaisin",
         "notFound": "Täällä ei ole briefiä.",
         "loadFailed": "Briefiä ei voitu ladata.",
+        "refreshing": "Päivitetään…",
         "retry": "Yritä uudelleen",
         "title": "Briefisi kampanjaan {campaign}",
         "sentOn": "Lähetetty {when}",

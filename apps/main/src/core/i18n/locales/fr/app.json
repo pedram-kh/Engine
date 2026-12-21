@@ -2911,6 +2911,7 @@
           "film": "Tourner avant le",
           "upload": "Envoyer avant le",
           "past": "Cette date est dans le passé.",
+          "usualPassed": "Vos dates habituelles sont déjà passées pour cette mise en ligne. Choisissez-en de nouvelles.",
           "order": "Les dates doivent suivre cet ordre : confirmer, tourner, envoyer.",
           "required": "Choisissez une date."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Affiché en haut du lot dans le portail. Jamais envoyé par e-mail.",
           "summary": "{count} pub sera envoyée | {count} pubs seront envoyées",
           "send": "Envoyer",
-          "allHeld": "Chaque mission approuvée est déjà dans un lot"
+          "allHeld": "Chaque mission approuvée est déjà dans un lot",
+          "noneReady": "Aucun script n’a encore toutes ses pubs approuvées."
         },
         "rail": {
           "title": "Lots client",

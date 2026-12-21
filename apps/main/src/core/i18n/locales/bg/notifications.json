@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "Срок за {campaign_name} е утре.",
       "handoff_ack_overdue": "Моля, потвърдете брифа за {campaign_name}: срокът е изтекъл.",
       "handoff_agency_alert": "Един бриф изисква вашето внимание.",
+      "handoff_brief_acknowledged": "{creator_name} прочете брифа.",
+      "handoff_brief_acknowledged_unnamed": "Създател прочете брифа.",
       "handoff_footage_creator": "Вашите кадри за {campaign_name} изискват вниманието ви.",
       "editing_job_assigned": "Възложена ви е задача за монтаж.",
       "editing_job_unassigned": "Задача за монтаж беше отнета от вас.",

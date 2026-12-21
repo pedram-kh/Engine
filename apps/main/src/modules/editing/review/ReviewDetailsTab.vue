@@ -5,6 +5,7 @@
  * of the ad, and the decisions made on it. Frame 15c's quality checks are the agent's (PL-9) and its reviewers list is the client's
  * (PL-8): both are left out.
  */
+import { quoted } from '@catalyst/api-client'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
@@ -124,7 +125,7 @@ function who(p: { name: string } | null): string {
         <dt>{{ t('app.editing.review.details.hook') }}</dt>
         <dd>
           {{ t('app.editing.ads.hookCode', { code: ad.code ?? ad.position }) }}
-          <span v-if="hook !== null" class="details-tab__quote">“{{ hook }}”</span>
+          <span v-if="hook !== null" class="details-tab__quote">{{ quoted(hook) }}</span>
         </dd>
       </dl>
     </section>
@@ -168,7 +169,7 @@ function who(p: { name: string } | null): string {
             )
           }}</span>
           <span class="details-tab__muted">{{ when(d.created_at) }}</span>
-          <span v-if="d.note" class="details-tab__quote">“{{ d.note }}”</span>
+          <span v-if="d.note" class="details-tab__quote">{{ quoted(d.note) }}</span>
         </li>
       </ul>
     </section>

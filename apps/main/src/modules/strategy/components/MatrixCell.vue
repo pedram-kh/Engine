@@ -7,6 +7,7 @@
  * (no frame; built from the cell's own note style); equal texts show nothing. The cell is one
  * button that opens the editor; every string from the server is drawn with `{{ }}`, never as HTML.
  */
+import { quoted } from '@catalyst/api-client'
 import type { MatrixCell } from '@catalyst/api-client'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -63,7 +64,7 @@ function open(e: Event): void {
         {{ cell.rationale }}
       </p>
       <div v-if="cell?.message_line" class="mx-cell__line" data-test="matrix-line">
-        <p class="mx-cell__line-text">“{{ cell.message_line }}”</p>
+        <p class="mx-cell__line-text">{{ quoted(cell.message_line) }}</p>
       </div>
       <p v-if="note === 'kept'" class="mx-cell__note" data-test="matrix-manual-note">
         <v-icon icon="mdi-information-outline" size="13" aria-hidden="true" />

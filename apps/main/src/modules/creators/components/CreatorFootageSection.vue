@@ -40,6 +40,17 @@ const { footage, uploads, check } = f
 // PL-6X.1: the extra files of each script share the page's footage state and reload it after every change.
 const ex = useCreatorExtras(toRef(props, 'assignment'), footage, f.load)
 
+const working = computed(
+  () => f.busy.value || f.submitting.value || ex.busy.value || ex.saving.value,
+)
+defineExpose({
+  /** Something is being sent: the page must not offer a refresh that could look as if it stops it (staging walk B10). */
+  working,
+  refresh: async (): Promise<void> => {
+    if (!working.value) await f.refresh()
+  },
+})
+
 const total = computed(() => (footage.value === null ? null : overall(footage.value)))
 const percent = computed(() =>
   total.value === null || total.value.total === 0

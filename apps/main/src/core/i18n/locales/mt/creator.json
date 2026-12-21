@@ -648,6 +648,7 @@
         "back": "Lura",
         "notFound": "M’hemm l-ebda brief hawn.",
         "loadFailed": "Il-brief ma setax jitgħabba.",
+        "refreshing": "Qed jiġġedded…",
         "retry": "Erġa’ pprova",
         "title": "Il-brief tiegħek għal {campaign}",
         "sentOn": "Intbagħat {when}",

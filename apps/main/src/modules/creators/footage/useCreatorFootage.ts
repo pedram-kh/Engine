@@ -72,6 +72,22 @@ export function useCreatorFootage(assignment: Ref<string>) {
     }
   }
 
+  /** Counts what the person changes here, so a slower silent read never puts older words back over newer ones. */
+  let writes = 0
+
+  /**
+   * Staging walk B10: the same read without a word on the page: no error notice, and nothing at all while something is on its way (the upload
+   * or the submit reads again by itself when it ends).
+   */
+  async function refresh(): Promise<void> {
+    if (busy.value || submitting.value || footage.value === null) return
+    const mine = writes
+    const got = await creatorFootageApi.show(assignment.value)
+    const saving = Object.values(saidStatus.value).includes('saving')
+    if (mine !== writes || saving || busy.value || submitting.value) return
+    footage.value = got
+  }
+
   function setUpload(slot: string, patch: Partial<SlotUpload>): void {
     const base: SlotUpload = uploads.value[slot] ?? {
       phase: 'uploading',
@@ -112,6 +128,7 @@ export function useCreatorFootage(assignment: Ref<string>) {
       })
       return
     }
+    writes++
     const controller = new AbortController()
     controllers.set(slot, controller)
     setUpload(slot, {
@@ -186,6 +203,7 @@ export function useCreatorFootage(assignment: Ref<string>) {
     // Nothing changed since the last save: nothing to send and no "Saved" to flash.
     if (row !== undefined && (row.said_text ?? null) === next && saidStatus.value[slot] !== 'error')
       return true
+    writes++
     saidStatus.value = { ...saidStatus.value, [slot]: 'saving' }
     try {
       await creatorFootageApi.say(assignment.value, slot, next)
@@ -201,6 +219,7 @@ export function useCreatorFootage(assignment: Ref<string>) {
 
   async function submit(brollAcknowledged: boolean): Promise<boolean> {
     if (submitting.value) return false
+    writes++
     submitting.value = true
     submitError.value = null
     try {
@@ -226,6 +245,7 @@ export function useCreatorFootage(assignment: Ref<string>) {
     submitError,
     saidStatus,
     load,
+    refresh,
     choose,
     retry,
     cancel,

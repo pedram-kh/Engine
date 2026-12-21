@@ -10,6 +10,7 @@
  *
  * Walk rulings of 2026-12-12: "Preview as client" once a creator is ticked (R.6.9; nothing is sent or saved by it); and when every
  * approved job is already in a batch the button is disabled with that line, instead of a dialog that cannot send (R.6.5 d).
+ * Staging walk B9: the same when no job has all its ads approved yet.
  */
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -74,6 +75,8 @@ const ready = computed(() => choices.value.filter((c) => c.ready && held.value[c
 const allHeld = computed(
   () => props.heldBy !== null && ready.value.length === 0 && choices.value.some((c) => c.ready),
 )
+/** Staging walk B9: nothing on the page is fully approved, so the dialog would open with nothing to tick. */
+const noneReady = computed(() => !choices.value.some((c) => c.ready))
 const adCount = computed(() =>
   choices.value.filter((c) => picked.value.includes(c.id)).reduce((n, c) => n + c.ads, 0),
 )
@@ -132,7 +135,7 @@ async function send(): Promise<void> {
       class="text-none"
       block
       prepend-icon="mdi-send-outline"
-      :disabled="!canSend || allHeld"
+      :disabled="!canSend || noneReady || allHeld"
       data-test="send-to-client-open"
       @click="open = true"
     >
@@ -151,6 +154,14 @@ async function send(): Promise<void> {
       data-test="send-to-client-all-held"
     >
       {{ t('app.editing.client.send.allHeld') }}
+    </p>
+
+    <p
+      v-else-if="noneReady"
+      class="text-caption editing-text-secondary mt-1 mb-0"
+      data-test="send-to-client-none-ready"
+    >
+      {{ t('app.editing.client.send.noneReady') }}
     </p>
 
     <v-dialog v-model="open" max-width="560" scrollable>

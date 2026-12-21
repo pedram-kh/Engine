@@ -648,6 +648,7 @@
         "back": "Späť",
         "notFound": "Žiadny brief tu nie je.",
         "loadFailed": "Brief sa nepodarilo načítať.",
+        "refreshing": "Obnovuje sa…",
         "retry": "Skúsiť znova",
         "title": "Váš brief pre {campaign}",
         "sentOn": "Odoslané {when}",

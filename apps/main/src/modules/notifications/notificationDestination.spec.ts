@@ -6,6 +6,7 @@ import {
   parsePushTapData,
   resolveNotificationDestination,
   type DestinationDeps,
+  refineBriefAcknowledged,
 } from './notificationDestination'
 
 /**
@@ -547,5 +548,41 @@ describe('resolveNotificationDestination', () => {
       kind: 'route',
       to: { name: 'creator.assignment.detail', params: { ulid: ASSIGNMENT } },
     })
+  })
+})
+
+describe('refineBriefAcknowledged (staging walk B11)', () => {
+  const MARKET = '01HZMARKET0000000000000000'
+  const SLOT = '01HZS0T0000000000000000000'
+  const step = {
+    kind: 'route',
+    to: { name: 'strategy.usps', params: { ulid: 'B', waveUlid: 'W' } },
+  } as never
+  const bag = { kind: 'acknowledged', market: MARKET, item: SLOT, creator_name: 'Lucia' }
+
+  it('opens the creator\u2019s card on the Creators step of that market', () => {
+    expect(refineBriefAcknowledged('handoff.agency_alert', bag, step)).toEqual({
+      kind: 'route',
+      to: {
+        name: 'strategy.creators',
+        params: { ulid: 'B', waveUlid: 'W' },
+        query: { market: MARKET, focus: SLOT },
+      },
+    })
+  })
+  it('leaves every other alert, type and unresolved row alone', () => {
+    expect(refineBriefAcknowledged('handoff.agency_alert', { kind: 'declined' }, step)).toBe(step)
+    expect(refineBriefAcknowledged('handoff.agency_alert', null, step)).toBe(step)
+    expect(refineBriefAcknowledged('handoff.brief_sent', bag, step)).toBe(step)
+    const none = { kind: 'none' } as never
+    expect(refineBriefAcknowledged('handoff.agency_alert', bag, none)).toBe(none)
+  })
+  it('an id that is not one of ours is not put in the address', () => {
+    const got = refineBriefAcknowledged(
+      'handoff.agency_alert',
+      { ...bag, market: '../x', item: '<b>' },
+      step,
+    )
+    expect(got).toMatchObject({ to: { name: 'strategy.creators', query: {} } })
   })
 })

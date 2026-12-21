@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "Una fecha de {campaign_name} es mañana.",
       "handoff_ack_overdue": "Por favor, confirma tu briefing de {campaign_name}: la fecha ya ha pasado.",
       "handoff_agency_alert": "Un briefing necesita tu atención.",
+      "handoff_brief_acknowledged": "{creator_name} ha leído el briefing.",
+      "handoff_brief_acknowledged_unnamed": "Un creador ha leído el briefing.",
       "handoff_footage_creator": "Tu material de {campaign_name} necesita tu atención.",
       "editing_job_assigned": "Te han asignado un trabajo de edición.",
       "editing_job_unassigned": "Te han retirado un trabajo de edición.",

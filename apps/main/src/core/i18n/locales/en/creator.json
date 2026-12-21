@@ -648,6 +648,7 @@
         "back": "Back",
         "notFound": "There is no brief here.",
         "loadFailed": "The brief could not be loaded.",
+        "refreshing": "Refreshing…",
         "retry": "Try again",
         "title": "Your brief for {campaign}",
         "sentOn": "Sent {when}",

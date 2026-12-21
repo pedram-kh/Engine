@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "Een datum voor {campaign_name} is morgen.",
       "handoff_ack_overdue": "Bevestig je briefing voor {campaign_name}: de datum is verstreken.",
       "handoff_agency_alert": "Een briefing heeft je aandacht nodig.",
+      "handoff_brief_acknowledged": "{creator_name} heeft de briefing gelezen.",
+      "handoff_brief_acknowledged_unnamed": "Een creator heeft de briefing gelezen.",
       "handoff_footage_creator": "Je beeldmateriaal voor {campaign_name} heeft je aandacht nodig.",
       "editing_job_assigned": "Je hebt een montageopdracht gekregen.",
       "editing_job_unassigned": "Een montageopdracht is bij je weggehaald.",

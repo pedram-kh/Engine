@@ -648,6 +648,7 @@
         "back": "Wstecz",
         "notFound": "Nie ma tu briefu.",
         "loadFailed": "Nie udało się wczytać briefu.",
+        "refreshing": "Odświeżanie…",
         "retry": "Spróbuj ponownie",
         "title": "Twój brief dla {campaign}",
         "sentOn": "Wysłano {when}",

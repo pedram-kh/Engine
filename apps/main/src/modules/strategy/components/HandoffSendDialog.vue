@@ -121,7 +121,16 @@ const blocked = computed(() => blockedHere.value || isBlocked(preview.value))
 const unchanged = computed<DateField[]>(() =>
   FIELDS.map((f) => f.field).filter((f) => dates.value[f] === original.value[f]),
 )
-const problems = computed(() => dateProblems(dates.value, today, unchanged.value))
+/** "Change dates" leaves a passed date that nobody touched alone; a brief being SENT may carry no past date at all (staging walk B3). */
+const problems = computed(() =>
+  dateProblems(dates.value, today, props.mode === 'dates' ? unchanged.value : []),
+)
+const usualPassed = computed(
+  () =>
+    props.mode === 'send' &&
+    (original.value.film_due_on === '' || original.value.upload_due_on === '') &&
+    (dates.value.film_due_on === '' || dates.value.upload_due_on === ''),
+)
 const problemOf = (field: DateField): string[] => {
   const p = problems.value.find((x) => x.field === field)
   if (p === undefined || (!submitted.value && p.key !== 'order' && p.key !== 'past')) return []
@@ -287,6 +296,15 @@ async function submit(): Promise<void> {
           </template>
 
           <h3 class="hd-h">{{ t('app.strategy.handoff.dialog.dates') }}</h3>
+          <p
+            v-if="usualPassed && preview !== null"
+            class="hd-passed mb-2"
+            role="status"
+            data-test="handoff-dates-passed"
+          >
+            <v-icon icon="mdi-calendar-alert" size="16" aria-hidden="true" />
+            {{ t('app.strategy.handoff.dates.usualPassed') }}
+          </p>
           <div class="hd-dates mb-3">
             <HandoffDateField
               v-for="f in FIELDS"
@@ -435,6 +453,14 @@ async function submit(): Promise<void> {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
+}
+.hd-passed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  color: rgb(var(--v-theme-warning));
 }
 .hd-notes {
   margin: 0;

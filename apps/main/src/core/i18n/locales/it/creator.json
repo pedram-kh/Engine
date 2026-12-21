@@ -648,6 +648,7 @@
         "back": "Indietro",
         "notFound": "Qui non c’è nessun brief.",
         "loadFailed": "Impossibile caricare il brief.",
+        "refreshing": "Aggiornamento…",
         "retry": "Riprova",
         "title": "Il tuo brief per {campaign}",
         "sentOn": "Inviato {when}",

@@ -25,7 +25,6 @@ async function mountBrief(script = makeScript(1)) {
     scope: SCOPE,
     matrixTo: route('strategy.matrix'),
     creatorsTo: route('strategy.creators'),
-    slotCode: 'SK-C1',
     angleMax: 300,
   })
 }
@@ -45,11 +44,19 @@ describe('ScriptBrief (PL-3.2a)', () => {
     document.body.innerHTML = ''
   })
 
-  it('the source line says where the angle comes from; the persona line carries the slot code', async () => {
+  it('the source line says where the angle comes from', async () => {
     const w = await mountBrief()
     expect(w.get('[data-test="script-angle-source"]').text()).not.toBe('')
-    expect(w.get('[data-test="script-brief-persona"]').text()).toContain('SK-C1')
     expect(w.find('[data-test="script-angle-live"]').exists()).toBe(false)
+  })
+
+  it('staging walk B2: beside "Persona" stands the persona\'s own code, never the creator\'s', async () => {
+    const script = makeScript(1)
+    const w = await mountBrief(script)
+    const chip = w.get('[data-test="script-brief-persona"] .sbrief__chip').text()
+    expect(chip).toBe(script.brief.persona!.code)
+    expect(script.slot!.slot_code).toBeTruthy()
+    expect(w.get('[data-test="script-brief-persona"]').text()).not.toContain(script.slot!.slot_code)
   })
 
   it('an own angle shows "Use the persona\'s angle"; clicking it saves null and takes the live line back', async () => {

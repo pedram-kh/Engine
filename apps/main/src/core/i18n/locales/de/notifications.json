@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "Ein Termin für {campaign_name} ist morgen.",
       "handoff_ack_overdue": "Bitte bestätige dein Briefing für {campaign_name}: Das Datum ist verstrichen.",
       "handoff_agency_alert": "Ein Briefing braucht deine Aufmerksamkeit.",
+      "handoff_brief_acknowledged": "{creator_name} hat das Briefing gelesen.",
+      "handoff_brief_acknowledged_unnamed": "Ein Creator hat das Briefing gelesen.",
       "handoff_footage_creator": "Dein Footage für {campaign_name} braucht deine Aufmerksamkeit.",
       "editing_job_assigned": "Dir wurde ein Schnittauftrag zugewiesen.",
       "editing_job_unassigned": "Ein Schnittauftrag wurde dir abgenommen.",

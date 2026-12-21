@@ -8,6 +8,9 @@
  * carry one each. She can Acknowledge (one tap, undone by nothing) or Decline (a reason is required and a second step confirms: she
  * is taken off the job and the agency is told). Opening the page is what the agency sees as "viewed".
  *
+ * It follows the agency while it is open (staging walk B10): a clip approved or asked again, or a brief changed, shows when the notice arrives,
+ * when the app comes back to the front, or on a pull down; never while something is being sent, and words being typed stay.
+ *
  * With the hand-off flag off the page does not exist: it sends the creator back to the assignment WITHOUT asking the server, and
  * the server answers 404 on every route anyway. No contract, no payment and no draft appear here.
  */
@@ -29,6 +32,8 @@ import { briefDay } from '../briefLogic'
 import { BRIEF_REASON_MAX, creatorBriefApi } from '../briefs.api'
 import CreatorBriefScript from '../components/CreatorBriefScript.vue'
 import CreatorFootageSection from '../components/CreatorFootageSection.vue'
+import PullToRefresh from '../components/PullToRefresh.vue'
+import { useLiveRefresh } from '../composables/useLiveRefresh'
 import { declineAllowed } from '../footage/footageLogic'
 
 const { t, locale } = useI18n()
@@ -66,6 +71,29 @@ async function load(): Promise<void> {
     loading.value = false
   }
 }
+
+const footageSection = ref<InstanceType<typeof CreatorFootageSection> | null>(null)
+const sending = computed(() => acting.value || footageSection.value?.working === true)
+
+/**
+ * Reading the brief marks its version as seen, so the second read of the SAME version no longer says "updated": keep the marks she is
+ * looking at, and take the rest.
+ */
+async function readBriefAgain(): Promise<void> {
+  const mine = ulid.value
+  const got = (await creatorBriefApi.show(mine)).data
+  const was = brief.value
+  if (mine !== ulid.value || was === null || acting.value) return
+  brief.value =
+    got.version === was.version ? { ...got, updated: was.updated, scripts: was.scripts } : got
+}
+const { refresh } = useLiveRefresh(async () => {
+  if (!on.value || brief.value === null || sending.value) return
+  await Promise.all([
+    declineOpen.value ? Promise.resolve() : readBriefAgain(),
+    footageSection.value?.refresh() ?? Promise.resolve(),
+  ])
+})
 
 function backToAssignment(): void {
   void router.replace({ name: 'creator.assignment.detail', params: { ulid: ulid.value } })
@@ -205,7 +233,7 @@ const dateRows = computed(() => {
       </template>
     </v-alert>
 
-    <template v-else-if="brief">
+    <PullToRefresh v-else-if="brief" class="cbp__body" :disabled="sending" :refresh="refresh">
       <header class="cbp__head">
         <div>
           <h1 class="cbp__title" data-testid="creator-brief-title">
@@ -309,6 +337,7 @@ const dateRows = computed(() => {
 
       <CreatorFootageSection
         v-if="!declined"
+        ref="footageSection"
         :assignment="ulid"
         :brief="brief"
         :acknowledged="acknowledged"
@@ -409,12 +438,13 @@ const dateRows = computed(() => {
           </v-card-actions>
         </v-card>
       </component>
-    </template>
+    </PullToRefresh>
   </section>
 </template>
 
 <style scoped>
-.cbp {
+.cbp,
+.cbp__body {
   display: flex;
   flex-direction: column;
   gap: 14px;

@@ -648,6 +648,7 @@
         "back": "Natrag",
         "notFound": "Ovdje nema briefa.",
         "loadFailed": "Brief nije bilo moguće učitati.",
+        "refreshing": "Osvježavanje…",
         "retry": "Pokušaj ponovno",
         "title": "Tvoj brief za {campaign}",
         "sentOn": "Poslano {when}",

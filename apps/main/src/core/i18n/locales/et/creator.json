@@ -648,6 +648,7 @@
         "back": "Tagasi",
         "notFound": "Siin pole brief’i.",
         "loadFailed": "Brief’i ei õnnestunud laadida.",
+        "refreshing": "Värskendamine…",
         "retry": "Proovi uuesti",
         "title": "Sinu brief kampaaniale {campaign}",
         "sentOn": "Saadetud {when}",

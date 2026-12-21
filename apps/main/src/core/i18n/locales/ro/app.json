@@ -2911,6 +2911,7 @@
           "film": "Filmează până la",
           "upload": "Încarcă până la",
           "past": "Această dată este în trecut.",
+          "usualPassed": "Datele tale obișnuite au trecut deja pentru această lansare. Alege altele.",
           "order": "Datele trebuie să fie în această ordine: confirmare, filmare, încărcare.",
           "required": "Alege o dată."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Afișat în partea de sus a lotului în portal. Nu se trimite niciodată prin e-mail.",
           "summary": "Va fi trimisă {count} reclamă | Reclame de trimis: {count}",
           "send": "Trimite",
-          "allHeld": "Fiecare lucrare aprobată este deja într-un lot"
+          "allHeld": "Fiecare lucrare aprobată este deja într-un lot",
+          "noneReady": "Niciun scenariu nu are încă toate reclamele aprobate."
         },
         "rail": {
           "title": "Loturi client",

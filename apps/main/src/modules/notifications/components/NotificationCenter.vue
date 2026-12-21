@@ -83,7 +83,7 @@ const KNOWN_REASON_CODES: ReadonlySet<string> = new Set(['creator_account_erased
 function bodyText(row: NotificationResource): string {
   const line = clientActivityLine(row.attributes.notification_type, row.attributes.display, t)
   if (line !== null) return line
-  const key = notificationTemplateKey(row.attributes.notification_type)
+  const key = notificationTemplateKey(row.attributes.notification_type, row.attributes.data)
   // Pass the row's `data` bag as named-interpolation params. Each template
   // references ONLY the keys its emit site sends; extra keys are ignored and
   // missing keys never appear because no template references a key its own

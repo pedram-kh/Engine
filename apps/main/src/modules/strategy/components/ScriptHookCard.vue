@@ -6,6 +6,7 @@
  * card autosaves its texts, shot type and description as one block with its own revision; the images are separate requests (they
  * save as they are added). All text is plain text.
  */
+import { quoted } from '@catalyst/api-client'
 import type { ScriptHook, ScriptImage, ShotType, WaveScript } from '@catalyst/api-client'
 import { SHOT_TYPES } from '@catalyst/api-client'
 import { computed, nextTick, ref, watch } from 'vue'
@@ -294,7 +295,7 @@ const commentStore = useCommentStore()
           :label="t('app.strategy.scripts.hooks.hook', { letter: hook.letter })"
         />
         <span v-if="!open" class="hcard__summary" :data-test="`script-hook-summary-${hook.id}`">{{
-          summary === '' ? t('app.strategy.scripts.hooks.empty') : `“${summary}”`
+          summary === '' ? t('app.strategy.scripts.hooks.empty') : quoted(summary)
         }}</span>
         <span
           v-if="!open && images.length > 0"

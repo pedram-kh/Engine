@@ -648,6 +648,7 @@
         "back": "Tillbaka",
         "notFound": "Det finns ingen brief här.",
         "loadFailed": "Briefen kunde inte laddas.",
+        "refreshing": "Uppdaterar…",
         "retry": "Försök igen",
         "title": "Din brief för {campaign}",
         "sentOn": "Skickad {when}",

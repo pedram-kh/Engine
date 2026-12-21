@@ -2911,6 +2911,7 @@
           "film": "Natočiť do",
           "upload": "Nahrať do",
           "past": "Tento dátum je v minulosti.",
+          "usualPassed": "Vaše zvyčajné termíny už pre toto spustenie uplynuli. Vyberte nové.",
           "order": "Termíny musia ísť v tomto poradí: potvrdiť, natočiť, nahrať.",
           "required": "Vyberte dátum."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Zobrazí sa navrchu dávky v portáli. Nikdy sa neposiela e-mailom.",
           "summary": "Odošle sa {count} reklama | Reklamy na odoslanie: {count}",
           "send": "Odoslať",
-          "allHeld": "Každá schválená úloha už je v dávke"
+          "allHeld": "Každá schválená úloha už je v dávke",
+          "noneReady": "Žiadny scenár zatiaľ nemá schválené všetky reklamy."
         },
         "rail": {
           "title": "Dávky klienta",

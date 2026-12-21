@@ -591,7 +591,6 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
         :scope="scope"
         :matrix-to="matrixTo"
         :creators-to="creatorsTo"
-        :slot-code="slotCode"
         :angle-max="SCRIPT_TEXT_LIMITS.angle"
         :debounce-ms="debounceMs"
         @saved="onBriefSaved"

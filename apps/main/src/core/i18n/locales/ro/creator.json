@@ -648,6 +648,7 @@
         "back": "Înapoi",
         "notFound": "Aici nu există niciun brief.",
         "loadFailed": "Brieful nu a putut fi încărcat.",
+        "refreshing": "Se reîmprospătează…",
         "retry": "Încearcă din nou",
         "title": "Brieful tău pentru {campaign}",
         "sentOn": "Trimis {when}",

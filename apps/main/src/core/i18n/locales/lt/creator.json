@@ -648,6 +648,7 @@
         "back": "Atgal",
         "notFound": "Čia brifo nėra.",
         "loadFailed": "Brifo nepavyko įkelti.",
+        "refreshing": "Atnaujinama…",
         "retry": "Bandyti dar kartą",
         "title": "Jūsų brifas kampanijai {campaign}",
         "sentOn": "Išsiųsta {when}",

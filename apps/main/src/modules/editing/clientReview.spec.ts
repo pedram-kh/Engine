@@ -636,3 +636,48 @@ describe('the Ad library (2d)', () => {
     expect(err.wrapper.find('[data-test="brand-ad-library-error"]').exists()).toBe(true)
   })
 })
+
+describe('staging walk B9: "Send to client" only when there is something to send', () => {
+  const open = () =>
+    mountEditing(WaveDeliverablesPage, { role: 'agency_admin', path: DELIVERABLES, features: ON })
+
+  it('no job has all its ads approved: the button is off and says why', async () => {
+    const d = approvedDeliverables()
+    for (const g of d.creators)
+      for (const j of g.jobs) j.ads[0] = { ...j.ads[0]!, state: 'in_review' }
+    vi.mocked(editingApi.deliverables).mockResolvedValue(d)
+    const { wrapper } = await open()
+    expect(wrapper.find('[data-test="send-to-client-open"]').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('[data-test="send-to-client-none-ready"]').text()).toBe(
+      'No script has all its ads approved yet.',
+    )
+  })
+
+  it('one job is fully approved although another is not: the button works and there is no such line', async () => {
+    const d = approvedDeliverables()
+    const other = d.creators.flatMap((g) => g.jobs)[1]!
+    other.ads[0] = { ...other.ads[0]!, state: 'in_review' }
+    vi.mocked(editingApi.deliverables).mockResolvedValue(d)
+    const { wrapper } = await open()
+    expect(wrapper.find('[data-test="send-to-client-open"]').attributes('disabled')).toBeUndefined()
+    expect(wrapper.find('[data-test="send-to-client-none-ready"]').exists()).toBe(false)
+  })
+
+  it('all approved, all with the client: the older line, not the new one', async () => {
+    vi.mocked(clientReviewApi.batches).mockResolvedValue({
+      wave: { id: WAVE, name: 'Wave 7' },
+      batches: [batch({ items: [] })],
+    })
+    vi.mocked(clientReviewApi.batch).mockResolvedValue(
+      batch({
+        items: approvedDeliverables()
+          .creators.flatMap((g) => g.jobs)
+          .map((j) => item({ id: `I${j.id}`, job: j.id })),
+      }),
+    )
+    const { wrapper } = await open()
+    expect(wrapper.find('[data-test="send-to-client-open"]').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('[data-test="send-to-client-all-held"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="send-to-client-none-ready"]').exists()).toBe(false)
+  })
+})

@@ -2911,6 +2911,7 @@
           "film": "Snimi do",
           "upload": "Učitaj do",
           "past": "Ovaj datum je u prošlosti.",
+          "usualPassed": "Tvoji uobičajeni datumi već su prošli za ovo pokretanje. Odaberi nove.",
           "order": "Datumi moraju biti ovim redom: potvrda, snimanje, učitavanje.",
           "required": "Odaberi datum."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Prikazuje se na vrhu paketa u portalu. Nikad se ne šalje e-poštom.",
           "summary": "Bit će poslan {count} oglas | Oglasi za slanje: {count}",
           "send": "Pošalji",
-          "allHeld": "Svaki odobreni posao već je u paketu"
+          "allHeld": "Svaki odobreni posao već je u paketu",
+          "noneReady": "Nijedan scenarij još nema odobrene sve oglase."
         },
         "rail": {
           "title": "Paketi klijenta",

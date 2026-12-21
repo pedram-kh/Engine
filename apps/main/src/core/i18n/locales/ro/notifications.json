@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "O dată pentru {campaign_name} este mâine.",
       "handoff_ack_overdue": "Confirmă briefingul pentru {campaign_name}: data a trecut.",
       "handoff_agency_alert": "Un briefing necesită atenția ta.",
+      "handoff_brief_acknowledged": "{creator_name} a citit briefingul.",
+      "handoff_brief_acknowledged_unnamed": "Un creator a citit briefingul.",
       "handoff_footage_creator": "Materialul tău pentru {campaign_name} necesită atenția ta.",
       "editing_job_assigned": "Ți s-a dat o lucrare de montaj.",
       "editing_job_unassigned": "O lucrare de montaj ți-a fost luată.",

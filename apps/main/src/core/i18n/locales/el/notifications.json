@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "Μια ημερομηνία για την καμπάνια {campaign_name} είναι αύριο.",
       "handoff_ack_overdue": "Παρακαλούμε επιβεβαιώστε το briefing για την καμπάνια {campaign_name}: η ημερομηνία έχει περάσει.",
       "handoff_agency_alert": "Ένα briefing χρειάζεται την προσοχή σας.",
+      "handoff_brief_acknowledged": "Ο/Η {creator_name} διάβασε το briefing.",
+      "handoff_brief_acknowledged_unnamed": "Ένας δημιουργός διάβασε το briefing.",
       "handoff_footage_creator": "Το υλικό σας για το {campaign_name} χρειάζεται την προσοχή σας.",
       "editing_job_assigned": "Σας ανατέθηκε μια εργασία μοντάζ.",
       "editing_job_unassigned": "Μια εργασία μοντάζ αφαιρέθηκε από εσάς.",

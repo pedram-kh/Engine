@@ -6,6 +6,7 @@
  * the current one marked, each with Play and Download; and the upload: progress, the dropped-connection "Resume", an interrupted upload
  * from an earlier visit ("choose the same file to carry on"), and the notice when this browser cannot read the file.
  */
+import { quoted } from '@catalyst/api-client'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
@@ -267,7 +268,7 @@ function uploader(v: EditingAdVersion): string {
       />
     </header>
     <p v-if="hook" class="ad__hook editing-text-secondary" :data-test="`ad-hook-${ad.id}`">
-      “{{ hook }}”
+      {{ quoted(hook) }}
     </p>
 
     <p

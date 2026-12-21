@@ -584,7 +584,7 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     destination: TO_BRIEF,
     preference: { group: 'assignment', channels: IN_APP_AND_PUSH, handoffOnly: true },
   },
-  // The agency's alert (not acknowledged in time, a decline): in-app only, always on (no toggle).
+  // The agency's alert (not acknowledged in time, a decline, and since the staging walk B11 "has read the brief"): in-app only, always on (no toggle).
   'handoff.agency_alert': {
     templateKey: 'notifications.types.handoff_agency_alert',
     recipient: 'agency',
@@ -720,7 +720,17 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
  * (not just `NotificationType`) on purpose: a genuinely unknown type the
  * backend might add later is still routed to the fallback rather than throwing.
  */
-export function notificationTemplateKey(type: string): string {
+export function notificationTemplateKey(
+  type: string,
+  data?: Record<string, unknown> | null,
+): string {
+  // Staging walk B11: the agency's brief alert has one good-news kind. Without a name (the creator's account was erased) it says "A creator".
+  if (type === 'handoff.agency_alert' && data?.['kind'] === 'acknowledged') {
+    const name = data['creator_name']
+    return typeof name === 'string' && name !== ''
+      ? 'notifications.types.handoff_brief_acknowledged'
+      : 'notifications.types.handoff_brief_acknowledged_unnamed'
+  }
   return LIVE_TYPES[type as NotificationType]?.templateKey ?? FALLBACK_KEY
 }
 

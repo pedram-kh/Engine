@@ -648,6 +648,7 @@
         "back": "Ar ais",
         "notFound": "Níl aon ghiorrúchán anseo.",
         "loadFailed": "Níorbh fhéidir an giorrúchán a lódáil.",
+        "refreshing": "Á athnuachan…",
         "retry": "Bain triail eile as",
         "title": "Do ghiorrúchán do {campaign}",
         "sentOn": "Seolta {when}",

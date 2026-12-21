@@ -12,7 +12,7 @@
  *   - the `CMonthGrid` layout primitive (emits prev/next/day-click, no edit
  *     coupling),
  *   - the pure tz/bucketing helpers from the creator availability module
- *     (`eachDayKey`, `monthLabel`, `monthQueryWindow`, `todayKey`,
+ *     (`coveredDays`, `monthLabel`, `monthQueryWindow`, `todayKey`,
  *     `weekdayLabels`, `zonedTime`) — pure functions, no Vue/store coupling,
  *   - `useResolvedTimezone` (renders in the VIEWING agency user's tz),
  *
@@ -32,7 +32,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import {
-  eachDayKey,
+  coveredDays,
   monthLabel,
   monthQueryWindow,
   todayKey,
@@ -85,11 +85,7 @@ const occurrencesByDay = computed(() => {
       key: `${occurrence.id}|${occurrence.attributes.starts_at}`,
       occurrence,
     }
-    for (const day of eachDayKey(
-      occurrence.attributes.starts_at,
-      occurrence.attributes.ends_at,
-      zone.value,
-    )) {
+    for (const day of coveredDays(occurrence.attributes, zone.value)) {
       const bucket = map.get(day) ?? { allDay: [], timed: [] }
       if (occurrence.attributes.is_all_day) {
         bucket.allDay.push(entry)

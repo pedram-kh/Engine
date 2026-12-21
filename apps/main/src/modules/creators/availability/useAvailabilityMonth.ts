@@ -29,7 +29,7 @@ import { routerKey } from 'vue-router'
 
 import { availabilityApi } from './availability.api'
 import {
-  eachDayKey,
+  coveredDays,
   monthLabel,
   monthQueryWindow,
   rangeLabel,
@@ -84,11 +84,7 @@ export function useAvailabilityMonth() {
         key: `${occurrence.id}|${occurrence.attributes.starts_at}`,
         occurrence,
       }
-      for (const day of eachDayKey(
-        occurrence.attributes.starts_at,
-        occurrence.attributes.ends_at,
-        zone.value,
-      )) {
+      for (const day of coveredDays(occurrence.attributes, zone.value)) {
         const bucket = map.get(day) ?? { allDay: [], timed: [] }
         if (occurrence.attributes.is_all_day) {
           bucket.allDay.push(entry)
@@ -125,11 +121,7 @@ export function useAvailabilityMonth() {
     const monthStart = `${String(year.value).padStart(4, '0')}-${String(month.value).padStart(2, '0')}-01`
     return allDayEntries(date).filter((entry) => {
       if (!isWork(entry.occurrence)) return true
-      const days = eachDayKey(
-        entry.occurrence.attributes.starts_at,
-        entry.occurrence.attributes.ends_at,
-        zone.value,
-      )
+      const days = coveredDays(entry.occurrence.attributes, zone.value)
       const first = days[0] ?? date
       return date === first || (first < monthStart && date === monthStart)
     })
@@ -148,12 +140,7 @@ export function useAvailabilityMonth() {
     if (isWork(occurrence)) {
       // "3 Dec – 1 Jan · Bolt Scripts Campaign · Bolt Food": one entry for the brief, with what it is for.
       const ref = occurrence.attributes.campaign
-      const range = rangeLabel(
-        occurrence.attributes.starts_at,
-        occurrence.attributes.ends_at,
-        zone.value,
-        locale.value,
-      )
+      const range = rangeLabel(occurrence.attributes, zone.value, locale.value)
       const named = [ref?.campaign_name, ref?.brand_name].filter(
         (part): part is string => typeof part === 'string' && part !== '',
       )

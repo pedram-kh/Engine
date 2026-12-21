@@ -288,6 +288,20 @@ export function refineClientActivity(
   return { kind: 'route', to: { ...resolution.to, name, query } }
 }
 
+/** Staging walk B11 — "has read the brief" opens the creator's card on the Creators step; the row carries the ids of the market and the card. */
+export function refineBriefAcknowledged(
+  type: string,
+  data: Record<string, unknown> | null | undefined,
+  resolution: Resolution,
+): Resolution {
+  if (resolution.kind !== 'route' || type !== 'handoff.agency_alert' || !data) return resolution
+  if (data['kind'] !== 'acknowledged') return resolution
+  const query: Record<string, string> = {}
+  if (isUlid(data['market'])) query['market'] = data['market'] as string
+  if (isUlid(data['item'])) query['focus'] = data['item'] as string
+  return { kind: 'route', to: { ...resolution.to, name: 'strategy.creators', query } }
+}
+
 /**
  * PL-8X ruling R.X.19 — a reply under a CLIENT's comment on an ad. The row then carries the ids of the place (`comment_ulid`; for the
  * team also `batch`, `item_ulid` and `reply_ulid`), and the bell opens it: for the team the ad in its batch with the editor's question

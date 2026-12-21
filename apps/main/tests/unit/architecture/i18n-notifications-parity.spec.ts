@@ -216,6 +216,9 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
       'file_request_fulfilled',
       'handoff_ack_overdue',
       'handoff_agency_alert',
+      // Staging walk B11: the same alert when a creator has read the brief, with and without their name.
+      'handoff_brief_acknowledged',
+      'handoff_brief_acknowledged_unnamed',
       'handoff_brief_sent',
       'handoff_brief_updated',
       'handoff_footage_creator',

@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "En dato for {campaign_name} er i morgen.",
       "handoff_ack_overdue": "Bekræft dit brief til {campaign_name}: datoen er overskredet.",
       "handoff_agency_alert": "Et brief har brug for din opmærksomhed.",
+      "handoff_brief_acknowledged": "{creator_name} har læst briefet.",
+      "handoff_brief_acknowledged_unnamed": "En creator har læst briefet.",
       "handoff_footage_creator": "Dit materiale til {campaign_name} kræver din opmærksomhed.",
       "editing_job_assigned": "Du har fået en redigeringsopgave.",
       "editing_job_unassigned": "En redigeringsopgave blev taget fra dig.",

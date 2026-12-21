@@ -648,6 +648,7 @@
         "back": "Terug",
         "notFound": "Er is hier geen brief.",
         "loadFailed": "De brief kon niet worden geladen.",
+        "refreshing": "Vernieuwen…",
         "retry": "Opnieuw proberen",
         "title": "Je brief voor {campaign}",
         "sentOn": "Verstuurd {when}",

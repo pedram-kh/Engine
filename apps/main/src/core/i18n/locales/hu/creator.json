@@ -648,6 +648,7 @@
         "back": "Vissza",
         "notFound": "Itt nincs brief.",
         "loadFailed": "A brief nem tölthető be.",
+        "refreshing": "Frissítés…",
         "retry": "Újra",
         "title": "A briefed a(z) {campaign} kampányhoz",
         "sentOn": "Elküldve {when}",

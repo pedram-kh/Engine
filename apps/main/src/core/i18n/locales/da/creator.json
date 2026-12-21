@@ -648,6 +648,7 @@
         "back": "Tilbage",
         "notFound": "Der er ingen brief her.",
         "loadFailed": "Briefen kunne ikke indlæses.",
+        "refreshing": "Opdaterer…",
         "retry": "Prøv igen",
         "title": "Din brief til {campaign}",
         "sentOn": "Sendt {when}",

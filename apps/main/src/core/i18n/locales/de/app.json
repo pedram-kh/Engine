@@ -2911,6 +2911,7 @@
           "film": "Drehen bis",
           "upload": "Hochladen bis",
           "past": "Dieses Datum liegt in der Vergangenheit.",
+          "usualPassed": "Deine üblichen Termine sind für diesen Go-live schon vorbei. Wähle neue.",
           "order": "Die Termine müssen in dieser Reihenfolge liegen: bestätigen, drehen, hochladen.",
           "required": "Wähle ein Datum."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Wird oben im Paket im Portal angezeigt. Nie per E-Mail gesendet.",
           "summary": "{count} Ad wird gesendet | {count} Ads werden gesendet",
           "send": "Senden",
-          "allHeld": "Jeder freigegebene Auftrag ist bereits in einem Paket"
+          "allHeld": "Jeder freigegebene Auftrag ist bereits in einem Paket",
+          "noneReady": "Bei keinem Skript sind schon alle Ads freigegeben."
         },
         "rail": {
           "title": "Kundenpakete",

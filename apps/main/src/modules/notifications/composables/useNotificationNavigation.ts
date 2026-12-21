@@ -21,6 +21,7 @@ import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 
 import {
   idsFromRow,
+  refineBriefAcknowledged,
   refineClientActivity,
   refineCommentReply,
   resolveNotificationDestination,
@@ -49,7 +50,11 @@ export function useNotificationNavigation(): {
         },
       )
 
-      const resolution = refineCommentReply(type, data, refineClientActivity(type, data, resolved))
+      const resolution = refineBriefAcknowledged(
+        type,
+        data,
+        refineCommentReply(type, data, refineClientActivity(type, data, resolved)),
+      )
       if (resolution.kind === 'route') {
         await router.push(resolution.to)
       }

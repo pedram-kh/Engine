@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "A(z) {campaign_name} egyik határideje holnap van.",
       "handoff_ack_overdue": "Kérjük, erősítsd meg a(z) {campaign_name} briefjét: a határidő lejárt.",
       "handoff_agency_alert": "Egy brief a figyelmedet igényli.",
+      "handoff_brief_acknowledged": "{creator_name} elolvasta a briefet.",
+      "handoff_brief_acknowledged_unnamed": "Egy alkotó elolvasta a briefet.",
       "handoff_footage_creator": "A(z) {campaign_name} felvételeid figyelmet igényelnek.",
       "editing_job_assigned": "Vágási feladatot kaptál.",
       "editing_job_unassigned": "Egy vágási feladatot elvettek tőled.",

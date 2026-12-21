@@ -2911,6 +2911,7 @@
           "film": "Grabar antes del",
           "upload": "Subir antes del",
           "past": "Esta fecha ya pasó.",
+          "usualPassed": "Tus fechas habituales ya han pasado para este lanzamiento. Elige otras.",
           "order": "Las fechas deben seguir este orden: confirmar, grabar, subir.",
           "required": "Elige una fecha."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Se muestra arriba del lote en el portal. Nunca se envía por correo.",
           "summary": "Se enviará {count} anuncio | Se enviarán {count} anuncios",
           "send": "Enviar",
-          "allHeld": "Todos los trabajos aprobados ya están en un lote"
+          "allHeld": "Todos los trabajos aprobados ya están en un lote",
+          "noneReady": "Ningún guion tiene todavía todos sus anuncios aprobados."
         },
         "rail": {
           "title": "Lotes del cliente",

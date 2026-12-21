@@ -84,9 +84,10 @@ function download(): void {
   justify-content: center;
   min-height: 160px;
 }
+/* Staging walk B7: the whole picture, any shape, in the window that is left under the title bar. */
 .viewer__img {
   max-width: 100%;
-  max-height: 75dvh;
+  max-height: calc(100dvh - 180px);
   object-fit: contain;
 }
 </style>

@@ -2911,6 +2911,7 @@
           "film": "Scannánaigh faoi",
           "upload": "Uaslódáil faoi",
           "past": "Tá an dáta seo san am atá caite.",
+          "usualPassed": "Tá do ghnáthdhátaí thart don dul beo seo. Roghnaigh cinn nua.",
           "order": "Caithfidh na dátaí a bheith san ord seo: deimhniú, scannánú, uaslódáil.",
           "required": "Roghnaigh dáta."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Taispeántar í ag barr na baisce sa tairseach. Ní sheoltar riamh í trí ríomhphost.",
           "summary": "Seolfar {count} fógra | Fógraí le seoladh: {count}",
           "send": "Seol",
-          "allHeld": "Tá gach jab ceadaithe i mbaisc cheana féin"
+          "allHeld": "Tá gach jab ceadaithe i mbaisc cheana féin",
+          "noneReady": "Níl gach fógra faofa fós in aon script."
         },
         "rail": {
           "title": "Baisceanna cliaint",

@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "Una data per {campaign_name} è domani.",
       "handoff_ack_overdue": "Conferma il tuo brief per {campaign_name}: la data è passata.",
       "handoff_agency_alert": "Un brief richiede la tua attenzione.",
+      "handoff_brief_acknowledged": "{creator_name} ha letto il brief.",
+      "handoff_brief_acknowledged_unnamed": "Un creator ha letto il brief.",
       "handoff_footage_creator": "Il tuo girato per {campaign_name} richiede la tua attenzione.",
       "editing_job_assigned": "Ti è stato assegnato un lavoro di montaggio.",
       "editing_job_unassigned": "Ti è stato tolto un lavoro di montaggio.",

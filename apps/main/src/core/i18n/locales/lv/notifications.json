@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "Kampaņas {campaign_name} termiņš ir rīt.",
       "handoff_ack_overdue": "Lūdzu, apstipriniet brīfu kampaņai {campaign_name}: termiņš ir beidzies.",
       "handoff_agency_alert": "Kādam brīfam nepieciešama jūsu uzmanība.",
+      "handoff_brief_acknowledged": "{creator_name} ir izlasījis(-usi) brīfu.",
+      "handoff_brief_acknowledged_unnamed": "Veidotājs ir izlasījis brīfu.",
       "handoff_footage_creator": "Jūsu materiālam kampaņai {campaign_name} nepieciešama jūsu uzmanība.",
       "editing_job_assigned": "Jums ir piešķirts montāžas darbs.",
       "editing_job_unassigned": "Montāžas darbs jums tika atņemts.",

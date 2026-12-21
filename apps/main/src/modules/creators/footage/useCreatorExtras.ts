@@ -42,6 +42,7 @@ export function useCreatorExtras(
   let seq = 0
 
   const busy = computed(() => pending.value.some((p) => p.phase !== 'failed'))
+  const saving = computed(() => Object.values(noteStatus.value).includes('saving'))
   const guard = (e: BeforeUnloadEvent): void => {
     if (busy.value) e.preventDefault()
   }
@@ -223,6 +224,7 @@ export function useCreatorExtras(
     noteStatus,
     removeError,
     busy,
+    saving,
     open,
     perScript,
     noteMax,

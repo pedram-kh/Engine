@@ -7,6 +7,7 @@
  * flag and the fields of its B-roll rows autosave together with the line's revision; adding, deleting, moving and the images are
  * separate requests. A line somebody deleted while it was open keeps the person's text on screen (a message, Copy my text, Close).
  */
+import { quoted } from '@catalyst/api-client'
 import type { ScriptImage, ScriptLine, ShotType, WaveScript } from '@catalyst/api-client'
 import { SCRIPT_TEXT_LIMITS, SHOT_TYPES } from '@catalyst/api-client'
 import { computed, ref, watch } from 'vue'
@@ -333,7 +334,7 @@ const commentStore = useCommentStore()
         }}</span>
         <template v-if="!open">
           <span class="lcard__summary" :data-test="`script-line-summary-${line.id}`">{{
-            summary === '' ? t('app.strategy.scripts.lines.empty') : `“${summary}”`
+            summary === '' ? t('app.strategy.scripts.lines.empty') : quoted(summary)
           }}</span>
           <span
             v-if="visualSummary !== ''"

@@ -306,3 +306,29 @@ describe('fails closed', () => {
     expect(scrubEvent(hostile as never)).toBeNull()
   })
 })
+
+describe('a signed storage address (staging walk B5)', () => {
+  const PLACE = 'https://media.example.test/clips/01HZ.mp4'
+  const SIGNED = `${PLACE}?X-Amz-Credential=AKIAMADEUP&X-Amz-Signature=${'ab12'.repeat(16)}`
+
+  it('the request that finds out why a clip did not load leaves only the place in the trail', () => {
+    const crumb = scrubBreadcrumb({
+      category: 'fetch',
+      type: 'http',
+      data: { url: SIGNED, method: 'GET', status_code: 403 },
+    })
+    expect(crumb?.data).toEqual({ url: PLACE, method: 'GET', status_code: 403 })
+  })
+  it('a browser sentence that quotes the blocked address loses the signature as well', () => {
+    const event = scrubEvent({
+      type: undefined,
+      message: `Refused to connect to '${SIGNED}' because it violates the policy`,
+      exception: { values: [{ type: 'SecurityError', value: `blocked ${SIGNED}` }] },
+      breadcrumbs: [{ category: 'fetch', data: { url: SIGNED } }],
+    })
+    const text = JSON.stringify(event)
+    expect(text).toContain(PLACE)
+    expect(text).not.toContain('X-Amz')
+    expect(text).not.toContain('ab12ab12')
+  })
+})

@@ -8,6 +8,7 @@
  * An approved ad is shown locked. An approved ad whose hook words changed is back in review (ruling of 2026-12-09): it is shown with
  * that reason, and the reviewer decides again on it.
  */
+import { quoted } from '@catalyst/api-client'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
@@ -150,7 +151,7 @@ async function decide(kind: 'approve' | 'changes'): Promise<void> {
             },
           )
         }}
-        <span v-if="latest.note" class="decision__quote">“{{ latest.note }}”</span>
+        <span v-if="latest.note" class="decision__quote">{{ quoted(latest.note) }}</span>
       </p>
 
       <div v-if="canDecide" class="decision__buttons">

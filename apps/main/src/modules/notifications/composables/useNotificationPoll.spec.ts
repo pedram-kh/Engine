@@ -13,7 +13,7 @@ vi.mock('../api/notifications.api', () => ({
 
 import { notificationsApi } from '../api/notifications.api'
 
-import { requestNotificationsRefresh } from './notificationsRefresh'
+import { NOTIFICATIONS_ARRIVED_EVENT, requestNotificationsRefresh } from './notificationsRefresh'
 
 import {
   NOTIFICATION_POLL_INTERVAL_MS,
@@ -294,5 +294,37 @@ describe('useNotificationPoll', () => {
 
       expect(poll.hasLoaded.value).toBe(true)
     })
+  })
+})
+
+describe('"the count went up" (staging walk B10)', () => {
+  it('is told only when a later read is higher: not on the first read, not when equal, not when lower', async () => {
+    const heard = vi.fn()
+    document.addEventListener(NOTIFICATIONS_ARRIVED_EVENT, heard)
+    let handle!: NotificationPollHandle
+    const w = mount(
+      defineComponent({
+        setup() {
+          handle = useNotificationPoll()
+          return () => null
+        },
+      }),
+    )
+    try {
+      vi.mocked(notificationsApi.unreadCount).mockResolvedValue(countEnvelope(3) as never)
+      await handle.refresh()
+      expect(heard).not.toHaveBeenCalled()
+      await handle.refresh()
+      expect(heard).not.toHaveBeenCalled()
+      vi.mocked(notificationsApi.unreadCount).mockResolvedValue(countEnvelope(4) as never)
+      await handle.refresh()
+      expect(heard).toHaveBeenCalledTimes(1)
+      vi.mocked(notificationsApi.unreadCount).mockResolvedValue(countEnvelope(1) as never)
+      await handle.refresh()
+      expect(heard).toHaveBeenCalledTimes(1)
+    } finally {
+      document.removeEventListener(NOTIFICATIONS_ARRIVED_EVENT, heard)
+      w.unmount()
+    }
   })
 })

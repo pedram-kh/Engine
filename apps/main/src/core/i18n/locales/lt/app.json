@@ -2911,6 +2911,7 @@
           "film": "Nufilmuoti iki",
           "upload": "Įkelti iki",
           "past": "Ši data jau praėjo.",
+          "usualPassed": "Įprastos jūsų datos šiam paleidimui jau praėjo. Pasirinkite naujas.",
           "order": "Datos turi būti tokia tvarka: patvirtinimas, filmavimas, įkėlimas.",
           "required": "Pasirinkite datą."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Rodoma rinkinio viršuje portale. Niekada nesiunčiama el. paštu.",
           "summary": "Bus išsiųsta {count} reklama | Bus išsiųsta reklamų: {count}",
           "send": "Siųsti",
-          "allHeld": "Kiekvienas patvirtintas darbas jau yra pakete"
+          "allHeld": "Kiekvienas patvirtintas darbas jau yra pakete",
+          "noneReady": "Dar nėra scenarijaus, kurio visos reklamos patvirtintos."
         },
         "rail": {
           "title": "Kliento rinkiniai",

@@ -29,7 +29,7 @@
 import { getCurrentInstance, onBeforeUnmount, ref, type Ref } from 'vue'
 
 import { notificationsApi } from '../api/notifications.api'
-import { NOTIFICATIONS_REFRESH_EVENT } from './notificationsRefresh'
+import { NOTIFICATIONS_ARRIVED_EVENT, NOTIFICATIONS_REFRESH_EVENT } from './notificationsRefresh'
 
 export const NOTIFICATION_POLL_INTERVAL_MS = 45000
 
@@ -103,9 +103,11 @@ export function useNotificationPoll(): NotificationPollHandle {
       const envelope = await notificationsApi.unreadCount()
       if (cancelled) return
       const attributes = envelope.data.attributes
+      const more = hasLoaded.value && attributes.unread_count > unreadCount.value
       set(attributes.unread_count)
       // An older backend sends no split: read it as 0 rather than leave a stale number.
       messageUnreadCount.value = Math.max(0, attributes.message_unread_count ?? 0)
+      if (more) document.dispatchEvent(new Event(NOTIFICATIONS_ARRIVED_EVENT))
     } catch {
       // Transient failure — keep the last known count and let the next tick
       // reconcile. A count poll must never surface an error to the user.

@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "Rok za {campaign_name} je sutra.",
       "handoff_ack_overdue": "Molimo potvrdite brief za {campaign_name}: rok je istekao.",
       "handoff_agency_alert": "Jedan brief treba vašu pozornost.",
+      "handoff_brief_acknowledged": "{creator_name}: brief je pročitan.",
+      "handoff_brief_acknowledged_unnamed": "Kreator je pročitao brief.",
       "handoff_footage_creator": "Vaš materijal za {campaign_name} traži vašu pozornost.",
       "editing_job_assigned": "Dodijeljen vam je posao montaže.",
       "editing_job_unassigned": "Posao montaže vam je oduzet.",

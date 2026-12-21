@@ -2911,6 +2911,7 @@
           "film": "Kuvaa viimeistään",
           "upload": "Lataa viimeistään",
           "past": "Päivämäärä on menneisyydessä.",
+          "usualPassed": "Tavalliset päivämääräsi ovat jo menneet tämän julkaisun osalta. Valitse uudet.",
           "order": "Päivämäärien on oltava tässä järjestyksessä: vahvistus, kuvaus, lataus.",
           "required": "Valitse päivämäärä."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Näytetään erän yläosassa portaalissa. Ei koskaan sähköpostilla.",
           "summary": "{count} mainos lähetetään | {count} mainosta lähetetään",
           "send": "Lähetä",
-          "allHeld": "Kaikki hyväksytyt työt ovat jo erässä"
+          "allHeld": "Kaikki hyväksytyt työt ovat jo erässä",
+          "noneReady": "Minkään käsikirjoituksen kaikkia mainoksia ei ole vielä hyväksytty."
         },
         "rail": {
           "title": "Asiakaserät",

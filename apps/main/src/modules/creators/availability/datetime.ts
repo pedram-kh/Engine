@@ -139,9 +139,30 @@ export function addDays(dateKey: string, n: number): string {
   return dt.plus({ days: n }).toISODate() ?? dateKey
 }
 
-/** `"3 Dec – 1 Jan"`: the range an all-day entry covers, in the target zone (the end day is the last covered day). */
-export function rangeLabel(startIso: string, endIso: string, zone: string, locale: string): string {
-  const days = eachDayKey(startIso, endIso, zone)
+/** The part of an occurrence that says which days it covers. */
+export interface CoveredSpan {
+  starts_at: string
+  ends_at: string
+  first_day?: string
+  last_day?: string
+}
+
+/**
+ * The days an entry covers. An entry that names its own first and last day (a sent brief, staging walk B8) covers exactly those, in every
+ * zone; any other covers the days its instants touch in `zone`.
+ */
+export function coveredDays(span: CoveredSpan, zone: string): string[] {
+  const { first_day: first, last_day: last } = span
+  if (first === undefined || last === undefined || last < first)
+    return eachDayKey(span.starts_at, span.ends_at, zone)
+  const out: string[] = []
+  for (let day = first; day <= last; day = addDays(day, 1)) out.push(day)
+  return out
+}
+
+/** `"3 Dec – 1 Jan"`: the range an all-day entry covers (the end day is the last covered day). */
+export function rangeLabel(span: CoveredSpan, zone: string, locale: string): string {
+  const days = coveredDays(span, zone)
   const first = days[0] ?? ''
   const last = days[days.length - 1] ?? first
   const fmt = (key: string): string => DateTime.fromISO(key).setLocale(locale).toFormat('d LLL')

@@ -2911,6 +2911,7 @@
           "film": "Optag senest",
           "upload": "Upload senest",
           "past": "Datoen ligger i fortiden.",
+          "usualPassed": "Dine sædvanlige datoer er overskredet for denne lancering. Vælg nye.",
           "order": "Datoerne skal komme i denne rækkefølge: bekræft, optag, upload.",
           "required": "Vælg en dato."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Vises øverst i pakken i portalen. Sendes aldrig på e-mail.",
           "summary": "{count} annonce bliver sendt | {count} annoncer bliver sendt",
           "send": "Send",
-          "allHeld": "Alle godkendte opgaver er allerede i en pakke"
+          "allHeld": "Alle godkendte opgaver er allerede i en pakke",
+          "noneReady": "Intet manuskript har alle sine annoncer godkendt endnu."
         },
         "rail": {
           "title": "Kundepakker",

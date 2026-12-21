@@ -10,6 +10,7 @@
  * Files and Messages pages. The step bar shows the PL-7 steps. PL-7.2: the Upload step and "Upload final ads" lead to the upload page;
  * once a final ad exists, Give back gives way to the sentence saying why.
  */
+import { quoted } from '@catalyst/api-client'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -625,9 +626,9 @@ onMounted(load)
                       {{ t('app.editing.job.audio') }}
                     </dt>
                     <dd>
-                      <span v-if="textIn(b.texts, lang)" class="d-block"
-                        >“{{ textIn(b.texts, lang) }}”</span
-                      >
+                      <span v-if="textIn(b.texts, lang)" class="d-block">{{
+                        quoted(textIn(b.texts, lang) ?? '')
+                      }}</span>
                       <span v-else class="d-block text-medium-emphasis">—</span>
                       <span
                         v-if="lang !== 'en' && textIn(b.texts, 'en')"
@@ -664,7 +665,7 @@ onMounted(load)
                       <v-icon icon="mdi-comment-quote-outline" size="14" />
                       {{ t('app.editing.job.said') }}
                     </dt>
-                    <dd :data-test="`editor-block-said-${b.code}`">“{{ b.saidText }}”</dd>
+                    <dd :data-test="`editor-block-said-${b.code}`">{{ quoted(b.saidText) }}</dd>
                   </template>
                 </dl>
                 <div v-if="b.files.length > 0" class="job__clips">
@@ -712,7 +713,7 @@ onMounted(load)
                         · {{ formatFileSize(e.bytes) }}</template
                       >
                     </span>
-                    <span v-if="e.note" class="d-block text-caption">“{{ e.note }}”</span>
+                    <span v-if="e.note" class="d-block text-caption">{{ quoted(e.note) }}</span>
                   </span>
                   <v-btn
                     icon="mdi-download"

@@ -648,6 +648,7 @@
         "back": "Voltar",
         "notFound": "Aqui não há nenhum briefing.",
         "loadFailed": "Não foi possível carregar o briefing.",
+        "refreshing": "A atualizar…",
         "retry": "Tentar novamente",
         "title": "O seu briefing para {campaign}",
         "sentOn": "Enviado {when}",

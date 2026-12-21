@@ -617,3 +617,26 @@ describe('assignment.cancelled — the erased-creator notice (AH-104b-del B6)', 
     )
   })
 })
+
+describe('the brief alert that is good news (staging walk B11)', () => {
+  const key = (data?: Record<string, unknown> | null) =>
+    notificationTemplateKey('handoff.agency_alert', data)
+  it('names the creator, or says "A creator" when the name is gone', () => {
+    expect(key({ kind: 'acknowledged', creator_name: 'Lucia' })).toBe(
+      'notifications.types.handoff_brief_acknowledged',
+    )
+    expect(key({ kind: 'acknowledged' })).toBe(
+      'notifications.types.handoff_brief_acknowledged_unnamed',
+    )
+    expect(key({ kind: 'acknowledged', creator_name: null })).toBe(
+      'notifications.types.handoff_brief_acknowledged_unnamed',
+    )
+  })
+  it('every other alert keeps the sentence it had', () => {
+    for (const data of [undefined, null, {}, { kind: 'declined', creator_name: 'Lucia' }])
+      expect(key(data)).toBe('notifications.types.handoff_agency_alert')
+    expect(notificationTemplateKey('handoff.brief_sent', { kind: 'acknowledged' })).toBe(
+      'notifications.types.handoff_brief_sent',
+    )
+  })
+})

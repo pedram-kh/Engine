@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "Termin dla kampanii {campaign_name} mija jutro.",
       "handoff_ack_overdue": "Potwierdź brief do kampanii {campaign_name}: termin minął.",
       "handoff_agency_alert": "Brief wymaga Twojej uwagi.",
+      "handoff_brief_acknowledged": "{creator_name}: brief przeczytany.",
+      "handoff_brief_acknowledged_unnamed": "Twórca przeczytał brief.",
       "handoff_footage_creator": "Twój materiał dla {campaign_name} wymaga Twojej uwagi.",
       "editing_job_assigned": "Przydzielono ci zlecenie montażu.",
       "editing_job_unassigned": "Odebrano ci zlecenie montażu.",

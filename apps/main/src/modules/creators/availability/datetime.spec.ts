@@ -15,9 +15,11 @@ import {
   addDays,
   agendaDayLabel,
   browserTimezone,
+  coveredDays,
   eachDayKey,
   monthLabel,
   monthQueryWindow,
+  rangeLabel,
   resolveTimezone,
   todayKey,
   utcIsoToZoned,
@@ -133,5 +135,33 @@ describe('label + date helpers', () => {
     // A date key is a calendar day: no zone shift may move it to the 5th.
     expect(agendaDayLabel('2026-10-06', 'pt')).toContain('6')
     expect(agendaDayLabel('2026-10-06', 'pt')).not.toBe(agendaDayLabel('2026-10-06', 'en'))
+  })
+})
+
+describe('coveredDays: an entry that names its own days (staging walk B8)', () => {
+  // The row a brief sent on 20 Dec with "upload by 30 Dec" has: 23:59:59 UTC is already the 31st in Madrid.
+  const stored = { starts_at: '2026-12-20T00:00:00Z', ends_at: '2026-12-30T23:59:59Z' }
+  const named = { ...stored, first_day: '2026-12-20', last_day: '2026-12-30' }
+
+  it('ends on the upload day in every zone', () => {
+    for (const zone of ['Europe/Madrid', 'UTC', NY, 'Pacific/Auckland']) {
+      const days = coveredDays(named, zone)
+      expect(days[0], zone).toBe('2026-12-20')
+      expect(days.at(-1), zone).toBe('2026-12-30')
+      expect(days, zone).toHaveLength(11)
+    }
+    // Control: worked out from the instants, Madrid runs a day over. That was the fault.
+    expect(coveredDays(stored, 'Europe/Madrid').at(-1)).toBe('2026-12-31')
+  })
+  it('the label says the same range', () => {
+    expect(rangeLabel(named, 'Europe/Madrid', 'en')).toBe('20 Dec – 30 Dec')
+  })
+  it('one day only, and an impossible pair falls back to the instants', () => {
+    expect(
+      coveredDays({ ...stored, first_day: '2026-12-20', last_day: '2026-12-20' }, 'UTC'),
+    ).toEqual(['2026-12-20'])
+    expect(
+      coveredDays({ ...stored, first_day: '2026-12-31', last_day: '2026-12-20' }, 'UTC'),
+    ).toHaveLength(11)
   })
 })

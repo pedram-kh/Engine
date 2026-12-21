@@ -2911,6 +2911,7 @@
           "film": "Filmen vóór",
           "upload": "Uploaden vóór",
           "past": "Deze datum ligt in het verleden.",
+          "usualPassed": "Je gebruikelijke datums zijn voor deze livegang al voorbij. Kies nieuwe.",
           "order": "De datums moeten in deze volgorde staan: bevestigen, filmen, uploaden.",
           "required": "Kies een datum."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Bovenaan de batch in het portaal getoond. Nooit per e-mail verstuurd.",
           "summary": "{count} ad wordt verstuurd | {count} ads worden verstuurd",
           "send": "Versturen",
-          "allHeld": "Elke goedgekeurde opdracht zit al in een batch"
+          "allHeld": "Elke goedgekeurde opdracht zit al in een batch",
+          "noneReady": "Van geen enkel script zijn alle ads al goedgekeurd."
         },
         "rail": {
           "title": "Klantbatches",

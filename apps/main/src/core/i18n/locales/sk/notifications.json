@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "Termín pre kampaň {campaign_name} je zajtra.",
       "handoff_ack_overdue": "Potvrďte brief ku kampani {campaign_name}: termín už uplynul.",
       "handoff_agency_alert": "Brief vyžaduje vašu pozornosť.",
+      "handoff_brief_acknowledged": "{creator_name} si prečítal(a) brief.",
+      "handoff_brief_acknowledged_unnamed": "Tvorca si prečítal brief.",
       "handoff_footage_creator": "Vaše zábery pre {campaign_name} vyžadujú vašu pozornosť.",
       "editing_job_assigned": "Dostali ste zákazku na strih.",
       "editing_job_unassigned": "Zákazka na strih vám bola odobratá.",

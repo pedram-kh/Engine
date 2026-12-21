@@ -24,7 +24,9 @@ const { t } = useI18n()
 const text = ref(props.item.note ?? '')
 watch(
   () => props.item.note,
-  (v) => {
+  (v, was) => {
+    // Words typed and not saved yet stay when the page refreshes itself (staging walk B10).
+    if (text.value !== (was ?? '')) return
     text.value = v ?? ''
   },
 )

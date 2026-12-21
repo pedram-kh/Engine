@@ -648,6 +648,7 @@
         "back": "Πίσω",
         "notFound": "Εδώ δεν υπάρχει brief.",
         "loadFailed": "Δεν ήταν δυνατή η φόρτωση του brief.",
+        "refreshing": "Ανανέωση…",
         "retry": "Δοκιμάστε ξανά",
         "title": "Το brief σας για την {campaign}",
         "sentOn": "Στάλθηκε {when}",

@@ -33,7 +33,6 @@ const props = defineProps<{
   scope: WaveScope
   matrixTo: { name: string; params: Record<string, string>; query: Record<string, string> }
   creatorsTo: { name: string; params: Record<string, string>; query: Record<string, string> }
-  slotCode: string | null
   angleMax: number
   debounceMs?: number
 }>()
@@ -149,7 +148,7 @@ const theirsLines = computed(() => {
       <span class="sbrief__label">{{ t('app.strategy.scripts.brief.persona') }}</span>
       <span class="sbrief__persona" data-test="script-brief-persona">
         <span class="sbrief__chip" :style="{ '--chip': brandColorVar(persona.color_key) }">{{
-          slotCode ?? persona.code
+          persona.code
         }}</span>
         <span class="sbrief__persona-title">{{ persona.title }}</span>
       </span>

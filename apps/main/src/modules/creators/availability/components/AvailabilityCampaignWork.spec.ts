@@ -122,6 +122,24 @@ describe('the brief entry on the creator calendar (F1)', () => {
     expect(wrapper.find('[data-test="availability-legend-work"]').text()).toContain('Campaign work')
   })
 
+  it.each([
+    ['web', AvailabilityCalendar],
+    ['app', AvailabilityCalendarNative],
+  ])(
+    '%s: the last day is the upload day, not the day after (staging walk B8)',
+    async (_n, shell) => {
+      const { wrapper } = await mountShell(shell, [
+        work({ ends_at: '2026-06-10T01:59:59Z', first_day: '2026-06-03', last_day: '2026-06-09' }),
+      ])
+      expect(wrapper.html()).toContain('3 Jun – 9 Jun')
+      expect(wrapper.html()).not.toContain('10 Jun')
+      wrapper.unmount()
+      // Control: without the two days the instants run into the 10th.
+      const old = await mountShell(shell, [work({ ends_at: '2026-06-10T01:59:59Z' })])
+      expect(old.wrapper.html()).toContain('3 Jun – 10 Jun')
+    },
+  )
+
   it('web: a click opens the brief of that assignment', async () => {
     const { wrapper, router } = await mountShell(AvailabilityCalendar, [work()])
     await wrapper.find('[data-test^="availability-bar-WORK1"]').trigger('click')

@@ -115,7 +115,9 @@ const fail = (l: LaneView): boolean => l.failed && !!l.upload?.error
 const said = ref(props.item.said_text ?? '')
 watch(
   () => props.item.said_text,
-  (v) => {
+  (v, was) => {
+    // Words typed and not saved yet stay: a page that refreshes itself (staging walk B10) must not take them away.
+    if (said.value !== (was ?? '')) return
     said.value = v ?? ''
   },
 )

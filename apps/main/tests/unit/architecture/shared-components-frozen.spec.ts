@@ -87,8 +87,9 @@ const FROZEN_COMPONENTS: ReadonlyArray<readonly [string, string]> = [
     // AH-115 L2: look gate reads useNativeLook() (default false: the agency feed is unchanged).
     // AH-115 L4: optional hide-title prop (the creator page draws its own header); default renders the previous DOM.
     // PL-5.1 C7: the body of the three client-activity rows is built from `attributes.display` (agency-only rows); a row without it renders as before — intended edit, hash re-pinned.
+    // Staging walk B11: the row's data goes to `notificationTemplateKey`, so the agency-only "has read the brief" alert gets its own sentence; every other row gives the same key and the same DOM — intended edit, hash re-pinned.
     'apps/main/src/modules/notifications/components/NotificationCenter.vue',
-    '3f1b372a0d168dc21fce3a247d21925799a643c103440705135c6071ab00955c',
+    '73ee3959b87617534c25b7d08861f84e42d2157e26ab3187b2b70df455bbf4d2',
   ],
   [
     'apps/main/src/modules/notifications/components/PushStateRow.vue',

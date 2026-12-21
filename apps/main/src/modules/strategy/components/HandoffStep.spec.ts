@@ -112,6 +112,7 @@ async function mountStep(role: Role, handoff: boolean | undefined, d = data()) {
       ack_by_on: null,
       film_by_on: '2099-05-20',
       upload_by_on: '2099-05-22',
+      usual_dates_passed: false,
       creator_notes: null,
       stored: false,
     },
@@ -329,6 +330,7 @@ describe('Sending the brief (PL-6.2): dates and notes for the wave', () => {
         ack_by_on: null,
         film_by_on: '2099-05-20',
         upload_by_on: '2099-05-22',
+        usual_dates_passed: false,
         creator_notes: 'Film outdoors',
         stored: true,
       },
@@ -469,5 +471,107 @@ describe('Sending the brief to an applicant who has not been told yet (fix of 20
     await flushPromises()
     expect(overlay('[data-test="handoff-who"]')).not.toBeNull()
     expect(overlay('[data-test="handoff-untold"]')).toBeNull()
+  })
+})
+
+describe('Dates that have passed (staging walk B3)', () => {
+  const PASSED = 'Your usual dates have passed for this go-live. Choose new ones.'
+  beforeEach(() => vi.clearAllMocks())
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  async function panel(settings: Record<string, unknown>) {
+    const w = await mountStep('agency_admin', true)
+    vi.mocked(strategyApi.handoffSettings).mockResolvedValue({
+      data: {
+        ack_by_on: null,
+        film_by_on: null,
+        upload_by_on: null,
+        usual_dates_passed: false,
+        creator_notes: null,
+        stored: false,
+        ...settings,
+      } as never,
+    })
+    const { default: Panel } = await import('./WaveHandoffPanel.vue')
+    w.unmount()
+    const p = await mountStrategy(Panel, { scope: { waveId: WAVE_ULID } as never, canEdit: true })
+    await flushPromises()
+    return p
+  }
+  const day = (w: Awaited<ReturnType<typeof panel>>, k: string) =>
+    (w.get(`[data-test="handoff-panel-${k}"] input`).element as HTMLInputElement).value
+  const saveOff = (w: Awaited<ReturnType<typeof panel>>) =>
+    (w.get('[data-test="handoff-panel-save"]').element as HTMLButtonElement).disabled
+
+  it('the wave: the fields are empty and one line says why, before anything is touched', async () => {
+    const w = await panel({ usual_dates_passed: true })
+    expect(day(w, 'film')).toBe('')
+    expect(day(w, 'upload')).toBe('')
+    expect(w.get('[data-test="handoff-panel-passed"]').text()).toBe(PASSED)
+  })
+
+  it('the wave: dates still ahead are filled in and there is no such line', async () => {
+    const w = await panel({ film_by_on: '2099-05-20', upload_by_on: '2099-05-22' })
+    expect(day(w, 'film')).toBe('May 20, 2099')
+    expect(w.find('[data-test="handoff-panel-passed"]').exists()).toBe(false)
+    expect(w.get('[data-test="handoff-panel"]').text()).not.toContain('This date is in the past.')
+  })
+
+  it('the wave: a STORED date that has passed is marked at once, and the notes can still be saved', async () => {
+    vi.mocked(strategyApi.updateHandoffSettings).mockResolvedValue({ data: {} as never })
+    const w = await panel({ film_by_on: '2020-05-20', upload_by_on: '2099-05-22', stored: true })
+    expect(w.get('[data-test="handoff-panel"]').text()).toContain('This date is in the past.')
+    expect(saveOff(w)).toBe(true)
+    await w.get('[data-test="handoff-panel-notes"] textarea').setValue('Film outdoors')
+    expect(saveOff(w)).toBe(false)
+    await w.get('[data-test="handoff-panel-save"]').trigger('click')
+    await flushPromises()
+    expect(vi.mocked(strategyApi.updateHandoffSettings).mock.calls[0]![1]).toEqual({
+      creator_notes: 'Film outdoors',
+    })
+  })
+
+  it('the wave: a past day that was just chosen is marked and cannot be saved', async () => {
+    const w = await panel({ film_by_on: '2099-05-20', upload_by_on: '2099-05-22' })
+    const field = w
+      .findAllComponents({ name: 'HandoffDateField' })
+      .find((c) => c.props('label') === 'Film by')!
+    field.vm.$emit('update:modelValue', '2020-01-01')
+    await flushPromises()
+    expect(w.get('[data-test="handoff-panel"]').text()).toContain('This date is in the past.')
+    expect(saveOff(w)).toBe(true)
+    // Control: a day ahead is accepted.
+    field.vm.$emit('update:modelValue', '2099-05-21')
+    await flushPromises()
+    expect(saveOff(w)).toBe(false)
+  })
+
+  async function openSend(dates: HandoffPreview['dates']) {
+    vi.mocked(strategyApi.briefPreview).mockResolvedValue({ data: preview({ dates }) })
+    const w = await mountStep('agency_admin', true)
+    await w.get(`[data-test="creator-handoff-send-${SLOT_ID(1)}"]`).trigger('click')
+    await flushPromises()
+  }
+
+  it('the send dialog: empty dates with the same line; Send asks for them and sends nothing', async () => {
+    await openSend({ ack_due_on: '2099-05-03', film_due_on: '', upload_due_on: '' })
+    expect(overlay('[data-test="handoff-dates-passed"]')?.textContent?.trim()).toBe(PASSED)
+    await click('[data-test="handoff-submit"]')
+    expect(strategyApi.sendBrief).not.toHaveBeenCalled()
+    expect(overlayText()).toContain('Choose a date.')
+  })
+
+  it('the send dialog: a past date from the wave is marked at once and is never sent, though nobody touched it', async () => {
+    await openSend({
+      ack_due_on: '2020-05-03',
+      film_due_on: '2099-05-20',
+      upload_due_on: '2099-05-22',
+    })
+    expect(overlayText()).toContain('This date is in the past.')
+    expect(overlay('[data-test="handoff-dates-passed"]')).toBeNull()
+    await click('[data-test="handoff-submit"]')
+    expect(strategyApi.sendBrief).not.toHaveBeenCalled()
   })
 })

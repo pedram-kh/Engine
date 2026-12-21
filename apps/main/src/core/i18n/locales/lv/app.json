@@ -2911,6 +2911,7 @@
           "film": "Nofilmēt līdz",
           "upload": "Augšupielādēt līdz",
           "past": "Šis datums ir pagātnē.",
+          "usualPassed": "Jūsu ierastie datumi šai palaišanai jau ir pagājuši. Izvēlieties jaunus.",
           "order": "Datumiem jābūt šādā secībā: apstiprināšana, filmēšana, augšupielāde.",
           "required": "Izvēlieties datumu."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Rāda partijas augšā portālā. Nekad nesūta pa e-pastu.",
           "summary": "Tiks nosūtīta {count} reklāma | Tiks nosūtītas reklāmas: {count}",
           "send": "Sūtīt",
-          "allHeld": "Katrs apstiprinātais darbs jau ir partijā"
+          "allHeld": "Katrs apstiprinātais darbs jau ir partijā",
+          "noneReady": "Nevienam scenārijam vēl nav apstiprinātas visas reklāmas."
         },
         "rail": {
           "title": "Klienta partijas",

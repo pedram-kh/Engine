@@ -2911,6 +2911,7 @@
           "film": "Filmi hiljemalt",
           "upload": "Lae üles hiljemalt",
           "past": "See kuupäev on minevikus.",
+          "usualPassed": "Sinu tavapärased kuupäevad on selle avalikustamise jaoks juba möödas. Vali uued.",
           "order": "Kuupäevad peavad olema selles järjekorras: kinnitamine, filmimine, üleslaadimine.",
           "required": "Vali kuupäev."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Kuvatakse portaalis partii ülaosas. Kunagi ei saadeta e-postiga.",
           "summary": "Saadetakse {count} reklaam | Saadetakse {count} reklaami",
           "send": "Saada",
-          "allHeld": "Kõik kinnitatud tööd on juba partiis"
+          "allHeld": "Kõik kinnitatud tööd on juba partiis",
+          "noneReady": "Ühelgi stsenaariumil pole veel kõik reklaamid heaks kiidetud."
         },
         "rail": {
           "title": "Kliendi partiid",

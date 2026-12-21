@@ -2911,6 +2911,7 @@
           "film": "Girare entro",
           "upload": "Caricare entro",
           "past": "Questa data è nel passato.",
+          "usualPassed": "Le tue date abituali sono già passate per questo go-live. Scegline di nuove.",
           "order": "Le date devono seguire quest’ordine: conferma, riprese, caricamento.",
           "required": "Scegli una data."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Mostrato in cima al lotto nel portale. Mai inviato per e-mail.",
           "summary": "Verrà inviato {count} annuncio | Verranno inviati {count} annunci",
           "send": "Invia",
-          "allHeld": "Ogni lavoro approvato è già in un lotto"
+          "allHeld": "Ogni lavoro approvato è già in un lotto",
+          "noneReady": "Nessuno script ha ancora tutti gli annunci approvati."
         },
         "rail": {
           "title": "Lotti del cliente",

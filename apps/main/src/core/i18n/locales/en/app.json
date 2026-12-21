@@ -2911,6 +2911,7 @@
           "film": "Film by",
           "upload": "Upload by",
           "past": "This date is in the past.",
+          "usualPassed": "Your usual dates have passed for this go-live. Choose new ones.",
           "order": "The dates must be in this order: acknowledge, film, upload.",
           "required": "Choose a date."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Shown at the top of the batch in the portal. Never sent by e-mail.",
           "summary": "{count} ad will be sent | {count} ads will be sent",
           "send": "Send",
-          "allHeld": "Every approved job is already in a batch"
+          "allHeld": "Every approved job is already in a batch",
+          "noneReady": "No script has all its ads approved yet."
         },
         "rail": {
           "title": "Client batches",

@@ -59,6 +59,8 @@
       "handoff_reminder_sent": "Data għal {campaign_name} hija għada.",
       "handoff_ack_overdue": "Jekk jogħġbok ikkonferma l-brief tiegħek għal {campaign_name}: id-data għaddiet.",
       "handoff_agency_alert": "Brief jeħtieġ l-attenzjoni tiegħek.",
+      "handoff_brief_acknowledged": "{creator_name} qara l-brief.",
+      "handoff_brief_acknowledged_unnamed": "Kreatur qara l-brief.",
       "handoff_footage_creator": "Il-filmati tiegħek għal {campaign_name} jeħtieġu l-attenzjoni tiegħek.",
       "editing_job_assigned": "Ingħatajt xogħol ta’ editjar.",
       "editing_job_unassigned": "Xogħol ta’ editjar tneħħa mingħandek.",

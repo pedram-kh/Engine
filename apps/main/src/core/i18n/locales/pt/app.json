@@ -2911,6 +2911,7 @@
           "film": "Gravar até",
           "upload": "Carregar até",
           "past": "Esta data já passou.",
+          "usualPassed": "As suas datas habituais já passaram para este lançamento. Escolha outras.",
           "order": "As datas têm de seguir esta ordem: confirmar, gravar, carregar.",
           "required": "Escolha uma data."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Mostrada no topo do lote no portal. Nunca enviada por e-mail.",
           "summary": "Será enviado {count} anúncio | Serão enviados {count} anúncios",
           "send": "Enviar",
-          "allHeld": "Todos os trabalhos aprovados já estão num lote"
+          "allHeld": "Todos os trabalhos aprovados já estão num lote",
+          "noneReady": "Nenhum guião tem ainda todos os anúncios aprovados."
         },
         "rail": {
           "title": "Lotes do cliente",

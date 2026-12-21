@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * PL-2.1 — a short list of lines typed by hand (a persona's drivers, goals, self-talk and barriers): one text
- * field per item, a remove button, an add button and a counter "3 of 6". The add button is off at the maximum, so a
+ * box per item, as tall as its text (staging walk B12; an item is still one paragraph: Enter adds no break and a pasted break is a space), a remove button, an add button and a counter "3 of 6". The add button is off at the maximum, so a
  * seventh item cannot be started. Blank items are dropped by the dialog on Save.
  */
 import { useI18n } from 'vue-i18n'
@@ -20,7 +20,7 @@ const { t } = useI18n()
 
 function setAt(i: number, value: string): void {
   const next = [...props.modelValue]
-  next[i] = value
+  next[i] = value.replace(/\r?\n/g, ' ')
   emit('update:modelValue', next)
 }
 function removeAt(i: number): void {
@@ -49,14 +49,17 @@ function lineError(v: string): string[] {
       </span>
     </legend>
     <div v-for="(item, i) in modelValue" :key="i" class="d-flex align-start ga-1 mb-2">
-      <v-text-field
+      <v-textarea
         :model-value="item"
+        rows="1"
+        auto-grow
         :aria-label="`${label} ${i + 1}`"
         variant="outlined"
         density="compact"
         hide-details="auto"
         :error-messages="lineError(item)"
         data-test="list-item"
+        @keydown.enter.prevent
         @update:model-value="(v: string) => setAt(i, v)"
       />
       <v-btn

@@ -2911,6 +2911,7 @@
           "film": "Filma senast",
           "upload": "Ladda upp senast",
           "past": "Datumet har redan passerat.",
+          "usualPassed": "Dina vanliga datum har redan passerat för den här lanseringen. Välj nya.",
           "order": "Datumen måste ligga i den här ordningen: bekräfta, filma, ladda upp.",
           "required": "Välj ett datum."
         },
@@ -3933,7 +3934,8 @@
           "noteHint": "Visas överst i paketet i portalen. Skickas aldrig via e-post.",
           "summary": "{count} annons skickas | {count} annonser skickas",
           "send": "Skicka",
-          "allHeld": "Alla godkända jobb finns redan i ett paket"
+          "allHeld": "Alla godkända jobb finns redan i ett paket",
+          "noneReady": "Inget manus har alla sina annonser godkända än."
         },
         "rail": {
           "title": "Kundpaket",
