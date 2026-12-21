@@ -202,6 +202,29 @@ describe('CreatorAssignmentDetailPage — an agency-edited offer (AH-118 C3)', (
   })
 })
 
+describe('CreatorAssignmentDetailPage — the Fee line on a campaign for a wave (tech-debt 227)', () => {
+  const NO_FEE = { agreed_fee_minor_units: null, agreed_fee_currency: null }
+  const WAVE = { wave_wording: true, wave_status: 'confirmed' } as const
+
+  it.each([
+    ['a wave, no fee stored: no line', { ...WAVE, ...NO_FEE }, false],
+    ['a wave, a fee was offered: the line stays', WAVE, true],
+    ['a normal campaign without a fee: as it was', NO_FEE, true],
+    ['a normal campaign with a fee: as it was', {}, true],
+  ])('%s', async (_label, attributes, shown) => {
+    vi.mocked(creatorAssignmentsApi.show).mockResolvedValue({
+      data: makeDetail('accepted', [], [], null, attributes),
+    })
+    const { wrapper } = await mountDetail()
+
+    expect(wrapper.text()).toContain('Acme')
+    expect(wrapper.text().includes('Fee:')).toBe(shown)
+    expect(wrapper.text().includes('Acme ·')).toBe(shown)
+    // The space after the dot too: the user guide's picture 07-10 showed "Acme ·Fee" (2026-12-21).
+    expect(wrapper.text().includes('Acme · Fee:')).toBe(shown)
+  })
+})
+
 describe('CreatorAssignmentDetailPage — fail-closed state-dependent actions', () => {
   it('renders the draft submit form for a producing assignment (only)', async () => {
     vi.mocked(creatorAssignmentsApi.show).mockResolvedValue({ data: makeDetail('producing') })

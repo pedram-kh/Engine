@@ -679,11 +679,13 @@
         "exclusivityConflict": "Konflikts",
         "exclusivityConflictTooltip": "Izvēlēts kampaņai {campaign}, kas bloķē pieteikumus šim zīmolam. Tu joprojām vari pieņemt.",
         "acceptedToast": "Piedāvājums nosūtīts {name}.",
+        "acceptedWaveToast": "{name} tagad ir kandidāts.",
         "rejectedToast": "{name} pieteikums ir slēgts.",
         "accept": {
           "action": "Apstiprināt",
           "title": "Apstiprināt {name}",
           "body": "Apstiprinot tiek nosūtīts parasts uzaicinājums ar tavu piedāvājumu. Autors to joprojām var pieņemt vai atteikt.",
+          "bodyWave": "Apstiprinot {name} kļūst par šīs kampaņas kandidātu. Pagaidām viņam par to nepaziņo. Viņš redzēs “Apstiprināts”, kad nosūtīsi briefu, vai “Nav izvēlēts”, ja izlemsi par labu citam.",
           "submit": "Nosūtīt piedāvājumu",
           "cancel": "Atcelt",
           "conflictBody": "{name} kampaņas laikā nav pieejams. Vai tomēr nosūtīt piedāvājumu?",

@@ -12,6 +12,7 @@ import { ApiError } from '@catalyst/api-client'
 import type { CampaignApplicationListItemResource } from '@catalyst/api-client'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createPinia, setActivePinia } from 'pinia'
 import { createI18n } from 'vue-i18n'
 import { createVuetify } from 'vuetify'
 import * as vuetifyComponents from 'vuetify/components'
@@ -27,6 +28,8 @@ vi.mock('../api/campaigns.api', () => ({
     offerAttachmentComplete: vi.fn(),
   },
 }))
+
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 
 import { campaignsApi } from '../api/campaigns.api'
 import AcceptApplicationDialog from './AcceptApplicationDialog.vue'
@@ -67,7 +70,10 @@ function refusal(code: string): ApiError {
   })
 }
 
-async function mountDialog(app: CampaignApplicationListItemResource = application) {
+async function mountDialog(
+  app: CampaignApplicationListItemResource = application,
+  extra: { forWave?: boolean } = {},
+) {
   const i18n = createI18n({
     legacy: false,
     locale: 'en',
@@ -85,6 +91,7 @@ async function mountDialog(app: CampaignApplicationListItemResource = applicatio
       campaignId: 'campaign-ulid',
       application: app,
       campaignCurrency: 'EUR',
+      ...extra,
     },
     global: { plugins: [i18n, vuetify] },
     attachTo: document.createElement('div'),
@@ -329,6 +336,102 @@ describe('AcceptApplicationDialog — brand exclusivity warning (AH-120)', () =>
     const wrapper = await mountDialog()
 
     expect(document.querySelector('[data-test="accept-application-exclusivity"]')).toBeNull()
+    wrapper.unmount()
+  })
+})
+
+describe('AcceptApplicationDialog — a campaign for a wave (tech-debt 223 and 227)', () => {
+  const words = enApp.app.campaigns.applications
+  const at = (id: string) => document.querySelector(`[data-test="accept-application-${id}"]`)
+
+  function handoff(on: boolean): void {
+    setActivePinia(createPinia())
+    useAuthStore().user = { attributes: { features: { handoff: on } } } as never
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+    vi.mocked(campaignsApi.acceptApplication).mockResolvedValue({} as never)
+  })
+
+  afterEach(() => {
+    setActivePinia(undefined)
+  })
+
+  it('flag on: no fee and no offer field, the sentence that says what happens, "Accept"', async () => {
+    handoff(true)
+    const wrapper = await mountDialog(application, { forWave: true })
+
+    expect(at('body')?.textContent?.trim()).toBe(
+      'Accepting makes Maria Lopez a candidate for this campaign. They are not told now. They are told "Confirmed" when you send the brief, or "Not selected" if you decide against them.',
+    )
+    expect(at('submit')?.textContent?.trim()).toBe('Accept')
+    expect(at('submit')?.classList.contains('v-btn--disabled')).toBe(false)
+    expect(at('form')).toBeNull()
+    expect(at('fee')).toBeNull()
+    wrapper.unmount()
+  })
+
+  it('flag on: sends no offer, and the message after it promises none', async () => {
+    handoff(true)
+    const wrapper = await mountDialog(application, { forWave: true })
+
+    submit()
+    await flushPromises()
+
+    expect(vi.mocked(campaignsApi.acceptApplication).mock.calls).toEqual([
+      ['agency-ulid', 'campaign-ulid', APPLICATION_ID, { acknowledged: false }],
+    ])
+    expect(wrapper.emitted('accepted')).toEqual([['Maria Lopez is now a candidate.']])
+    wrapper.unmount()
+  })
+
+  it('flag on: a fee error from the server has no field to stand under, so it is said in the box', async () => {
+    handoff(true)
+    vi.mocked(campaignsApi.acceptApplication).mockRejectedValue(
+      new ApiError({
+        status: 422,
+        code: 'validation.failed',
+        message: 'refused',
+        details: [
+          {
+            detail: 'The fee is required.',
+            source: { pointer: '/data/attributes/agreed_fee_minor_units' },
+          },
+        ] as never,
+      }),
+    )
+    const wrapper = await mountDialog(application, { forWave: true })
+
+    submit()
+    await flushPromises()
+
+    expect(at('refusal')?.textContent).toContain(words.refusal.generic)
+    expect(wrapper.emitted('accepted')).toBeFalsy()
+    wrapper.unmount()
+  })
+
+  it.each([
+    ['a campaign for a wave, flag off (the server stores the fee)', true, false],
+    ['a normal campaign, flag on', false, true],
+    ['a normal campaign, flag off', false, false],
+  ])('%s: the box is the normal one', async (_label, forWave, flag) => {
+    handoff(flag)
+    const wrapper = await mountDialog(application, { forWave })
+
+    expect(at('body')?.textContent?.trim()).toBe(words.accept.body)
+    expect(at('submit')?.textContent?.trim()).toBe('Send offer')
+    expect(at('submit')?.classList.contains('v-btn--disabled')).toBe(true)
+
+    await fillFee(500)
+    submit()
+    await flushPromises()
+
+    expect(vi.mocked(campaignsApi.acceptApplication).mock.calls[0]?.[3]).toMatchObject({
+      agreed_fee_minor_units: 50000,
+      agreed_fee_currency: 'EUR',
+    })
+    expect(wrapper.emitted('accepted')).toEqual([['Offer sent to Maria Lopez.']])
     wrapper.unmount()
   })
 })

@@ -47,7 +47,7 @@ import { useNativeLook } from '@/composables/useNativeLook'
 import CampaignStatusBanner from '../components/CampaignStatusBanner.vue'
 import CampaignStatusChip from '../components/CampaignStatusChip.vue'
 import { creatorAssignmentsApi } from '../assignments.api'
-import { assignmentStatusKey, isWaveRow, whenWave } from '../waveWording'
+import { assignmentStatusKey, isWaveRow, showsFee, whenWave } from '../waveWording'
 import CreatorAttachmentsBlock from '../components/CreatorAttachmentsBlock.vue'
 import RichBrief from '@/components/RichBrief.vue'
 import { roundStateColor, roundStateKey } from '@/modules/campaigns/draftRounds'
@@ -568,17 +568,20 @@ onMounted(() => {
       </header>
       <p class="text-body-2 text-medium-emphasis">
         <span v-if="assignment.attributes.campaign?.brand_name">
-          {{ assignment.attributes.campaign.brand_name }} ·
+          {{ assignment.attributes.campaign.brand_name
+          }}{{ showsFee(assignment.attributes) ? ' · ' : '' }}
         </span>
-        {{ t('creator.ui.assignments.fee') }}:
-        {{
-          formatMoney(
-            assignment.attributes.agreed_fee_minor_units,
-            assignment.attributes.agreed_fee_currency,
-          )
-        }}<span v-if="assignment.attributes.fee_per" data-testid="assignment-detail-fee-per">
-          / {{ assignment.attributes.fee_per }}</span
-        >
+        <template v-if="showsFee(assignment.attributes)">
+          {{ t('creator.ui.assignments.fee') }}:
+          {{
+            formatMoney(
+              assignment.attributes.agreed_fee_minor_units,
+              assignment.attributes.agreed_fee_currency,
+            )
+          }}<span v-if="assignment.attributes.fee_per" data-testid="assignment-detail-fee-per">
+            / {{ assignment.attributes.fee_per }}</span
+          >
+        </template>
       </p>
 
       <v-alert

@@ -110,7 +110,7 @@ function messageablePage(ids: string[], page = 1, lastPage = 1) {
 
 let router: Router
 
-async function mountColumn(canAct = true) {
+async function mountColumn(canAct = true, extra: { waveBoard?: boolean } = {}) {
   setActivePinia(createPinia())
   router = createRouter({
     history: createMemoryHistory(),
@@ -139,6 +139,7 @@ async function mountColumn(canAct = true) {
       campaignId: 'campaign-ulid',
       canAct,
       campaignCurrency: 'EUR',
+      ...extra,
     },
     global: {
       plugins: [i18n, vuetify, router],
@@ -264,6 +265,18 @@ describe('BoardApplicationsColumn — the pending working surface', () => {
     expect(dialog.props('application')).toMatchObject({ id: 'app-2' })
     wrapper.unmount()
   })
+
+  it.each([true, false])(
+    'tells the Accept box whether this is a wave board: %s',
+    async (waveBoard) => {
+      const wrapper = await mountColumn(true, { waveBoard })
+      await wrapper.find('[data-test="board-application-accept-app-1"]').trigger('click')
+
+      expect(wrapper.findComponent({ name: 'AcceptApplicationDialog' }).props('forWave')).toBe(
+        waveBoard,
+      )
+    },
+  )
 
   it('refetches BOTH surfaces after an accept — the list and the board (D4 motion)', async () => {
     const wrapper = await mountColumn()

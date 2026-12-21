@@ -679,11 +679,13 @@
         "exclusivityConflict": "Konflikt",
         "exclusivityConflictTooltip": "Für {campaign} ausgewählt, die Bewerbungen auf diese Marke blockiert. Du kannst trotzdem annehmen.",
         "acceptedToast": "Angebot an {name} gesendet.",
+        "acceptedWaveToast": "{name} ist jetzt Kandidat.",
         "rejectedToast": "Die Bewerbung von {name} wurde geschlossen.",
         "accept": {
           "action": "Annehmen",
           "title": "{name} annehmen",
           "body": "Beim Annehmen wird eine normale Einladung mit deinem Angebot gesendet. Der Creator kann sie weiterhin annehmen oder ablehnen.",
+          "bodyWave": "Mit dem Annehmen wird {name} Kandidat für diese Kampagne. Die Person wird jetzt nicht informiert. Sie erfährt „Bestätigt“, wenn du das Briefing sendest, oder „Nicht ausgewählt“, wenn du dich dagegen entscheidest.",
           "submit": "Angebot senden",
           "cancel": "Abbrechen",
           "conflictBody": "{name} ist während des Kampagnenzeitraums nicht verfügbar. Angebot trotzdem senden?",

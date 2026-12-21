@@ -66,6 +66,8 @@ const props = defineProps<{
   /** The execute tier (invite): accept and reject sit under one ability (Q4). */
   canAct: boolean
   campaignCurrency: string | null
+  /** The campaign is for a wave: the Accept box has its own words there. */
+  forWave?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -391,6 +393,7 @@ defineExpose({
       :campaign-id="campaignId"
       :application="acceptTarget"
       :campaign-currency="campaignCurrency"
+      :for-wave="forWave ?? false"
       @accepted="onAnswered"
     />
 

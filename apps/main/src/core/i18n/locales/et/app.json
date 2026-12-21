@@ -679,11 +679,13 @@
         "exclusivityConflict": "Konflikt",
         "exclusivityConflictTooltip": "Valitud kampaaniasse {campaign}, mis blokeerib kandideerimise sellele brändile. Saad siiski vastu võtta.",
         "acceptedToast": "Pakkumine saadeti loojale {name}.",
+        "acceptedWaveToast": "{name} on nüüd kandidaat.",
         "rejectedToast": "{name} kandideerimine on suletud.",
         "accept": {
           "action": "Võta vastu",
           "title": "Võta {name} vastu",
           "body": "Vastuvõtmine saadab tavapärase kutse koos sinu pakkumisega. Looja saab selle ikka vastu võtta või tagasi lükata.",
+          "bodyWave": "Vastuvõtmisel saab kasutajast {name} selle kampaania kandidaat. Praegu talle sellest ei teatata. Briifi saatmisel saab ta teate „Kinnitatud“ või, kui otsustad teisiti, „Ei osutunud valituks“.",
           "submit": "Saada pakkumine",
           "cancel": "Tühista",
           "conflictBody": "{name} ei ole kampaania perioodil saadaval. Kas saadame pakkumise siiski?",

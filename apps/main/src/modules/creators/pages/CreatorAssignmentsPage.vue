@@ -28,7 +28,7 @@ import { useNativeLook } from '@/composables/useNativeLook'
 
 import CampaignStatusChip from '../components/CampaignStatusChip.vue'
 import { creatorAssignmentsApi } from '../assignments.api'
-import { assignmentStatusKey, whenWave } from '../waveWording'
+import { assignmentStatusKey, showsFee, whenWave } from '../waveWording'
 
 const { t, locale } = useI18n()
 
@@ -190,7 +190,11 @@ onMounted(() => {
             </div>
 
             <dl class="assignment-card__panel" :data-testid="`creator-assignment-panel-${item.id}`">
-              <div class="assignment-card__row" :data-testid="`creator-assignment-fee-${item.id}`">
+              <div
+                v-if="showsFee(item.attributes)"
+                class="assignment-card__row"
+                :data-testid="`creator-assignment-fee-${item.id}`"
+              >
                 <dt>
                   <v-icon icon="mdi-currency-eur" size="15" />{{ t('creator.ui.assignments.fee') }}
                 </dt>
@@ -294,20 +298,23 @@ onMounted(() => {
               />
               <p class="assignment__meta">
                 <span v-if="item.attributes.campaign?.brand_name">
-                  {{ item.attributes.campaign.brand_name }} ·
+                  {{ item.attributes.campaign.brand_name
+                  }}{{ showsFee(item.attributes) ? ' · ' : '' }}
                 </span>
-                {{ t('creator.ui.assignments.fee') }}:
-                {{
-                  formatMoney(
-                    item.attributes.agreed_fee_minor_units,
-                    item.attributes.agreed_fee_currency,
-                  )
-                }}<span
-                  v-if="item.attributes.fee_per"
-                  :data-test="`creator-assignment-fee-per-${item.id}`"
-                >
-                  / {{ item.attributes.fee_per }}</span
-                >
+                <template v-if="showsFee(item.attributes)">
+                  {{ t('creator.ui.assignments.fee') }}:
+                  {{
+                    formatMoney(
+                      item.attributes.agreed_fee_minor_units,
+                      item.attributes.agreed_fee_currency,
+                    )
+                  }}<span
+                    v-if="item.attributes.fee_per"
+                    :data-test="`creator-assignment-fee-per-${item.id}`"
+                  >
+                    / {{ item.attributes.fee_per }}</span
+                  >
+                </template>
                 <span
                   v-if="
                     item.attributes.status === 'countered' &&

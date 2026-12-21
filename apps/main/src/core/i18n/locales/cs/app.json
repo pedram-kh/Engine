@@ -679,11 +679,13 @@
         "exclusivityConflict": "Konflikt",
         "exclusivityConflictTooltip": "Vybrán pro {campaign}, která blokuje přihlášky k této značce. Stále ho můžeš přijmout.",
         "acceptedToast": "Nabídka byla odeslána tvůrci {name}.",
+        "acceptedWaveToast": "{name} je teď kandidát.",
         "rejectedToast": "Přihláška od {name} byla uzavřena.",
         "accept": {
           "action": "Přijmout",
           "title": "Přijmout {name}",
           "body": "Přijetím odešleš standardní pozvánku se svou nabídkou. Tvůrce ji stále může přijmout nebo odmítnout.",
+          "bodyWave": "Přijetím se {name} stane kandidátem pro tuto kampaň. Teď se o tom nic nedozví. Až odešleš brief, uvidí „Potvrzeno“, nebo „Nevybráno“, pokud se rozhodneš jinak.",
           "submit": "Odeslat nabídku",
           "cancel": "Zrušit",
           "conflictBody": "{name} není v období kampaně dostupný. Odeslat nabídku i tak?",

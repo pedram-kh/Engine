@@ -1523,6 +1523,7 @@ const requirementRows = computed<RequirementRow[]>(() => {
             :campaign-id="ulid"
             :can-act="canInvite"
             :campaign-currency="campaign.attributes.budget_currency"
+            :for-wave="isForWave"
             @pending-total="(n) => (pendingApplications = n)"
             @answered="onApplicationAnswered"
           />

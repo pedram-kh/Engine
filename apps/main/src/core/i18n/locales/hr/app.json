@@ -679,11 +679,13 @@
         "exclusivityConflict": "Sukob",
         "exclusivityConflictTooltip": "Odabran za {campaign}, koja blokira prijave na ovaj brend. I dalje možeš prihvatiti.",
         "acceptedToast": "Ponuda poslana kreatoru {name}.",
+        "acceptedWaveToast": "{name} je sada kandidat.",
         "rejectedToast": "Prijava kreatora {name} je zatvorena.",
         "accept": {
           "action": "Prihvati",
           "title": "Prihvati {name}",
           "body": "Prihvaćanjem se šalje standardni poziv s tvojom ponudom. Kreator je još može prihvatiti ili odbiti.",
+          "bodyWave": "Prihvaćanjem {name} postaje kandidat za ovu kampanju. Sada o tome ne dobiva obavijest. Vidjet će „Potvrđen” kada pošalješ brief ili „Nije odabran” ako se odlučiš protiv.",
           "submit": "Pošalji ponudu",
           "cancel": "Otkažite",
           "conflictBody": "{name} nije dostupan tijekom trajanja kampanje. Želiš li ipak poslati ponudu?",

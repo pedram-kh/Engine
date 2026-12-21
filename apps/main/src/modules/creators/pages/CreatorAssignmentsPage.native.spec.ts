@@ -314,3 +314,30 @@ describe('invitations — the assignment-status pill keeps its width (AH-107, na
     )
   })
 })
+
+describe('the Fee line on a campaign for a wave (tech-debt 227)', () => {
+  const NO_FEE = { agreed_fee_minor_units: null, agreed_fee_currency: null, fee_per: null }
+  const WAVE = { wave_wording: true, wave_status: 'confirmed' } as const
+
+  it.each([
+    ['web', false],
+    ['native', true],
+  ])('%s: no line where no fee is stored; kept where one was offered', async (_l, native) => {
+    const wrapper = await mountIt(native, [
+      makeAssignment('APPLIED', 'accepted', { ...WAVE, ...NO_FEE }),
+      makeAssignment('OFFERED', 'accepted', WAVE),
+      makeAssignment('NORMAL', 'accepted', NO_FEE),
+    ])
+    const text = (id: string) => wrapper.find(`[data-testid="creator-assignment-${id}"]`).text()
+
+    expect(text('APPLIED')).toContain('Glow Labs')
+    expect(text('APPLIED')).not.toContain('Fee')
+    expect(text('APPLIED')).not.toContain('Glow Labs ·')
+    expect(text('OFFERED')).toContain('Fee')
+    expect(text('OFFERED')).toContain('€25.00')
+    // The web's one-line summary keeps the space after the dot (user guide 07-10, 2026-12-21).
+    expect(text('OFFERED').includes('Glow Labs · Fee:')).toBe(!native)
+    // A normal campaign's row is as it was, also without a fee.
+    expect(text('NORMAL')).toContain('Fee')
+  })
+})

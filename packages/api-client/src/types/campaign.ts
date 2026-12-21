@@ -1340,8 +1340,13 @@ export interface CampaignApplicationListResponse {
  * application's own creator, so a body creator_id is ignored server-side. Typed
  * off `InviteAssignmentPayload` so the two cannot drift — the same fee, currency
  * and attachment rules are validated by one shared server-side rule set.
+ *
+ * On a campaign for a wave with the hand-off on there is no offer: the server
+ * reads `acknowledged` only.
  */
-export type AcceptApplicationPayload = Omit<InviteAssignmentPayload, 'creator_id'>
+export type AcceptApplicationPayload =
+  | Omit<InviteAssignmentPayload, 'creator_id'>
+  | Pick<InviteAssignmentPayload, 'acknowledged'>
 
 /** POST `…/applications/{application}/reject` — no body, no reason (D4). */
 export type RejectApplicationPayload = Record<string, never>

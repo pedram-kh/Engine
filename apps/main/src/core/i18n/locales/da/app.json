@@ -679,11 +679,13 @@
         "exclusivityConflict": "Konflikt",
         "exclusivityConflictTooltip": "Valgt til {campaign}, som blokerer ansøgninger til dette brand. Du kan stadig acceptere.",
         "acceptedToast": "Tilbud sendt til {name}.",
+        "acceptedWaveToast": "{name} er nu kandidat.",
         "rejectedToast": "Ansøgningen fra {name} er lukket.",
         "accept": {
           "action": "Accepter",
           "title": "Accepter {name}",
           "body": "Når du accepterer, sendes en almindelig invitation med dit tilbud. Creatoren kan stadig acceptere eller afvise.",
+          "bodyWave": "Når du accepterer, bliver {name} kandidat til denne kampagne. Vedkommende får ikke besked nu. Beskeden er “Bekræftet”, når du sender briefet, eller “Ikke valgt”, hvis du vælger vedkommende fra.",
           "submit": "Send tilbud",
           "cancel": "Annuller",
           "conflictBody": "{name} er ikke tilgængelig i kampagneperioden. Send tilbuddet alligevel?",

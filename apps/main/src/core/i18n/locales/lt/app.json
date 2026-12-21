@@ -679,11 +679,13 @@
         "exclusivityConflict": "Konfliktas",
         "exclusivityConflictTooltip": "Pasirinktas kampanijai {campaign}, kuri blokuoja paraiškas į šį prekių ženklą. Vis tiek gali priimti.",
         "acceptedToast": "Pasiūlymas išsiųstas {name}.",
+        "acceptedWaveToast": "{name} dabar yra kandidatas.",
         "rejectedToast": "{name} paraiška uždaryta.",
         "accept": {
           "action": "Priimti",
           "title": "Priimti {name}",
           "body": "Priėmus išsiunčiamas standartinis pakvietimas su tavo pasiūlymu. Kūrėjas vis dar gali jį priimti arba atmesti.",
+          "bodyWave": "Priėmus paraišką, {name} tampa šios kampanijos kandidatu. Dabar apie tai nepranešama. Išsiuntus aprašą bus rodoma „Patvirtinta“, o jei nuspręsi nesirinkti – „Nepasirinkta“.",
           "submit": "Siųsti pasiūlymą",
           "cancel": "Atšaukti",
           "conflictBody": "{name} kampanijos laikotarpiu nepasiekiamas. Vis tiek siųsti pasiūlymą?",

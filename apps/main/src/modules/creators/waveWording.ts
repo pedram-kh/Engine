@@ -32,6 +32,15 @@ export function assignmentStatusKey(attributes: Attributes): string {
   return `app.campaigns.assignmentStatus.${attributes.status}`
 }
 
+/**
+ * Whether the creator's "Fee" line is drawn. A creator who APPLIED to a campaign for a wave was offered no fee (the server stores none), so
+ * the line would only read "Fee: —" (tech-debt 227). A fee that was really offered (an invite, a new offer) stays, and so does every
+ * row of a normal campaign.
+ */
+export function showsFee(attributes: Attributes): boolean {
+  return !(isWaveRow(attributes) && attributes.agreed_fee_minor_units === null)
+}
+
 /** Zero-or-one list (not a `v-if`), so a normal row's markup gains no node and no comment. */
 export function whenWave<T>(
   attributes: Attributes | null | undefined,

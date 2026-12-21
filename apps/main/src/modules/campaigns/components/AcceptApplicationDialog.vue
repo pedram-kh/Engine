@@ -19,16 +19,26 @@
  *     campaign. Surfaced as a message with the server's code, never swallowed:
  *     a dialog that closes silently on a refusal teaches the operator that the
  *     button does nothing.
+ *
+ * ── A campaign for a wave, hand-off flag on (tech-debt 223 and 227) ─────────
+ *
+ * Applying was the creator's yes: accepting makes a candidate who is told
+ * nothing, and the server neither asks for nor reads an offer
+ * (`AcceptApplicationRequest`, `WaveWording::applies`). So no offer form here,
+ * words of its own, and only `acknowledged` is sent. With the flag off the
+ * server takes the normal path and stores the fee, so the box is the normal one.
  */
 
 import { ApiError, extractFieldErrors } from '@catalyst/api-client'
 import type { CampaignApplicationListItemResource } from '@catalyst/api-client'
+import { getActivePinia } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { campaignsApi } from '../api/campaigns.api'
 import OfferFieldsForm from './OfferFieldsForm.vue'
 import { creatorLabel } from '@/core/creators/creatorLabel'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 
 type FeeField = 'agreed_fee_minor_units' | 'agreed_fee_currency'
 
@@ -38,6 +48,8 @@ const props = defineProps<{
   campaignId: string
   application: CampaignApplicationListItemResource | null
   campaignCurrency: string | null
+  /** The campaign is for a wave; the hand-off flag is read here, so both callers follow one rule. */
+  forWave?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -46,6 +58,12 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+
+const auth = getActivePinia() === undefined ? null : useAuthStore()
+/** The server's own rule: a campaign for a wave AND the hand-off on. */
+const noOffer = computed(
+  () => props.forWave === true && auth?.user?.attributes.features?.handoff === true,
+)
 
 const offerFields = ref<InstanceType<typeof OfferFieldsForm> | null>(null)
 const offerValid = ref(false)
@@ -67,7 +85,7 @@ const exclusivityWarning = computed(() => {
     campaign: attrs.exclusivity_conflict.name,
   })
 })
-const canSubmit = computed(() => offerValid.value && !submitting.value)
+const canSubmit = computed(() => (noOffer.value || offerValid.value) && !submitting.value)
 
 watch(
   () => props.modelValue,
@@ -115,7 +133,7 @@ async function send(acknowledged: boolean): Promise<void> {
   fieldErrors.value = {}
   refusal.value = null
 
-  const offer = await offerFields.value?.buildOffer()
+  const offer = noOffer.value ? {} : await offerFields.value?.buildOffer()
   if (offer === null || offer === undefined) {
     submitting.value = false
     return
@@ -126,7 +144,15 @@ async function send(acknowledged: boolean): Promise<void> {
       ...offer,
       acknowledged,
     })
-    emit('accepted', t('app.campaigns.applications.acceptedToast', { name: creatorName.value }))
+    emit(
+      'accepted',
+      t(
+        noOffer.value
+          ? 'app.campaigns.applications.acceptedWaveToast'
+          : 'app.campaigns.applications.acceptedToast',
+        { name: creatorName.value },
+      ),
+    )
     emit('update:modelValue', false)
   } catch (err) {
     if (err instanceof ApiError && err.status === 409) {
@@ -134,7 +160,8 @@ async function send(acknowledged: boolean): Promise<void> {
       conflictPrompt.value = true
     } else if (err instanceof ApiError && err.status === 422) {
       fieldErrors.value = extractFieldErrors<FeeField>(err)
-      if (Object.keys(fieldErrors.value).length === 0) {
+      // Without the form a fee error has no field to stand under, so it is said as a refusal.
+      if (noOffer.value || Object.keys(fieldErrors.value).length === 0) {
         refusal.value = refusalMessage(err)
       }
     } else {
@@ -165,7 +192,11 @@ function proceedWithConflict(): void {
 
       <v-card-text>
         <p class="text-body-2 text-medium-emphasis mb-3" data-test="accept-application-body">
-          {{ t('app.campaigns.applications.accept.body') }}
+          {{
+            noOffer
+              ? t('app.campaigns.applications.accept.bodyWave', { name: creatorName })
+              : t('app.campaigns.applications.accept.body')
+          }}
         </p>
 
         <v-alert
@@ -202,6 +233,7 @@ function proceedWithConflict(): void {
         </v-alert>
 
         <OfferFieldsForm
+          v-if="!noOffer"
           ref="offerFields"
           :agency-id="agencyId"
           :campaign-id="campaignId"
@@ -225,7 +257,7 @@ function proceedWithConflict(): void {
           data-test="accept-application-submit"
           @click="send(false)"
         >
-          {{ t('app.campaigns.applications.accept.submit') }}
+          {{ t(`app.campaigns.applications.accept.${noOffer ? 'action' : 'submit'}`) }}
         </v-btn>
       </v-card-actions>
     </v-card>

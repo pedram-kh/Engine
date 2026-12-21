@@ -679,11 +679,13 @@
         "exclusivityConflict": "Coimhlint",
         "exclusivityConflictTooltip": "Roghnaithe do {campaign}, a chuireann cosc ar iarratais ar an mbranda seo. Is féidir leat glacadh leis fós.",
         "acceptedToast": "Tairiscint seolta chuig {name}.",
+        "acceptedWaveToast": "Is iarrthóir é {name} anois.",
         "rejectedToast": "Dúnadh iarratas {name}.",
         "accept": {
           "action": "Glac leis",
           "title": "Glac le {name}",
           "body": "Seolann glacadh cuireadh caighdeánach le do thairiscint. Is féidir leis an gcruthaitheoir glacadh leis nó é a dhiúltú fós.",
+          "bodyWave": "Nuair a ghlacann tú leis an iarratas, bíonn {name} ina iarrthóir don fheachtas seo. Ní chuirtear in iúl dó anois é. Feicfidh sé “Deimhnithe” nuair a sheolann tú an brief, nó “Níor roghnaíodh” má shocraíonn tú gan é a roghnú.",
           "submit": "Seol an tairiscint",
           "cancel": "Cealaigh",
           "conflictBody": "Níl {name} ar fáil le linn tréimhse an fheachtais. An bhfuil fonn ort an tairiscint a sheoladh mar sin féin?",

@@ -325,6 +325,7 @@ onMounted(() => {
       :campaign-id="campaignId"
       :application="target"
       :campaign-currency="campaignCurrency"
+      :for-wave="waveBoard ?? false"
       @accepted="onAnswered"
     />
 

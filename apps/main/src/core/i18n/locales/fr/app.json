@@ -679,11 +679,13 @@
         "exclusivityConflict": "Conflit",
         "exclusivityConflictTooltip": "Sélectionné pour {campaign}, qui bloque les candidatures à cette marque. Tu peux quand même accepter.",
         "acceptedToast": "Offre envoyée à {name}.",
+        "acceptedWaveToast": "{name} est maintenant candidat.",
         "rejectedToast": "La candidature de {name} a été clôturée.",
         "accept": {
           "action": "Accepter",
           "title": "Accepter {name}",
           "body": "L'acceptation envoie une invitation standard avec votre offre. Le créateur peut toujours l'accepter ou la refuser.",
+          "bodyWave": "En acceptant, {name} devient candidat pour cette campagne. Aucun message ne lui est envoyé maintenant. Il verra « Confirmé » quand vous enverrez le brief, ou « Non retenu » si vous ne le choisissez pas.",
           "submit": "Envoyer l'offre",
           "cancel": "Annuler",
           "conflictBody": "{name} n'est pas disponible pendant la période de la campagne. Envoyer l'offre quand même ?",

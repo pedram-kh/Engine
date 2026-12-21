@@ -679,11 +679,13 @@
         "exclusivityConflict": "Conflict",
         "exclusivityConflictTooltip": "Selectat pentru {campaign}, care blochează aplicările la acest brand. Poți totuși accepta.",
         "acceptedToast": "Oferta a fost trimisă către {name}.",
+        "acceptedWaveToast": "{name} este acum candidat.",
         "rejectedToast": "Candidatura lui {name} a fost închisă.",
         "accept": {
           "action": "Acceptă",
           "title": "Acceptă {name}",
           "body": "Acceptarea trimite o invitație standard cu oferta ta. Creatorul o poate în continuare accepta sau refuza.",
+          "bodyWave": "Prin acceptare, {name} devine candidat pentru această campanie. Deocamdată nu este înștiințat. Va vedea „Confirmat” când trimiți brief-ul sau „Neselectat” dacă decizi să nu îl alegi.",
           "submit": "Trimite oferta",
           "cancel": "Anulați",
           "conflictBody": "{name} nu este disponibil în perioada campaniei. Trimiți oferta oricum?",

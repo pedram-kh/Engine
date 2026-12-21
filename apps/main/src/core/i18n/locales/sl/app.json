@@ -679,11 +679,13 @@
         "exclusivityConflict": "Konflikt",
         "exclusivityConflictTooltip": "Izbran za {campaign}, ki preprečuje prijave na to blagovno znamko. Še vedno lahko sprejmeš.",
         "acceptedToast": "Ponudba je bila poslana {name}.",
+        "acceptedWaveToast": "{name} je zdaj kandidat.",
         "rejectedToast": "Prijava {name} je zaprta.",
         "accept": {
           "action": "Sprejmi",
           "title": "Sprejmi {name}",
           "body": "S sprejemom se pošlje običajno vabilo s tvojo ponudbo. Ustvarjalec jo lahko še vedno sprejme ali zavrne.",
+          "bodyWave": "S sprejemom {name} postane kandidat za to kampanjo. Zdaj o tem ni obveščen. Videl bo »Potrjen«, ko pošlješ brief, ali »Ni izbran«, če se odločiš drugače.",
           "submit": "Pošlji ponudbo",
           "cancel": "Prekliči",
           "conflictBody": "{name} v času kampanje ni na voljo. Želiš ponudbo vseeno poslati?",

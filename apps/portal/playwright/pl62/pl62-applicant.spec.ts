@@ -34,6 +34,9 @@ const SHOTS = '/tmp/pl62/shots'
 const UNTOLD =
   'Katarína Nagy applied and has not been told yet. Sending the brief tells them they are confirmed.'
 
+const ACCEPT_WORDS =
+  'Accepting makes Katarína Nagy a candidate for this campaign. They are not told now. They are told "Confirmed" when you send the brief, or "Not selected" if you decide against them.'
+
 const agents: Record<string, Agent> = {}
 async function as(email: string): Promise<Agent> {
   agents[email] ??= await Agent.signIn(email)
@@ -134,11 +137,17 @@ test('the agency accepts Katarína’s application in the browser; she is not to
   const row = page.locator('[data-test^="applications-row-"]', { hasText: 'Katarína' })
   await expect(row).toHaveCount(1)
   await row.locator('[data-test^="applications-accept-"]').click()
-  // On a campaign for a wave the dialog still asks for a fee (tech-debt 223: its words promise an invitation, which is not sent).
-  await page.locator('[data-test="accept-application-fee"] input').fill('900')
+  // Tech-debt 223 and 227: on a campaign for a wave the box asks for no fee and says what happens.
+  await expect(page.locator('[data-test="accept-application-body"]')).toHaveText(ACCEPT_WORDS)
+  await expect(page.locator('[data-test="accept-application-form"]')).toHaveCount(0)
+  await expect(page.locator('[data-test="accept-application-submit"]')).toHaveText('Accept')
+  await snap(page, 'u0-accept-box-wave-1600.png')
+  const sent = page.waitForRequest((r) => r.method() === 'POST' && r.url().endsWith('/accept'))
   await page.locator('[data-test="accept-application-submit"]').click()
-  const warning = page.locator('[data-test="accept-availability-proceed"]')
-  if (await warning.isVisible().catch(() => false)) await warning.click()
+  expect((await sent).postDataJSON()).toEqual({ acknowledged: false })
+  await expect(page.locator('[data-test="applications-snackbar"]')).toContainText(
+    'Katarína Nagy is now a candidate.',
+  )
   await expect(
     page.locator('[data-test="accept-application-dialog"] .v-overlay__content'),
   ).toBeHidden()
@@ -296,7 +305,15 @@ test('after the send: Katarína sees "Confirmed" and opens the brief', async ({ 
     const [ctx, page] = await ctxFor(browser, kat, width)
     await page.goto(`${MAIN}/creator/assignments/${row!.id}`)
     await expect(page.locator('[data-testid="assignment-detail-wave-confirmed"]')).toBeVisible()
+    // She applied, so no fee was offered: no "Fee" line on her page or in her list (tech-debt 227).
+    await expect(page.locator('body')).toContainText('Bolt Food')
+    expect(await page.locator('body').innerText()).not.toMatch(/\bFee\b/)
     await snap(page, `u6-creator-confirmed-${width}.png`)
+    await page.goto(`${MAIN}/creator/assignments`)
+    const mine = page.locator(`[data-testid="creator-assignment-${row!.id}"]`)
+    await expect(mine).toContainText('Bolt Food')
+    expect(await mine.innerText()).not.toMatch(/\bFee\b/)
+    await snap(page, `u6-creator-list-${width}.png`)
     await page.goto(`${MAIN}/creator/assignments/${row!.id}/brief`)
     await expect(page.locator('[data-testid="creator-brief-title"]')).toBeVisible()
     await snap(page, `u6-creator-brief-${width}.png`)

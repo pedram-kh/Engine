@@ -679,11 +679,13 @@
         "exclusivityConflict": "Ristiriita",
         "exclusivityConflictTooltip": "Valittu kampanjaan {campaign}, joka estää hakemukset tähän brändiin. Voit silti hyväksyä.",
         "acceptedToast": "Tarjous lähetettiin tekijälle {name}.",
+        "acceptedWaveToast": "{name} on nyt ehdokas.",
         "rejectedToast": "Hakemus tekijältä {name} on suljettu.",
         "accept": {
           "action": "Hyväksy",
           "title": "Hyväksy {name}",
           "body": "Hyväksyminen lähettää tavallisen kutsun tarjouksesi kanssa. Tekijä voi edelleen hyväksyä sen tai hylätä sen.",
+          "bodyWave": "Kun hyväksyt, käyttäjästä {name} tulee ehdokas tähän kampanjaan. Hänelle ei kerrota siitä nyt. Hän näkee tilan ”Vahvistettu”, kun lähetät briefin, tai ”Ei valittu”, jos et valitse häntä.",
           "submit": "Lähetä tarjous",
           "cancel": "Peruuta",
           "conflictBody": "{name} ei ole käytettävissä kampanjan aikana. Lähetetäänkö tarjous silti?",

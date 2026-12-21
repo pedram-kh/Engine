@@ -679,11 +679,13 @@
         "exclusivityConflict": "Konflitt",
         "exclusivityConflictTooltip": "Magħżul għal {campaign}, li timblokka applikazzjonijiet għal dan il-brand. Xorta tista' taċċetta.",
         "acceptedToast": "L-offerta ntbagħtet lil {name}.",
+        "acceptedWaveToast": "{name} issa kandidat.",
         "rejectedToast": "L-applikazzjoni ta' {name} ingħalqet.",
         "accept": {
           "action": "Aċċetta",
           "title": "Aċċetta {name}",
           "body": "L-aċċettazzjoni tibgħat stedina standard bl-offerta tiegħek. Il-kreatur xorta jista' jaċċettaha jew jirrifjutaha.",
+          "bodyWave": "Meta taċċetta, {name} isir kandidat għal din il-kampanja. Bħalissa ma jiġix infurmat. Jara “Ikkonfermat” meta tibgħat il-brief, jew “Ma ntgħażilx” jekk tiddeċiedi li ma tagħżlux.",
           "submit": "Ibgħat l-offerta",
           "cancel": "Ikkanċella",
           "conflictBody": "{name} mhux disponibbli matul il-perjodu tal-kampanja. Tibgħat l-offerta xorta?",

@@ -679,11 +679,13 @@
         "exclusivityConflict": "Ütközés",
         "exclusivityConflictTooltip": "Kiválasztva ide: {campaign}, amely tiltja a jelentkezést erre a márkára. Elfogadhatod így is.",
         "acceptedToast": "Ajánlat elküldve {name} részére.",
+        "acceptedWaveToast": "{name} mostantól jelölt.",
         "rejectedToast": "{name} jelentkezését lezártuk.",
         "accept": {
           "action": "Elfogadás",
           "title": "{name} elfogadása",
           "body": "Az elfogadás egy szokásos meghívót küld az ajánlatoddal. Az alkotó továbbra is elfogadhatja vagy elutasíthatja.",
+          "bodyWave": "Az elfogadással {name} jelölt lesz ebben a kampányban. Most nem kap értesítést. A „Visszaigazolva” állapotot látja, amikor elküldöd a briefet, vagy a „Nem választották” állapotot, ha mégsem őt választod.",
           "submit": "Ajánlat küldése",
           "cancel": "Mégse",
           "conflictBody": "{name} nem elérhető a kampány időszakában. Elküldjük mégis az ajánlatot?",

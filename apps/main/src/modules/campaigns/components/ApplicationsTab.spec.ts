@@ -38,6 +38,7 @@ import { relationshipMessagingApi } from '@/modules/messaging/api/relationshipMe
 
 import { campaignsApi } from '../api/campaigns.api'
 import { MAX_PAGES } from '@/modules/agency/composables/useMessageableCreatorIds'
+import AcceptApplicationDialog from './AcceptApplicationDialog.vue'
 import ApplicationsTab from './ApplicationsTab.vue'
 
 const CREATOR_ULID = '01CREATORULIDXXXXXXXXXXXXX'
@@ -93,7 +94,7 @@ function messageablePage(ids: string[], page = 1, lastPage = 1) {
 
 let router: Router
 
-async function mountTab(canAct = true) {
+async function mountTab(canAct = true, extra: { forWave?: boolean } = {}) {
   router = createRouter({
     history: createMemoryHistory(),
     routes: [
@@ -123,6 +124,7 @@ async function mountTab(canAct = true) {
       campaignId: 'campaign-ulid',
       canAct,
       campaignCurrency: 'EUR',
+      ...extra,
     },
     global: {
       plugins: [i18n, vuetify, router],
@@ -282,6 +284,20 @@ describe('ApplicationsTab', () => {
     expect(wrapper.emitted('answered')).toBeFalsy()
     wrapper.unmount()
   })
+
+  it.each([true, false])(
+    'tells the Accept box whether the campaign is for a wave: %s',
+    async (forWave) => {
+      vi.mocked(campaignsApi.listApplications).mockResolvedValue(listResponse([makeRow()]))
+      const wrapper = await mountTab(true, { forWave })
+
+      await wrapper.find(`[data-test="applications-accept-${PENDING_ID}"]`).trigger('click')
+      await flushPromises()
+
+      expect(wrapper.findComponent(AcceptApplicationDialog).props('forWave')).toBe(forWave)
+      wrapper.unmount()
+    },
+  )
 
   it('opens the accept dialog mounted only on demand', async () => {
     const wrapper = await mountTab()
