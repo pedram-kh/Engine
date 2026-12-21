@@ -90,7 +90,8 @@ it('the Send dialog opens with empty dates, a send without them is refused, and 
         ->assertJsonPath('data.dates.film_due_on', '')->assertJsonPath('data.dates.upload_due_on', '')
         ->assertJsonPath('data.blocked', null)->assertJsonPath('data.warnings', []);
 
-    F::as($w['admin'])->postJson(F::url($w, $w['slot']), [])->assertStatus(422)->assertJsonPath('errors.0.code', 'handoff.date_in_the_past');
+    F::as($w['admin'])->postJson(F::url($w, $w['slot']), [])->assertStatus(422)->assertJsonPath('errors.0.code', 'handoff.date_in_the_past')
+        ->assertJsonPath('errors.0.title', 'The usual dates have passed for this go-live. Please choose new ones.');
     expect(HandoffBrief::query()->withoutGlobalScopes()->count())->toBe(0);
 
     F::as($w['admin'])->postJson(F::url($w, $w['slot']), ['ack_due_on' => b3Day(1), 'film_due_on' => b3Day(4), 'upload_due_on' => b3Day(6)])->assertCreated();

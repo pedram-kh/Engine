@@ -16,6 +16,7 @@ import type {
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { ref } from 'vue'
 import { createI18n } from 'vue-i18n'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { createVuetify } from 'vuetify'
@@ -58,6 +59,7 @@ vi.mock('@/modules/strategy/composables/useAuthenticatedImage', () => ({
 
 import { creatorBriefApi } from '../briefs.api'
 import { creatorFootageApi } from '../footage/footage.api'
+import { useCreatorFootage } from '../footage/useCreatorFootage'
 import { pickExtras, pickFootage } from '../footage/footagePicker'
 import CreatorBriefPage from './CreatorBriefPage.vue'
 
@@ -1317,6 +1319,29 @@ describe('the page follows the agency while it is open (staging walk B10)', () =
     expect(q('creator-brief-error')).toBeNull()
     expect(q('creator-footage-error')).toBeNull()
     expect(q('creator-footage-submitted')).not.toBeNull()
+  })
+
+  it('a silent read that started before a save never puts the older words back', async () => {
+    const row = (said: string | null) =>
+      footage({ state: 'in_progress' }, [fslot('s1', { state: 'uploaded', clip, said_text: said })])
+    vi.mocked(creatorFootageApi.show).mockResolvedValueOnce(row('Old words'))
+    vi.mocked(creatorFootageApi.say).mockResolvedValue(undefined as never)
+    const f = useCreatorFootage(ref('a1'))
+    await f.load()
+    expect(f.footage.value?.slots[0]?.said_text).toBe('Old words')
+
+    let answer!: (v: CreatorFootage) => void
+    vi.mocked(creatorFootageApi.show).mockReturnValueOnce(new Promise((r) => (answer = r)))
+    const reading = f.refresh()
+    await f.say('s1', 'New words')
+    answer(row('Old words'))
+    await reading
+    expect(f.footage.value?.slots[0]?.said_text).toBe('New words')
+
+    // Control: with nothing saved meanwhile the same read does take over.
+    vi.mocked(creatorFootageApi.show).mockResolvedValueOnce(row('From another phone'))
+    await f.refresh()
+    expect(f.footage.value?.slots[0]?.said_text).toBe('From another phone')
   })
 
   it('words typed and not saved yet stay when the page reads again', async () => {
