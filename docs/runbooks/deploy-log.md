@@ -31,6 +31,14 @@ Every change to a server adds an entry below AND updates this table in the same 
 
 2026-12-07: the colleague added the SPA fallback by hand on the three staging sites (his statement); the same rule ships in the build from the next deploy.
 
+## 2026-12-21 · Staging: the storage address style changed (one API setting, no deploy) — MOHAMMAD'S CHANGE, RELAYED BY PEDRAM
+
+- **What:** Mohammad changed one staging setting, the style of the storage address (the bucket's name in the host or in the path). Relayed by Pedram on 2026-12-21; the day and hour of the change were not given. **Not read by us.** The setting's name was not given either; in the code it is most likely `AWS_USE_PATH_STYLE_ENDPOINT` (`apps/api/config/filesystems.php:60` and `:144`): inferred, not confirmed. Value: not asked, not recorded.
+- **Why:** the portal's security headers allow one storage address. The API signed links for the other style, so the browser blocked them.
+- **Result, as reported by Pedram:** video playback in the portal and client uploads work on staging since then.
+- **Commit, migrations, flags:** none changed. Staging stays at the commits in the table above.
+- **Keep in mind:** the API's address style and the portal's allowed storage address (`CATALYST_PORTAL_STORAGE_ORIGIN`, set when the portal is built) must match. A deploy-time check is built on `pl` and not deployed yet: `php artisan portal:check-storage-origin` (`../reviews/staging-walk-build-plan.md`, B5).
+
 ## 2026-12-17 · Staging: fix 1 (the brief for an applicant not told yet) and AH-124 (branch `pl`, web only) — DEPLOYED, AS REPORTED BY PEDRAM 2026-12-20; NOT WALKED YET
 
 - **Status: deployed at `d21b27a7`, web apps only, as reported by Pedram on 2026-12-20, relayed from the colleague.** The colleague's whole reply was the one word "done". **NOT RECEIVED:** the commit both builds were made from; that both builds and both deploys finished; what the private-window check showed on the colleague's side. The day and hour of the deploy were not given either. Not read by us.

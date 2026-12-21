@@ -2084,3 +2084,30 @@ Behind `ai_enabled`, and `creators_scripts_enabled` for scripts; both off means 
 - The deploy needs the API as well as the agency/creator web app; the admin app and the portal need nothing for it.
 - Two new texts in 24 languages, 23 of them machine-written and not read by a native speaker.
 - Staging: together with the next build, in one deploy (Pedram, 2026-12-21). No message of its own.
+
+### One build from Pedram's staging walk (rulings of 2026-12-21; on branch `pl`; not pushed, not merged, not deployed)
+
+Pedram walked the whole Production Line on staging on 20 and 21 December. The path works from end to end; he found faults and unclear places. All of them are one build in four parts and one staging deploy, together with the three small fixes above. Plan and item-by-item rulings: `staging-walk-build-plan.md`. Break-reverts: `staging-walk-break-reverts.md`.
+
+**Rulings (Pedram, 2026-12-21):**
+
+- **No concept gate.** No step is locked by concepts; the ruling of 2026-11-21 stands. A market with no concept opens the Scripts step and says "Add a concept first".
+- **A script has exactly one concept, and it is required.** It is picked when the script is added. An older script without one can be read and edited, but not sent to the client until a concept is picked. The concept need not be approved. The first one may be picked in any status; it can be changed only while the script is Draft. A version sent to the client keeps the concept it was sent with.
+- **The client sees "Concept: <title>" only when the client has a sent copy of that concept,** with that copy's title; otherwise no concept line at all. Sending a script whose concept the client was not sent warns and does not block.
+- **Editing jobs wait for the agency.** A job made when footage is approved is held; no editor sees it until an admin or a manager releases it to the pool or assigns an editor. Jobs already in the pool or claimed stay as they are.
+- **The user guide is paused.** What changes is listed in `staging-walk-guide-changes.md`.
+- **The phone app** (build 8) is prepared after the staging deploy. Nothing goes to TestFlight without Pedram's word.
+
+**Part 1, faults (B2 to B13): built 2026-12-21, waiting for "continue".** PROD-DATA RISK: NONE.
+
+- Two walk questions answered: the agency's bell for an acknowledged brief never existed, it was not lost (B11, built now, bell only, no mail); "Send to client" with nothing ready opened a dialog in which nothing could be picked, and the server refuses as well (B9).
+- Found while building and fixed with B6: the client's own comment box in the questionnaire had the same missing colours as the agency's.
+- `NotificationCenter.vue` is on the list of frozen shared parts; it now passes the notice's data to its text, and the frozen hash was changed with the reason beside it.
+
+**Merge checklist, added by Part 1:**
+
+- The API and all web apps except admin. No migration, flag, setting, worker or scheduled job.
+- **After every deploy of the API or the portal, one new read-only command:** `php artisan portal:check-storage-origin`. It prints the storage origin the API signs for and OK or NOT OK for uploads, pictures and video; never a signed address.
+- Nine new texts in 24 languages, 23 of them machine-written and not read by a native speaker.
+- The browser spec `apps/main/playwright/sw1` runs locally only (`playwright.sw1.config.ts`).
+- Tech-debt rows 230 to 232.
