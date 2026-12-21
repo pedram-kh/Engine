@@ -2182,4 +2182,13 @@ Pedram walked the whole Production Line on staging on 20 and 21 December. The pa
 - New texts in 24 languages, 23 of them machine-written and not read by a native speaker.
 - The browser story `apps/main/playwright/sw1/sw1-release.spec.ts` runs locally only.
 - The walk and guide seeders release their jobs, so their worlds look as before.
-- Tech-debt row 235 closed, row 236 open.
+- Tech-debt row 235 closed; rows 236, 237 and 238 open.
+
+**Checked locally for the whole build, 2026-12-21, one test run at a time** (at `ec94db95`; only records changed after it). CI has not run on these commits.
+
+- Server, SQLite, whole folders: Editing, Strategy, Portal, Ai, Audit, Erasure, Tenancy, Waves, Boards, Notifications, Creators, Agencies, Campaigns, Console, Core, Database, Mail, TestHelpers and the unit tests: green. **Not run here** (CI runs them): the folders Admin, Brands, Identity, Messaging, TalentPools, TrackedJobs.
+- Server, PostgreSQL 17, by file: the 44 required files, the 39 other test files this build changed, and 23 lock, race and schema files: green. PostgreSQL 16: only the migration rehearsals.
+- Web: agency app i18n, strategy, editing, boards, waves, settings, notifications, creators (3109 tests); portal 339; client-view 194; api-client 284; admin architecture 120: green. Types and lint of the agency app, the portal and (types only) client-view, formatting, PHPStan and Pint: clean.
+- Browser, each file alone on its own database: 7 general specs of the agency app, its PL-7.1 (5 files), 7.2, 7.3, 8, 8X, 9.1 (2) and 9.2 (2) stories, the 4 stories of this build, and the portal's general spec with its 8 stories: green. PL-7.2 failed once while its data was being made, because the throwaway storage was still starting; it passed with the storage ready.
+- Pictures: the 112 re-taken for Parts 1 to 3 and the 20 of Part 4 were read one by one. Nothing broken by this build. Found, all older: rows 237 and 238. Three pictures do not show their subject because it is below the edge (`p2-client-line-390`, `b10-refilm-390`, `c14-cards-390`); the tests check it.
+- The message for the staging deploy, the walk list and the list for phone build 8: `staging-walk-deploy-and-walk.md`.
