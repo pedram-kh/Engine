@@ -183,3 +183,49 @@ Each was broken alone, its test file run, and the file restored; `git status` wa
 - S24 (a decline lets a kept clip go) could never happen: a creator cannot decline once footage is submitted, and a clip is kept only after that. The line was removed, a test pins the refusal, and no record says any more that a decline removes a kept clip.
 
 The new test for S27 was red on PostgreSQL at first: it set the date an applicant was told without its reason, which the database refuses. The test was wrong, not the product.
+
+## Part 4: editing jobs wait for the agency, and row 235 (2026-12-21)
+
+Each line: the rule, where it was broken, what it did then, and the test that went red. Every file was restored and checked with `git diff`.
+
+| #   | Rule                                                  | File                      | Broken to            | Red in                                           |
+| --- | ----------------------------------------------------- | ------------------------- | -------------------- | ------------------------------------------------ |
+| R1  | A picture's file goes only after its row is deleted   | `ConceptImageService.php` | Deleted at once      | `ConceptImageTest.php`                           |
+| R2  | A file a sent version still holds is kept             | `ConceptImageService.php` | Deleted too          | `ConceptImageTest.php`                           |
+| R3  | The delete waits behind a send of the concept         | `ConceptImageService.php` | No lock              | `ScriptsPostgresTest.php` (PostgreSQL)           |
+| D1  | A new job is held                                     | `EditingJobs.php`         | Never held           | `EditingHoldTest.php`                            |
+| D2  | A held job is not in the pool (one job)               | `EditingJobs.php`         | It is                | `EditingHoldTest.php`                            |
+| D3  | ... nor in the pool's list and counts                 | `EditingJobs.php`         | It is                | `EditingHoldTest.php`                            |
+| D4  | A job that waits for a new clip cannot be released    | `EditingJobs.php`         | It can               | `EditingHoldTest.php`                            |
+| D5  | Assigning an editor ends the hold                     | `EditingAssignments.php`  | It does not          | `EditingHoldTest.php`                            |
+| D6  | A job is released once                                | `EditingAssignments.php`  | Again and again      | `EditingHoldTest.php`                            |
+| D7  | An unknown job refuses "Release all" as a whole       | `EditingAssignments.php`  | Left out silently    | `EditingHoldTest.php`                            |
+| D8  | A release leaves an audit row                         | `EditingAssignments.php`  | None                 | `EditingHoldTest.php`                            |
+| D9  | The editors are told at the release                   | `EditingAssignments.php`  | Nobody is            | `EditingHoldTest.php`                            |
+| D10 | No held job in the numbers an editor sees             | `EditingAdReader.php`     | Counted              | `EditingHoldTest.php`                            |
+| D11 | The bell names a job of the pool, never a held one    | `EditingNotifier.php`     | Any job              | `EditingHoldTest.php`                            |
+| D12 | The cards say "held"                                  | `EditingHandoffState.php` | No such word         | `EditingHoldTest.php`                            |
+| D13 | The held jobs come first                              | `EditingJobReader.php`    | By due day only      | `EditingHoldTest.php`                            |
+| D14 | "Release all" waits behind an assignment              | `EditingAssignments.php`  | No lock              | `StagingWalkHoldLockProofsTest.php` (PostgreSQL) |
+| D15 | A release with an old page is refused                 | `EditingAssignments.php`  | Not checked          | `EditingHoldTest.php`                            |
+| D16 | Progress asks for the release                         | `WaveProgressPicture.php` | No line              | `EditingHoldTest.php`                            |
+| D17 | ... and does not call a held job the editor's work    | `WaveProgressPicture.php` | It does              | `EditingHoldTest.php`                            |
+| D18 | The release routes are behind the editor's wall       | `EditorWall.php`          | Open to editors      | `tests/Feature/Tenancy/EditorWall`               |
+| W1  | A held job is not in the table too                    | `WaveEditingPage.vue`     | In both              | `WaveEditingPage.spec.ts`                        |
+| W2  | Empty settings: a warning first                       | `HeldJobs.vue`            | None                 | `WaveEditingPage.spec.ts`                        |
+| W3  | "Release all" sends only what can go                  | `HeldJobs.vue`            | All                  | `WaveEditingPage.spec.ts`                        |
+| W4  | Staff cannot press Release                            | `HeldJobs.vue`            | They can             | `WaveEditingPage.spec.ts`                        |
+| W5  | The page knows the settings, also after a save        | `WaveEditingSpecCard.vue` | It does not          | `WaveEditingPage.spec.ts`                        |
+| W6  | What "empty" means: any text fills them in            | `jobView.ts`              | Texts ignored        | `jobView.spec.ts`                                |
+| W7  | "Waiting for release" on card and script              | `handoffLogic.ts`         | "In the open pool"   | `ScriptHandoffPanel.spec.ts`                     |
+| W8  | Own words when somebody was faster                    | `editingErrors.ts`        | The general sentence | `WaveEditingPage.spec.ts`                        |
+| W9  | The job window says it is held, only then             | `EditingJobPanel.vue`     | Always               | `WaveEditingPage.spec.ts`                        |
+| B1  | "Fill in the settings" scrolls there                  | `HeldJobs.vue`            | Scrolls too early    | `sw1-release.spec.ts` (browser)                  |
+| B2  | The job window's close button is inside it on a phone | `EditingJobPanel.vue`     | Outside              | `sw1-release.spec.ts` (browser)                  |
+| B3  | One colour behind the client's "Language" label       | `LanguageSwitch.vue`      | Two                  | `sw1-release.spec.ts` (browser)                  |
+
+**What the breaks found.**
+
+- R3 stayed green in its first form: the tracker takes the wave's lock already, so taking it a second time changes nothing. The line above is the real break.
+- D17 and D18 were run three times. The first time the test files were named wrongly, so nothing was tested. The second time both stayed green: D17 was aimed at a test that does not look at it (another does), and D18 only renamed a route, which the wall refuses anyway. The lines above are the right ones.
+- **Two older tests were red since Part 3 and that was missed then:** `EditingFlagOffTest` and `EditingAdAccessTest`. Both compare the answer with editing on and off, and C10 added a word to the "on" answer. Only a part of the Editing folder was run for Part 3. They now allow that one word and nothing else.

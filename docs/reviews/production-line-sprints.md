@@ -2137,7 +2137,7 @@ Pedram walked the whole Production Line on staging on 20 and 21 December. The pa
 
 **After the approval of Part 2 (2026-12-21):** row 233 (a concept keeps its pictures unless it is deleted) and row 234 (one "Concept" box in the Brief) are fixed. Checked by a test: an APPROVED script that gets its first concept keeps the client's approval, its approved version is the same row byte for byte, and the brief goes out as the client approved it, so without "The idea" until a newer version is approved.
 
-**Part 3, clearer screens (C1 to C15 and the due-days label): built 2026-12-21, not yet approved.** PROD-DATA RISK: ⚠️ one new table and two new empty columns; no existing row is changed by the deploy. From then on, a clip the agency asked to re-film is kept for a while instead of deleted at once (Q12). Rehearsal and lock times: `staging-walk-part-3-migrations.md`.
+**Part 3, clearer screens (C1 to C15 and the due-days label): built and approved 2026-12-21.** PROD-DATA RISK: ⚠️ one new table and two new empty columns; no existing row is changed by the deploy. From then on, a clip the agency asked to re-film is kept for a while instead of deleted at once (Q12). Rehearsal and lock times: `staging-walk-part-3-migrations.md`.
 
 - **C7, what existed:** Submit sent the footage at once; it asked only when B-roll was missing, and then a small line said it was sent. Now it always asks and ends on a screen of its own. After a re-film it says "Send N new clips?".
 - **C9, how a kept clip goes:** when the new clip is approved, when a newer clip of the same file is asked again, when its block leaves the brief, or when the creator's account is erased. Each marks the row; the sweep that runs every 15 minutes deletes the file. A creator cannot decline once footage is submitted, so a decline never meets a kept clip. The agency's note stays on the row, as the note on the file itself does.
@@ -2159,3 +2159,27 @@ Pedram walked the whole Production Line on staging on 20 and 21 December. The pa
 - No new tech-debt row; 235 stays open.
 
 **Checked locally for Part 3:** the changed server folders, Audit, Erasure and Tenancy on SQLite; Audit, Erasure, Tenancy and the new tests on PostgreSQL 17, by file; the unit tests of every changed folder and all language checks; every browser suite of the build, one at a time, and `sw1` (32 checks). One older check, "reorder" in `pl32b-scripts`, was red by chance once: it reloaded the page while the second move could still be on its way. It now waits for the save and passed 12 times in a row. `AiScripts.spec.ts` was red after the "Concept" box of row 234 and that was missed at the time, because only two test groups were run after that change; the pinned number was brought up to date with the reason.
+
+**Part 4, editing jobs wait for the agency: built 2026-12-21, not yet approved.** PROD-DATA RISK: ⚠️ three new empty columns on `editing_jobs`; no row changed. Rehearsal and lock times: `staging-walk-part-4-migration.md`.
+
+- **A job made after the deploy is held.** No editor learns of it on any route, in a count or in a bell: its address answers like one that does not exist. Jobs that exist at the deploy have no mark and stay in the pool or with their editor.
+- **Release** (admin, manager) puts it in the pool, and only then the editors are told. **Assign** gives it out with the same write. **Release all** gives out the jobs that are on the screen; one that somebody gave out meanwhile is passed over and counted. All are audited.
+- **Once released it stays released** (Q13): given back, unassigned or filmed again, it goes to the pool as before. A held job whose clip is being filmed again stays held and cannot be released until the new clip is approved.
+- **"Empty settings"** means: no length, no subtitles, placement or end card, and only the 9:16 every wave starts with. The due days alone count as empty. The warning can be passed. Assigning an editor does not warn.
+- **Progress** has a line of its own for held jobs; "has no editor yet" stays for jobs in the pool. No bell for held jobs (Q14).
+- C10 is finished: "Waiting for release" on the creator card, the script and the board card.
+- Row 235 (one picture of a concept: its file goes only after its record) is closed. The same order in the pictures of a script is row 236, not touched.
+- The "Language" label in the client's header, and the job window's close button that stood outside the window on a phone, are fixed.
+- **Part 3 had broken two server tests, and that was missed then** (`EditingFlagOffTest`, `EditingAdAccessTest`). Details in `staging-walk-break-reverts.md`, Part 4.
+- No design frame exists for the new section.
+
+**Merge checklist, added by Part 4:**
+
+- One migration: `2026_12_21_101400_add_hold_to_editing_jobs_table`. Run it before the new code serves requests. No flag, setting, worker or scheduled job.
+- The API and the agency and creator app go together: with the old app nobody could release a job. The portal carries the label.
+- **Tell the agency's admins and managers:** after the deploy a new job reaches no editor by itself.
+- Rolling back the migration puts every held job in the pool at once.
+- New texts in 24 languages, 23 of them machine-written and not read by a native speaker.
+- The browser story `apps/main/playwright/sw1/sw1-release.spec.ts` runs locally only.
+- The walk and guide seeders release their jobs, so their worlds look as before.
+- Tech-debt row 235 closed, row 236 open.
