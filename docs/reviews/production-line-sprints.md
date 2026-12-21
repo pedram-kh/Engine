@@ -2114,7 +2114,7 @@ Pedram walked the whole Production Line on staging on 20 and 21 December. The pa
 
 **The Escape in the client share sheet (tech-debt 193): fixed 2026-12-21** (`e5d49ae7`), before Part 2, as the reviewer asked.
 
-**Part 2, a script names one concept: built 2026-12-21, waiting for "continue".** PROD-DATA RISK: ⚠️ one new empty column on `wave_scripts`; no row is changed, nothing is filled in. Rehearsal and lock times: `staging-walk-script-concept-migration.md`.
+**Part 2, a script names one concept: built and approved 2026-12-21.** PROD-DATA RISK: ⚠️ one new empty column on `wave_scripts`; no row is changed, nothing is filled in. Rehearsal and lock times: `staging-walk-script-concept-migration.md`.
 
 - **What "the client has a sent copy" means here:** the concept is put forward to the client and the market's Concepts section is shared. A copy alone does not count, because one is also made when the agency records an answer for the client, or puts a concept forward in a section that is still off. When the concept is withdrawn or the section is unshared, the line goes away again.
 - **The creator** gets title, angle and format/visual, as they were when the script was sent. **The editor** gets nothing of the concept.
@@ -2130,6 +2130,9 @@ Pedram walked the whole Production Line on staging on 20 and 21 December. The pa
 - The API, the agency and creator app, and the portal go together: the old agency app cannot add a script on the new API. The creator's "The idea" reaches the phone app only with the next phone build.
 - New texts in 24 languages, 23 of them machine-written and not read by a native speaker.
 - Older browser checks that add scripts (PL-3.2, 3.3, 6.2, 9.2) now pick a concept first.
-- Tech-debt rows 233 and 234; row 193 closed.
+- Tech-debt rows 193, 233 and 234 closed, 235 open.
+- Deleting a concept now hands its pictures to a job on the default queue, which already runs.
 
 **Checked locally for Part 2:** the server folders that touch scripts, concepts, portal, editing, footage, AI, boards, waves, campaigns, agencies, creators and messaging on SQLite; Audit, Erasure and Tenancy, the lock proofs and the new tests on PostgreSQL 17; the unit tests of the changed folders and the language checks; every browser suite of the build, PL-4.2 to PL-9.2 and the walk's own (`sw1`, 21 checks). Two PostgreSQL files and one browser file went red only when two runs shared something, and are green alone. Not run: the full suites (CI does that), PostgreSQL 16 for the tests (the migration was rehearsed there), a real phone.
+
+**After the approval of Part 2 (2026-12-21):** row 233 (a concept keeps its pictures unless it is deleted) and row 234 (one "Concept" box in the Brief) are fixed. Checked by a test: an APPROVED script that gets its first concept keeps the client's approval, its approved version is the same row byte for byte, and the brief goes out as the client approved it, so without "The idea" until a newer version is approved.

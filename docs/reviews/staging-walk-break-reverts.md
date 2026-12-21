@@ -100,3 +100,12 @@ Server tests on SQLite in memory; the same test files are green on PostgreSQL 17
 
 - One break stayed green: a second check inside the picker's own "Add" handler. The button is already off without a concept (C6b is red), so the second check could never matter; it was removed, and the picker's tests were run again.
 - The browser check "the client sees no concept line" was empty at first: it looked at another script, one that does have a concept line. It now waits for the right script's title before it looks.
+
+## After Part 2: rows 233 and 234 (2026-12-21)
+
+| No. | Gate                                                       | File                          | Broken to                      | Red | Test file                                             |
+| --- | ---------------------------------------------------------- | ----------------------------- | ------------------------------ | --- | ----------------------------------------------------- |
+| D1  | Check and delete under one lock, pictures after the commit | `Services/ConceptService.php` | The old order                  | 3   | `ScriptsPostgresTest`, PostgreSQL 17, two connections |
+| D2  | The pictures wait for the commit                           | `Services/ConceptService.php` | Removed inside the transaction | 1   | `ScriptsPostgresTest`, PostgreSQL 17                  |
+
+The old order also shows that the fault was real: with it, the concept stayed and its pictures were gone.
