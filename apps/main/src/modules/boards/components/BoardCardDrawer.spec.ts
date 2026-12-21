@@ -963,6 +963,27 @@ describe('BoardCardDrawer', () => {
     })
   })
 
+  it('staging walk C12: the detail says where the ads stand with the client, from the card itself; without it, no such part', async () => {
+    const waveHandoff = {
+      wave_status: 'confirmed',
+      handoff: { ready: true, reasons: [], state: 'sent', dates: null },
+    }
+    const with_ = card('a1')
+    with_.attributes.ads = {
+      state: 'approved',
+      client: { state: 'with_client', count: 3 },
+    } as never
+    const a = await mountDrawer(with_, [], { waveHandoff })
+    const part = a.find('[data-client]')
+    expect(part.attributes('data-client')).toBe('with_client')
+    expect(part.text()).toContain('3')
+    a.unmount()
+    const b = await mountDrawer(card('a1'), [], { waveHandoff })
+    expect(b.find('[data-test="board-card-drawer-wave"]').exists()).toBe(true)
+    expect(b.find('[data-client]').exists()).toBe(false)
+    b.unmount()
+  })
+
   it('PL-6.2 F3: with no `wave_handoff` the Detail tab is exactly what it was', async () => {
     const wrapper = await mountDrawer(card('a1'), [])
     expect(wrapper.find('[data-test="board-card-drawer-wave"]').exists()).toBe(false)

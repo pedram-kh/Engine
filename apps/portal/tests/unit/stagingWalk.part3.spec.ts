@@ -4,6 +4,7 @@
  */
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { defineComponent, h, provide } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
@@ -59,6 +60,8 @@ import AdFolderPage from '@/pages/AdFolderPage.vue'
 import AdItemPage from '@/pages/AdItemPage.vue'
 import HomePage from '@/pages/HomePage.vue'
 import { newestAgencyReply, questionCommentsApi } from '@/questionnaire/comments'
+import QuestionBlock from '@/questionnaire/QuestionBlock.vue'
+import { QUESTIONNAIRE_KEY } from '@/questionnaire/useQuestionnaire'
 import { session } from '@/stores/session'
 import { resetWaves } from '@/stores/waves'
 
@@ -320,6 +323,35 @@ describe('C1: the agency replied to a comment in the questionnaire', () => {
     ...over,
   })
   const agency = { kind: 'agency' as const, name: 'Studio North', mine: false, former: false }
+
+  it('only the question the card asked for opens with its comments', async () => {
+    vi.mocked(commentsApi.list).mockResolvedValue([])
+    const qn = {
+      question: () => undefined,
+      fieldErrors: {},
+      drafts: {},
+      set: vi.fn(),
+      flush: vi.fn(),
+      addFile: vi.fn(),
+      filesChanged: vi.fn(),
+    }
+    const Two = defineComponent({
+      setup() {
+        provide(QUESTIONNAIRE_KEY, qn as never)
+        return () =>
+          ['pain_point', 'goal_primary'].map((k) => h(QuestionBlock, { questionKey: k, key: k }))
+      },
+    })
+    const { w } = await mountAt(Two, 'questionnaire', {}, { question: 'pain_point' })
+    const open = w
+      .findAllComponents(QuestionBlock)
+      .map((b) => [b.props('questionKey'), b.find('[data-test="cv-qt-body"]').exists()])
+    expect(open).toEqual([
+      ['pain_point', true],
+      ['goal_primary', false],
+    ])
+    w.unmount()
+  })
 
   it("the newest reply is the agency's own, shown, and to a comment of the client", () => {
     const rows = [

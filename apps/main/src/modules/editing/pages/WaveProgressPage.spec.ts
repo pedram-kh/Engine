@@ -203,6 +203,19 @@ describe('WaveProgressPage', () => {
     expect(el('progress-step-client_review').text()).not.toContain('closed')
   })
 
+  it('staging walk C15: every ad approved by the client is one green line; not yet, or not said, is none', async () => {
+    await open({ ...sketch(), client_approved: { count: 12, approved_at: '2026-12-21T10:00:00Z' } })
+    expect(el('ads-client-approved').text()).toBe(
+      'All 12 ads approved by the client on Dec 21, 2026',
+    )
+    for (const picture of [sketch(), { ...sketch(), client_approved: null }]) {
+      wrapper.unmount()
+      await open(picture)
+      expect(el('wave-progress-heading').exists()).toBe(true)
+      expect(el('ads-client-approved').exists()).toBe(false)
+    }
+  })
+
   it('one curve per round, the open one dashed, hidden from screen readers; a wave with no rounds has none', async () => {
     await open()
     expect(

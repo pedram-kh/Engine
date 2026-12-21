@@ -630,6 +630,19 @@ describe('flag on', () => {
         )
       })
 
+      it('one clip: the sentence is about it, not about them', async () => {
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(
+          filled({}, [fslot('s1', { state: 'uploaded', clip })]),
+        )
+        await mountPage(true)
+        q('creator-footage-submit')?.click()
+        await flushPromises()
+        expect(q('creator-footage-confirm-title')?.textContent).toContain('Submit 1 clip?')
+        expect(document.body.textContent).toContain('You cannot replace it afterwards.')
+        expect(document.body.textContent).not.toContain('You cannot replace them afterwards.')
+      })
+
       it('a refused submit shows its reason and no success screen', async () => {
         vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
         vi.mocked(creatorFootageApi.show).mockResolvedValue(filled())
