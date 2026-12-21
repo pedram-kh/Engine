@@ -14,6 +14,8 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
+use App\Modules\Strategy\Services\ClientAnswerService;
+use App\Modules\Strategy\Services\ConceptImageService;
 use App\Modules\Strategy\Services\ConceptService;
 use App\Modules\Strategy\Services\ScriptHookService;
 use App\Modules\Strategy\Services\ScriptImageService;
@@ -66,6 +68,10 @@ try {
         app(ScriptService::class)->updateBrief($brand, $wave, $actor, (string) $args['script'], ['concept' => (string) $args['concept']], (int) $args['revision']);
     } elseif ($args['mode'] === 'concept_delete') {
         app(ConceptService::class)->delete($brand, $wave, (string) $args['concept'], $actor, true);
+    } elseif ($args['mode'] === 'concept_image_delete') {
+        app(ConceptImageService::class)->delete($brand, $wave, (string) $args['concept'], (string) $args['image'], $actor);
+    } elseif ($args['mode'] === 'concept_send') {
+        app(ClientAnswerService::class)->sendNewConceptVersion($brand, $wave, (string) $args['concept'], $actor);
     } elseif ($args['mode'] === 'line_add') {
         app(ScriptLineService::class)->add($brand, $wave, $actor, (string) $args['script']);
     } elseif ($args['mode'] === 'line') {

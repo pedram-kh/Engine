@@ -2042,7 +2042,6 @@
         "imageInvalid": "Tämä tiedosto ei ole kelvollinen JPG-, PNG- tai WebP-kuva.",
         "imageUnknownUpload": "Tämä lataus vanheni. Lisää kuva uudelleen.",
         "imageAlreadyCompleted": "Tämä lataus on jo valmis.",
-        "imageDeleteFailed": "Kuvaa ei voitu poistaa. Yritä uudelleen.",
         "imageLimitCount": "Konseptissa voi olla enintään {max} kuvaa (nyt {used}).",
         "imageLimitBytes": "Konseptin kuvat saavat yhteensä olla enintään {max} Mt (nyt {used} Mt).",
         "linkInvalidUrl": "Tämä ei ole kelvollinen julkinen https-osoite.",

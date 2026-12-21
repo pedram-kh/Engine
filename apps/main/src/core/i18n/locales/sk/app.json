@@ -2042,7 +2042,6 @@
         "imageInvalid": "Tento súbor nie je platný obrázok JPG, PNG ani WebP.",
         "imageUnknownUpload": "Toto nahrávanie vypršalo. Pridajte obrázok znova.",
         "imageAlreadyCompleted": "Toto nahrávanie už bolo dokončené.",
-        "imageDeleteFailed": "Obrázok sa nepodarilo odstrániť. Skúste to znova.",
         "imageLimitCount": "Koncept môže mať najviac {max} obrázkov (teraz {used}).",
         "imageLimitBytes": "Obrázky konceptu môžu mať spolu najviac {max} MB (teraz {used} MB).",
         "linkInvalidUrl": "Toto nie je platná verejná adresa https.",

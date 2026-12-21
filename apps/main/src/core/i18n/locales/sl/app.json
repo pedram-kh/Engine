@@ -2042,7 +2042,6 @@
         "imageInvalid": "Ta datoteka ni veljavna slika JPG, PNG ali WebP.",
         "imageUnknownUpload": "To nalaganje je poteklo. Sliko dodajte znova.",
         "imageAlreadyCompleted": "To nalaganje je že končano.",
-        "imageDeleteFailed": "Slike ni bilo mogoče izbrisati. Poskusite znova.",
         "imageLimitCount": "Koncept lahko vsebuje največ {max} slik (zdaj {used}).",
         "imageLimitBytes": "Slike koncepta skupaj ne smejo presegati {max} MB (zdaj {used} MB).",
         "linkInvalidUrl": "To ni veljaven javni naslov https.",

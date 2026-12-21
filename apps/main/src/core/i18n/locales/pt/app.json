@@ -2042,7 +2042,6 @@
         "imageInvalid": "Este ficheiro não é uma imagem JPG, PNG ou WebP válida.",
         "imageUnknownUpload": "Este carregamento expirou. Adicione a imagem de novo.",
         "imageAlreadyCompleted": "Este carregamento já foi concluído.",
-        "imageDeleteFailed": "Não foi possível eliminar a imagem. Tente de novo.",
         "imageLimitCount": "Um conceito tem no máximo {max} imagens (agora {used}).",
         "imageLimitBytes": "As imagens de um conceito somam no máximo {max} MB (agora {used} MB).",
         "linkInvalidUrl": "Não é um endereço https público válido.",

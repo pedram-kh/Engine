@@ -2042,7 +2042,6 @@
         "imageInvalid": "Ce fichier n'est pas une image JPG, PNG ou WebP valide.",
         "imageUnknownUpload": "Ce téléversement a expiré. Ajoutez à nouveau l'image.",
         "imageAlreadyCompleted": "Ce téléversement est déjà terminé.",
-        "imageDeleteFailed": "L'image n'a pas pu être supprimée. Réessayez.",
         "imageLimitCount": "Un concept contient au plus {max} images ({used} actuellement).",
         "imageLimitBytes": "Les images d'un concept ne peuvent dépasser {max} Mo au total ({used} Mo actuellement).",
         "linkInvalidUrl": "Ce n'est pas une adresse https publique valide.",

@@ -2042,7 +2042,6 @@
         "imageInvalid": "Dan il-fajl mhuwiex immaġni JPG, PNG jew WebP valida.",
         "imageUnknownUpload": "Din it-tagħbija skadiet. Żid l-immaġni mill-ġdid.",
         "imageAlreadyCompleted": "Din it-tagħbija diġà tlestiet.",
-        "imageDeleteFailed": "L-immaġni ma setgħetx titħassar. Erġa' pprova.",
         "imageLimitCount": "Kunċett jista' jkollu l-aktar {max} immaġnijiet (issa {used}).",
         "imageLimitBytes": "L-immaġnijiet ta' kunċett flimkien ma jistgħux jaqbżu {max} MB (issa {used} MB).",
         "linkInvalidUrl": "Dan mhuwiex indirizz https pubbliku validu.",

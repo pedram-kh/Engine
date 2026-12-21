@@ -27,7 +27,6 @@ const CODE_KEYS: Record<string, string> = {
   'concept_image.invalid': 'app.strategy.errors.imageInvalid',
   'concept_image.unknown_upload': 'app.strategy.errors.imageUnknownUpload',
   'concept_image.already_completed': 'app.strategy.errors.imageAlreadyCompleted',
-  'concept_image.delete_failed': 'app.strategy.errors.imageDeleteFailed',
   'link.invalid_url': 'app.strategy.errors.linkInvalidUrl',
   'concept_link.limit_count': 'app.strategy.errors.linkLimitCount',
   'wave.brand_archived': 'app.strategy.errors.brandArchived',

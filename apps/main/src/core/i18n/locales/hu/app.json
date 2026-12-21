@@ -2042,7 +2042,6 @@
         "imageInvalid": "Ez a fájl nem érvényes JPG, PNG vagy WebP kép.",
         "imageUnknownUpload": "Ez a feltöltés lejárt. Add hozzá újra a képet.",
         "imageAlreadyCompleted": "Ez a feltöltés már befejeződött.",
-        "imageDeleteFailed": "A képet nem sikerült törölni. Próbáld újra.",
         "imageLimitCount": "Egy koncepció legfeljebb {max} képet tartalmazhat (most {used}).",
         "imageLimitBytes": "Egy koncepció képei együtt legfeljebb {max} MB méretűek lehetnek (most {used} MB).",
         "linkInvalidUrl": "Ez nem érvényes nyilvános https cím.",

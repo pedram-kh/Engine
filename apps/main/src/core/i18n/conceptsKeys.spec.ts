@@ -130,7 +130,6 @@ const KEYS = [
   'app.strategy.errors.imageInvalid',
   'app.strategy.errors.imageUnknownUpload',
   'app.strategy.errors.imageAlreadyCompleted',
-  'app.strategy.errors.imageDeleteFailed',
   'app.strategy.errors.imageLimitCount',
   'app.strategy.errors.imageLimitBytes',
   'app.strategy.errors.linkInvalidUrl',
@@ -267,7 +266,7 @@ function tokens(text: string): string[] {
 
 describe('PL-2.3 concepts strings', () => {
   it('checks 133 keys across 24 locales', () => {
-    expect(KEYS).toHaveLength(132)
+    expect(KEYS).toHaveLength(131)
     expect(new Set(KEYS).size).toBe(KEYS.length)
     expect(UI_LOCALES).toHaveLength(24)
   })

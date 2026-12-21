@@ -2042,7 +2042,6 @@
         "imageInvalid": "Este archivo no es una imagen JPG, PNG o WebP válida.",
         "imageUnknownUpload": "Esta subida ha caducado. Añade la imagen de nuevo.",
         "imageAlreadyCompleted": "Esta subida ya se completó.",
-        "imageDeleteFailed": "No se pudo eliminar la imagen. Inténtalo de nuevo.",
         "imageLimitCount": "Un concepto admite como máximo {max} imágenes (ahora {used}).",
         "imageLimitBytes": "Las imágenes de un concepto suman como máximo {max} MB (ahora {used} MB).",
         "linkInvalidUrl": "No es una dirección https pública válida.",

@@ -2042,7 +2042,6 @@
         "imageInvalid": "Ní íomhá bhailí JPG, PNG ná WebP é an comhad seo.",
         "imageUnknownUpload": "Chuaigh an uaslódáil seo in éag. Cuir an íomhá leis arís.",
         "imageAlreadyCompleted": "Tá an uaslódáil seo críochnaithe cheana.",
-        "imageDeleteFailed": "Níorbh fhéidir an íomhá a scriosadh. Bain triail eile as.",
         "imageLimitCount": "Tá {max} íomhá ar a mhéad i gcoincheap ({used} anois).",
         "imageLimitBytes": "Ní fhéadann íomhánna coincheapa a bheith os cionn {max} MB le chéile ({used} MB anois).",
         "linkInvalidUrl": "Ní seoladh poiblí https bailí é seo.",

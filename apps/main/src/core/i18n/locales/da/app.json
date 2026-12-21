@@ -2042,7 +2042,6 @@
         "imageInvalid": "Denne fil er ikke et gyldigt JPG-, PNG- eller WebP-billede.",
         "imageUnknownUpload": "Denne upload er udløbet. Tilføj billedet igen.",
         "imageAlreadyCompleted": "Denne upload er allerede gennemført.",
-        "imageDeleteFailed": "Billedet kunne ikke slettes. Prøv igen.",
         "imageLimitCount": "Et koncept rummer højst {max} billeder (nu {used}).",
         "imageLimitBytes": "Billederne i et koncept må tilsammen højst fylde {max} MB (nu {used} MB).",
         "linkInvalidUrl": "Det er ikke en gyldig offentlig https-adresse.",

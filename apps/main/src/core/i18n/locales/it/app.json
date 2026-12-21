@@ -2042,7 +2042,6 @@
         "imageInvalid": "Questo file non è un'immagine JPG, PNG o WebP valida.",
         "imageUnknownUpload": "Questo caricamento è scaduto. Aggiungi di nuovo l'immagine.",
         "imageAlreadyCompleted": "Questo caricamento è già stato completato.",
-        "imageDeleteFailed": "Impossibile eliminare l'immagine. Riprova.",
         "imageLimitCount": "Un concept contiene al massimo {max} immagini (ora {used}).",
         "imageLimitBytes": "Le immagini di un concept non possono superare {max} MB in totale (ora {used} MB).",
         "linkInvalidUrl": "Non è un indirizzo https pubblico valido.",

@@ -288,7 +288,7 @@ it('Q9: an image over the byte threshold gets the placeholder and still download
     S::call($w['staff'], 'GET', S::u($w, "concepts/{$id}/images/{$image->json('data.id')}/file"))->assertOk();
 });
 
-it('delete: the object and its thumbnail go first, then the row; a decided concept stays decided (PL-5.1 D5)', function (): void {
+it('delete: the row goes; the object and its thumbnail stay while a copy holds them; a decided concept stays decided (PL-5.1 D5)', function (): void {
     $w = S::world();
     $id = C::make($w, C::persona($w));
     $image = C::upload($w, $id, C::png())->assertCreated()->json('data.id');
@@ -330,6 +330,46 @@ it('tech-debt 233: a delete that fails half-way leaves the concept with every pi
     Queue::fake([RemoveConceptObjects::class]);
     S::call($w['admin'], 'DELETE', S::u($w, "concepts/{$id}"))->assertNoContent();
     Queue::assertPushed(RemoveConceptObjects::class, static fn (RemoveConceptObjects $job): bool => $job->keys === $keys);
+});
+
+it('tech-debt 235: a picture whose delete fails half-way is still there with its file; one whose delete commits goes to the clean-up, and only that one', function (): void {
+    $w = S::world();
+    $id = C::make($w, C::persona($w));
+    $first = C::upload($w, $id, C::png())->assertCreated()->json('data.id');
+    C::upload($w, $id, C::png())->assertCreated();
+    $row = WaveConceptImage::query()->where('ulid', $first)->sole();
+    $keys = [$row->storage_key, (string) $row->thumb_key];
+
+    // The write of the audit row, the last step, fails: everything is rolled back.
+    $state = (object) ['fail' => true];
+    DB::listen(function ($q) use ($state): void {
+        if ($state->fail && str_contains($q->sql, 'insert into "audit_logs"')) {
+            throw new RuntimeException('the database went away');
+        }
+    });
+    S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$first}"))->assertStatus(500);
+    $state->fail = false;
+    expect(WaveConceptImage::query()->count())->toBe(2)->and(Storage::disk('media')->allFiles())->toHaveCount(4);
+
+    Queue::fake([RemoveConceptObjects::class]);
+    S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$first}"))->assertOk();
+    Queue::assertPushed(RemoveConceptObjects::class, 1);
+    Queue::assertPushed(RemoveConceptObjects::class, static fn (RemoveConceptObjects $job): bool => $job->keys === $keys);
+    // The clean-up itself, run as the worker does: this picture's two files go, the other picture's two stay.
+    (new RemoveConceptObjects($keys))->handle();
+    expect(WaveConceptImage::query()->count())->toBe(1)->and(Storage::disk('media')->allFiles())->toHaveCount(2);
+    Storage::disk('media')->assertMissing($keys);
+});
+
+it('tech-debt 235: a picture that a sent copy holds leaves no work for the clean-up', function (): void {
+    $w = S::world();
+    $id = C::make($w, C::persona($w));
+    $image = C::upload($w, $id, C::png())->assertCreated()->json('data.id');
+    C::decide($w, $id, 'approved')->assertOk();
+    Queue::fake([RemoveConceptObjects::class]);
+    S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$image}"))->assertOk();
+    Queue::assertNotPushed(RemoveConceptObjects::class);
+    expect(WaveConceptImage::query()->count())->toBe(0);
 });
 
 it('tech-debt 233: the clean-up tries again when the storage refuses, and says no key; a picture that is gone already is no failure', function (): void {

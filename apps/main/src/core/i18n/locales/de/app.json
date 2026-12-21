@@ -2042,7 +2042,6 @@
         "imageInvalid": "Diese Datei ist kein gültiges JPG-, PNG- oder WebP-Bild.",
         "imageUnknownUpload": "Dieser Upload ist abgelaufen. Füge das Bild erneut hinzu.",
         "imageAlreadyCompleted": "Dieser Upload wurde bereits abgeschlossen.",
-        "imageDeleteFailed": "Das Bild konnte nicht gelöscht werden. Versuche es erneut.",
         "imageLimitCount": "Ein Konzept enthält höchstens {max} Bilder (derzeit {used}).",
         "imageLimitBytes": "Die Bilder eines Konzepts dürfen zusammen höchstens {max} MB groß sein (derzeit {used} MB).",
         "linkInvalidUrl": "Das ist keine gültige öffentliche https-Adresse.",

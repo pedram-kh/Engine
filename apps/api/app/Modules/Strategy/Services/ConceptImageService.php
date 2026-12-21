@@ -10,6 +10,7 @@ use App\Modules\Audit\Facades\Audit;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Jobs\GenerateConceptImageThumbnail;
+use App\Modules\Strategy\Jobs\RemoveConceptObjects;
 use App\Modules\Strategy\Models\WaveConceptImage;
 use App\Modules\Strategy\StrategyLimits;
 use App\Modules\Waves\Models\Wave;
@@ -153,25 +154,26 @@ final class ConceptImageService
         return ['image' => $image->refresh(), 'reset_to_awaiting' => $reset];
     }
 
-    /** Object first (a missing object counts as deleted), then the row. @return bool reset_to_awaiting */
+    /**
+     * One transaction under the wave and concept locks: the row goes, and its objects only AFTER the commit (tech-debt 235, the order of
+     * {@see ConceptService::delete()}). A copy for the client is made under the same wave lock, so either it holds the picture and the
+     * objects stay (PL-5.1 ruling 6, "held by a copy"), or it is made without it.
+     *
+     * @return bool reset_to_awaiting
+     */
     public function delete(Brand $brand, Wave $wave, string $conceptUlid, string $imageUlid, User $actor): bool
     {
         StrategyGuard::assertBrandWritable($brand);
 
-        $concept = $this->concepts->find($wave, $conceptUlid);
-        $image = WaveConceptImage::query()->where('concept_id', $concept->id)->where('ulid', $imageUlid)->first();
-        if ($image === null) {
-            throw StrategyRuleViolation::conceptNotFound();
-        }
-        // PL-5.1 (ruling 6): the object stays while a frozen copy of a sent concept still points at it ("held by a copy").
-        $keys = ConceptImageStorage::keysOf($image);
-        if (! ConceptImageStorage::deleteAll(array_values(array_diff($keys, ConceptVersions::heldKeys($keys))))) {
-            throw StrategyRuleViolation::imageDeleteFailed();
-        }
-
-        return StrategyTrackerSync::transaction($wave, $actor, [StrategyStepState::CONCEPTS], function () use ($wave, $conceptUlid, $image, $actor): bool {
+        return StrategyTrackerSync::transaction($wave, $actor, [StrategyStepState::CONCEPTS], function () use ($wave, $conceptUlid, $imageUlid, $actor): bool {
             StrategyGuard::lockWave($wave);
             $locked = $this->concepts->lockedConcept($wave, $conceptUlid);
+            $image = WaveConceptImage::query()->where('concept_id', $locked->id)->where('ulid', $imageUlid)->first();
+            if ($image === null) {
+                throw StrategyRuleViolation::conceptNotFound();
+            }
+            $keys = ConceptImageStorage::keysOf($image);
+            $keys = array_values(array_diff($keys, ConceptVersions::heldKeys($keys)));
             $size = (int) ($image->size_bytes ?? 0);
             $wasReady = $image->status === WaveConceptImage::READY;
             $image->delete();
@@ -185,6 +187,9 @@ final class ConceptImageService
                     metadata: ['wave' => $wave->ulid, 'concept' => $locked->ulid, 'image' => $image->ulid, 'size_bytes' => $size, 'reset_to_awaiting' => $reset],
                     agencyId: $wave->agency_id,
                 );
+            }
+            if ($keys !== []) {
+                RemoveConceptObjects::dispatch($keys)->afterCommit();
             }
 
             return $reset;

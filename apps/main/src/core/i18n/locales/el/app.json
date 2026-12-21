@@ -2042,7 +2042,6 @@
         "imageInvalid": "Αυτό το αρχείο δεν είναι έγκυρη εικόνα JPG, PNG ή WebP.",
         "imageUnknownUpload": "Αυτή η μεταφόρτωση έληξε. Προσθέστε ξανά την εικόνα.",
         "imageAlreadyCompleted": "Αυτή η μεταφόρτωση έχει ήδη ολοκληρωθεί.",
-        "imageDeleteFailed": "Η εικόνα δεν διαγράφηκε. Δοκιμάστε ξανά.",
         "imageLimitCount": "Ένα concept χωράει το πολύ {max} εικόνες (τώρα {used}).",
         "imageLimitBytes": "Οι εικόνες ενός concept δεν μπορούν να ξεπερνούν συνολικά τα {max} MB (τώρα {used} MB).",
         "linkInvalidUrl": "Αυτή δεν είναι έγκυρη δημόσια διεύθυνση https.",

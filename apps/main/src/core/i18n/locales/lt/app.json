@@ -2042,7 +2042,6 @@
         "imageInvalid": "Šis failas nėra tinkamas JPG, PNG ar WebP paveikslėlis.",
         "imageUnknownUpload": "Šis įkėlimas nebegalioja. Pridėkite paveikslėlį iš naujo.",
         "imageAlreadyCompleted": "Šis įkėlimas jau baigtas.",
-        "imageDeleteFailed": "Paveikslėlio nepavyko ištrinti. Bandykite dar kartą.",
         "imageLimitCount": "Konceptą gali sudaryti ne daugiau kaip {max} paveikslėlių (dabar {used}).",
         "imageLimitBytes": "Koncepto paveikslėliai kartu gali užimti ne daugiau kaip {max} MB (dabar {used} MB).",
         "linkInvalidUrl": "Tai nėra tinkamas viešas https adresas.",

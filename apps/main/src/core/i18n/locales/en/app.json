@@ -2042,7 +2042,6 @@
         "imageInvalid": "This file is not a valid JPG, PNG or WebP image.",
         "imageUnknownUpload": "This upload expired. Add the image again.",
         "imageAlreadyCompleted": "This upload was already completed.",
-        "imageDeleteFailed": "The image could not be deleted. Try again.",
         "imageLimitCount": "A concept holds at most {max} images ({used} now).",
         "imageLimitBytes": "The images of a concept add up to at most {max} MB ({used} MB now).",
         "linkInvalidUrl": "This is not a valid public https address.",

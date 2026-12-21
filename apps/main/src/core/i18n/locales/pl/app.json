@@ -2042,7 +2042,6 @@
         "imageInvalid": "Ten plik nie jest prawidłowym obrazem JPG, PNG ani WebP.",
         "imageUnknownUpload": "To przesyłanie wygasło. Dodaj obraz ponownie.",
         "imageAlreadyCompleted": "To przesyłanie zostało już zakończone.",
-        "imageDeleteFailed": "Nie udało się usunąć obrazu. Spróbuj ponownie.",
         "imageLimitCount": "Koncept może mieć najwyżej {max} obrazów (teraz {used}).",
         "imageLimitBytes": "Obrazy konceptu mogą razem mieć najwyżej {max} MB (teraz {used} MB).",
         "linkInvalidUrl": "To nie jest prawidłowy publiczny adres https.",

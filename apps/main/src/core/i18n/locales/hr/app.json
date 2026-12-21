@@ -2042,7 +2042,6 @@
         "imageInvalid": "Ova datoteka nije valjana slika JPG, PNG ili WebP.",
         "imageUnknownUpload": "Ovaj je prijenos istekao. Ponovno dodajte sliku.",
         "imageAlreadyCompleted": "Ovaj je prijenos već dovršen.",
-        "imageDeleteFailed": "Slika se nije mogla izbrisati. Pokušajte ponovno.",
         "imageLimitCount": "Koncept može imati najviše {max} slika (trenutno {used}).",
         "imageLimitBytes": "Slike koncepta zajedno smiju imati najviše {max} MB (trenutno {used} MB).",
         "linkInvalidUrl": "Ovo nije valjana javna https adresa.",

@@ -11,6 +11,8 @@ use App\Modules\Strategy\Models\WaveScriptHook;
 use App\Modules\Strategy\Models\WaveScriptHookText;
 use App\Modules\Strategy\Models\WaveScriptImage;
 use App\Modules\Strategy\Models\WaveScriptLine;
+use App\Modules\Strategy\Services\ClientAnswerService;
+use App\Modules\Strategy\Services\ConceptImageService;
 use App\Modules\Strategy\Services\ConceptService;
 use App\Modules\Strategy\Services\ScriptService;
 use App\Modules\Strategy\StrategyLimits;
@@ -297,6 +299,47 @@ it('tech-debt 233: the delete is first and not yet committed when the pick start
 
     expect($before)->toBe([true, true])->and($waited)->toBeTrue()->and($result)->toBe('wave_script.concept_invalid');
     expectWholeOrGone($concept, $keys, there: false);
+});
+
+/** Tech-debt 235: the picture row is gone; its files are there exactly when the copy made for the client points at them. */
+function expectFilesFollowCopy(WaveConcept $concept, array $keys, bool $held): void
+{
+    $copied = DB::table('wave_concept_version_images')->where('concept_id', $concept->id)->get(['storage_key', 'thumb_key'])->flatMap(static fn ($r): array => [$r->storage_key, $r->thumb_key])->all();
+    expect(WaveConceptImage::query()->where('concept_id', $concept->id)->count())->toBe(0)
+        ->and(DB::table('wave_concept_versions')->where('concept_id', $concept->id)->count())->toBe(1)
+        ->and($copied)->toBe($held ? $keys : []);
+    foreach ($keys as $key) {
+        expect(Storage::disk('media')->exists($key))->toBe($held, $key);
+    }
+}
+
+it('tech-debt 235: the concept is sent first and not yet committed when its picture is deleted: the delete waits, and the files stay for the copy', function (): void {
+    $w = SF::world();
+    [$slot] = SF::slot($w);
+    [$concept, $keys, $root] = conceptWithPicture($w, $slot);
+    $image = WaveConceptImage::query()->where('concept_id', $concept->id)->sole();
+
+    [$result, $waited] = whileOpen($w, fn () => app(ClientAnswerService::class)->sendNewConceptVersion($w['brand'], $w['wave'], $concept->ulid, $w['admin']),
+        ['mode' => 'concept_image_delete', 'concept' => $concept->ulid, 'image' => $image->ulid, 'media_root' => $root]);
+
+    expect($waited)->toBeTrue()->and($result)->toBe('ok');
+    expectFilesFollowCopy($concept, $keys, held: true);
+});
+
+it('tech-debt 235: the picture is deleted first and not yet committed when the concept is sent: its files are there until the commit, the copy is made without it', function (): void {
+    $w = SF::world();
+    [$slot] = SF::slot($w);
+    [$concept, $keys, $root] = conceptWithPicture($w, $slot);
+    $image = WaveConceptImage::query()->where('concept_id', $concept->id)->sole();
+
+    $before = null;
+    [$result, $waited] = whileOpen($w, function () use ($w, $concept, $image, $keys, &$before): void {
+        app(ConceptImageService::class)->delete($w['brand'], $w['wave'], $concept->ulid, $image->ulid, $w['admin']);
+        $before = array_map(static fn (string $k): bool => Storage::disk('media')->exists($k), $keys);
+    }, ['mode' => 'concept_send', 'concept' => $concept->ulid, 'media_root' => $root]);
+
+    expect($before)->toBe([true, true])->and($waited)->toBeTrue()->and($result)->toBe('ok');
+    expectFilesFollowCopy($concept, $keys, held: false);
 });
 
 it('staging walk, part 2: the database itself refuses a concept of another market and the delete of one in use', function (): void {

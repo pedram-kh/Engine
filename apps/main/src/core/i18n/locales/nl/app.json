@@ -2042,7 +2042,6 @@
         "imageInvalid": "Dit bestand is geen geldige JPG-, PNG- of WebP-afbeelding.",
         "imageUnknownUpload": "Deze upload is verlopen. Voeg de afbeelding opnieuw toe.",
         "imageAlreadyCompleted": "Deze upload is al voltooid.",
-        "imageDeleteFailed": "De afbeelding kon niet worden verwijderd. Probeer het opnieuw.",
         "imageLimitCount": "Een concept bevat maximaal {max} afbeeldingen (nu {used}).",
         "imageLimitBytes": "De afbeeldingen van een concept zijn samen maximaal {max} MB (nu {used} MB).",
         "linkInvalidUrl": "Dit is geen geldig openbaar https-adres.",

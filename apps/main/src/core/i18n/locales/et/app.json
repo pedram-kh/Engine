@@ -2042,7 +2042,6 @@
         "imageInvalid": "See fail ei ole kehtiv JPG-, PNG- ega WebP-pilt.",
         "imageUnknownUpload": "See üleslaadimine aegus. Lisa pilt uuesti.",
         "imageAlreadyCompleted": "See üleslaadimine on juba lõpetatud.",
-        "imageDeleteFailed": "Pilti ei õnnestunud kustutada. Proovi uuesti.",
         "imageLimitCount": "Kontseptsioonis võib olla kuni {max} pilti (praegu {used}).",
         "imageLimitBytes": "Kontseptsiooni pildid võivad kokku olla kuni {max} MB (praegu {used} MB).",
         "linkInvalidUrl": "See ei ole kehtiv avalik https-aadress.",

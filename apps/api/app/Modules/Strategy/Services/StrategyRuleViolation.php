@@ -221,11 +221,6 @@ final class StrategyRuleViolation extends RuntimeException
         return new self('concept.usp_invalid', 'A USP chip must be a USP of this wave.');
     }
 
-    public static function imageDeleteFailed(): self
-    {
-        return new self('concept_image.delete_failed', 'The stored image could not be deleted; nothing was removed. Try again.', 500);
-    }
-
     /** PL-2.5 (Q1): marking a step that has no data at all (no USP, no persona in the market, no cell set) is refused. */
     public static function nothingToComplete(): self
     {

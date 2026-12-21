@@ -2042,7 +2042,6 @@
         "imageInvalid": "Den här filen är inte en giltig JPG-, PNG- eller WebP-bild.",
         "imageUnknownUpload": "Den här uppladdningen har gått ut. Lägg till bilden igen.",
         "imageAlreadyCompleted": "Den här uppladdningen är redan slutförd.",
-        "imageDeleteFailed": "Bilden kunde inte tas bort. Försök igen.",
         "imageLimitCount": "Ett koncept rymmer högst {max} bilder (nu {used}).",
         "imageLimitBytes": "Bilderna i ett koncept får tillsammans vara högst {max} MB (nu {used} MB).",
         "linkInvalidUrl": "Det här är inte en giltig offentlig https-adress.",

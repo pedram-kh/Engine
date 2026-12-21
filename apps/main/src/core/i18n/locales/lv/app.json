@@ -2042,7 +2042,6 @@
         "imageInvalid": "Šis fails nav derīgs JPG, PNG vai WebP attēls.",
         "imageUnknownUpload": "Šī augšupielāde ir beigusies. Pievienojiet attēlu vēlreiz.",
         "imageAlreadyCompleted": "Šī augšupielāde jau ir pabeigta.",
-        "imageDeleteFailed": "Attēlu neizdevās dzēst. Mēģiniet vēlreiz.",
         "imageLimitCount": "Konceptā var būt ne vairāk kā {max} attēli (pašlaik {used}).",
         "imageLimitBytes": "Koncepta attēli kopā drīkst būt ne lielāki par {max} MB (pašlaik {used} MB).",
         "linkInvalidUrl": "Šī nav derīga publiska https adrese.",

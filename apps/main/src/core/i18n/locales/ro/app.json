@@ -2042,7 +2042,6 @@
         "imageInvalid": "Acest fișier nu este o imagine JPG, PNG sau WebP validă.",
         "imageUnknownUpload": "Această încărcare a expirat. Adaugă din nou imaginea.",
         "imageAlreadyCompleted": "Această încărcare a fost deja finalizată.",
-        "imageDeleteFailed": "Imaginea nu a putut fi ștearsă. Încearcă din nou.",
         "imageLimitCount": "Un concept conține cel mult {max} imagini (acum {used}).",
         "imageLimitBytes": "Imaginile unui concept însumează cel mult {max} MB (acum {used} MB).",
         "linkInvalidUrl": "Aceasta nu este o adresă https publică validă.",
