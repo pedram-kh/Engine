@@ -21,6 +21,7 @@ use App\Modules\Strategy\Services\ScriptHookService;
 use App\Modules\Strategy\Services\ScriptImageService;
 use App\Modules\Strategy\Services\ScriptLineService;
 use App\Modules\Strategy\Services\ScriptService;
+use App\Modules\Strategy\Services\ScriptVersionService;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
 use App\Modules\Waves\Features\WavesEnabled;
 use App\Modules\Waves\Models\Wave;
@@ -72,6 +73,10 @@ try {
         app(ConceptImageService::class)->delete($brand, $wave, (string) $args['concept'], (string) $args['image'], $actor);
     } elseif ($args['mode'] === 'concept_send') {
         app(ClientAnswerService::class)->sendNewConceptVersion($brand, $wave, (string) $args['concept'], $actor);
+    } elseif ($args['mode'] === 'script_image_delete') {
+        app(ScriptImageService::class)->delete($brand, $wave, $actor, (string) $args['script'], (string) $args['image']);
+    } elseif ($args['mode'] === 'script_send') {
+        app(ScriptVersionService::class)->send($brand, $wave, $actor, (string) $args['script']);
     } elseif ($args['mode'] === 'line_add') {
         app(ScriptLineService::class)->add($brand, $wave, $actor, (string) $args['script']);
     } elseif ($args['mode'] === 'line') {

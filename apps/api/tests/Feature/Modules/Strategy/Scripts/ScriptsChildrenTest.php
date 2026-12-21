@@ -2,11 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Modules\Strategy\Jobs\RemoveConceptObjects;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptLine;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Tests\Support\CreatorFixtures as F;
 use Tests\Support\ScriptFixtures as SF;
@@ -190,21 +192,23 @@ it('A1: permanent delete of an archived script removes every child row and every
     expect(array_sum(pl32bCounts()))->toBe(0)->and(Storage::disk('media')->allFiles())->toBe([])->and(DB::table('wave_scripts')->count())->toBe(0);
 });
 
-it('A1: a permanent delete whose stored objects cannot be deleted changes nothing and says so; the retry works', function (): void {
+it('A1, tech-debt 236: a storage that refuses does not bring a deleted script back: the clean-up fails, stays to be tried again, and the retry works', function (): void {
     $w = SF::world();
-    [$id, , $counts] = pl32bFullScript($w);
+    [$id] = pl32bFullScript($w);
     S::call($w['admin'], 'POST', SF::url($w, "{$id}/archive"))->assertOk();
     $real = Storage::disk('media');
-    $objects = $real->allFiles();
+    expect($real->allFiles())->toHaveCount(4);
+    $queue = Queue::fake([RemoveConceptObjects::class]);
+    S::call($w['admin'], 'DELETE', SF::url($w, "archived/{$id}"))->assertOk();
+    expect(array_sum(pl32bCounts()))->toBe(0);
+    $job = $queue->pushed(RemoveConceptObjects::class)->sole();
 
     $failing = Mockery::mock($real)->makePartial();
     $failing->shouldReceive('delete')->andReturn(false);
     Storage::set('media', $failing);
-    S::call($w['admin'], 'DELETE', SF::url($w, "archived/{$id}"))->assertStatus(500);
+    expect(fn () => $job->handle())->toThrow(RuntimeException::class);
     Storage::set('media', $real);
-    SF::rearm();
 
-    expect(pl32bCounts())->toBe($counts)->and(WaveScript::query()->where('ulid', $id)->exists())->toBeTrue()->and($real->allFiles())->toBe($objects);
-    S::call($w['admin'], 'DELETE', SF::url($w, "archived/{$id}"))->assertOk();
-    expect(array_sum(pl32bCounts()))->toBe(0)->and($real->allFiles())->toBe([]);
+    $job->handle();
+    expect($real->allFiles())->toBe([]);
 });

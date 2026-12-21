@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Strategy\Console\SweepPendingScriptImages;
+use App\Modules\Strategy\Jobs\RemoveConceptObjects;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptImage;
 use App\Modules\Strategy\Services\ScriptThumbnailer;
@@ -10,6 +11,8 @@ use App\Modules\Strategy\StrategyLimits;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,7 +25,7 @@ uses(TestCase::class, RefreshDatabase::class);
 /*
  * PL-3.2b I1 and I2 (ruling 11): reference images on a hook or a line. JPG, PNG, WebP and GIF; at most ten per block; 300 MB per
  * script counted at the reservation (pending included) and again at the verify; a real animated GIF gets a first-frame
- * thumbnail; deletes go objects first; the sweeper clears expired reservations. Tech-debt row 40: no virus scan before PL-4.
+ * thumbnail; a delete takes the rows, the objects go after the commit (tech-debt 236); the sweeper clears expired reservations. Tech-debt row 40: no virus scan before PL-4.
  */
 
 beforeEach(fn () => Storage::fake('media'));
@@ -187,27 +190,64 @@ it('I1: images reorder by the complete list of one block; a stale list writes no
     expect(WaveScriptImage::query()->orderBy('position')->pluck('ulid')->all())->toBe([$ids[2], $ids[0], $ids[1]]);
 });
 
-it('I2: removing an image deletes the objects first, then the row; a failed object delete changes nothing and says so', function (): void {
+it('I2, tech-debt 236: whatever takes a picture away, a delete that fails half-way leaves it with its files; one that commits hands exactly its files to the clean-up', function (string $what): void {
     $w = SF::world();
-    [$id, , $line] = pl32bImageScript($w);
-    SF::upload($w, $id, 'line', $line, SF::png())->assertCreated();
-    $row = WaveScriptImage::query()->firstOrFail();
-    $keys = [(string) $row->storage_key, (string) $row->thumb_key];
+    [$id, , $line, $hook] = pl32bImageScript($w);
+    $onLine = SF::upload($w, $id, 'line', $line, SF::png())->assertCreated()->json('data.id');
+    $onHook = SF::upload($w, $id, 'hook', $hook, SF::png())->assertCreated()->json('data.id');
+    $keysOf = static fn (string $ulid): array => array_values(WaveScriptImage::query()->where('ulid', $ulid)->sole()->only(['storage_key', 'thumb_key']));
+    [$path, $going, $left] = match ($what) {
+        'the picture' => ["{$id}/images/{$onLine}", $keysOf($onLine), 1],
+        'its line' => ["{$id}/lines/{$line}", $keysOf($onLine), 1],
+        'its hook' => ["{$id}/hooks/{$hook}", $keysOf($onHook), 1],
+        default => ["archived/{$id}", [...$keysOf($onLine), ...$keysOf($onHook)], 0],
+    };
+    if ($left === 0) {
+        S::call($w['admin'], 'POST', SF::url($w, "{$id}/archive"))->assertOk();
+    }
+    expect(array_filter($going))->toHaveCount($left === 0 ? 4 : 2);
 
-    // the disk refuses to delete
-    $real = Storage::disk('media');
-    $failing = Mockery::mock($real)->makePartial();
-    $failing->shouldReceive('delete')->andReturn(false);
-    Storage::set('media', $failing);
-    S::call($w['staff'], 'DELETE', SF::url($w, "{$id}/images/{$row->ulid}"))->assertStatus(500)->assertJsonPath('errors.0.code', 'wave_script_image.delete_failed');
-    expect(WaveScriptImage::query()->whereKey($row->id)->exists())->toBeTrue();
-    Storage::set('media', $real);
-    $real->assertExists($keys);
+    // The audit row, the last write of each delete, fails: everything is rolled back.
+    $state = (object) ['fail' => true];
+    DB::listen(function ($q) use ($state): void {
+        if ($state->fail && str_contains($q->sql, 'insert into "audit_logs"')) {
+            throw new RuntimeException('the database went away');
+        }
+    });
+    S::call($w['admin'], 'DELETE', SF::url($w, $path))->assertStatus(500);
+    $state->fail = false;
+    expect(WaveScriptImage::query()->count())->toBe(2)->and(Storage::disk('media')->allFiles())->toHaveCount(4);
 
     SF::rearm();
-    S::call($w['staff'], 'DELETE', SF::url($w, "{$id}/images/{$row->ulid}"))->assertOk();
-    expect(WaveScriptImage::query()->count())->toBe(0);
-    $real->assertMissing($keys);
+    $queue = Queue::fake([RemoveConceptObjects::class]);
+    S::call($w['admin'], 'DELETE', SF::url($w, $path))->assertOk();
+    $asked = array_values($queue->pushed(RemoveConceptObjects::class)->flatMap(static fn (RemoveConceptObjects $job): array => $job->keys)->all());
+    expect($asked)->toEqualCanonicalizing($going)->and(WaveScriptImage::query()->count())->toBe($left)->and(Storage::disk('media')->allFiles())->toHaveCount(4);
+    // The clean-up itself, run as the worker does.
+    (new RemoveConceptObjects($asked))->handle();
+    Storage::disk('media')->assertMissing($going);
+    expect(Storage::disk('media')->allFiles())->toHaveCount(2 * $left);
+})->with(['the picture', 'its line', 'its hook', 'the whole script']);
+
+it('the same upload completed twice at once: the second is refused and the picture of the first stays', function (): void {
+    $w = SF::world();
+    [$id, , $line] = pl32bImageScript($w);
+    $init = pl32bInit($w, $id, 'line', $line, strlen(SF::png()))->assertCreated();
+    Storage::disk('media')->put((string) $init->json('data.upload_id'), SF::png());
+
+    // The first of the two finishes after this one looked at the reservation, before this one holds the lock.
+    $state = (object) ['done' => false];
+    DB::listen(function ($q) use ($state): void {
+        if (! $state->done && str_contains($q->sql, 'from "wave_script_images"') && str_contains($q->sql, '"storage_key" =')) {
+            $state->done = true;
+            WaveScriptImage::query()->update(['status' => WaveScriptImage::READY, 'size_bytes' => 1, 'expires_at' => null]);
+        }
+    });
+    S::call($w['staff'], 'POST', SF::url($w, "{$id}/images/uploads/complete"), ['upload_id' => $init->json('data.upload_id')])
+        ->assertStatus(422)->assertJsonPath('errors.0.code', 'wave_script_image.already_completed');
+
+    expect($state->done)->toBeTrue()->and(WaveScriptImage::query()->where('status', 'ready')->count())->toBe(1);
+    Storage::disk('media')->assertExists((string) $init->json('data.upload_id'));
 });
 
 it('I2: deleting a line removes the line\'s images and their objects; so does deleting a hook', function (): void {
@@ -218,6 +258,7 @@ it('I2: deleting a line removes the line\'s images and their objects; so does de
     expect(Storage::disk('media')->allFiles())->toHaveCount(4);
 
     S::call($w['staff'], 'DELETE', SF::url($w, "{$id}/lines/{$line}"))->assertOk();
+    SF::rearm();
     S::call($w['staff'], 'DELETE', SF::url($w, "{$id}/hooks/{$hook}"))->assertOk();
 
     expect(WaveScriptImage::query()->count())->toBe(0)->and(Storage::disk('media')->allFiles())->toBe([]);
@@ -229,6 +270,7 @@ it('I2: a reservation deleted before its upload is completed cannot be completed
     $init = pl32bInit($w, $id, 'line', $line, 5000)->assertCreated();
     $row = WaveScriptImage::query()->firstOrFail();
     S::call($w['staff'], 'DELETE', SF::url($w, "{$id}/images/{$row->ulid}"))->assertOk();
+    SF::rearm();
     Storage::disk('media')->put((string) $init->json('data.upload_id'), SF::png());
 
     S::call($w['staff'], 'POST', SF::url($w, "{$id}/images/uploads/complete"), ['upload_id' => $init->json('data.upload_id')])->assertStatus(422)->assertJsonPath('errors.0.code', 'wave_script_image.unknown_upload');

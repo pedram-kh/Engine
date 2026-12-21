@@ -7,6 +7,7 @@ namespace App\Modules\Strategy\Jobs;
 use App\Modules\Strategy\Services\ConceptImageService;
 use App\Modules\Strategy\Services\ConceptImageStorage;
 use App\Modules\Strategy\Services\ConceptService;
+use App\Modules\Strategy\Services\ScriptImages;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -14,8 +15,8 @@ use Illuminate\Queue\InteractsWithQueue;
 use RuntimeException;
 
 /**
- * Removes stored pictures whose rows ARE deleted: of a whole concept (tech-debt 233, {@see ConceptService::delete()}) or one picture
- * (tech-debt 235, {@see ConceptImageService::delete()}). Dispatched after the transaction committed, never before: what stays keeps its
+ * Removes stored pictures whose rows ARE deleted: of a whole concept (tech-debt 233, {@see ConceptService::delete()}), one picture of a
+ * concept (tech-debt 235, {@see ConceptImageService::delete()}) or pictures of a script (tech-debt 236, {@see ScriptImages}). Dispatched after the transaction committed, never before: what stays keeps its
  * pictures. The rows are gone, so the keys travel with the job; they hold ulids only. A missing object counts as removed, so a retry is safe. Out of tries, the job stands in `failed_jobs` with its keys.
  * Default queue.
  */

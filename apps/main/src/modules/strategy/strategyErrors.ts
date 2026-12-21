@@ -65,7 +65,6 @@ const CODE_KEYS: Record<string, string> = {
   'wave_script_image.unknown_upload': 'app.strategy.scripts.errors.imageFailed',
   'wave_script_image.already_completed': 'app.strategy.scripts.errors.imageFailed',
   'wave_script_image.copy_failed': 'app.strategy.scripts.errors.imageCopyFailed',
-  'wave_script_image.delete_failed': 'app.strategy.scripts.errors.imageDeleteFailed',
   'wave_script_hook.deleted': 'app.strategy.scripts.hooks.goneTitle',
   'wave_creator.scripts_choice_required': 'app.strategy.scripts.errors.choiceRequired',
   // PL-6.1: why "not selected" was refused, in plain words.

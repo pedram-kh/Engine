@@ -2656,7 +2656,6 @@
           "languageLimit": "Un mercato ha l'inglese e al massimo {max} altre lingue per gli script.",
           "imageFailed": "Non è stato possibile aggiungere l'immagine. Riprova.",
           "imageCopyFailed": "Non è stato possibile copiare le immagini. La copia non è stata creata.",
-          "imageDeleteFailed": "Non è stato possibile rimuovere l'immagine. Riprova.",
           "imageLimitCount": "Un blocco ha al massimo {max} immagini di riferimento.",
           "imageLimitBytes": "Le immagini di riferimento di uno script sommano al massimo {max} MB.",
           "brollCeiling": "Questo script ha più inquadrature di quante il sistema ne accetti. Rimuovine alcune prima di aggiungerne altre."

@@ -14,7 +14,9 @@ use App\Modules\Strategy\Models\WaveScriptLine;
 use App\Modules\Strategy\Services\ClientAnswerService;
 use App\Modules\Strategy\Services\ConceptImageService;
 use App\Modules\Strategy\Services\ConceptService;
+use App\Modules\Strategy\Services\ScriptImageService;
 use App\Modules\Strategy\Services\ScriptService;
+use App\Modules\Strategy\Services\ScriptVersionService;
 use App\Modules\Strategy\StrategyLimits;
 use Illuminate\Database\Connection;
 use Illuminate\Database\DatabaseTransactionsManager;
@@ -340,6 +342,55 @@ it('tech-debt 235: the picture is deleted first and not yet committed when the c
 
     expect($before)->toBe([true, true])->and($waited)->toBeTrue()->and($result)->toBe('ok');
     expectFilesFollowCopy($concept, $keys, held: false);
+});
+
+/** Tech-debt 236: a script with one picture on its first line. @return array{0: WaveScript, 1: string, 2: list<string>, 3: string} the script, the picture's ulid, its keys, the disk's root */
+function scriptWithPicture(array $w): array
+{
+    Storage::fake('media');
+    $script = WaveScript::query()->where('ulid', SF::api($w))->firstOrFail();
+    $image = SF::upload($w, $script->ulid, 'line', SF::line($script, 0, 'x')->ulid, SF::png())->assertCreated()->json('data.id');
+    SF::rearm();
+    $row = WaveScriptImage::query()->where('ulid', $image)->sole();
+
+    return [$script, $image, [$row->storage_key, (string) $row->thumb_key], Storage::disk('media')->path('')];
+}
+
+/** The picture row is gone; its files are there exactly when the sent version points at them. */
+function expectFilesFollowVersion(WaveScript $script, array $keys, bool $held): void
+{
+    $copied = DB::table('wave_script_version_images')->where('script_id', $script->id)->get(['storage_key', 'thumb_key'])->flatMap(static fn ($r): array => [$r->storage_key, $r->thumb_key])->all();
+    expect(WaveScriptImage::query()->where('script_id', $script->id)->count())->toBe(0)
+        ->and(DB::table('wave_script_versions')->where('script_id', $script->id)->count())->toBe(1)
+        ->and($copied)->toBe($held ? $keys : []);
+    foreach ($keys as $key) {
+        expect(Storage::disk('media')->exists($key))->toBe($held, $key);
+    }
+}
+
+it('tech-debt 236: the script is sent first and not yet committed when its picture is deleted: the delete waits, and the files stay for the version', function (): void {
+    $w = SF::world();
+    [$script, $image, $keys, $root] = scriptWithPicture($w);
+
+    [$result, $waited] = whileOpen($w, fn () => app(ScriptVersionService::class)->send($w['brand'], $w['wave'], $w['admin'], $script->ulid),
+        ['mode' => 'script_image_delete', 'script' => $script->ulid, 'image' => $image, 'media_root' => $root]);
+
+    expect($waited)->toBeTrue()->and($result)->toBe('ok');
+    expectFilesFollowVersion($script, $keys, held: true);
+});
+
+it('tech-debt 236: the picture is deleted first and not yet committed when the script is sent: its files are there until the commit, the version is made without it', function (): void {
+    $w = SF::world();
+    [$script, $image, $keys, $root] = scriptWithPicture($w);
+
+    $before = null;
+    [$result, $waited] = whileOpen($w, function () use ($w, $script, $image, $keys, &$before): void {
+        app(ScriptImageService::class)->delete($w['brand'], $w['wave'], $w['admin'], $script->ulid, $image);
+        $before = array_map(static fn (string $k): bool => Storage::disk('media')->exists($k), $keys);
+    }, ['mode' => 'script_send', 'script' => $script->ulid, 'media_root' => $root]);
+
+    expect($before)->toBe([true, true])->and($waited)->toBeTrue()->and($result)->toBe('ok');
+    expectFilesFollowVersion($script, $keys, held: false);
 });
 
 it('staging walk, part 2: the database itself refuses a concept of another market and the delete of one in use', function (): void {

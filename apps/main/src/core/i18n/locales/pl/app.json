@@ -2656,7 +2656,6 @@
           "languageLimit": "Rynek ma angielski i najwyżej {max} innych języków scenariuszy.",
           "imageFailed": "Nie udało się dodać obrazu. Spróbuj ponownie.",
           "imageCopyFailed": "Nie udało się skopiować obrazów. Kopia nie powstała.",
-          "imageDeleteFailed": "Nie udało się usunąć obrazu. Spróbuj ponownie.",
           "imageLimitCount": "Blok ma najwyżej {max} obrazów referencyjnych.",
           "imageLimitBytes": "Obrazy referencyjne scenariusza mają razem najwyżej {max} MB.",
           "brollCeiling": "Ten scenariusz ma więcej ujęć, niż akceptuje system. Usuń kilka, zanim dodasz kolejne."

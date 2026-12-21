@@ -2656,7 +2656,6 @@
           "languageLimit": "Suq għandu l-Ingliż u sa {max} lingwi oħra tal-iskritti.",
           "imageFailed": "L-immaġni ma setgħetx tiżdied. Erġa' pprova.",
           "imageCopyFailed": "L-immaġini ma setgħux jiġu kkopjati. Il-kopja ma saritx.",
-          "imageDeleteFailed": "L-immaġni ma setgħetx titneħħa. Erġa' pprova.",
           "imageLimitCount": "Blokk għandu sa {max} immaġini ta' referenza.",
           "imageLimitBytes": "L-immaġini ta' referenza ta' skrittura jlaħqu sa {max} MB b'kollox.",
           "brollCeiling": "Din l-iskrittura għandha aktar shots milli taċċetta s-sistema. Neħħi xi wħud qabel iżżid aktar."

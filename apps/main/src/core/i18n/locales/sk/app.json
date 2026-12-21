@@ -2656,7 +2656,6 @@
           "languageLimit": "Trh má angličtinu a najviac {max} ďalších jazykov skriptov.",
           "imageFailed": "Obrázok sa nepodarilo pridať. Skúste to znova.",
           "imageCopyFailed": "Obrázky sa nepodarilo skopírovať. Kópia nevznikla.",
-          "imageDeleteFailed": "Obrázok sa nepodarilo odstrániť. Skúste to znova.",
           "imageLimitCount": "Blok má najviac {max} referenčných obrázkov.",
           "imageLimitBytes": "Referenčné obrázky skriptu majú spolu najviac {max} MB.",
           "brollCeiling": "Tento skript má viac záberov, než systém prijíma. Niektoré odstráňte, kým pridáte ďalšie."

@@ -2656,7 +2656,6 @@
           "languageLimit": "Turul on inglise keel ja kuni {max} muud skriptikeelt.",
           "imageFailed": "Pilti ei saanud lisada. Proovige uuesti.",
           "imageCopyFailed": "Pilte ei saanud kopeerida. Koopiat ei tehtud.",
-          "imageDeleteFailed": "Pilti ei saanud eemaldada. Proovige uuesti.",
           "imageLimitCount": "Plokis võib olla kuni {max} viitepilti.",
           "imageLimitBytes": "Skripti viitepildid võivad kokku olla kuni {max} MB.",
           "brollCeiling": "Selles skriptis on rohkem kaadreid, kui süsteem vastu võtab. Eemalda mõni enne uute lisamist."

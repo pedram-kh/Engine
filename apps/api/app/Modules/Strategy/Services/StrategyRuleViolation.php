@@ -449,11 +449,6 @@ final class StrategyRuleViolation extends RuntimeException
         return new self('wave_script_image.already_completed', 'This upload was already completed.');
     }
 
-    public static function scriptImageDeleteFailed(): self
-    {
-        return new self('wave_script_image.delete_failed', 'A stored image could not be deleted; nothing was removed. Try again.', 500);
-    }
-
     public static function scriptImageCopyFailed(): self
     {
         return new self('wave_script_image.copy_failed', 'The images could not be copied; no copy was made. Try again.', 500);

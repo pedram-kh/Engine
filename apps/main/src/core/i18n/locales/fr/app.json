@@ -2656,7 +2656,6 @@
           "languageLimit": "Un marché a l'anglais et au plus {max} autres langues de script.",
           "imageFailed": "L'image n'a pas pu être ajoutée. Réessayez.",
           "imageCopyFailed": "Les images n'ont pas pu être copiées. La copie n'a pas été faite.",
-          "imageDeleteFailed": "L'image n'a pas pu être retirée. Réessayez.",
           "imageLimitCount": "Un bloc a au plus {max} images de référence.",
           "imageLimitBytes": "Les images de référence d'un script totalisent au plus {max} Mo.",
           "brollCeiling": "Ce script contient plus de plans que le système n’en accepte. Supprimez-en avant d’en ajouter."

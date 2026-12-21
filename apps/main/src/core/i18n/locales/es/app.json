@@ -2656,7 +2656,6 @@
           "languageLimit": "Un mercado tiene inglés y como máximo {max} idiomas más para guiones.",
           "imageFailed": "No se pudo añadir la imagen. Inténtalo de nuevo.",
           "imageCopyFailed": "No se pudieron copiar las imágenes. No se hizo la copia.",
-          "imageDeleteFailed": "No se pudo quitar la imagen. Inténtalo de nuevo.",
           "imageLimitCount": "Un bloque tiene como máximo {max} imágenes de referencia.",
           "imageLimitBytes": "Las imágenes de referencia de un guion suman como máximo {max} MB.",
           "brollCeiling": "Este guion tiene más planos de los que acepta el sistema. Elimina algunos antes de añadir más."

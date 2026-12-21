@@ -2656,7 +2656,6 @@
           "languageLimit": "Markkinalla on englanti ja enintään {max} muuta käsikirjoituskieltä.",
           "imageFailed": "Kuvaa ei voitu lisätä. Yritä uudelleen.",
           "imageCopyFailed": "Kuvia ei voitu kopioida. Kopiota ei tehty.",
-          "imageDeleteFailed": "Kuvaa ei voitu poistaa. Yritä uudelleen.",
           "imageLimitCount": "Lohkossa on enintään {max} viitekuvaa.",
           "imageLimitBytes": "Käsikirjoituksen viitekuvat saavat olla yhteensä enintään {max} Mt.",
           "brollCeiling": "Tässä käsikirjoituksessa on enemmän otoksia kuin järjestelmä hyväksyy. Poista joitakin ennen kuin lisäät lisää."

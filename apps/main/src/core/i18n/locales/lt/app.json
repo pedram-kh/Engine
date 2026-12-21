@@ -2656,7 +2656,6 @@
           "languageLimit": "Rinka turi anglų ir daugiausia {max} kitų scenarijų kalbų.",
           "imageFailed": "Nepavyko pridėti paveikslėlio. Bandykite dar kartą.",
           "imageCopyFailed": "Nepavyko nukopijuoti paveikslėlių. Kopija nesukurta.",
-          "imageDeleteFailed": "Nepavyko pašalinti paveikslėlio. Bandykite dar kartą.",
           "imageLimitCount": "Bloke gali būti daugiausia {max} pavyzdinių paveikslėlių.",
           "imageLimitBytes": "Scenarijaus pavyzdiniai paveikslėliai kartu užima daugiausia {max} MB.",
           "brollCeiling": "Šiame scenarijuje yra daugiau kadrų, nei sistema priima. Pašalinkite kelis prieš pridėdami daugiau."

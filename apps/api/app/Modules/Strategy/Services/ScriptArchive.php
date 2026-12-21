@@ -146,10 +146,9 @@ final class ScriptArchive
     }
 
     /**
-     * Delete one script with everything that hangs on it, and write the audit row (ids and counts). The stored image OBJECTS go
-     * first: a failed delete throws before a single row is touched (the caller's transaction rolls back and the script stays), and
-     * the script row lock held by every caller means no image can be reserved between the two steps (PL-3.2b, ruling 11). Then the
-     * rows, children before parents (the foreign keys are RESTRICT).
+     * Delete one script with everything that hangs on it, and write the audit row (ids and counts). The rows go
+     * here, children before parents (the foreign keys are RESTRICT); the stored image files go after the caller's transaction committed
+     * (tech-debt 236), so a script that a rollback brings back has its pictures.
      */
     public static function deleteOne(Wave $locked, WaveScript $script, string $marketUlid, ?User $actor): void
     {

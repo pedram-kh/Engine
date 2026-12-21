@@ -2656,7 +2656,6 @@
           "languageLimit": "A market has English and at most {max} other script languages.",
           "imageFailed": "The image could not be added. Try again.",
           "imageCopyFailed": "The images could not be copied. The copy was not made.",
-          "imageDeleteFailed": "The image could not be removed. Try again.",
           "imageLimitCount": "A block has at most {max} reference images.",
           "imageLimitBytes": "The reference images of a script add up to at most {max} MB.",
           "brollCeiling": "This script has more shots than the system accepts. Remove some before adding more."

@@ -2656,7 +2656,6 @@
           "languageLimit": "En marknad har engelska och högst {max} andra skriptspråk.",
           "imageFailed": "Bilden kunde inte läggas till. Försök igen.",
           "imageCopyFailed": "Bilderna kunde inte kopieras. Kopian gjordes inte.",
-          "imageDeleteFailed": "Bilden kunde inte tas bort. Försök igen.",
           "imageLimitCount": "Ett block har högst {max} referensbilder.",
           "imageLimitBytes": "Ett skripts referensbilder är tillsammans högst {max} MB.",
           "brollCeiling": "Det här skriptet har fler tagningar än systemet tar emot. Ta bort några innan du lägger till fler."

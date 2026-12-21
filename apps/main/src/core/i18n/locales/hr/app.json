@@ -2656,7 +2656,6 @@
           "languageLimit": "Tržište ima engleski i najviše {max} drugih jezika skripti.",
           "imageFailed": "Slika nije mogla biti dodana. Pokušajte ponovno.",
           "imageCopyFailed": "Slike se nisu mogle kopirati. Kopija nije napravljena.",
-          "imageDeleteFailed": "Slika nije mogla biti uklonjena. Pokušajte ponovno.",
           "imageLimitCount": "Blok ima najviše {max} referentnih slika.",
           "imageLimitBytes": "Referentne slike skripte zajedno imaju najviše {max} MB.",
           "brollCeiling": "Ova skripta ima više kadrova nego što sustav prihvaća. Uklonite neke prije dodavanja novih."

@@ -131,11 +131,13 @@ final class ScriptImageService
         $outcome = ScriptGuard::transaction($wave, function (Wave $locked) use ($actor, $scriptUlid, $image, $verified): WaveScriptImage|StrategyRuleViolation {
             $script = ScriptGuard::lockedScript($locked, $scriptUlid);
             $fresh = WaveScriptImage::query()->where('script_id', $script->id)->whereKey($image->id)->first();
+            // Thrown, not returned: these two are not a refused upload, so nothing is discarded. The same upload completed twice at once
+            // must never take away the picture the first of the two made ready.
             if ($fresh === null) {
-                return StrategyRuleViolation::scriptImageUnknownUpload();
+                throw StrategyRuleViolation::scriptImageUnknownUpload();
             }
             if ($fresh->status === WaveScriptImage::READY) {
-                return StrategyRuleViolation::scriptImageAlreadyCompleted();
+                throw StrategyRuleViolation::scriptImageAlreadyCompleted();
             }
 
             $column = $fresh->hook_id !== null ? 'hook_id' : 'line_id';
@@ -183,7 +185,7 @@ final class ScriptImageService
         return $outcome->refresh();
     }
 
-    /** Delete one image: the object first (a missing object counts as deleted), then the row. */
+    /** Delete one image: its row here, its files after the commit (tech-debt 236). */
     public function delete(Brand $brand, Wave $wave, User $actor, string $scriptUlid, string $imageUlid): void
     {
         StrategyGuard::assertBrandWritable($brand);

@@ -2656,7 +2656,6 @@
           "languageLimit": "Ein Markt hat Englisch und höchstens {max} weitere Skriptsprachen.",
           "imageFailed": "Das Bild konnte nicht hinzugefügt werden. Versuche es erneut.",
           "imageCopyFailed": "Die Bilder konnten nicht kopiert werden. Die Kopie wurde nicht erstellt.",
-          "imageDeleteFailed": "Das Bild konnte nicht entfernt werden. Versuche es erneut.",
           "imageLimitCount": "Ein Block hat höchstens {max} Referenzbilder.",
           "imageLimitBytes": "Die Referenzbilder eines Skripts umfassen zusammen höchstens {max} MB.",
           "brollCeiling": "Dieses Skript hat mehr Einstellungen, als das System annimmt. Entfernen Sie einige, bevor Sie weitere hinzufügen."

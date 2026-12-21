@@ -176,7 +176,7 @@ final class ScriptHookService
                 throw StrategyRuleViolation::scriptLastHook();
             }
 
-            // The stored images first (a failed object delete throws here, before a row is touched), then the texts, then the hook.
+            // The image rows (their files go after the commit), then the texts, then the hook.
             ScriptImages::purgeBlock($script->id, $hook->id, null);
             WaveScriptHookText::query()->where('hook_id', $hook->id)->delete();
             $hook->delete();

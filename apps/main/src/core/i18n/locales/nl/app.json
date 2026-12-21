@@ -2656,7 +2656,6 @@
           "languageLimit": "Een markt heeft Engels en maximaal {max} andere scripttalen.",
           "imageFailed": "Het beeld kon niet worden toegevoegd. Probeer het opnieuw.",
           "imageCopyFailed": "De beelden konden niet worden gekopieerd. De kopie is niet gemaakt.",
-          "imageDeleteFailed": "Het beeld kon niet worden verwijderd. Probeer het opnieuw.",
           "imageLimitCount": "Een blok heeft maximaal {max} referentiebeelden.",
           "imageLimitBytes": "De referentiebeelden van een script beslaan samen maximaal {max} MB.",
           "brollCeiling": "Dit script heeft meer shots dan het systeem accepteert. Verwijder er enkele voordat je er meer toevoegt."

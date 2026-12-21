@@ -223,6 +223,7 @@ it('Z1: the new audit actions are all emitted, with literal ids, numbers and cou
     $images = WaveScriptImage::query()->orderBy('position')->pluck('ulid')->all();
     S::call($w['admin'], 'PUT', SF::url($w, "{$id}/images/order"), ['block' => 'line', 'id' => $b['id'], 'ids' => array_reverse($images)])->assertOk();
     S::call($w['admin'], 'DELETE', SF::url($w, "{$id}/images/{$images[0]}"))->assertOk();
+    SF::rearm();
     S::call($w['admin'], 'DELETE', SF::url($w, "{$id}/lines/{$b['id']}"))->assertOk();
 
     $new = [

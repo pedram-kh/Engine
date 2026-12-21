@@ -2656,7 +2656,6 @@
           "languageLimit": "Tá an Béarla agus {max} teanga scripte eile ar a mhéad ag margadh.",
           "imageFailed": "Níorbh fhéidir an íomhá a chur leis. Bain triail eile as.",
           "imageCopyFailed": "Níorbh fhéidir na híomhánna a chóipeáil. Níor déanadh an chóip.",
-          "imageDeleteFailed": "Níorbh fhéidir an íomhá a bhaint. Bain triail eile as.",
           "imageLimitCount": "Tá {max} íomhá tagartha ar a mhéad i mbloc.",
           "imageLimitBytes": "Is é {max} MB an t-uasmhéid d'íomhánna tagartha script ar fad.",
           "brollCeiling": "Tá níos mó seatanna sa script seo ná mar a ghlacann an córas. Bain cuid acu sula gcuireann tú a thuilleadh leis."

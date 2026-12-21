@@ -207,7 +207,7 @@ final class ScriptLineService
         });
     }
 
-    /** Delete a line with its texts, B-roll rows and images (the stored objects first) and close the gap in the order. */
+    /** Delete a line with its texts, B-roll rows and images (their files go after the commit) and close the gap in the order. */
     public function delete(Brand $brand, Wave $wave, User $actor, string $scriptUlid, string $lineUlid): WaveScript
     {
         StrategyGuard::assertBrandWritable($brand);
@@ -216,7 +216,6 @@ final class ScriptLineService
             $script = ScriptGuard::lockedScript($locked, $scriptUlid);
             $line = $this->lockedLine($script, $lineUlid);
 
-            // Objects first: a failed delete throws here, before a row is touched, and the line stays.
             $images = ScriptImages::purgeBlock($script->id, null, $line->id);
             $broll = WaveScriptBroll::query()->where('line_id', $line->id)->delete();
             WaveScriptLineText::query()->where('line_id', $line->id)->delete();

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Services;
 
+use App\Modules\Strategy\Jobs\RemoveConceptObjects;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptImage;
 use App\Modules\Strategy\Models\WaveScriptVersionImage;
@@ -15,9 +16,10 @@ use Illuminate\Support\Str;
 /**
  * The image rows and objects of a script, as the OTHER writers need them (PL-3.2b): the hook and line services (delete and
  * duplicate a block), {@see ScriptArchive} (permanent delete of a script) and {@see ScriptImageService}. Called ONLY from inside a
- * {@see ScriptGuard::transaction()} that already holds the script row lock, so it never opens a transaction of its own. The lock is
- * what makes "delete the objects, then the rows" safe: an upload reserves under the same script lock, so no image can appear
- * between the two steps.
+ * {@see ScriptGuard::transaction()} that already holds the script row lock, so it never opens a transaction of its own. The rows
+ * go here; their objects go by {@see RemoveConceptObjects}, after that transaction committed (tech-debt 236, as 233 and 235 for concepts):
+ * what a rollback brings back still has its files. A version is made under the same locks, so none can take a key between the
+ * check ({@see self::stillReferenced()}) and the commit.
  */
 final class ScriptImages
 {
@@ -87,9 +89,8 @@ final class ScriptImages
     }
 
     /**
-     * Delete the OBJECTS of these images first, except those a version (or another live row) still points at (see
-     * {@see self::stillReferenced()}); only when every delete is confirmed (a missing object is a success) are the rows deleted.
-     * A failure throws before any row is touched, so nothing in the database changes and the person retries.
+     * Delete these image rows; after the commit their objects go too, except those a version (or another live row) still points at
+     * (see {@see self::stillReferenced()}).
      *
      * @param  Collection<int, WaveScriptImage>  $images
      */
@@ -100,26 +101,24 @@ final class ScriptImages
             array_push($keys, ...ScriptImageStorage::keysOf($image));
         }
         $keys = array_values(array_diff($keys, self::stillReferenced($images, $keys)));
-        if (! ConceptImageStorage::deleteAll($keys)) {
-            throw StrategyRuleViolation::scriptImageDeleteFailed();
-        }
         foreach ($images as $image) {
             $image->delete();
         }
+        self::removeAfterCommit($keys);
 
         return $images->count();
     }
 
-    /** Delete every image of one block, objects first. Returns how many. */
+    /** Delete every image of one block. Returns how many. */
     public static function purgeBlock(int $scriptId, ?int $hookId, ?int $lineId): int
     {
         return self::purge(self::ofBlock($scriptId, $hookId, $lineId));
     }
 
     /**
-     * Delete every image of a script (permanent delete), objects first. The script goes for good, and its versions with it, so
-     * the objects of the LIVE rows and of the VERSION rows are all released together (each key once); then the version image rows
-     * and the live image rows. Returns how many live images. The decisions and the versions themselves are removed by
+     * Delete every image of a script (permanent delete). The script goes for good, and its versions with it, so
+     * the objects of the LIVE rows and of the VERSION rows are all released together (each key once), after the commit. Here the version image rows go,
+     * then the live image rows. Returns how many live images. The decisions and the versions themselves are removed by
      * {@see self::purgeVersions()}, called by the deleter between the two.
      */
     public static function purgeScript(int $scriptId): int
@@ -132,13 +131,11 @@ final class ScriptImages
         foreach (WaveScriptVersionImage::query()->where('script_id', $scriptId)->get(['storage_key', 'thumb_key']) as $row) {
             array_push($keys, ...array_values(array_filter([$row->storage_key, $row->thumb_key])));
         }
-        if (! ConceptImageStorage::deleteAll(array_values(array_unique($keys)))) {
-            throw StrategyRuleViolation::scriptImageDeleteFailed();
-        }
         WaveScriptVersionImage::query()->where('script_id', $scriptId)->delete();
         foreach ($live as $image) {
             $image->delete();
         }
+        self::removeAfterCommit(array_values(array_unique($keys)));
 
         return $live->count();
     }
@@ -221,5 +218,13 @@ final class ScriptImages
         }
 
         return count($madeRows);
+    }
+
+    /** @param  list<string>  $keys */
+    private static function removeAfterCommit(array $keys): void
+    {
+        if ($keys !== []) {
+            RemoveConceptObjects::dispatch($keys)->afterCommit();
+        }
     }
 }

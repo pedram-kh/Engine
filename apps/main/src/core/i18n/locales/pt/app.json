@@ -2656,7 +2656,6 @@
           "languageLimit": "Um mercado tem inglês e no máximo {max} outros idiomas de guião.",
           "imageFailed": "Não foi possível adicionar a imagem. Tente novamente.",
           "imageCopyFailed": "Não foi possível copiar as imagens. A cópia não foi feita.",
-          "imageDeleteFailed": "Não foi possível remover a imagem. Tente novamente.",
           "imageLimitCount": "Um bloco tem no máximo {max} imagens de referência.",
           "imageLimitBytes": "As imagens de referência de um guião somam no máximo {max} MB.",
           "brollCeiling": "Este guião tem mais planos do que o sistema aceita. Remova alguns antes de adicionar mais."

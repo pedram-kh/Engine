@@ -2656,7 +2656,6 @@
           "languageLimit": "Trg ima angleščino in največ {max} drugih jezikov skriptov.",
           "imageFailed": "Slike ni bilo mogoče dodati. Poskusite znova.",
           "imageCopyFailed": "Slik ni bilo mogoče kopirati. Kopija ni bila narejena.",
-          "imageDeleteFailed": "Slike ni bilo mogoče odstraniti. Poskusite znova.",
           "imageLimitCount": "Blok ima največ {max} referenčnih slik.",
           "imageLimitBytes": "Referenčne slike skripta so skupaj velike največ {max} MB.",
           "brollCeiling": "Ta skript ima več posnetkov, kot jih sistem sprejme. Nekaj jih odstranite, preden dodate nove."

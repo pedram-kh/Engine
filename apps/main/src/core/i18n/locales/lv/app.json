@@ -2656,7 +2656,6 @@
           "languageLimit": "Tirgum ir angļu valoda un ne vairāk kā {max} citas scenāriju valodas.",
           "imageFailed": "Attēlu neizdevās pievienot. Mēģiniet vēlreiz.",
           "imageCopyFailed": "Attēlus neizdevās nokopēt. Kopija netika izveidota.",
-          "imageDeleteFailed": "Attēlu neizdevās noņemt. Mēģiniet vēlreiz.",
           "imageLimitCount": "Blokā var būt ne vairāk kā {max} atsauces attēlu.",
           "imageLimitBytes": "Scenārija atsauces attēli kopā aizņem ne vairāk kā {max} MB.",
           "brollCeiling": "Šajā scenārijā ir vairāk kadru, nekā sistēma pieņem. Noņemiet dažus, pirms pievienojat vēl."

@@ -227,7 +227,6 @@ const KEYS = [
   'app.strategy.scripts.errors.languageLimit',
   'app.strategy.scripts.errors.imageFailed',
   'app.strategy.scripts.errors.imageCopyFailed',
-  'app.strategy.scripts.errors.imageDeleteFailed',
   'app.strategy.scripts.errors.imageLimitCount',
   'app.strategy.scripts.errors.imageLimitBytes',
   'app.waves.dialog.scriptsWarning',
@@ -367,7 +366,7 @@ function tokens(text: string): string[] {
 describe('PL-3.2a, PL-3.2b scripts strings', () => {
   // 216 until PL-9.1: `brief.angleFromMatrix` left with the branch that could never be reached (ruling Q11).
   it('checks 215 keys across 24 locales', () => {
-    expect(KEYS).toHaveLength(215)
+    expect(KEYS).toHaveLength(214)
     expect(UI_LOCALES).toHaveLength(24)
   })
 

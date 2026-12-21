@@ -2656,7 +2656,6 @@
           "languageLimit": "O piață are engleza și cel mult {max} alte limbi de script.",
           "imageFailed": "Imaginea nu a putut fi adăugată. Încearcă din nou.",
           "imageCopyFailed": "Imaginile nu au putut fi copiate. Copia nu a fost creată.",
-          "imageDeleteFailed": "Imaginea nu a putut fi eliminată. Încearcă din nou.",
           "imageLimitCount": "Un bloc are cel mult {max} imagini de referință.",
           "imageLimitBytes": "Imaginile de referință ale unui script totalizează cel mult {max} MB.",
           "brollCeiling": "Acest script are mai multe cadre decât acceptă sistemul. Șterge câteva înainte de a adăuga altele."
