@@ -414,4 +414,29 @@ describe('ClientSharePanel (PL-4.2)', () => {
     expect(host.emitted('update:modelValue')?.at(-1)).toEqual([false])
     w.unmount()
   })
+
+  it('tech-debt 193: an Escape in the instant the sheet opens closes it; under a question, only the question closes', async () => {
+    prime()
+    const w = await mountPanel(true, false)
+    const host = w as unknown as { emitted: (e: string) => unknown[][] | undefined }
+    const escape = () =>
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    // The dialog library's own timer has passed while the sheet was closed; no timer runs between the opening and the key.
+    await new Promise((r) => setTimeout(r, 20))
+    await w.setProps({ modelValue: true })
+    expect(document.body.querySelectorAll('.v-dialog.v-overlay--active')).toHaveLength(1)
+    expect(host.emitted('update:modelValue')).toBeUndefined()
+    escape()
+    expect(host.emitted('update:modelValue')).toEqual([[false]])
+
+    await flushPromises()
+    await w.get('[data-test="share-notify-btn"]').trigger('click')
+    await new Promise((r) => setTimeout(r, 20))
+    expect(document.body.querySelectorAll('.v-dialog.v-overlay--active')).toHaveLength(2)
+    escape()
+    await flushPromises()
+    expect(host.emitted('update:modelValue')).toHaveLength(1)
+    expect(document.body.querySelectorAll('.v-dialog.v-overlay--active')).toHaveLength(1)
+    w.unmount()
+  })
 })

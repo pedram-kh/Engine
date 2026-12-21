@@ -114,9 +114,13 @@ watch(
   { immediate: true },
 )
 
+/**
+ * Escape closes the sheet, unless a question stands on top of it (then only that one closes). The sheet is a dialog too, so ONE open dialog
+ * is the sheet itself. The dialog library closes on Escape as well, but not in the instant it opens: it waits for a timer (tech-debt 193).
+ */
 function onKey(e: KeyboardEvent): void {
   if (e.key !== 'Escape' || e.defaultPrevented) return
-  if (document.querySelector('.v-dialog.v-overlay--active') !== null) return
+  if (document.querySelectorAll('.v-dialog.v-overlay--active').length > 1) return
   emit('update:modelValue', false)
 }
 watch(
