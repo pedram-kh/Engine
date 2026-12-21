@@ -2098,7 +2098,7 @@ Pedram walked the whole Production Line on staging on 20 and 21 December. The pa
 - **The user guide is paused.** What changes is listed in `staging-walk-guide-changes.md`.
 - **The phone app** (build 8) is prepared after the staging deploy. Nothing goes to TestFlight without Pedram's word.
 
-**Part 1, faults (B2 to B13): built 2026-12-21, waiting for "continue".** PROD-DATA RISK: NONE.
+**Part 1, faults (B2 to B13): built and approved 2026-12-21.** PROD-DATA RISK: NONE.
 
 - Two walk questions answered: the agency's bell for an acknowledged brief never existed, it was not lost (B11, built now, bell only, no mail); "Send to client" with nothing ready opened a dialog in which nothing could be picked, and the server refuses as well (B9).
 - Found while building and fixed with B6: the client's own comment box in the questionnaire had the same missing colours as the agency's.
@@ -2111,3 +2111,25 @@ Pedram walked the whole Production Line on staging on 20 and 21 December. The pa
 - Nine new texts in 24 languages, 23 of them machine-written and not read by a native speaker.
 - The browser spec `apps/main/playwright/sw1` runs locally only (`playwright.sw1.config.ts`).
 - Tech-debt rows 230 to 232.
+
+**The Escape in the client share sheet (tech-debt 193): fixed 2026-12-21** (`e5d49ae7`), before Part 2, as the reviewer asked.
+
+**Part 2, a script names one concept: built 2026-12-21, waiting for "continue".** PROD-DATA RISK: ⚠️ one new empty column on `wave_scripts`; no row is changed, nothing is filled in. Rehearsal and lock times: `staging-walk-script-concept-migration.md`.
+
+- **What "the client has a sent copy" means here:** the concept is put forward to the client and the market's Concepts section is shared. A copy alone does not count, because one is also made when the agency records an answer for the client, or puts a concept forward in a section that is still off. When the concept is withdrawn or the section is unshared, the line goes away again.
+- **The creator** gets title, angle and format/visual, as they were when the script was sent. **The editor** gets nothing of the concept.
+- **Deleting:** a concept that scripts name, archived ones included, is refused with the number of scripts.
+- **An older script** given its first concept after it was sent shows "edited since", because the sent version has none.
+- **The warning in the send step** shows only where the client portal is switched on.
+- No design frame exists for the picker, the concept in the Brief, the client's line or "The idea".
+
+**Merge checklist, added by Part 2:**
+
+- One migration: `2026_12_21_101100_add_concept_to_wave_scripts_table`. Run it before the new code serves requests. No flag, setting, worker or scheduled job.
+- **After the deploy, every script that exists on staging has no concept.** Each asks for one before it can be sent again; scripts already sent or approved stay as they are.
+- The API, the agency and creator app, and the portal go together: the old agency app cannot add a script on the new API. The creator's "The idea" reaches the phone app only with the next phone build.
+- New texts in 24 languages, 23 of them machine-written and not read by a native speaker.
+- Older browser checks that add scripts (PL-3.2, 3.3, 6.2, 9.2) now pick a concept first.
+- Tech-debt rows 233 and 234; row 193 closed.
+
+**Checked locally for Part 2:** the server folders that touch scripts, concepts, portal, editing, footage, AI, boards, waves, campaigns, agencies, creators and messaging on SQLite; Audit, Erasure and Tenancy, the lock proofs and the new tests on PostgreSQL 17; the unit tests of the changed folders and the language checks; every browser suite of the build, PL-4.2 to PL-9.2 and the walk's own (`sw1`, 21 checks). Two PostgreSQL files and one browser file went red only when two runs shared something, and are green alone. Not run: the full suites (CI does that), PostgreSQL 16 for the tests (the migration was rehearsed there), a real phone.

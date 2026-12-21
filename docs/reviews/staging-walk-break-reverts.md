@@ -50,3 +50,53 @@ Server tests ran on SQLite in memory; unit tests in Vitest; browser tests (`apps
 - B3c and B10d stayed green the first time: nothing noticed the break. B3c's test now reads the words of the refusal, and B10d got a test of its own (`f5bfb196`). Both are red now.
 - B2 stayed green the first time because the break named something that is no longer on the page. The break was written again.
 - B7b: removing the stage rule alone, without the picture rule, stays green. The two rules back each other up; removing both is red.
+
+## The Escape in the client share sheet (tech-debt 193, 2026-12-21)
+
+| No. | Gate                                           | File                   | Broken to                                               | Red                                          | Test file                  |
+| --- | ---------------------------------------------- | ---------------------- | ------------------------------------------------------- | -------------------------------------------- | -------------------------- |
+| E1  | An Escape pressed as the sheet opens closes it | `ClientSharePanel.vue` | The old rule: the sheet takes itself for another dialog | 26 of 60 presses lost (0 of 60 with the fix) | measured in a real browser |
+| E2  | The same, as a unit test                       | `ClientSharePanel.vue` | The old rule again                                      | 1                                            | `ClientSharePanel.spec.ts` |
+
+## Part 2: a script names one concept (2026-12-21)
+
+Server tests on SQLite in memory; the same test files are green on PostgreSQL 17 too, but were not broken there.
+
+| No. | Gate                                                        | File                                | Broken to                  | Red | Test file                    |
+| --- | ----------------------------------------------------------- | ----------------------------------- | -------------------------- | --- | ---------------------------- |
+| C1a | No concept, no script                                       | `Services/ScriptConcept.php`        | Nothing is asked for       | 8   | `ScriptConceptTest`          |
+| C1b | A concept of another market is refused                      | `Services/ScriptConcept.php`        | The market is not read     | 1   | `ScriptConceptTest`          |
+| C1c | Nothing is sent to the client without a concept             | `Services/ScriptVersionService.php` | The refusal removed        | 5   | `ScriptConceptTest`          |
+| C1d | Another concept only while Draft                            | `Services/ScriptService.php`        | Always allowed             | 4   | `ScriptConceptTest`          |
+| C1e | The first concept may be picked in any status               | `Services/ScriptService.php`        | Only while Draft           | 8   | `ScriptConceptTest`          |
+| C2a | A sent version keeps its concept                            | `Services/ScriptVersionContent.php` | Not kept                   | 2   | `ScriptConceptTest`          |
+| C2b | The creator is given three fields only                      | `Services/ScriptConcept.php`        | The id is added            | 1   | `ScriptConceptTest`          |
+| C2c | The editor is given no concept                              | `Editing/EditingJobReader.php`      | The whole sent version     | 1   | `EditingPayloadTest`         |
+| C3a | The client reads it only while it is put forward            | `Services/ScriptConcept.php`        | A copy is enough           | 1   | `ScriptConceptForClientTest` |
+| C3b | ... and only while the Concepts are shared                  | `Services/ScriptConcept.php`        | The share is not read      | 1   | `ScriptConceptForClientTest` |
+| C3c | The title is the one of the client's copy                   | `Services/ScriptConcept.php`        | The agency's title         | 1   | `ScriptConceptForClientTest` |
+| C3d | The client never reads the frozen concept                   | `Portal/SharedWaveView.php`         | The frozen concept is sent | 4   | `ScriptConceptForClientTest` |
+| C4a | A concept that scripts name is not deleted                  | `Services/ConceptService.php`       | The refusal removed        | 1   | `ScriptConceptTest`          |
+| C4b | Archived scripts count                                      | `Services/ScriptConcept.php`        | Only live scripts          | 1   | `ScriptConceptTest`          |
+| C5a | An AI draft uses the script's own concept                   | `Ai/AiDraftController.php`          | The one that was sent in   | 21  | `ScriptDraftTest`            |
+| C5b | Accepting a draft gives an older script its concept         | `Ai/ScriptDrafts.php`               | Nothing is set             | 1   | `ScriptDraftTest`            |
+| C6b | "Add" waits for a concept                                   | `ScriptConceptDialog.vue`           | Always on                  | 1   | `ScriptsStep.spec.ts`        |
+| C6c | The creator's persona comes first in the picker             | `scriptsLogic.ts`                   | Last                       | 1   | `scriptsLogic.spec.ts`       |
+| C6d | "Add a concept first"                                       | `ScriptsStep.vue`                   | No notice                  | 1   | `ScriptsStep.spec.ts`        |
+| C7a | "Change" only while Draft                                   | `ScriptBrief.vue`                   | Always                     | 1   | `ScriptBrief.spec.ts`        |
+| C7b | Typed text is saved before the concept changes              | `ScriptBrief.vue`                   | Not waited for             | 1   | `ScriptBrief.spec.ts`        |
+| C7c | Send is off without a concept                               | `ScriptStatusBar.vue`               | On                         | 1   | `ScriptReview.spec.ts`       |
+| C7d | The send step warns about a concept the client has not seen | `ScriptEditor.vue`                  | No warning                 | 1   | `ScriptReview.spec.ts`       |
+| C7e | No such warning without the client portal                   | `ScriptEditor.vue`                  | Always                     | 1   | `ScriptReview.spec.ts`       |
+| C7f | The link brings the concept into view                       | `ConceptsStep.vue`                  | No focus                   | 1   | `ConceptsStep.spec.ts`       |
+| C7g | Another concept counts as a change since sending            | `scriptReviewLogic.ts`              | Not counted                | 1   | `scriptReviewLogic.spec.ts`  |
+| C7h | The AI box does not ask for the script's own concept        | `AiAskDialog.vue`                   | It is sent                 | 1   | `AiScripts.spec.ts`          |
+| C8a | No concept line when there is none                          | `client-view ScriptView.vue`        | Always a line              | 2   | `scriptConcept.spec.ts`      |
+| C8b | The line opens that concept                                 | `client-view ClientWave.vue`        | Opens nothing              | 1   | `scriptConcept.spec.ts`      |
+| C8c | ... once                                                    | `client-view ClientWave.vue`        | Every time                 | 1   | `scriptConcept.spec.ts`      |
+| C9  | The creator reads "The idea"                                | `CreatorBriefScript.vue`            | No block                   | 1   | `CreatorBriefPage.spec.ts`   |
+
+**What the breaks found.**
+
+- One break stayed green: a second check inside the picker's own "Add" handler. The button is already off without a concept (C6b is red), so the second check could never matter; it was removed, and the picker's tests were run again.
+- The browser check "the client sees no concept line" was empty at first: it looked at another script, one that does have a concept line. It now waits for the right script's title before it looks.
