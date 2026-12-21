@@ -83,6 +83,17 @@ it('the card counts the replies and marks a new one; the folder and the batch na
     expect(adPage($z, $s['batch'])['card']['replies'])->toBe(['count' => 1, 'unread' => false]);
 });
 
+it('a colleague\'s reply is not the agency\'s: it is neither counted nor marked', function (): void {
+    $w = P::approved();
+    $batch = (string) P::send($w)->assertCreated()->json('data.id');
+    $z = P::client($w);
+    $item = P::items($batch)[0];
+    $top = (string) $z->post("ads/items/{$item->ulid}/comments", ['request_id' => (string) Str::uuid(), 'at_ms' => 1200, 'body' => 'Brighter start?'])->assertCreated()->json('data.id');
+    P::client($w, P::BEN)->post("client-comments/{$top}/replies", ['request_id' => (string) Str::uuid(), 'body' => 'I agree.'])->assertCreated();
+    $page = adPage(P::client($w), $batch);
+    expect($page['card']['replies'])->toBe(['count' => 0, 'unread' => false])->and($page['overview']->json('data.unread_replies'))->toBe([]);
+});
+
 it('only a real agency reply of that ad can be marked: the client\'s own comment, another ad, another brand and a made-up id are the same 404', function (): void {
     $s = repliedAd();
     $other = P::items($s['batch'])[1]->ulid;
