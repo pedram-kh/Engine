@@ -91,6 +91,19 @@ it('a dragged card stands last in its new column, also after a reload, and comes
     expect(answeredOrder($admin, $agency, $campaign))->toEqual(['Invited' => [$b], 'Paid' => [$a, $c]]);
 });
 
+it('cards dropped within one second stand in the order they were dropped', function (): void {
+    [$agency, $admin, $campaign] = orderWorld();
+    [$a, $b, $c] = orderBoard($campaign, 3);
+    $this->travel(10)->seconds();
+
+    dragTo($admin, $agency, $campaign, $c, 'Paid');
+    dragTo($admin, $agency, $campaign, $a, 'Paid');
+    dragTo($admin, $agency, $campaign, $b, 'Paid');
+
+    expect(DB::table('board_card_movements')->distinct()->pluck('created_at'))->toHaveCount(1)
+        ->and(answeredOrder($admin, $agency, $campaign))->toBe(['Paid' => [$c, $a, $b]]);
+});
+
 it('a card made in the column later stands after one that moved there earlier', function (): void {
     [$agency, $admin, $campaign] = orderWorld();
     [$a, $b] = orderBoard($campaign, 2);

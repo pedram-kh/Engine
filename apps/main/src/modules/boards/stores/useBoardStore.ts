@@ -235,7 +235,8 @@ export const useBoardStore = defineStore('board', () => {
     const originColumnId = cardColumnId(card)
     if (originColumnId === targetColumnUlid) return true // already there — no-op
 
-    const origin = originColumnId === null ? [] : (cardsByColumn.value[originColumnId] ?? [])
+    // Read from `cards`, not `cardsByColumn`: the drag library has already taken the card out of that list when the drop is told here.
+    const origin = cards.value.filter((x) => cardColumnId(x) === originColumnId)
     const nextUlid = origin[origin.findIndex((x) => x.id === cardUlid) + 1]?.id ?? null
 
     lastMoveError.value = null

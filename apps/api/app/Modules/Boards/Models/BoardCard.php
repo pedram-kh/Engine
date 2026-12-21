@@ -91,7 +91,8 @@ final class BoardCard extends Model
     }
 
     /**
-     * The one fixed order of a column's cards (tech-debt 122): by the time the card entered the column it is in, then by id.
+     * The one fixed order of a column's cards (tech-debt 122): by the time the card entered the column it is in, then by the
+     * movement that brought it there, then by id.
      * That time is the card's last movement INTO its present column, or, for a card that never moved there (or whose column
      * a board reset replaced, which writes no movement), the time the card was made. Without a stated order PostgreSQL
      * answers in the table's physical order, which changes when a row is updated. Read inside the same query: no extra one.
@@ -104,6 +105,11 @@ final class BoardCard extends Model
             ->orderByRaw(
                 'COALESCE((SELECT MAX(m.created_at) FROM board_card_movements m'
                 .' WHERE m.card_id = board_cards.id AND m.to_column_id = board_cards.column_id), board_cards.created_at)',
+            )
+            // Movement times are whole seconds: of two cards that entered in one second, the one moved first stands first.
+            ->orderByRaw(
+                'COALESCE((SELECT MAX(m.id) FROM board_card_movements m'
+                .' WHERE m.card_id = board_cards.id AND m.to_column_id = board_cards.column_id), 0)',
             )
             ->orderBy('board_cards.id');
     }

@@ -207,6 +207,20 @@ describe('useBoardStore — the order inside a column (tech-debt 122)', () => {
     expect(ids(store, 'c1')).toEqual(['k1', 'k2', 'k4'])
     expect(ids(store, 'c2')).toEqual(['k3'])
   })
+
+  it('also when the drag library already took the card out of its column list (seen in the browser, 2026-12-21)', async () => {
+    mockApi.show.mockResolvedValue({ data: three() })
+    mockApi.moveCard.mockRejectedValue(
+      new ApiError({ status: 422, code: 'validation.failed', message: 'no' }),
+    )
+    const store = useBoardStore()
+    await store.load(AGENCY, CAMPAIGN)
+    // vuedraggable edits the list it was given, in place, before the drop is told to the store.
+    store.cardsByColumn['c1']?.splice(1, 1)
+    await store.moveCard('k2', 'c2')
+    expect(ids(store, 'c1')).toEqual(['k1', 'k2', 'k4'])
+    expect(ids(store, 'c2')).toEqual(['k3'])
+  })
 })
 
 describe('useBoardStore — reconcile skip-while-pending (load-bearing #2)', () => {
