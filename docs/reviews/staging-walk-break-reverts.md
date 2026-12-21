@@ -229,3 +229,15 @@ Each line: the rule, where it was broken, what it did then, and the test that we
 - R3 stayed green in its first form: the tracker takes the wave's lock already, so taking it a second time changes nothing. The line above is the real break.
 - D17 and D18 were run three times. The first time the test files were named wrongly, so nothing was tested. The second time both stayed green: D17 was aimed at a test that does not look at it (another does), and D18 only renamed a route, which the wall refuses anyway. The lines above are the right ones.
 - **Two older tests were red since Part 3 and that was missed then:** `EditingFlagOffTest` and `EditingAdAccessTest`. Both compare the answer with editing on and off, and C10 added a word to the "on" answer. Only a part of the Editing folder was run for Part 3. They now allow that one word and nothing else.
+
+## Row 236, 2026-12-21: a script picture's file goes only after its record
+
+| #   | Broken on purpose                                                 | What went red                                                                             |
+| --- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| E1  | the files removed at once, not by the clean-up                    | `ScriptImagesTest` 4 (picture, line, hook, script), `ScriptsChildrenTest` 1, PostgreSQL 1 |
+| E2  | the clean-up asked for before the commit                          | `ScriptImagesTest` 4                                                                      |
+| E3  | the files of a sent version not left out                          | `ScriptVersionsTest` 1, PostgreSQL 1 (send first, delete waits)                           |
+| E4  | a second "finish upload" in the same instant discards the picture | `ScriptImagesTest` 1                                                                      |
+| E5  | a whole script deleted, its files left                            | `ScriptImagesTest` 1, `ScriptsChildrenTest` 3, `ScriptVersionsTest` 1                     |
+
+All restored (compared with the kept copies).

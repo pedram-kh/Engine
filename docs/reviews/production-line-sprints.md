@@ -2160,7 +2160,7 @@ Pedram walked the whole Production Line on staging on 20 and 21 December. The pa
 
 **Checked locally for Part 3:** the changed server folders, Audit, Erasure and Tenancy on SQLite; Audit, Erasure, Tenancy and the new tests on PostgreSQL 17, by file; the unit tests of every changed folder and all language checks; every browser suite of the build, one at a time, and `sw1` (32 checks). One older check, "reorder" in `pl32b-scripts`, was red by chance once: it reloaded the page while the second move could still be on its way. It now waits for the save and passed 12 times in a row. `AiScripts.spec.ts` was red after the "Concept" box of row 234 and that was missed at the time, because only two test groups were run after that change; the pinned number was brought up to date with the reason.
 
-**Part 4, editing jobs wait for the agency: built 2026-12-21, not yet approved.** PROD-DATA RISK: ⚠️ three new empty columns on `editing_jobs`; no row changed. Rehearsal and lock times: `staging-walk-part-4-migration.md`.
+**Part 4, editing jobs wait for the agency: built and approved 2026-12-21.** PROD-DATA RISK: ⚠️ three new empty columns on `editing_jobs`; no row changed. Rehearsal and lock times: `staging-walk-part-4-migration.md`.
 
 - **A job made after the deploy is held.** No editor learns of it on any route, in a count or in a bell: its address answers like one that does not exist. Jobs that exist at the deploy have no mark and stay in the pool or with their editor.
 - **Release** (admin, manager) puts it in the pool, and only then the editors are told. **Assign** gives it out with the same write. **Release all** gives out the jobs that are on the screen; one that somebody gave out meanwhile is passed over and counted. All are audited.
@@ -2182,7 +2182,7 @@ Pedram walked the whole Production Line on staging on 20 and 21 December. The pa
 - New texts in 24 languages, 23 of them machine-written and not read by a native speaker.
 - The browser story `apps/main/playwright/sw1/sw1-release.spec.ts` runs locally only.
 - The walk and guide seeders release their jobs, so their worlds look as before.
-- Tech-debt row 235 closed; rows 236, 237 and 238 open.
+- Tech-debt rows 235 and 236 closed; rows 237 and 238 open.
 
 **Checked locally for the whole build, 2026-12-21, one test run at a time** (at `ec94db95`; only records changed after it). CI has not run on these commits.
 
@@ -2191,4 +2191,5 @@ Pedram walked the whole Production Line on staging on 20 and 21 December. The pa
 - Web: agency app i18n, strategy, editing, boards, waves, settings, notifications, creators (3109 tests); portal 339; client-view 194; api-client 284; admin architecture 120: green. Types and lint of the agency app, the portal and (types only) client-view, formatting, PHPStan and Pint: clean.
 - Browser, each file alone on its own database: 7 general specs of the agency app, its PL-7.1 (5 files), 7.2, 7.3, 8, 8X, 9.1 (2) and 9.2 (2) stories, the 4 stories of this build, and the portal's general spec with its 8 stories: green. PL-7.2 failed once while its data was being made, because the throwaway storage was still starting; it passed with the storage ready.
 - Pictures: the 112 re-taken for Parts 1 to 3 and the 20 of Part 4 were read one by one. Nothing broken by this build. Found, all older: rows 237 and 238. Three pictures do not show their subject because it is below the edge (`p2-client-line-390`, `b10-refilm-390`, `c14-cards-390`); the tests check it.
+- After row 236 (2026-12-21): the Strategy, Audit, Erasure, Tenancy, Waves, Portal and Core folders on SQLite, the 44 required files and the 5 script files on PostgreSQL 17, the texts and strategy unit tests of the agency app, and the browser stories PL-3.2b and PL-3.3, all again and green.
 - The message for the staging deploy, the walk list and the list for phone build 8: `staging-walk-deploy-and-walk.md`.

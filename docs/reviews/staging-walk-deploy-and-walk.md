@@ -66,7 +66,7 @@ Use one new wave from start to end. Each line: where to go, what you should see.
 
 17. **Concept link, creator** The brief shows "The idea" with title, angle and how it looks; nothing else of the concept.
 18. **B11** Press "I have read it". The agency's bell says "<Name> has read the brief." and opens that creator's card.
-19. **B8** Creator's calendar: the last blocked day is the upload-by day.
+19. **B8** Creator's calendar: the last blocked day is the upload-by day. The phone app (build 7) shows the same.
 20. **C7** Submit footage: first a question "Submit N clips?", then a screen "Footage submitted".
 
 **Footage**
@@ -105,7 +105,6 @@ Build 7 carries its own copy of the pages. Until build 8, a creator in the phone
 - **B10** the open footage page follows the agency by itself; pull down to refresh.
 - **C7** the question before Submit, and the screen "Footage submitted".
 - **"The idea"** at the top of each script in the brief.
-- **B8** the calendar's last day. (The phone app reads the old fields, so it still shows one day too many.)
 - From the three small fixes: a wave job shows no fee line on the creator's list and detail.
 
-On the phone at once, without build 8, because it comes from the server: the notices, the dates of a brief, and which clip has to be filmed again.
+On the phone at once, without build 8, because it comes from the server: **B8**, the calendar's last day (build 7 draws from the start and end the server sends, and those are now right; checked with build 7's own calendar code, not on a phone), the notices, the dates of a brief, and which clip has to be filmed again.
