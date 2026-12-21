@@ -54,8 +54,13 @@
       "requestBody": "Send the file when you have it.",
       "upload": "Upload a file",
       "wave": "Approve {count} item in {wave} | Approve {count} items in {wave}",
-      "showAll": "Show all {n}"
-    }
+      "showAll": "Show all {n}",
+      "reply": "{agency} replied to your comment",
+      "replyOn": "{agency} replied to your comment on {ad}",
+      "more": "{what} · and {n} more"
+    },
+    "newReply": "New reply",
+    "allApproved": "The ad is approved · {date} | All {count} ads approved on {date}"
   },
   "unavailable": {
     "heading": "This page is not available",
@@ -439,6 +444,8 @@
       "new_version": "New version to review",
       "feedback_sent": "Feedback sent",
       "approved": "Approved"
-    }
+    },
+    "newReply": "New reply",
+    "replied": "{count} comment · {agency} replied | {count} comments · {agency} replied"
   }
 }

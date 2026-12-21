@@ -54,8 +54,13 @@
       "requestBody": "Seol an comhad nuair a bheidh sé agat.",
       "upload": "Uaslódáil comhad",
       "wave": "Ceadaigh {count} mír i {wave} | Ceadaigh {count} míreanna i {wave}",
-      "showAll": "Taispeáin gach ceann ({n})"
-    }
+      "showAll": "Taispeáin gach ceann ({n})",
+      "reply": "D'fhreagair {agency} do thrácht",
+      "replyOn": "D'fhreagair {agency} do thrácht ar {ad}",
+      "more": "{what} · agus {n} eile"
+    },
+    "newReply": "Freagra nua",
+    "allApproved": "Tá an fógra ceadaithe · {date} | Gach fógra ({count}) ceadaithe ar {date}"
   },
   "unavailable": {
     "heading": "Níl an leathanach seo ar fáil",
@@ -439,6 +444,8 @@
       "new_version": "Leagan nua le hathbhreithniú",
       "feedback_sent": "Aiseolas seolta",
       "approved": "Ceadaithe"
-    }
+    },
+    "newReply": "Freagra nua",
+    "replied": "Tráchtanna: {count} · d'fhreagair {agency} | Tráchtanna: {count} · d'fhreagair {agency}"
   }
 }

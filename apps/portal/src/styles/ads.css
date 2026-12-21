@@ -26,6 +26,10 @@
   background: rgba(var(--v-theme-warning), 0.16);
   color: rgb(var(--v-theme-warning));
 }
+.ads-pill--new {
+  background: rgba(var(--v-theme-primary), 0.14);
+  color: rgb(var(--v-theme-primary));
+}
 .ads-pill--plain::before {
   display: none;
 }

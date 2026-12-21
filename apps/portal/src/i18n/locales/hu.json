@@ -54,8 +54,13 @@
       "requestBody": "Küldje el a fájlt, ha megvan.",
       "upload": "Fájl feltöltése",
       "wave": "Hagyjon jóvá {count} elemet itt: {wave} | Hagyjon jóvá {count} elemet itt: {wave}",
-      "showAll": "Mind megjelenítése ({n})"
-    }
+      "showAll": "Mind megjelenítése ({n})",
+      "reply": "{agency} válaszolt a hozzászólásodra",
+      "replyOn": "{agency} válaszolt a hozzászólásodra: {ad}",
+      "more": "{what} · és még {n}"
+    },
+    "newReply": "Új válasz",
+    "allApproved": "A hirdetés jóváhagyva · {date} | Mind a(z) {count} hirdetés jóváhagyva: {date}"
   },
   "unavailable": {
     "heading": "Ez az oldal nem érhető el",
@@ -439,6 +444,8 @@
       "new_version": "Új verzió ellenőrzésre",
       "feedback_sent": "Visszajelzés elküldve",
       "approved": "Jóváhagyva"
-    }
+    },
+    "newReply": "Új válasz",
+    "replied": "{count} hozzászólás · {agency} válaszolt | {count} hozzászólás · {agency} válaszolt"
   }
 }

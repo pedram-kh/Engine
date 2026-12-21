@@ -54,8 +54,13 @@
       "requestBody": "Nosūtiet failu, kad tas būs gatavs.",
       "upload": "Augšupielādēt failu",
       "wave": "Apstipriniet {count} vienumu: {wave} | Apstipriniet {count} vienumus: {wave}",
-      "showAll": "Rādīt visus ({n})"
-    }
+      "showAll": "Rādīt visus ({n})",
+      "reply": "{agency} atbildēja uz jūsu komentāru",
+      "replyOn": "{agency} atbildēja uz jūsu komentāru: {ad}",
+      "more": "{what} · un vēl {n}"
+    },
+    "newReply": "Jauna atbilde",
+    "allApproved": "Reklāma ir apstiprināta · {date} | Visas reklāmas ({count}) apstiprinātas {date}"
   },
   "unavailable": {
     "heading": "Šī lapa nav pieejama",
@@ -439,6 +444,8 @@
       "new_version": "Jauna versija pārskatīšanai",
       "feedback_sent": "Atsauksmes nosūtītas",
       "approved": "Apstiprināta"
-    }
+    },
+    "newReply": "Jauna atbilde",
+    "replied": "Komentāri: {count} · {agency} atbildēja | Komentāri: {count} · {agency} atbildēja"
   }
 }

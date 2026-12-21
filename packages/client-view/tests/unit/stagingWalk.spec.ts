@@ -10,16 +10,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
 
 import {
+  ConceptCard,
   ImageViewer,
   QuestionThread,
   SectionStrip,
   clientViewEnglish,
   watchBlocked,
 } from '../../src'
-import type { CvHeaderSection, SectionKey } from '../../src'
+import type { CvConcept, CvHeaderSection, SectionKey } from '../../src'
 import { ReviewPlayer, type ReviewPlayerApi } from '../../src/player'
 import playerEnglish from '../../src/player/locales/en.json'
-import { HEADER, fakeApi, i18n, mountWave } from './kit'
+import { HEADER, concept, fakeApi, i18n, mountWave } from './kit'
 
 const SIGNED =
   'https://store.example.test/bucket/ad.mp4?X-Amz-Credential=AKIDEXAMPLE&X-Amz-Signature=abc123'
@@ -303,4 +304,53 @@ describe('B7: the picture viewer', () => {
     w.unmount()
     expect(document.documentElement.style.overflow).toBe('')
   })
+})
+
+describe('C2: a concept sent again says what changed', () => {
+  const card = (over: Partial<CvConcept>): VueWrapper =>
+    mount(ConceptCard, {
+      props: { api: fakeApi(), market: 'M1', concept: concept(over) },
+      global: { plugins: [i18n()] },
+    }) as unknown as VueWrapper
+  const marks = (w: VueWrapper): string[] =>
+    w.findAll('[data-test^="cv-changed-"]').map((m) => m.attributes('data-test')!.slice(11))
+
+  it('"Updated by <agency> on <date>", and a mark on each field that differs and on no other', () => {
+    const w = card({
+      hook: 'New hook',
+      cta: 'Buy',
+      updated: { at: '2026-12-20T10:00:00Z', by: 'Studio North', fields: ['title', 'hook'] },
+    })
+    expect(w.get('[data-test="cv-concept-updated"]').text()).toBe(
+      'Updated by Studio North on Dec 20',
+    )
+    expect(marks(w)).toEqual(['title', 'hook'])
+    expect(w.get('[data-row="hook"] [data-test="cv-changed-hook"]').text()).toBe('Updated')
+    expect(w.find('[data-row="cta"]').exists()).toBe(true)
+  })
+
+  it('a field that was emptied keeps its row and says Removed', () => {
+    const w = card({
+      cta: null,
+      hook: null,
+      key_points: [],
+      images: [],
+      links: [],
+      updated: { at: '2026-12-20T10:00:00Z', by: 'S', fields: ['cta', 'key_points', 'links'] },
+    })
+    expect(w.get('[data-row="cta"]').text()).toContain('Removed')
+    expect(w.get('[data-row="keyPoints"]').text()).toContain('Removed')
+    expect(w.get('[data-test="cv-concept-refs"]').text()).toContain('Removed')
+    expect(w.find('[data-row="hook"]').exists()).toBe(false)
+  })
+
+  it.each([[null], [undefined]])(
+    'a first sending or an answered one (%s): no line, no mark',
+    (updated) => {
+      const w = card({ hook: 'A hook', updated })
+      expect(w.find('[data-row="hook"]').exists()).toBe(true)
+      expect(w.find('[data-test="cv-concept-updated"]').exists()).toBe(false)
+      expect(marks(w)).toEqual([])
+    },
+  )
 })

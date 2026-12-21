@@ -131,6 +131,17 @@ function adDecision(c: AdCard): string {
       : t('ads.decision.none')
 }
 
+/** Staging walk C14: the agency's newest reply on the page is read once the conversation is drawn. A failed call only leaves the mark. */
+function markRead(id: string): void {
+  const newest = comments.value
+    .flatMap((c) => c.replies)
+    .filter((r) => r.author.kind === 'agency' && !r.removed)
+    .sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id))
+    .at(-1)
+  if (newest && item.value?.replies?.unread !== false)
+    void adsApi.repliesRead(id, newest.id).catch(() => undefined)
+}
+
 async function load(): Promise<void> {
   const id = itemId.value
   try {
@@ -144,6 +155,7 @@ async function load(): Promise<void> {
     item.value = i
     comments.value = c.comments
     state.value = 'ready'
+    markRead(id)
     void loadAds(i.creator.id)
   } catch (e) {
     if (id !== itemId.value) return
@@ -158,6 +170,7 @@ async function refresh(): Promise<void> {
     if (id !== itemId.value) return
     item.value = i
     comments.value = c.comments
+    markRead(id)
     void loadAds(i.creator.id)
   } catch {
     // the page keeps what it has; the next action reads again

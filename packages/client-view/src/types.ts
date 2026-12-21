@@ -131,6 +131,8 @@ export interface CvConcept extends CvFacts {
   /** The newest copy sent (answers belong to one copy). */
   copy: number
   changed_since_approval: boolean
+  /** Staging walk C2: sent again after a change and not answered yet: when, the agency's name, and the fields that differ from the copy before. */
+  updated?: { at: string; by: string; fields: string[] } | null
   title: string
   status: ConceptStatus
   decided_at: string | null

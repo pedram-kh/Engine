@@ -57,7 +57,10 @@
     "changes": "Wijzigingen gevraagd",
     "changesOn": "Wijzigingen gevraagd · {date}",
     "overview": "Uw goedkeuring",
-    "approvedSummary": "{approved} van {count} goedgekeurd"
+    "approvedSummary": "{approved} van {count} goedgekeurd",
+    "updatedBy": "Bijgewerkt door {name} op {date}",
+    "updatedMark": "Bijgewerkt",
+    "removed": "Verwijderd"
   },
   "images": {
     "hint": "Klik op een afbeelding om haar op volledige grootte te bekijken",

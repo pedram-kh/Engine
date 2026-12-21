@@ -45,6 +45,14 @@ export interface AdCounts {
   earlier: number
 }
 
+/** Staging walk C15: a wave whose every ad is approved by the brand; the downloads that are switched on. */
+export interface AdApprovedWave {
+  wave: { id: string; name: string | null }
+  count: number
+  approved_at: string
+  downloads: { id: string; label: string }[]
+}
+
 export interface AdOverview {
   batch: AdBatchBlock
   creators: {
@@ -53,12 +61,16 @@ export interface AdOverview {
     market: AdMarket | null
     item_count: number
     decided_count: number
+    /** Staging walk C14: the ads of this creator with an agency reply this person has not read. */
+    unread_replies?: number
   }[]
   counts: AdCounts
   submitted: boolean
   can_submit: boolean
   /** R.6.15 (F15): the approved ads that can be downloaded now; empty before a Submit and while downloads are off. */
   downloads: { id: string; label: string }[]
+  /** Staging walk C14: the ads with an agency reply this person has not read. */
+  unread_replies?: { item: string; label: string }[]
 }
 
 export interface AdDraft {
@@ -78,6 +90,8 @@ export interface AdCard {
   thumbnail_url: string | null
   sent_at: string
   comment_count: number
+  /** Staging walk C14: the agency's replies on this ad, and whether one is new to this person. */
+  replies?: { count: number; unread: boolean }
   draft: AdDraft | null
   downloads_enabled: boolean
   in_sending: boolean
@@ -196,13 +210,17 @@ export function newRequestId(): string {
 }
 
 export const adsApi = {
-  batches: () => call<{ batches: AdBatchRow[] }>('GET', 'ads/batches'),
+  batches: () =>
+    call<{ batches: AdBatchRow[]; approved_waves?: AdApprovedWave[] }>('GET', 'ads/batches'),
   overview: (batch: string) => call<AdOverview>('GET', `ads/batches/${enc(batch)}`),
   folder: (batch: string, creator: string) =>
     call<AdFolder>('GET', `ads/batches/${enc(batch)}/creators/${enc(creator)}`),
   item: (item: string) => call<AdItem>('GET', `ads/items/${enc(item)}`),
   comments: (item: string) =>
     call<{ comments: AdComment[] }>('GET', `ads/items/${enc(item)}/comments`),
+  /** Staging walk C14: this person has the replies up to this one on their screen. */
+  repliesRead: (item: string, reply: string) =>
+    call<unknown>('POST', `ads/items/${enc(item)}/replies-read`, { reply }),
   play: (item: string) => call<SignedLink>('POST', `ads/items/${enc(item)}/play`, {}),
   download: (item: string) => call<SignedLink>('POST', `ads/items/${enc(item)}/download`, {}),
   addComment: (

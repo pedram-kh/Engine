@@ -189,6 +189,9 @@ export const commentsApi = {
       request_id: requestId,
       ...(parent === undefined ? {} : { parent }),
     }),
+  /** Staging walk C1: this person has the replies up to this one on their screen. */
+  repliesRead: (question: string, reply: string): Promise<unknown> =>
+    call('POST', `/questions/${enc(question)}/replies-read`, { reply }),
   edit: (id: string, body: string): Promise<QComment> =>
     call('POST', `/comments/${enc(id)}/edit`, { body }),
   remove: (id: string): Promise<unknown> => call('POST', `/comments/${enc(id)}/delete`, {}),

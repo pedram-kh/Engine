@@ -57,7 +57,10 @@
     "changes": "Modificări solicitate",
     "changesOn": "Modificări solicitate · {date}",
     "overview": "Aprobarea dvs.",
-    "approvedSummary": "{approved} din {count} aprobate"
+    "approvedSummary": "{approved} din {count} aprobate",
+    "updatedBy": "Actualizat de {name} pe {date}",
+    "updatedMark": "Actualizat",
+    "removed": "Eliminat"
   },
   "images": {
     "hint": "Fă clic pe o imagine pentru a o vedea la dimensiune completă",

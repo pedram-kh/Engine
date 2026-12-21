@@ -57,7 +57,10 @@
     "changes": "Ändringar begärda",
     "changesOn": "Ändringar begärda · {date}",
     "overview": "Ditt godkännande",
-    "approvedSummary": "{approved} av {count} godkända"
+    "approvedSummary": "{approved} av {count} godkända",
+    "updatedBy": "Uppdaterat av {name} {date}",
+    "updatedMark": "Uppdaterat",
+    "removed": "Borttaget"
   },
   "images": {
     "hint": "Klicka på en bild för att se den i full storlek",

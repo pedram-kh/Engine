@@ -54,8 +54,13 @@
       "requestBody": "Skicka filen när du har den.",
       "upload": "Ladda upp en fil",
       "wave": "Godkänn {count} post i {wave} | Godkänn {count} poster i {wave}",
-      "showAll": "Visa alla {n}"
-    }
+      "showAll": "Visa alla {n}",
+      "reply": "{agency} har svarat på din kommentar",
+      "replyOn": "{agency} har svarat på din kommentar om {ad}",
+      "more": "{what} · och {n} till"
+    },
+    "newReply": "Nytt svar",
+    "allApproved": "Annonsen är godkänd · {date} | Alla {count} annonser godkända {date}"
   },
   "unavailable": {
     "heading": "Den här sidan är inte tillgänglig",
@@ -439,6 +444,8 @@
       "new_version": "Ny version att granska",
       "feedback_sent": "Feedback skickad",
       "approved": "Godkänd"
-    }
+    },
+    "newReply": "Nytt svar",
+    "replied": "{count} kommentar · {agency} har svarat | {count} kommentarer · {agency} har svarat"
   }
 }

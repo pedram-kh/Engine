@@ -54,8 +54,13 @@
       "requestBody": "Lähetä tiedosto, kun se on valmis.",
       "upload": "Lataa tiedosto",
       "wave": "Hyväksy {count} kohde: {wave} | Hyväksy {count} kohdetta: {wave}",
-      "showAll": "Näytä kaikki ({n})"
-    }
+      "showAll": "Näytä kaikki ({n})",
+      "reply": "{agency} vastasi kommenttiisi",
+      "replyOn": "{agency} vastasi kommenttiisi: {ad}",
+      "more": "{what} · ja {n} muuta"
+    },
+    "newReply": "Uusi vastaus",
+    "allApproved": "Mainos on hyväksytty · {date} | Kaikki mainokset ({count}) hyväksytty {date}"
   },
   "unavailable": {
     "heading": "Tämä sivu ei ole saatavilla",
@@ -439,6 +444,8 @@
       "new_version": "Uusi versio tarkistettavana",
       "feedback_sent": "Palaute lähetetty",
       "approved": "Hyväksytty"
-    }
+    },
+    "newReply": "Uusi vastaus",
+    "replied": "Kommentteja: {count} · {agency} vastasi | Kommentteja: {count} · {agency} vastasi"
   }
 }

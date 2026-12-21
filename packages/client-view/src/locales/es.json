@@ -57,7 +57,10 @@
     "changes": "Cambios solicitados",
     "changesOn": "Cambios solicitados · {date}",
     "overview": "Tu aprobación",
-    "approvedSummary": "{approved} de {count} aprobados"
+    "approvedSummary": "{approved} de {count} aprobados",
+    "updatedBy": "Actualizado por {name} el {date}",
+    "updatedMark": "Actualizado",
+    "removed": "Eliminado"
   },
   "images": {
     "hint": "Haz clic en una imagen para verla a tamaño completo",

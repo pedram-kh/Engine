@@ -54,8 +54,13 @@
       "requestBody": "Pošlete soubor, až ho budete mít.",
       "upload": "Nahrát soubor",
       "wave": "Schválit {count} položku v {wave} | Schválit {count} položek v {wave}",
-      "showAll": "Zobrazit všechny ({n})"
-    }
+      "showAll": "Zobrazit všechny ({n})",
+      "reply": "{agency} odpověděla na váš komentář",
+      "replyOn": "{agency} odpověděla na váš komentář k {ad}",
+      "more": "{what} · a další: {n}"
+    },
+    "newReply": "Nová odpověď",
+    "allApproved": "Reklama je schválena · {date} | Všechny reklamy ({count}) schváleny {date}"
   },
   "unavailable": {
     "heading": "Tato stránka není dostupná",
@@ -439,6 +444,8 @@
       "new_version": "Nová verze ke kontrole",
       "feedback_sent": "Zpětná vazba odeslána",
       "approved": "Schváleno"
-    }
+    },
+    "newReply": "Nová odpověď",
+    "replied": "Komentáře: {count} · odpověděla {agency} | Komentáře: {count} · odpověděla {agency}"
   }
 }

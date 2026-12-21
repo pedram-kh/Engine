@@ -140,11 +140,20 @@ export interface AiStatus {
     limit_set: boolean
     nearly_used: boolean
     used_up: boolean
-    /** US cents; null for staff, who see no amounts. */
-    used_cents: number | null
-    limit_cents: number | null
   }
   file_max_bytes: number
+}
+
+/** The agency's own month in money (Settings, its admins only). US cents. */
+export interface AiUsage {
+  limit_set: boolean
+  nearly_used: boolean
+  used_up: boolean
+  used_cents: number
+  limit_cents: number | null
+}
+export interface AiUsageEnvelope {
+  data: AiUsage
 }
 
 export interface AiStatusEnvelope {

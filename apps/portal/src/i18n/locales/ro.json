@@ -54,8 +54,13 @@
       "requestBody": "Trimiteți fișierul când îl aveți.",
       "upload": "Încarcă un fișier",
       "wave": "Aprobați {count} element în {wave} | Aprobați {count} elemente în {wave}",
-      "showAll": "Arată toate ({n})"
-    }
+      "showAll": "Arată toate ({n})",
+      "reply": "{agency} a răspuns la comentariul tău",
+      "replyOn": "{agency} a răspuns la comentariul tău despre {ad}",
+      "more": "{what} · și încă {n}"
+    },
+    "newReply": "Răspuns nou",
+    "allApproved": "Reclama este aprobată · {date} | Toate reclamele ({count}) aprobate pe {date}"
   },
   "unavailable": {
     "heading": "Această pagină nu este disponibilă",
@@ -439,6 +444,8 @@
       "new_version": "Versiune nouă de verificat",
       "feedback_sent": "Feedback trimis",
       "approved": "Aprobată"
-    }
+    },
+    "newReply": "Răspuns nou",
+    "replied": "Comentarii: {count} · {agency} a răspuns | Comentarii: {count} · {agency} a răspuns"
   }
 }

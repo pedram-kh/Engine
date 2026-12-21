@@ -129,6 +129,12 @@ onMounted(start)
                 : t('ads.batch.folderReviewed', { n: c.decided_count, total: c.item_count })
             }}</span
           >
+          <span
+            v-if="(c.unread_replies ?? 0) > 0"
+            class="ads-pill ads-pill--new"
+            :data-test="`ads-folder-replies-${c.id}`"
+            >{{ t('ads.newReply') }}</span
+          >
         </button>
       </div>
       <p class="ads-hint">

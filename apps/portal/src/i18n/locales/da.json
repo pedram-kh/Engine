@@ -54,8 +54,13 @@
       "requestBody": "Send filen, når du har den.",
       "upload": "Upload en fil",
       "wave": "Godkend {count} element i {wave} | Godkend {count} elementer i {wave}",
-      "showAll": "Vis alle {n}"
-    }
+      "showAll": "Vis alle {n}",
+      "reply": "{agency} har svaret på din kommentar",
+      "replyOn": "{agency} har svaret på din kommentar til {ad}",
+      "more": "{what} · og {n} mere"
+    },
+    "newReply": "Nyt svar",
+    "allApproved": "Annoncen er godkendt · {date} | Alle {count} annoncer godkendt {date}"
   },
   "unavailable": {
     "heading": "Denne side er ikke tilgængelig",
@@ -439,6 +444,8 @@
       "new_version": "Ny version til gennemgang",
       "feedback_sent": "Feedback sendt",
       "approved": "Godkendt"
-    }
+    },
+    "newReply": "Nyt svar",
+    "replied": "{count} kommentar · {agency} har svaret | {count} kommentarer · {agency} har svaret"
   }
 }

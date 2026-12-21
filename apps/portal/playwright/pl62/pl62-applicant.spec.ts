@@ -32,7 +32,7 @@ test.describe.configure({ mode: 'serial' })
 const I = ids()
 const SHOTS = '/tmp/pl62/shots'
 const UNTOLD =
-  'Katarína Nagy applied and has not been told yet. Sending the brief tells them they are confirmed.'
+  'Katarína Nagy applied and has not been told yet. Sending the brief tells them they are confirmed and sends the scripts below as the brand approved them.'
 
 const ACCEPT_WORDS =
   'Accepting makes Katarína Nagy a candidate for this campaign. They are not told now. They are told "Confirmed" when you send the brief, or "Not selected" if you decide against them.'

@@ -54,8 +54,13 @@
       "requestBody": "Saatke fail, kui see teil olemas on.",
       "upload": "Laadi fail üles",
       "wave": "Kinnitage {count} üksus kohas {wave} | Kinnitage {count} üksust kohas {wave}",
-      "showAll": "Näita kõiki ({n})"
-    }
+      "showAll": "Näita kõiki ({n})",
+      "reply": "{agency} vastas teie kommentaarile",
+      "replyOn": "{agency} vastas teie kommentaarile: {ad}",
+      "more": "{what} · ja veel {n}"
+    },
+    "newReply": "Uus vastus",
+    "allApproved": "Reklaam on kinnitatud · {date} | Kõik reklaamid ({count}) kinnitatud {date}"
   },
   "unavailable": {
     "heading": "See leht pole saadaval",
@@ -439,6 +444,8 @@
       "new_version": "Uus versioon ülevaatamiseks",
       "feedback_sent": "Tagasiside saadetud",
       "approved": "Kinnitatud"
-    }
+    },
+    "newReply": "Uus vastus",
+    "replied": "Kommentaare: {count} · {agency} vastas | Kommentaare: {count} · {agency} vastas"
   }
 }

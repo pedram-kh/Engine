@@ -54,8 +54,13 @@
       "requestBody": "Schicken Sie die Datei, sobald Sie sie haben.",
       "upload": "Datei hochladen",
       "wave": "{count} Element in {wave} freigeben | {count} Elemente in {wave} freigeben",
-      "showAll": "Alle {n} anzeigen"
-    }
+      "showAll": "Alle {n} anzeigen",
+      "reply": "{agency} hat auf Ihren Kommentar geantwortet",
+      "replyOn": "{agency} hat auf Ihren Kommentar zu {ad} geantwortet",
+      "more": "{what} · und {n} weitere"
+    },
+    "newReply": "Neue Antwort",
+    "allApproved": "Die Anzeige ist freigegeben · {date} | Alle {count} Anzeigen freigegeben am {date}"
   },
   "unavailable": {
     "heading": "Diese Seite ist nicht verfügbar",
@@ -439,6 +444,8 @@
       "new_version": "Neue Version zu prüfen",
       "feedback_sent": "Feedback gesendet",
       "approved": "Freigegeben"
-    }
+    },
+    "newReply": "Neue Antwort",
+    "replied": "{count} Kommentar · {agency} hat geantwortet | {count} Kommentare · {agency} hat geantwortet"
   }
 }

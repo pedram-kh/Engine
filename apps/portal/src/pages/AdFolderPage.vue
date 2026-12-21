@@ -201,6 +201,23 @@ onMounted(load)
                 />
               </span>
             </p>
+            <button
+              v-for="r in c.replies && c.replies.count > 0 ? [c.replies] : []"
+              :key="r.count"
+              type="button"
+              class="ad-card__replied"
+              :data-test="`ads-card-replied-${c.id}`"
+              @click="openItem(c)"
+            >
+              <span
+                v-if="r.unread"
+                class="ad-card__new"
+                role="img"
+                :aria-label="t('ads.newReply')"
+                :data-test="`ads-card-unread-${c.id}`"
+              ></span
+              >{{ t('ads.replied', { count: c.comment_count, agency }, c.comment_count) }}
+            </button>
             <v-select
               v-if="decidable(c, submitted)"
               :model-value="shownDecision(c) ?? 'none'"
@@ -301,6 +318,29 @@ onMounted(load)
   margin: 0;
   font-size: 13px;
   font-weight: 500;
+}
+.ad-card__replied {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: rgb(var(--v-theme-primary));
+  cursor: pointer;
+}
+.ad-card__new {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
 }
 .ad-card__meta {
   display: flex;

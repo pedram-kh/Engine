@@ -57,7 +57,10 @@
     "changes": "Intalbu tibdiliet",
     "changesOn": "Mitluba bidliet · {date}",
     "overview": "L-approvazzjoni tiegħek",
-    "approvedSummary": "{approved} minn {count} approvati"
+    "approvedSummary": "{approved} minn {count} approvati",
+    "updatedBy": "Aġġornat minn {name} fi {date}",
+    "updatedMark": "Aġġornat",
+    "removed": "Imneħħi"
   },
   "images": {
     "hint": "Ikklikkja fuq stampa biex tarha fid-daqs sħiħ",

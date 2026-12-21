@@ -57,7 +57,10 @@
     "changes": "Заявени промени",
     "changesOn": "Поискани промени · {date}",
     "overview": "Вашето одобрение",
-    "approvedSummary": "{approved} от {count} одобрени"
+    "approvedSummary": "{approved} от {count} одобрени",
+    "updatedBy": "Обновено от {name} на {date}",
+    "updatedMark": "Обновено",
+    "removed": "Премахнато"
   },
   "images": {
     "hint": "Щракнете върху изображение, за да го видите в пълен размер",

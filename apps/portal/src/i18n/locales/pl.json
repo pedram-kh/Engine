@@ -54,8 +54,13 @@
       "requestBody": "Wyślij plik, gdy go będziesz mieć.",
       "upload": "Prześlij plik",
       "wave": "Zatwierdź {count} element w {wave} | Zatwierdź {count} elementów w {wave}",
-      "showAll": "Pokaż wszystkie ({n})"
-    }
+      "showAll": "Pokaż wszystkie ({n})",
+      "reply": "{agency}: odpowiedź na Twój komentarz",
+      "replyOn": "{agency}: odpowiedź na Twój komentarz do {ad}",
+      "more": "{what} · i jeszcze {n}"
+    },
+    "newReply": "Nowa odpowiedź",
+    "allApproved": "Reklama jest zatwierdzona · {date} | Wszystkie reklamy ({count}) zatwierdzone {date}"
   },
   "unavailable": {
     "heading": "Ta strona jest niedostępna",
@@ -439,6 +444,8 @@
       "new_version": "Nowa wersja do sprawdzenia",
       "feedback_sent": "Uwagi wysłane",
       "approved": "Zatwierdzona"
-    }
+    },
+    "newReply": "Nowa odpowiedź",
+    "replied": "Komentarze: {count} · odpowiedź: {agency} | Komentarze: {count} · odpowiedź: {agency}"
   }
 }

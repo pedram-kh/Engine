@@ -57,7 +57,10 @@
     "changes": "Pieprasītas izmaiņas",
     "changesOn": "Pieprasītas izmaiņas · {date}",
     "overview": "Jūsu apstiprinājums",
-    "approvedSummary": "{approved} no {count} apstiprināti"
+    "approvedSummary": "{approved} no {count} apstiprināti",
+    "updatedBy": "Atjaunināja {name} {date}",
+    "updatedMark": "Atjaunināts",
+    "removed": "Noņemts"
   },
   "images": {
     "hint": "Noklikšķiniet uz attēla, lai skatītu to pilnā izmērā",

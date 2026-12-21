@@ -54,8 +54,13 @@
       "requestBody": "Stuur het bestand als je het hebt.",
       "upload": "Een bestand uploaden",
       "wave": "Keur {count} item goed in {wave} | Keur {count} items goed in {wave}",
-      "showAll": "Alle {n} tonen"
-    }
+      "showAll": "Alle {n} tonen",
+      "reply": "{agency} heeft op uw opmerking gereageerd",
+      "replyOn": "{agency} heeft op uw opmerking bij {ad} gereageerd",
+      "more": "{what} · en nog {n}"
+    },
+    "newReply": "Nieuwe reactie",
+    "allApproved": "De advertentie is goedgekeurd · {date} | Alle {count} advertenties goedgekeurd op {date}"
   },
   "unavailable": {
     "heading": "Deze pagina is niet beschikbaar",
@@ -439,6 +444,8 @@
       "new_version": "Nieuwe versie om te beoordelen",
       "feedback_sent": "Feedback verstuurd",
       "approved": "Goedgekeurd"
-    }
+    },
+    "newReply": "Nieuwe reactie",
+    "replied": "{count} opmerking · {agency} heeft gereageerd | {count} opmerkingen · {agency} heeft gereageerd"
   }
 }

@@ -46,6 +46,20 @@ export interface WaveCreatorHandoff {
   other_work?: HandoffOtherWork[]
   /** PL-6.3: the footage line, once the creator has begun uploading. */
   footage?: FootageSummary
+  /** Where the editing of each script stands: only with the editing flag on and once a job exists. */
+  editing?: HandoffEditingLine[]
+}
+
+/** `pool` (any editor may claim it), `with_editor`, the agency's review, or `on_hold` (it waits for a re-filmed clip). */
+export type HandoffEditingState = 'pool' | 'with_editor' | 'in_review' | 'approved' | 'on_hold'
+
+export interface HandoffEditingLine {
+  job: string
+  script: string
+  script_number: number
+  state: HandoffEditingState
+  /** The editor's name; null while nobody has the job. */
+  editor: string | null
 }
 
 export interface HandoffOtherWork {
@@ -307,11 +321,23 @@ export interface CreatorFootage {
   extras?: FootageExtras
 }
 
+/** The file was filmed again: the agency's note, and the earlier clip while it is kept (until the new one is approved). */
+export interface FootageRefilmed {
+  note: string | null
+  asked_at: string | null
+  clip: { id: string; bytes: number | null; container: string | null } | null
+}
+
+/** A file as the agency reviews it. */
+export interface AgencyFootageFile extends FootageFile {
+  refilmed?: FootageRefilmed | null
+}
+
 export interface AgencyFootageSlot extends FootageSlotBase {
   /** The scripted text (hook or line) or the B-roll brief, as sent. */
   spec: Record<string, unknown> | string | null
-  video: FootageFile | null
-  voice: FootageFile | null
+  video: AgencyFootageFile | null
+  voice: AgencyFootageFile | null
 }
 
 export interface AgencyFootage {

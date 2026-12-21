@@ -256,6 +256,9 @@ test('submit: with the last slot filled she submits; the page locks (390 wide)',
   await choose(page, slots[2]!.id, CLIP_A)
   await expect(stateOf(page, slots[2]!.id)).toHaveText(/uploaded/i, { timeout: 60_000 })
   await page.getByTestId('creator-footage-submit').click()
+  // Staging walk C7: it asks first, then says so on a screen of its own.
+  await page.getByTestId('creator-footage-confirm-submit').click()
+  await page.getByTestId('creator-footage-done-close').click({ timeout: 20_000 })
   await expect(page.getByTestId('creator-footage-submitted')).toBeVisible({ timeout: 20_000 })
   await snap(page, 'submitted-390.png')
   expect((await footage(oskar, oskarAssignment)).json.data.state).toBe('submitted')
@@ -298,6 +301,9 @@ test('review: the agency approves one clip and asks for one again with a note; t
   await choose(cpage, mine[1]!.id, CLIP_C) // re-upload
   await expect(stateOf(cpage, mine[1]!.id)).toHaveText(/uploaded/i, { timeout: 60_000 })
   await cpage.getByTestId('creator-footage-submit').click()
+  // Staging walk C7: it asks first, then says so on a screen of its own.
+  await cpage.getByTestId('creator-footage-confirm-submit').click()
+  await cpage.getByTestId('creator-footage-done-close').click({ timeout: 20_000 })
   await expect(cpage.getByTestId('creator-footage-submitted')).toBeVisible({ timeout: 20_000 })
   await cctx.close()
 
@@ -410,7 +416,7 @@ test('A1 + A4: two scripts are two collapsible groups (the first open), each slo
     await page.getByTestId('creator-footage-submit').click()
     await expect(page.getByTestId('creator-footage-broll-warning')).toBeVisible()
     await snap(page, `a1-nora-${width}-broll-warning.png`)
-    await page.getByTestId('creator-footage-broll-back').click()
+    await page.getByTestId('creator-footage-confirm-back').click()
     await ctx.close()
   }
   expect((await footage(nora, a)).json.data.state).toBe('in_progress')

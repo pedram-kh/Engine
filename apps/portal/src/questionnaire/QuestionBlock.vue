@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, inject } from 'vue'
+import { computed, inject, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 
 import ChoiceInput from '@/questionnaire/inputs/ChoiceInput.vue'
 import FilesInput from '@/questionnaire/inputs/FilesInput.vue'
@@ -51,11 +52,18 @@ const hint = computed(() => {
   const text = t(k)
   return text === k || text === '' ? null : text
 })
+/** Staging walk C1: the card on Home opens THIS question, with its comments open and the question in view. */
+const route = useRoute()
+const asked = route?.query['question'] === props.questionKey
+const root = ref<HTMLElement | null>(null)
+onMounted(() => {
+  if (asked) root.value?.scrollIntoView?.({ block: 'start' })
+})
 const commit = (): void => void qn.flush(props.questionKey)
 </script>
 
 <template>
-  <section class="qn-q" :data-test="`question-${questionKey}`">
+  <section ref="root" class="qn-q" :data-test="`question-${questionKey}`">
     <div class="qn-q__head">
       <h3 :id="labelId" class="qn-q__label">{{ label }}</h3>
       <span v-if="!def.required" class="qn-q__optional">{{ t('cv.q.optional') }}</span>
@@ -139,6 +147,7 @@ const commit = (): void => void qn.flush(props.questionKey)
     <QuestionComments
       :question-key="questionKey"
       :open="q?.open_threads ?? 0"
+      :start-open="asked"
       @changed="qn.filesChanged()"
       @unauthorized="emit('unauthorized')"
     />
@@ -153,6 +162,7 @@ const commit = (): void => void qn.flush(props.questionKey)
   border: 1px solid rgb(var(--v-theme-border-color));
   border-radius: 10px;
   background: rgb(var(--v-theme-surface));
+  scroll-margin-top: 88px;
 }
 .qn-q__head {
   display: flex;

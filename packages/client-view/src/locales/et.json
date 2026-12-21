@@ -57,7 +57,10 @@
     "changes": "Muudatused taotletud",
     "changesOn": "Palutud muudatusi · {date}",
     "overview": "Teie kinnitus",
-    "approvedSummary": "{approved} / {count} kinnitatud"
+    "approvedSummary": "{approved} / {count} kinnitatud",
+    "updatedBy": "Uuendas {name} {date}",
+    "updatedMark": "Uuendatud",
+    "removed": "Eemaldatud"
   },
   "images": {
     "hint": "Klõpsake pildil, et seda täissuuruses vaadata",

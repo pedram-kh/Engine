@@ -57,7 +57,10 @@
     "changes": "Ζητήθηκαν αλλαγές",
     "changesOn": "Ζητήθηκαν αλλαγές · {date}",
     "overview": "Η έγκρισή σας",
-    "approvedSummary": "{approved} από {count} εγκεκριμένα"
+    "approvedSummary": "{approved} από {count} εγκεκριμένα",
+    "updatedBy": "Ενημερώθηκε από {name} στις {date}",
+    "updatedMark": "Ενημερώθηκε",
+    "removed": "Αφαιρέθηκε"
   },
   "images": {
     "hint": "Κάντε κλικ σε μια εικόνα για να τη δείτε σε πλήρες μέγεθος",

@@ -54,8 +54,13 @@
       "requestBody": "Envíe el archivo cuando lo tenga.",
       "upload": "Subir un archivo",
       "wave": "Aprobar {count} elemento en {wave} | Aprobar {count} elementos en {wave}",
-      "showAll": "Mostrar los {n}"
-    }
+      "showAll": "Mostrar los {n}",
+      "reply": "{agency} respondió a su comentario",
+      "replyOn": "{agency} respondió a su comentario en {ad}",
+      "more": "{what} · y {n} más"
+    },
+    "newReply": "Respuesta nueva",
+    "allApproved": "El anuncio está aprobado · {date} | Los {count} anuncios aprobados el {date}"
   },
   "unavailable": {
     "heading": "Esta página no está disponible",
@@ -439,6 +444,8 @@
       "new_version": "Nueva versión por revisar",
       "feedback_sent": "Comentarios enviados",
       "approved": "Aprobado"
-    }
+    },
+    "newReply": "Respuesta nueva",
+    "replied": "{count} comentario · {agency} respondió | {count} comentarios · {agency} respondió"
   }
 }

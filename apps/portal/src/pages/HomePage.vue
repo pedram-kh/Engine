@@ -16,10 +16,12 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
-import { adsApi } from '@/api/adsApi'
+import { adsApi, type AdApprovedWave } from '@/api/adsApi'
+import ApprovedDownloads from '@/ads/ApprovedDownloads.vue'
 import { homeApi, portalViewApi, type PortalHome } from '@/api/portalApi'
 import { questionnaireApi, type QState } from '@/api/questionnaireApi'
 import PortalShell from '@/components/PortalShell.vue'
+import { BY_KEY } from '@/questionnaire/definition'
 import { session } from '@/stores/session'
 import { refreshWaves, resetWaves, waves } from '@/stores/waves'
 
@@ -36,6 +38,9 @@ const questionnaire = ref<QState | null>(null)
 const home = ref<PortalHome | null>(null)
 /** PL-8 Session B (l): batches waiting for this brand's review, read only when the waves read said `X-Portal-Ads: review`. */
 const adNeeds = ref<{ id: string; name: string; count: number }[]>([])
+/** Staging walk C14: ads with a reply of the agency this person has not read; C15: waves whose every ad is approved. Same reads as above. */
+const adReplies = ref<{ batch: string; item: string; label: string; from: string | null }[]>([])
+const approvedWaves = ref<AdApprovedWave[]>([])
 let generation = 0
 
 async function load(): Promise<void> {
@@ -48,8 +53,11 @@ async function load(): Promise<void> {
   home.value = session.onboarding === true ? await homeApi.load().catch(() => null) : null
   if (mine !== generation) return
   // PL-8 Session B (l): with ad review off nothing more is requested and nothing is drawn.
-  adNeeds.value = session.adReview ? await loadAdNeeds() : []
+  const ads = session.adReview ? await loadAds() : { needs: [], replies: [], approved: [] }
   if (mine !== generation) return
+  adNeeds.value = ads.needs
+  adReplies.value = ads.replies
+  approvedWaves.value = ads.approved
   if (waves.state === 'signedOut') {
     session.person = null
     resetWaves()
@@ -71,18 +79,25 @@ async function load(): Promise<void> {
 }
 
 /** A batch needs the person while its current sending has ads and no Submit; after a Submit, nothing until a new sending. */
-async function loadAdNeeds(): Promise<{ id: string; name: string; count: number }[]> {
-  const rows = await adsApi
-    .batches()
-    .then((b) => b.batches)
-    .catch(() => [])
-  const overviews = await Promise.all(rows.map((b) => adsApi.overview(b.id).catch(() => null)))
-  return overviews.flatMap((o) =>
+async function loadAds(): Promise<{
+  needs: { id: string; name: string; count: number }[]
+  replies: { batch: string; item: string; label: string; from: string | null }[]
+  approved: AdApprovedWave[]
+}> {
+  const list = await adsApi.batches().catch(() => ({ batches: [], approved_waves: [] }))
+  const overviews = await Promise.all(
+    list.batches.map((b) => adsApi.overview(b.id).catch(() => null)),
+  )
+  const replies = overviews.flatMap((o) =>
+    (o?.unread_replies ?? []).map((r) => ({ ...r, batch: o!.batch.id, from: o!.batch.from.name })),
+  )
+  const needs = overviews.flatMap((o) =>
     // A to-do, not a total (R.5.21): the ads of the current sending, which wait for a decision.
     o !== null && !o.submitted && o.counts.items - o.counts.earlier > 0
       ? [{ id: o.batch.id, name: o.batch.name, count: o.counts.items - o.counts.earlier }]
       : [],
   )
+  return { needs, replies, approved: list.approved_waves ?? [] }
 }
 
 /** The strip of a wave's first market, keyed by section, as the wave page draws it. */
@@ -105,20 +120,65 @@ interface Need {
   body: string | null
   action: string
   go: () => void
+  /** A small mark beside the title (C1: a new reply in the questionnaire). */
+  mark?: string
 }
 /** PL-8X walk ruling R.X.11 (D): the first three "Review N ads" cards, and a line that shows the rest. */
 const ADS_FIRST = 3
 const allAds = ref(false)
 const adsShown = computed(() => (allAds.value ? adNeeds.value : adNeeds.value.slice(0, ADS_FIRST)))
-const needs = computed<Need[]>(() => {
-  const h = home.value
-  const out: Need[] = adsShown.value.map((b) => ({
+const agencyName = (n: string | null): string => n ?? t('ads.yourAgency')
+const withMore = (what: string, all: number): string =>
+  all > 1 ? t('home.needs.more', { what, n: all - 1 }) : what
+/** C1 and C14: one card for the questionnaire's replies and one for the ads', each opening the first and saying how many more there are. */
+const replyNeeds = computed<Need[]>(() => {
+  const out: Need[] = []
+  const q = home.value?.replies
+  const first = q?.questions[0]
+  if (q !== undefined && first !== undefined) {
+    const known = BY_KEY[first.question]
+    out.push({
+      key: 'question-reply',
+      title: t('home.needs.reply', { agency: q.from }),
+      body: withMore(
+        known ? t(`cv.q.question.${first.question}.label`) : t('q.home.title'),
+        q.questions.length,
+      ),
+      action: t('home.open'),
+      go: () =>
+        void router.push({
+          name: 'questionnaire',
+          params: known ? { key, section: known.section } : { key },
+          query: { question: first.question },
+        }),
+    })
+  }
+  const ad = adReplies.value[0]
+  if (ad !== undefined) {
+    out.push({
+      key: 'ad-reply',
+      title: t('home.needs.replyOn', { agency: agencyName(ad.from), ad: ad.label }),
+      body: adReplies.value.length > 1 ? withMore(ad.label, adReplies.value.length) : null,
+      action: t('home.open'),
+      go: () =>
+        void router.push({ name: 'ads-item', params: { key, batch: ad.batch, item: ad.item } }),
+    })
+  }
+  return out
+})
+const newReplies = computed(() => (home.value?.replies?.questions.length ?? 0) > 0)
+const adTasks = computed<Need[]>(() =>
+  adsShown.value.map((b) => ({
     key: `ads-${b.id}`,
     title: t('ads.home.review', { count: b.count, batch: b.name }, b.count),
     body: null,
     action: t('home.needs.review'),
     go: () => void router.push({ name: 'ads-batch', params: { key, batch: b.id } }),
-  }))
+  })),
+)
+const needs = computed<Need[]>(() => {
+  const h = home.value
+  const out: Need[] = [...replyNeeds.value, ...adTasks.value]
   if (h === null) return out
   const q = h.questionnaire
   if (q.state === 'open') {
@@ -129,6 +189,7 @@ const needs = computed<Need[]>(() => {
       body: t('q.home.progress', { done: q.answered, total: q.total }),
       action: t('q.home.continue'),
       go: () => void router.push({ name: 'questionnaire', params: { key } }),
+      ...(newReplies.value ? { mark: t('home.newReply') } : {}),
     })
   }
   for (const r of h.requests) {
@@ -157,6 +218,15 @@ const kickoff = computed(() => {
   const url = home.value?.kickoff_url ?? null
   return url !== null && url.startsWith('https://') ? safeHref(url) : null
 })
+
+/** C15: the green line sits in the wave's own card; a wave that is not shared as a wave gets a card of its own. */
+const approvedOf = (id: string): AdApprovedWave[] =>
+  approvedWaves.value.filter((a) => a.wave.id === id)
+const approvedAlone = computed(() =>
+  approvedWaves.value.filter((a) => !waves.list.some((w) => w.id === a.wave.id)),
+)
+const approvedLine = (a: AdApprovedWave): string =>
+  t('home.allApproved', { count: a.count, date: when(a.approved_at) }, a.count)
 
 const cards = computed(() => waves.list.map((w) => ({ w, sections: sectionsOf(w.id) })))
 
@@ -190,13 +260,26 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
         {{ t('home.heading', { name: person.name }) }}
       </h1>
 
-      <section v-if="home || adNeeds.length > 0" class="home-needs" data-test="home-needs">
+      <section
+        v-if="home || adNeeds.length > 0 || adReplies.length > 0"
+        class="home-needs"
+        data-test="home-needs"
+      >
         <h2 class="text-subtitle-1 font-weight-medium mb-3">{{ t('home.needs.title') }}</h2>
         <template v-for="(n, i) in needs" :key="n.key">
           <article class="portal-wave" :data-test="`home-need-${n.key}`">
             <header class="portal-wave__head portal-wave__head--flat">
               <div>
-                <h3 class="portal-wave__name">{{ n.title }}</h3>
+                <h3 class="portal-wave__name">
+                  {{ n.title
+                  }}<span
+                    v-for="m in n.mark ? [n.mark] : []"
+                    :key="m"
+                    class="home-mark"
+                    data-test="home-questionnaire-mark"
+                    >{{ m }}</span
+                  >
+                </h3>
                 <p v-if="n.body !== null" class="portal-wave__meta">{{ n.body }}</p>
               </div>
               <v-btn variant="flat" color="primary" data-test="home-need-open" @click="n.go">{{
@@ -205,7 +288,7 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
             </header>
           </article>
           <button
-            v-if="i === adsShown.length - 1 && adNeeds.length > adsShown.length"
+            v-if="i === replyNeeds.length + adsShown.length - 1 && adNeeds.length > adsShown.length"
             type="button"
             class="home-needs__all"
             data-test="home-needs-all"
@@ -248,7 +331,16 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
       >
         <header class="portal-wave__head">
           <div>
-            <h3 class="portal-wave__name">{{ t('q.home.title') }}</h3>
+            <h3 class="portal-wave__name">
+              {{ t('q.home.title')
+              }}<span
+                v-for="m in newReplies ? [t('home.newReply')] : []"
+                :key="m"
+                class="home-mark"
+                data-test="home-questionnaire-mark"
+                >{{ m }}</span
+              >
+            </h3>
             <p class="portal-wave__meta" data-test="home-questionnaire-state">
               {{
                 questionnaire.state === 'submitted'
@@ -271,6 +363,19 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
           >
         </header>
       </section>
+
+      <article
+        v-for="a in approvedAlone"
+        :key="`approved-${a.wave.id}`"
+        class="portal-wave"
+        :data-test="`home-approved-${a.wave.id}`"
+      >
+        <h3 class="portal-wave__name">{{ a.wave.name }}</h3>
+        <p class="home-approved" data-test="home-approved-line">
+          <v-icon icon="mdi-check-circle" size="18" aria-hidden="true" />{{ approvedLine(a) }}
+        </p>
+        <ApprovedDownloads :ads="a.downloads" />
+      </article>
 
       <v-skeleton-loader
         v-if="waves.state === 'loading' || waves.state === 'idle'"
@@ -306,6 +411,16 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
               t('home.open')
             }}</v-btn>
           </header>
+          <div
+            v-for="a in approvedOf(w.id)"
+            :key="`approved-${a.wave.id}`"
+            :data-test="`home-approved-${w.id}`"
+          >
+            <p class="home-approved" data-test="home-approved-line">
+              <v-icon icon="mdi-check-circle" size="18" aria-hidden="true" />{{ approvedLine(a) }}
+            </p>
+            <ApprovedDownloads :ads="a.downloads" />
+          </div>
           <!-- the strip is drawn by the shared views, whose colours live under .cv-root: the same strip, the same state colours -->
           <div v-if="sections" class="cv-root portal-wave__strip">
             <SectionStrip
@@ -359,6 +474,30 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
 .portal-wave__head--flat {
   margin-bottom: 0;
   align-items: center;
+}
+.home-mark {
+  display: inline-block;
+  margin-inline-start: 10px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(var(--v-theme-primary), 0.14);
+  color: rgb(var(--v-theme-primary));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  vertical-align: middle;
+}
+.home-approved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(var(--v-theme-success), 0.14);
+  color: rgb(var(--v-theme-success));
+  font-size: 14px;
+  font-weight: 500;
 }
 .home-needs {
   margin-bottom: 24px;

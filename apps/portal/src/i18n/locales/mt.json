@@ -54,8 +54,13 @@
       "requestBody": "Ibgħat il-fajl meta jkollok.",
       "upload": "Tella’ fajl",
       "wave": "Approva {count} oġġett f’{wave} | Approva {count} oġġetti f’{wave}",
-      "showAll": "Uri kollha ({n})"
-    }
+      "showAll": "Uri kollha ({n})",
+      "reply": "{agency} wieġeb għall-kumment tiegħek",
+      "replyOn": "{agency} wieġeb għall-kumment tiegħek dwar {ad}",
+      "more": "{what} · u {n} oħra"
+    },
+    "newReply": "Risposta ġdida",
+    "allApproved": "Ir-reklam huwa approvat · {date} | Ir-reklami kollha ({count}) approvati fi {date}"
   },
   "unavailable": {
     "heading": "Din il-paġna mhix disponibbli",
@@ -439,6 +444,8 @@
       "new_version": "Verżjoni ġdida biex tiġi riveduta",
       "feedback_sent": "Il-feedback intbagħat",
       "approved": "Approvat"
-    }
+    },
+    "newReply": "Risposta ġdida",
+    "replied": "Kummenti: {count} · {agency} wieġeb | Kummenti: {count} · {agency} wieġeb"
   }
 }

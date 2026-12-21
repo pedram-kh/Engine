@@ -3,6 +3,7 @@
  * (`MOD/Strategy`). Ulids only. The hook letter is derived from `position` and never stored.
  */
 
+import type { WaveCreatorHandoff } from './handoff'
 import type { ClientAnswerWho, ConceptStatus } from './strategy'
 
 /** The ten shot types, in the order the editor lists them. `ShotType.php` is the source; `scripts.spec.ts` keeps both equal. */
@@ -107,6 +108,10 @@ export interface ScriptRailCreator {
   scripts: ScriptRailScript[]
   /** False at three scripts (archived ones count). */
   can_add_script: boolean
+  /** Staging walk C4: the brief's node, the same as on the creator's card (never the reason of a decline). Only with the hand-off on. */
+  handoff?: WaveCreatorHandoff
+  /** An applicant who was not told yet: sending the brief tells them. */
+  not_told_yet?: true
 }
 
 export interface ScriptRail {

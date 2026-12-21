@@ -57,7 +57,10 @@
     "changes": "Paprašyta pakeitimų",
     "changesOn": "Prašoma pakeitimų · {date}",
     "overview": "Jūsų patvirtinimas",
-    "approvedSummary": "{approved} iš {count} patvirtinta"
+    "approvedSummary": "{approved} iš {count} patvirtinta",
+    "updatedBy": "Atnaujino {name} {date}",
+    "updatedMark": "Atnaujinta",
+    "removed": "Pašalinta"
   },
   "images": {
     "hint": "Spustelėkite paveikslėlį, kad pamatytumėte jį pilno dydžio",

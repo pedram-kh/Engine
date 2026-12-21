@@ -345,6 +345,8 @@ export interface PortalHome {
   waves: HomeWave[]
   awaiting_total: number
   requests: HomeRequest[]
+  /** Staging walk C1: the questions with an agency reply this person has not opened, newest first; the agency's name, never a person's. */
+  replies?: { from: string; questions: { question: string; replied_at: string }[] }
   kickoff_url: string | null
 }
 export interface TeamPerson {

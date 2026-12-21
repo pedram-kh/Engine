@@ -54,8 +54,13 @@
       "requestBody": "Atsiųskite failą, kai jį turėsite.",
       "upload": "Įkelti failą",
       "wave": "Patvirtinkite {count} elementą: {wave} | Patvirtinkite {count} elementus: {wave}",
-      "showAll": "Rodyti visus ({n})"
-    }
+      "showAll": "Rodyti visus ({n})",
+      "reply": "{agency} atsakė į jūsų komentarą",
+      "replyOn": "{agency} atsakė į jūsų komentarą: {ad}",
+      "more": "{what} · ir dar {n}"
+    },
+    "newReply": "Naujas atsakymas",
+    "allApproved": "Reklama patvirtinta · {date} | Visos reklamos ({count}) patvirtintos {date}"
   },
   "unavailable": {
     "heading": "Šis puslapis nepasiekiamas",
@@ -439,6 +444,8 @@
       "new_version": "Nauja versija peržiūrai",
       "feedback_sent": "Atsiliepimas išsiųstas",
       "approved": "Patvirtinta"
-    }
+    },
+    "newReply": "Naujas atsakymas",
+    "replied": "Komentarų: {count} · {agency} atsakė | Komentarų: {count} · {agency} atsakė"
   }
 }

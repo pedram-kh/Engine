@@ -38,6 +38,7 @@ vi.mock('@/api/adsApi', async () => {
       item: vi.fn(),
       comments: vi.fn(),
       play: vi.fn(),
+      repliesRead: vi.fn(async () => ({})),
       download: vi.fn(),
       addComment: vi.fn(),
       reply: vi.fn(),

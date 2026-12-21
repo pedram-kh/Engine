@@ -57,7 +57,10 @@
     "changes": "Zahtevane spremembe",
     "changesOn": "Zahtevane spremembe · {date}",
     "overview": "Vaša potrditev",
-    "approvedSummary": "{approved} od {count} odobrenih"
+    "approvedSummary": "{approved} od {count} odobrenih",
+    "updatedBy": "Posodobljeno: {name}, {date}",
+    "updatedMark": "Posodobljeno",
+    "removed": "Odstranjeno"
   },
   "images": {
     "hint": "Kliknite sliko, da si jo ogledate v polni velikosti",

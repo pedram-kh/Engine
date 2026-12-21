@@ -1879,3 +1879,25 @@ button.cv-cgroup__title:hover {
 .cv-answer--stack .cv-answer__undo {
   padding-left: 14px;
 }
+
+/* Staging walk C2: what changed since the copy the client was sent before. */
+.cv-changed {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cv-amber) 18%, transparent);
+  color: var(--cv-amber);
+  font-size: 11px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 18px;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: middle;
+}
+.cv-updated {
+  margin: 6px 0 0;
+  color: var(--cv-amber);
+  font-size: 13px;
+}

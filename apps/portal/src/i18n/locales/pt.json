@@ -54,8 +54,13 @@
       "requestBody": "Envie o ficheiro quando o tiver.",
       "upload": "Carregar um ficheiro",
       "wave": "Aprovar {count} item em {wave} | Aprovar {count} itens em {wave}",
-      "showAll": "Mostrar todos ({n})"
-    }
+      "showAll": "Mostrar todos ({n})",
+      "reply": "{agency} respondeu ao seu comentário",
+      "replyOn": "{agency} respondeu ao seu comentário em {ad}",
+      "more": "{what} · e mais {n}"
+    },
+    "newReply": "Nova resposta",
+    "allApproved": "O anúncio está aprovado · {date} | Os {count} anúncios aprovados em {date}"
   },
   "unavailable": {
     "heading": "Esta página não está disponível",
@@ -439,6 +444,8 @@
       "new_version": "Nova versão para rever",
       "feedback_sent": "Feedback enviado",
       "approved": "Aprovado"
-    }
+    },
+    "newReply": "Nova resposta",
+    "replied": "{count} comentário · {agency} respondeu | {count} comentários · {agency} respondeu"
   }
 }

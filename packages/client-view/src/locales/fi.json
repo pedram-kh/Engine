@@ -57,7 +57,10 @@
     "changes": "Muutoksia pyydetty",
     "changesOn": "Muutoksia pyydetty · {date}",
     "overview": "Hyväksyntäsi",
-    "approvedSummary": "{approved} / {count} hyväksytty"
+    "approvedSummary": "{approved} / {count} hyväksytty",
+    "updatedBy": "Päivittänyt {name} {date}",
+    "updatedMark": "Päivitetty",
+    "removed": "Poistettu"
   },
   "images": {
     "hint": "Napsauta kuvaa nähdäksesi sen koko koossa",

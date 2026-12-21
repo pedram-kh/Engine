@@ -57,7 +57,10 @@
     "changes": "Módosítás kérve",
     "changesOn": "Módosítást kértek · {date}",
     "overview": "Az Ön jóváhagyása",
-    "approvedSummary": "{approved} / {count} jóváhagyva"
+    "approvedSummary": "{approved} / {count} jóváhagyva",
+    "updatedBy": "Frissítette: {name}, {date}",
+    "updatedMark": "Frissítve",
+    "removed": "Eltávolítva"
   },
   "images": {
     "hint": "Kattints egy képre a teljes méretű megtekintéshez",

@@ -57,7 +57,10 @@
     "changes": "Athruithe iarrtha",
     "changesOn": "Athruithe iarrtha · {date}",
     "overview": "Do cheadú",
-    "approvedSummary": "{approved} as {count} formheasta"
+    "approvedSummary": "{approved} as {count} formheasta",
+    "updatedBy": "Nuashonraithe ag {name} ar {date}",
+    "updatedMark": "Nuashonraithe",
+    "removed": "Bainte"
   },
   "images": {
     "hint": "Cliceáil ar íomhá chun í a fheiceáil ar mhéid iomlán",

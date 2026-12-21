@@ -486,6 +486,9 @@ test('creator: audio on a hook slot, extra files before and after submit, the ca
   await addExtra({ name: 'photo.png', mimeType: 'image/png', buffer: PNG })
   await expect(extras.getByTestId('extras-count')).toContainText(/1 of 30/, { timeout: 30_000 })
   await emil.getByTestId('creator-footage-submit').click()
+  // Staging walk C7: it asks first, then says so on a screen of its own.
+  await emil.getByTestId('creator-footage-confirm-submit').click()
+  await emil.getByTestId('creator-footage-done-close').click({ timeout: 20_000 })
   await expect(emil.getByTestId('creator-footage-submitted')).toBeVisible({ timeout: 20_000 })
   await open.click()
   await emil.waitForTimeout(900)

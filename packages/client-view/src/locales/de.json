@@ -57,7 +57,10 @@
     "changes": "Änderungen angefordert",
     "changesOn": "Änderungen gewünscht · {date}",
     "overview": "Ihre Freigabe",
-    "approvedSummary": "{approved} von {count} freigegeben"
+    "approvedSummary": "{approved} von {count} freigegeben",
+    "updatedBy": "Aktualisiert von {name} am {date}",
+    "updatedMark": "Aktualisiert",
+    "removed": "Entfernt"
   },
   "images": {
     "hint": "Auf ein Bild klicken, um es in voller Größe zu sehen",

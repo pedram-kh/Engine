@@ -358,6 +358,14 @@ export interface EditingDeliverables {
   ready_for_client: boolean
   not_ready_reason: 'no_ads' | 'not_all_approved' | null
   approved_of_total: { approved: number; total: number }
+  /** Staging walk C15: every ad of the wave approved by the client. The team only, with client ad review on; null until it is so. */
+  client_approved?: AdsClientApproved | null
+}
+
+export interface AdsClientApproved {
+  count: number
+  /** When the last of them was approved. */
+  approved_at: string
 }
 
 /*

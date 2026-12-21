@@ -54,8 +54,13 @@
       "requestBody": "Pošaljite datoteku kad je budete imali.",
       "upload": "Prenesi datoteku",
       "wave": "Odobrite {count} stavku u {wave} | Odobrite {count} stavki u {wave}",
-      "showAll": "Prikaži sve ({n})"
-    }
+      "showAll": "Prikaži sve ({n})",
+      "reply": "{agency}: odgovor na vaš komentar",
+      "replyOn": "{agency}: odgovor na vaš komentar uz {ad}",
+      "more": "{what} · i još {n}"
+    },
+    "newReply": "Novi odgovor",
+    "allApproved": "Oglas je odobren · {date} | Svi oglasi ({count}) odobreni {date}"
   },
   "unavailable": {
     "heading": "Ova stranica nije dostupna",
@@ -439,6 +444,8 @@
       "new_version": "Nova verzija za pregled",
       "feedback_sent": "Povratne informacije poslane",
       "approved": "Odobreno"
-    }
+    },
+    "newReply": "Novi odgovor",
+    "replied": "Komentari: {count} · odgovor: {agency} | Komentari: {count} · odgovor: {agency}"
   }
 }

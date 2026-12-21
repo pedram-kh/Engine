@@ -57,7 +57,10 @@
     "changes": "Vyžiadané zmeny",
     "changesOn": "Vyžiadané zmeny · {date}",
     "overview": "Vaše schválenie",
-    "approvedSummary": "{approved} zo {count} schválených"
+    "approvedSummary": "{approved} zo {count} schválených",
+    "updatedBy": "Upravila {name} {date}",
+    "updatedMark": "Upravené",
+    "removed": "Odstránené"
   },
   "images": {
     "hint": "Kliknutím na obrázok ho zobrazíte vo plnej veľkosti",

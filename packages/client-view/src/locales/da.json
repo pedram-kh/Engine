@@ -57,7 +57,10 @@
     "changes": "Ændringer anmodet",
     "changesOn": "Ændringer ønsket · {date}",
     "overview": "Din godkendelse",
-    "approvedSummary": "{approved} af {count} godkendt"
+    "approvedSummary": "{approved} af {count} godkendt",
+    "updatedBy": "Opdateret af {name} {date}",
+    "updatedMark": "Opdateret",
+    "removed": "Fjernet"
   },
   "images": {
     "hint": "Klik på et billede for at se det i fuld størrelse",

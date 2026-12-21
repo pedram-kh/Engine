@@ -9,7 +9,7 @@ import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi, CvImageSpec } from '../api'
-import { colorVar, safeHref } from '../format'
+import { colorVar, formatDate, safeHref } from '../format'
 import type { CvConcept, CvImageRef } from '../types'
 import { createCommentStore, provideCommentStore, type CommentPart } from '../commentStore'
 import type { CommentAnchor } from '../write'
@@ -31,7 +31,10 @@ function pictureAnchor(image: CvImageRef): CommentAnchor {
   }
 }
 const emit = defineEmits<{ unauthorized: []; gone: []; changed: [] }>()
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+/** Staging walk C2: the fields that changed since the copy before this one; empty for a first sending and once the client answered. */
+const changed = computed(() => new Set(props.concept.updated?.fields ?? []))
 
 /** The concept itself and each of its pictures are the parts a comment can hang on. */
 const parts = computed<CommentPart[]>(() =>
@@ -64,14 +67,24 @@ const funnel = computed(() =>
 const rows = computed(() =>
   (
     [
-      ['angle', props.concept.angle, false],
-      ['primaryMessage', props.concept.primary_message, false],
-      ['hook', props.concept.hook, true],
-      ['format', props.concept.format_visual, false],
-      ['cta', props.concept.cta, true],
+      ['angle', props.concept.angle, false, 'angle'],
+      ['primaryMessage', props.concept.primary_message, false, 'primary_message'],
+      ['hook', props.concept.hook, true, 'hook'],
+      ['format', props.concept.format_visual, false, 'format_visual'],
+      ['cta', props.concept.cta, true, 'cta'],
     ] as const
-  ).filter(([, v]) => typeof v === 'string' && v.trim() !== ''),
+  )
+    .map(([key, v, boxed, field]) => ({
+      key,
+      field,
+      // An emptied field that was there before keeps its row, so a removal is seen too.
+      value: typeof v === 'string' && v.trim() !== '' ? v : null,
+      boxed,
+    }))
+    .filter((r) => r.value !== null || changed.value.has(r.field)),
 )
+const refsChanged = computed(() => changed.value.has('images') || changed.value.has('links'))
+const hasRefs = computed(() => props.concept.images.length > 0 || props.concept.links.length > 0)
 const standing = computed(() =>
   props.concept.status === 'approved'
     ? 'approved'
@@ -109,9 +122,28 @@ function specOf(image: CvImageRef, thumbnail: boolean): CvImageSpec {
           t('cv.concepts.concept', { number: concept.number })
         }}</span>
         <span v-if="funnel" data-test="cv-concept-funnel">{{ funnel }}</span>
+        <span
+          v-if="changed.has('funnel_stage') || changed.has('funnel_note')"
+          class="cv-changed"
+          data-test="cv-changed-funnel"
+          >{{ t('cv.concepts.updatedMark') }}</span
+        >
         <CommentBadge part="whole" :label="t('cv.comments.part.concept')" />
       </div>
-      <h3 class="cv-concept__title" data-test="cv-concept-title">{{ quoted(concept.title) }}</h3>
+      <p v-if="concept.updated" class="cv-updated" data-test="cv-concept-updated">
+        {{
+          t('cv.concepts.updatedBy', {
+            name: concept.updated.by,
+            date: formatDate(concept.updated.at, locale),
+          })
+        }}
+      </p>
+      <h3 class="cv-concept__title" data-test="cv-concept-title">
+        {{ quoted(concept.title)
+        }}<span v-if="changed.has('title')" class="cv-changed" data-test="cv-changed-title">{{
+          t('cv.concepts.updatedMark')
+        }}</span>
+      </h3>
       <div class="cv-chips">
         <span class="cv-pill" data-test="cv-concept-persona">{{
           t('cv.concepts.forPersona', { persona: concept.persona.title })
@@ -125,33 +157,63 @@ function specOf(image: CvImageRef, thumbnail: boolean): CvImageSpec {
         >
           <span class="cv-chip__dot"></span>{{ usp.title }}
         </span>
+        <span
+          v-if="changed.has('persona') || changed.has('usps')"
+          class="cv-changed"
+          data-test="cv-changed-chips"
+          >{{ t('cv.concepts.updatedMark') }}</span
+        >
       </div>
     </header>
     <div class="cv-concept__body">
-      <div v-for="[key, value, boxed] in rows" :key="key" class="cv-row" :data-row="key">
-        <span class="cv-row__label">{{ t(`cv.concepts.${key}`) }}</span>
+      <div v-for="{ key, field, value, boxed } in rows" :key="key" class="cv-row" :data-row="key">
+        <span class="cv-row__label"
+          >{{ t(`cv.concepts.${key}`)
+          }}<span v-if="changed.has(field)" class="cv-changed" :data-test="`cv-changed-${field}`">{{
+            t('cv.concepts.updatedMark')
+          }}</span></span
+        >
+        <span v-if="value === null" class="cv-row__value cv-muted">{{
+          t('cv.concepts.removed')
+        }}</span>
         <span
+          v-else
           class="cv-row__value"
           :class="boxed ? ['cv-quote', key === 'hook' ? 'cv-quote--italic' : ''] : ''"
           >{{ value }}</span
         >
       </div>
-      <div v-if="concept.key_points.length > 0" class="cv-row" data-row="keyPoints">
-        <span class="cv-row__label">{{ t('cv.concepts.keyPoints') }}</span>
-        <ul class="cv-bullets cv-row__value">
+      <div
+        v-if="concept.key_points.length > 0 || changed.has('key_points')"
+        class="cv-row"
+        data-row="keyPoints"
+      >
+        <span class="cv-row__label"
+          >{{ t('cv.concepts.keyPoints')
+          }}<span
+            v-if="changed.has('key_points')"
+            class="cv-changed"
+            data-test="cv-changed-key_points"
+            >{{ t('cv.concepts.updatedMark') }}</span
+          ></span
+        >
+        <span v-if="concept.key_points.length === 0" class="cv-row__value cv-muted">{{
+          t('cv.concepts.removed')
+        }}</span>
+        <ul v-else class="cv-bullets cv-row__value">
           <li v-for="(point, i) in concept.key_points" :key="i">{{ point }}</li>
         </ul>
       </div>
     </div>
-    <section
-      v-if="concept.images.length > 0 || concept.links.length > 0"
-      class="cv-refs"
-      data-test="cv-concept-refs"
-    >
+    <section v-if="hasRefs || refsChanged" class="cv-refs" data-test="cv-concept-refs">
       <h4 class="cv-refs__title">
         <span class="mdi mdi-image-outline" aria-hidden="true"></span
-        >{{ t('cv.concepts.references') }}
+        >{{ t('cv.concepts.references')
+        }}<span v-if="refsChanged" class="cv-changed" data-test="cv-changed-refs">{{
+          t('cv.concepts.updatedMark')
+        }}</span>
       </h4>
+      <p v-if="!hasRefs" class="cv-muted">{{ t('cv.concepts.removed') }}</p>
       <ImageTiles
         v-if="concept.images.length > 0"
         :api="api"
