@@ -105,7 +105,16 @@ async function setup(page: Page, request: APIRequestContext) {
     persona: persona.data.id,
   })
   const slot = (added.data.markets ?? []).flatMap((m: Json) => m.slots)[0].id as string
-  const script = await api(page, 'POST', `${base}/strategy/scripts`, { slot })
+  // A script names one concept (staging walk, part 2).
+  const concept = await api(page, 'POST', `${base}/strategy/concepts`, {
+    market,
+    persona: persona.data.id,
+    title: 'Dinner in ten minutes',
+  })
+  const script = await api(page, 'POST', `${base}/strategy/scripts`, {
+    slot,
+    concept: concept.data.id,
+  })
   const scriptId = script.data.id as string
   const scriptPath = `${base}/strategy/scripts/${scriptId}`
   return {

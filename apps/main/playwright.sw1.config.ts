@@ -17,7 +17,7 @@ export default defineConfig({
   projects: [
     {
       name: 'desktop',
-      testMatch: /sw1-faults\.spec\.ts/,
+      testMatch: /sw1-.*\.spec\.ts/,
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1440, height: 900 },

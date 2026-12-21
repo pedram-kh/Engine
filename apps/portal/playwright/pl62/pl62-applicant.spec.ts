@@ -180,7 +180,7 @@ $wave = Wave::query()->where('agency_id', $agency->id)->where('name', 'Scripts W
 $admin = User::query()->where('email', \\Database\\Seeders\\Pl32WalkSeeder::ADMIN_EMAIL)->firstOrFail();
 $creator = Creator::query()->withoutGlobalScopes()->where('display_name', 'Katarína Nagy')->firstOrFail();
 $slot = WaveCreator::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('creator_id', $creator->id)->firstOrFail();
-$script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
+$script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid, \\Database\\Seeders\\Support\\SeedConcept::for($slot)->ulid);
 $texts = ['en' => 'Lunch for the whole floor', 'sk' => 'Obed pre celé poschodie', 'hu' => 'Ebéd az egész emeletnek'];
 foreach (WaveScriptHook::withoutGlobalScopes()->where('script_id', $script->id)->orderBy('position')->get() as $hook) {
     app(ScriptHookService::class)->update($brand, $wave, $admin, $script->ulid, $hook->ulid, ['texts' => ['audio' => $texts]], (int) $hook->revision);

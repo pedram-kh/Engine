@@ -149,7 +149,9 @@ test('the gaps of a half-written script: only the empty hook and the two empty l
   await shot('26-gaps-bar')
   const dialog = await openAsk(ada, 'ai-parts-ask')
   await expect(dialog.locator(T('ai-ask-sent'))).toContainText('already written in this script')
-  await choose(ada, 'ai-ask-concept', 'The kettle race')
+  // The script names its concept (staging walk, part 2): it is said, not asked for.
+  await expect(dialog.locator(T('ai-ask-own-concept'))).toBeVisible()
+  await expect(dialog.locator(T('ai-ask-concept'))).toHaveCount(0)
 
   // Product needed: nothing typed and several names known.
   await dialog
@@ -229,7 +231,9 @@ test('a draft with nothing left in it is not accepted', async () => {
     timeout: 15_000,
   })
   const dialog = await openAsk(ada, 'ai-parts-ask')
-  await choose(ada, 'ai-ask-concept', 'The kettle race')
+  // The script names its concept (staging walk, part 2): it is said, not asked for.
+  await expect(dialog.locator(T('ai-ask-own-concept'))).toBeVisible()
+  await expect(dialog.locator(T('ai-ask-concept'))).toHaveCount(0)
   await dialog
     .locator(`${T('ai-ask-product')} input`)
     .first()
@@ -396,8 +400,11 @@ test('refusals in place: a language that is not offered, one that left the marke
 
   // A script with no English has nothing to translate.
   expect((await languages(['ga'])).status).toBe(200)
+  const concepts = await call(ada, 'GET', waveApi(11, `strategy/concepts?market=${oat(11).market}`))
+  const concept = (concepts.body as { data: { id: string }[] }).data[0]?.id
   expect(
-    (await call(ada, 'POST', waveApi(11, 'strategy/scripts'), { slot: oat(11).slot })).status,
+    (await call(ada, 'POST', waveApi(11, 'strategy/scripts'), { slot: oat(11).slot, concept }))
+      .status,
   ).toBe(201)
   await ada.goto(step(11, 'scripts'))
   await ada.locator('[data-test^="rail-script-"]').nth(1).click({ timeout: 30_000 })

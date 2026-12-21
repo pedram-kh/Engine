@@ -176,7 +176,9 @@ async function showLinked(): Promise<void> {
   const card = grid.value?.querySelector<HTMLElement>(`[data-test="concept-card-${q}"]`)
   if (!card) return
   card.tabIndex = -1
-  card.scrollIntoView?.({ block: 'center' })
+  // A card is often taller than the window: its top (number and title) is what has to show, below the app bar.
+  card.style.scrollMarginTop = '80px'
+  card.scrollIntoView?.({ block: 'start' })
   card.focus({ preventScroll: true })
 }
 onMounted(async () => {

@@ -401,7 +401,9 @@ watch(notesSheet, async (open, was) => {
         density="compact"
         data-test="scripts-no-concepts"
       >
-        <strong>{{ t('app.strategy.scripts.concept.none.title') }}</strong>
+        <strong class="scripts-no-concepts__title">{{
+          t('app.strategy.scripts.concept.none.title')
+        }}</strong>
         {{ t('app.strategy.scripts.concept.none.body', { market: marketName }) }}
         <template #append>
           <v-btn size="small" variant="outlined" :to="conceptsTo" data-test="scripts-to-concepts">{{
@@ -612,6 +614,9 @@ watch(notesSheet, async (open, was) => {
 </template>
 
 <style scoped>
+.scripts-no-concepts__title {
+  display: block;
+}
 .sstep {
   display: flex;
   flex-direction: column;
